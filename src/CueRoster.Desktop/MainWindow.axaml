@@ -1,0 +1,102 @@
+<!--
+  Main window shell, laid out like Microsoft Word so it feels familiar:
+  brand-coloured tab strip on top, ribbon below it, navigation pane on the
+  left, a "page" on a grey desk in the middle and a status bar at the bottom.
+
+  This is the skeleton only. The real ribbon control, the run-order page and
+  the now-playing panel replace the placeholders in later steps.
+  All text comes from the resource files ({loc:Localize}) and all colours
+  from Themes/BrandResources.axaml ({DynamicResource}), so the window works
+  in English and Norwegian, light and dark.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization"
+        x:Class="CueRoster.Desktop.MainWindow"
+        Title="{loc:Localize App_Title}"
+        Icon="avares://CueRoster/Assets/cueroster.ico"
+        Width="1280" Height="800" MinWidth="900" MinHeight="600"
+        WindowStartupLocation="CenterScreen">
+
+  <Window.Styles>
+    <!-- Tab headers in the frame. The File tab is darker, as in Office. -->
+    <Style Selector="TextBlock.tab">
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameMutedBrush}" />
+      <Setter Property="Padding" Value="14,7" />
+    </Style>
+    <Style Selector="Border.selected-tab">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.RibbonBrush}" />
+      <Setter Property="CornerRadius" Value="6,6,0,0" />
+    </Style>
+    <Style Selector="Border.selected-tab > TextBlock">
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </Window.Styles>
+
+  <DockPanel>
+    <!-- Tab strip -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource CueRoster.FrameBrush}" Padding="8,6,8,0">
+      <StackPanel Orientation="Horizontal" Spacing="2">
+        <TextBlock Classes="tab" Text="{loc:Localize Tab_File}"
+                   Foreground="{DynamicResource CueRoster.FrameForegroundBrush}" />
+        <Border Classes="selected-tab">
+          <TextBlock Classes="tab" Text="{loc:Localize Tab_Home}" />
+        </Border>
+        <TextBlock Classes="tab" Text="{loc:Localize Tab_Event}" />
+        <TextBlock Classes="tab" Text="{loc:Localize Tab_Teams}" />
+        <TextBlock Classes="tab" Text="{loc:Localize Tab_Program}" />
+        <TextBlock Classes="tab" Text="{loc:Localize Tab_Audio}" />
+        <TextBlock Classes="tab" Text="{loc:Localize Tab_View}" />
+      </StackPanel>
+    </Border>
+
+    <!-- Ribbon body (placeholder until the ribbon control exists) -->
+    <Border DockPanel.Dock="Top" Height="96"
+            Background="{DynamicResource CueRoster.RibbonBrush}"
+            BorderBrush="{DynamicResource CueRoster.LineBrush}" BorderThickness="0,0,0,1" />
+
+    <!-- Status bar -->
+    <Border DockPanel.Dock="Bottom" Background="{DynamicResource CueRoster.FrameBrush}" Padding="12,4">
+      <DockPanel>
+        <TextBlock x:Name="VersionText" DockPanel.Dock="Right"
+                   Foreground="{DynamicResource CueRoster.FrameMutedBrush}" FontSize="12" />
+        <TextBlock Text="{loc:Localize Status_Ready}"
+                   Foreground="{DynamicResource CueRoster.FrameMutedBrush}" FontSize="12" />
+      </DockPanel>
+    </Border>
+
+    <!-- Navigation pane -->
+    <Border DockPanel.Dock="Left" Width="220"
+            Background="{DynamicResource CueRoster.PaneBrush}"
+            BorderBrush="{DynamicResource CueRoster.LineBrush}" BorderThickness="0,0,1,0" Padding="12">
+      <StackPanel Spacing="8">
+        <TextBlock Text="{loc:Localize Nav_Title}" FontWeight="SemiBold" FontSize="12"
+                   Foreground="{DynamicResource CueRoster.MutedBrush}" />
+        <TextBlock Text="{loc:Localize Nav_Empty}" TextWrapping="Wrap"
+                   Foreground="{DynamicResource CueRoster.InkBrush}" />
+      </StackPanel>
+    </Border>
+
+    <!-- Desk with the page -->
+    <Border Background="{DynamicResource CueRoster.CanvasBrush}" Padding="24">
+      <Border Background="{DynamicResource CueRoster.PageBrush}" MaxWidth="640"
+              VerticalAlignment="Top" Padding="36,32" BoxShadow="0 1 3 0 #30000000">
+        <StackPanel Spacing="14">
+          <Image Source="avares://CueRoster/Assets/cueroster.ico" Width="56" Height="56"
+                 HorizontalAlignment="Left" />
+          <TextBlock Text="{loc:Localize Welcome_Heading}" FontSize="28" FontWeight="SemiBold"
+                     Foreground="{DynamicResource CueRoster.InkBrush}" />
+          <TextBlock Text="{loc:Localize Welcome_Body}" TextWrapping="Wrap" FontSize="15"
+                     Foreground="{DynamicResource CueRoster.MutedBrush}" />
+          <!-- Disabled until the New/Open commands exist (domain step). -->
+          <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
+            <Button Content="{loc:Localize Welcome_New}" IsEnabled="False"
+                    Background="{DynamicResource CueRoster.GoBrush}" Foreground="White" />
+            <Button Content="{loc:Localize Welcome_Open}" IsEnabled="False" />
+          </StackPanel>
+        </StackPanel>
+      </Border>
+    </Border>
+  </DockPanel>
+</Window>

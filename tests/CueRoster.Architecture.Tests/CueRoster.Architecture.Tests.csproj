@@ -1,0 +1,15 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <ItemGroup>
+    <PackageReference Include="coverlet.collector" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" />
+    <PackageReference Include="xunit" />
+    <PackageReference Include="xunit.runner.visualstudio" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\CueRoster.Domain\CueRoster.Domain.csproj" />
+    <ProjectReference Include="..\..\src\CueRoster.Application\CueRoster.Application.csproj" />
+    <ProjectReference Include="..\..\src\CueRoster.Infrastructure\CueRoster.Infrastructure.csproj" />
+    <ProjectReference Include="..\..\src\CueRoster.Audio\CueRoster.Audio.csproj" />
+  </ItemGroup>
+</Project>

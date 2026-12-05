@@ -1,0 +1,45 @@
+<Project>
+  <!--
+    Settings shared by every project in the repository.
+    Individual projects only declare what is specific to them.
+  -->
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <LangVersion>latest</LangVersion>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+
+    <!-- Warnings are errors, so problems are fixed when they appear, not later. -->
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
+    <AnalysisLevel>latest-recommended</AnalysisLevel>
+    <EnforceCodeStyleInBuild>true</EnforceCodeStyleInBuild>
+
+    <!--
+      XML documentation is generated for every project. Together with
+      TreatWarningsAsErrors this makes a missing doc comment on a public
+      member (CS1591) a build error: documentation is not optional.
+    -->
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+
+    <Authors>Kjell Arne Brudvik</Authors>
+    <Product>CueRoster</Product>
+    <Copyright>Copyright (c) 2026 Kjell Arne Brudvik</Copyright>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <RepositoryUrl>https://github.com/brudvik/CueRoster</RepositoryUrl>
+    <Version>0.1.0-alpha</Version>
+
+    <!-- Only the cultures the application ships with: English (neutral) and Norwegian Bokmål. -->
+    <SatelliteResourceLanguages>en;nb</SatelliteResourceLanguages>
+  </PropertyGroup>
+
+  <!-- Test projects: no XML docs required, and they are never packed. -->
+  <PropertyGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <GenerateDocumentationFile>false</GenerateDocumentationFile>
+    <IsPackable>false</IsPackable>
+    <IsTestProject>true</IsTestProject>
+  </PropertyGroup>
+
+  <ItemGroup Condition="$(MSBuildProjectName.EndsWith('.Tests'))">
+    <Using Include="Xunit" />
+  </ItemGroup>
+</Project>

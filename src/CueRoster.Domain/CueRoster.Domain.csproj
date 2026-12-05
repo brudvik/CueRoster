@@ -1,0 +1,7 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Domain model: events, halls, zones, teams, entries, tracks and their rules. Depends on nothing. -->
+  <PropertyGroup>
+    <RootNamespace>CueRoster.Domain</RootNamespace>
+  </PropertyGroup>
+
+</Project>

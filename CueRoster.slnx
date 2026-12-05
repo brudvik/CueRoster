@@ -1,0 +1,14 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CueRoster.Application/CueRoster.Application.csproj" />
+    <Project Path="src/CueRoster.Audio/CueRoster.Audio.csproj" />
+    <Project Path="src/CueRoster.Desktop/CueRoster.Desktop.csproj" />
+    <Project Path="src/CueRoster.Domain/CueRoster.Domain.csproj" />
+    <Project Path="src/CueRoster.Infrastructure/CueRoster.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CueRoster.Application.Tests/CueRoster.Application.Tests.csproj" />
+    <Project Path="tests/CueRoster.Architecture.Tests/CueRoster.Architecture.Tests.csproj" />
+    <Project Path="tests/CueRoster.Domain.Tests/CueRoster.Domain.Tests.csproj" />
+  </Folder>
+</Solution>

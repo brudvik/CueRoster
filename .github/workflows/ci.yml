@@ -1,0 +1,34 @@
+# Builds and tests CueRoster on all three supported platforms.
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (${{ matrix.os }})
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Restore
+        run: dotnet restore CueRoster.slnx
+
+      - name: Build
+        run: dotnet build CueRoster.slnx --no-restore --configuration Release
+
+      - name: Test
+        run: dotnet test CueRoster.slnx --no-build --configuration Release

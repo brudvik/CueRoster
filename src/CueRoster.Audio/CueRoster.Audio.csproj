@@ -1,0 +1,10 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Playback engine and audio devices. Implements the playback port defined in Application. -->
+  <PropertyGroup>
+    <RootNamespace>CueRoster.Audio</RootNamespace>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CueRoster.Application\CueRoster.Application.csproj" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,474 @@
+﻿<!DOCTYPE html>
+<html lang="nb">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CueRoster konsept</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a design brief for the developer and the user, calm and exact
+   IDEA the app's own window: the brief opens with CueRoster running a zone at a drill event, like a shipped product
+   PICTURE a Word-like main window mock-up (ribbon, navigation, run-order "page", now-playing + favourites), clickable, light and dark
+   COLOUR white ground, navy-black ink from the wordmark, brand blue #1425d4 leading, cyan #12d6d6 accent, violet support
+   TYPE Outfit (close to the logo's geometric wordmark) + Inter
+   LAYOUT modest title band, full-width mock-up on the brand gradient, then sections in two columns; phone stacks, mock-up scrolls sideways */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b0d22);--ink:light-dark(#0d0f2b,#e9ebff);--mute:light-dark(#545873,#a3a7c7);--line:light-dark(#dfe1ee,#262a4d);--pane:light-dark(#f4f5fb,#121534);--blue:light-dark(#1425d4,#7d89ff);--cyan:light-dark(#008b95,#12d6d6);--vio:light-dark(#6a35d6,#a77cff);--tint:light-dark(#eceefe,#191d47)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.1;text-wrap:balance;margin:0}
+h1{font-size:clamp(32px,4.6vw,50px);font-weight:700}
+h2{font-size:clamp(24px,2.6vw,32px);font-weight:600;margin-bottom:14px}
+h3{font-size:19px;font-weight:600;margin-bottom:6px}
+p{margin:0 0 12px}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.top{display:flex;gap:28px;align-items:flex-end;justify-content:space-between;flex-wrap:wrap}
+.brand{display:flex;gap:14px;align-items:center;margin-bottom:14px;font:600 20px Outfit,sans-serif}
+.brand svg{width:44px;height:44px}
+.lede{font-size:18px;max-width:62ch;margin-top:12px}
+.facts{display:grid;grid-template-columns:repeat(2,max-content);gap:4px 18px;font-size:14px;color:var(--mute)}
+.facts b{color:var(--ink);font-weight:600}
+.stage{background:linear-gradient(135deg,#081b80,#1425d4 45%,#4638ee 75%,#824be6);padding:clamp(18px,3vw,40px) max(3vw,12px)}
+.scroll{overflow-x:auto}
+.note{font-size:13px;color:#e3e6ff;margin:12px auto 0;max-width:1240px}
+/* --- mock window: light-dark() follows the window's own color-scheme, set by the toggle --- */
+.win{--wb:light-dark(#fbfbfd,#1f2142);--wc:light-dark(#e7e8ef,#14162d);--wp:light-dark(#ffffff,#25284d);--wi:light-dark(#1d1f33,#e6e8ff);--wm:light-dark(#6b6f87,#a0a4c6);--wl:light-dark(#dcdee8,#34386a);--wh:light-dark(#e9ebfb,#2d3166);--wa:light-dark(#1425d4,#8f9aff);--wt:light-dark(#eceefe,#2b2f63);--wbar:light-dark(#1425d4,#121433);--wtab:light-dark(#0e1aa0,#262a5a);--wx:light-dark(#f6f7fc,#2a2d57);--wwarn:light-dark(#a35a00,#ffb547);--wwb:light-dark(#fff1dd,#4a3510)}
+.win{min-width:980px;max-width:1240px;margin:0 auto;background:var(--wc);color:var(--wi);border-radius:10px;overflow:hidden;box-shadow:0 18px 40px rgba(4,8,60,.35);font:13px/1.4 "Segoe UI",Inter,system-ui,sans-serif}
+.win[data-mode=light]{color-scheme:light}.win[data-mode=dark]{color-scheme:dark}
+.tb{display:flex;align-items:center;gap:10px;background:var(--wbar);color:#fff;padding:6px 12px}
+.tb svg{width:18px;height:18px}.tb .t{flex:1;text-align:center}.tb .w{display:flex;gap:16px;opacity:.8}
+.mode{border:1px solid rgba(255,255,255,.45);background:none;color:#fff;border-radius:12px;padding:2px 10px;font:inherit;font-size:12px;cursor:pointer}
+.mode:focus-visible{outline:2px solid #12d6d6}
+.tabs{display:flex;gap:2px;background:var(--wbar);padding:0 8px}
+.tabs span{color:#e4e7ff;padding:6px 14px 7px;border-radius:6px 6px 0 0}
+.tabs .file{background:var(--wtab);color:#fff}.tabs .on{background:var(--wb);color:var(--wa);font-weight:600}
+.rib{display:flex;background:var(--wb);border-bottom:1px solid var(--wl);padding:6px 6px 0;min-height:96px}
+.grp{display:flex;flex-direction:column;border-right:1px solid var(--wl);padding:0 10px}
+.grp .b{display:flex;gap:4px;flex:1;align-items:flex-start}
+.grp .l{text-align:center;color:var(--wm);font-size:11.5px;padding:3px 0 4px}
+.btn{display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 7px;border-radius:5px;border:0;background:none;color:var(--wi);font:inherit;font-size:12px;cursor:pointer;min-width:52px}
+.btn:hover{background:var(--wh)}.btn:focus-visible{outline:2px solid var(--wa)}
+.btn i{display:grid;place-items:center;width:30px;height:30px;border-radius:6px;background:var(--wt);color:var(--wa);font-style:normal;font-weight:700;font-size:14px}
+.btn.go i{width:44px;height:44px;background:#1425d4;color:#fff;font-size:15px}
+.small{display:flex;flex-direction:column;gap:2px;font-size:12px}.small span{padding:2px 6px;border-radius:4px}.small span:before{content:"";display:inline-block;width:10px;height:10px;border-radius:2px;background:var(--wt);margin-right:6px;vertical-align:-1px}
+.sel{border:1px solid var(--wl);background:var(--wp);border-radius:4px;padding:4px 8px;font-size:12px;margin-top:4px;white-space:nowrap}
+.body{display:grid;grid-template-columns:210px minmax(0,1fr) 290px;height:560px}
+.nav{background:var(--wp);border-right:1px solid var(--wl);padding:10px 0;overflow:auto}
+.nav h4{margin:0 12px 8px;font:600 12px "Segoe UI",Inter,sans-serif;color:var(--wm)}
+.nav div{padding:4px 12px 4px calc(12px + var(--d,0)*14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nav .cur{background:var(--wh);color:var(--wa);font-weight:600;box-shadow:inset 3px 0 var(--wa)}
+.nav .wn{color:var(--wwarn)}
+.canvas{background:var(--wc);overflow:auto;padding:18px}
+.page{background:var(--wp);max-width:620px;margin:0 auto;padding:26px 30px;box-shadow:0 1px 3px rgba(0,0,0,.18);min-height:100%}
+.page h5{margin:0;font:600 20px Outfit,sans-serif}
+.page .sub{color:var(--wm);margin-bottom:12px}
+.ro{width:100%;border-collapse:collapse}
+.ro th{text-align:left;font-weight:600;color:var(--wm);font-size:11.5px;border-bottom:1px solid var(--wl);padding:4px 6px}
+.ro td{padding:5px 6px;border-bottom:1px solid var(--wl);white-space:nowrap}
+.ro .n,.ro .d{text-align:right;font-variant-numeric:tabular-nums}
+.ro tr.ent td{font-weight:600;background:var(--wx);padding-top:7px}
+.ro tr.ent .d{font-weight:500;color:var(--wm)}
+.ro tr.trk{cursor:pointer}.ro tr.trk:hover td{background:var(--wh)}
+.ro tr.trk td:nth-child(2){padding-left:18px}
+.ro tr.play td{background:#1425d4!important;color:#fff}
+.ro tr.done td{color:var(--wm);opacity:.75}
+.st{font-size:11px;padding:1px 6px;border-radius:9px;background:var(--wt);color:var(--wa)}
+.st.w{background:var(--wwb);color:var(--wwarn)}
+.now{background:var(--wp);border-left:1px solid var(--wl);padding:14px;display:flex;flex-direction:column;gap:10px;overflow:auto}
+.now .k{font-size:11.5px;color:var(--wm);font-weight:600}
+.now .tt{font:600 16px Outfit,sans-serif;line-height:1.2}
+.clock{font:600 46px/1 Outfit,sans-serif;font-variant-numeric:tabular-nums;color:var(--wa);letter-spacing:-.02em}
+.wave{display:flex;align-items:center;gap:2px;height:42px}
+.wave span{flex:1;background:var(--wt);border-radius:1px}.wave span.p{background:var(--wa)}
+.tp{display:flex;gap:6px}.tp button{flex:1;height:40px;border-radius:6px;border:1px solid var(--wl);background:var(--wp);font:600 13px Inter,sans-serif;color:var(--wi);cursor:pointer}
+.tp button.g{background:#1425d4;color:#fff;border-color:#1425d4;flex:1.6}
+.tp button:focus-visible,.fav button:focus-visible{outline:2px solid #12a0d6;outline-offset:1px}
+.nx{border-top:1px solid var(--wl);padding-top:10px;font-size:12.5px}
+.fav{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}
+.fav button{text-align:left;border:1px solid var(--wl);background:var(--wx);color:var(--wi);border-radius:6px;padding:6px 8px;font:12px Inter,sans-serif;cursor:pointer}
+.fav button.on{background:#008b95;border-color:#008b95;color:#fff}
+.mx{height:8px;border-radius:4px;background:var(--wt);overflow:hidden;margin:6px 0 4px}.mx span{display:block;height:100%;width:0;background:var(--wa)}.mx.over span{background:var(--wwarn)}.mx.over+div{color:var(--wwarn)!important;font-weight:600}
+.fav small{float:right;opacity:.75;font-size:10.5px}
+.zone input[type=text]{width:100%;height:40px;font:16px Inter,sans-serif;border:1px solid var(--line);border-radius:6px;padding:0 10px;background:var(--bg);color:var(--ink);accent-color:auto}
+.back{display:none;margin-top:6px;width:100%;height:32px;border-radius:6px;border:1px dashed var(--wa);background:none;color:var(--wa);font:600 12px Inter,sans-serif;cursor:pointer}
+.sb{display:flex;gap:18px;align-items:center;background:var(--wbar);color:#e4e7ff;padding:4px 12px;font-size:12px}
+.sb .sp{flex:1}
+/* --- backstage --- */
+.bs{display:grid;grid-template-columns:190px minmax(0,1fr);min-width:720px;border-radius:10px;overflow:hidden;border:1px solid var(--line);font:13px/1.4 "Segoe UI",Inter,sans-serif}
+.bs nav{background:#1425d4;color:#fff;padding:14px 0}
+.bs nav div{padding:8px 18px}.bs nav .on{background:#0e1aa0}.bs nav hr{border:0;border-top:1px solid #3a48e0;margin:8px 18px}
+.bs main{background:var(--bg);padding:20px 24px}
+.bs h4{font:600 19px Outfit,sans-serif;margin:0 0 12px}
+.zone{display:grid;gap:8px;margin-bottom:16px}
+.zone label{display:flex;gap:10px;align-items:center;border:1px solid var(--line);border-radius:6px;padding:10px 12px;cursor:pointer}
+.zone input{accent-color:#1425d4;width:18px;height:18px}
+.zone span{margin-left:auto;color:var(--mute);white-space:nowrap}
+.bs .ok{display:inline-block;background:#1425d4;color:#fff;border-radius:6px;padding:8px 16px;font-weight:600}
+/* --- document sections --- */
+.cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.sec{border-top:1px solid var(--line)}
+.model{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0 14px}
+.ent{background:var(--pane);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:14px}
+.ent b{display:block;font:600 16px Outfit,sans-serif;color:var(--blue)}
+.ent small{color:var(--mute);font-size:13px}
+.flow{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.flow>div{border-top:4px solid var(--blue);padding-top:10px}
+.flow>div:nth-child(2){border-color:var(--cyan)}.flow>div:nth-child(3){border-color:var(--vio)}
+ul{margin:0 0 12px;padding-left:20px}li{margin-bottom:4px}
+table.t{width:100%;border-collapse:collapse;font-size:14.5px}
+.t th{text-align:left;font-weight:600;border-bottom:2px solid var(--ink);padding:6px 8px}
+.t td{border-bottom:1px solid var(--line);padding:7px 8px;vertical-align:top}
+.t td:first-child{font-weight:600}
+code{font:13.5px ui-monospace,Consolas,monospace;background:var(--tint);padding:1px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:var(--pane);border:1px solid var(--line);border-radius:8px;padding:14px;font:13px/1.5 ui-monospace,Consolas,monospace;margin:0 0 12px}
+.rule{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.rule div{background:var(--tint);border-radius:8px;padding:12px 14px}
+.rule b{font:600 17px Outfit,sans-serif;display:block;margin-bottom:2px}
+.phase{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.phase div{border:1px solid var(--line);border-radius:8px;padding:12px}
+.phase b{font:600 15px Outfit,sans-serif;color:var(--blue)}
+.q{counter-reset:q;list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px 40px}
+.q li{padding-left:2.2em;position:relative}.q li:before{counter-increment:q;content:counter(q);position:absolute;left:0;top:0;width:1.6em;height:1.6em;border-radius:50%;background:#1425d4;color:#fff;font:600 13px/1.6em Inter;text-align:center}
+.tag{font-size:13px;color:var(--mute)}
+@media(max-width:860px){.cols,.q{grid-template-columns:minmax(0,1fr)}.phase{grid-template-columns:repeat(2,minmax(0,1fr))}.flow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.model{grid-template-columns:repeat(2,minmax(0,1fr))}.phase{grid-template-columns:minmax(0,1fr)}table.t{font-size:13px}.facts{grid-template-columns:max-content minmax(0,1fr)}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{border:0;padding:3px 0}.stack td::before{content:attr(data-l);display:block;font-size:12px;color:var(--mute);font-weight:500}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<clipPath id="sil"><path d="M469.00,221.71 L501.00,221.52 L520.00,224.71 L536.00,229.71 L546.00,234.70 L555.41,241.00 L561.49,247.00 L564.30,251.00 L568.29,259.00 L570.48,268.00 L570.48,275.00 L569.29,282.00 L566.30,290.00 L561.30,298.00 L554.00,305.49 L547.00,310.30 L541.00,313.29 L532.00,315.48 L518.00,315.29 L499.00,307.71 L484.00,304.52 L460.00,304.52 L452.00,305.71 L437.00,309.71 L423.00,315.70 L403.00,326.70 L388.00,336.70 L373.59,348.00 L365.51,356.00 L362.70,360.00 L359.71,368.00 L359.71,373.00 L369.51,388.00 L385.00,403.49 L395.00,411.30 L403.00,416.30 L419.00,424.29 L440.00,430.48 L446.00,431.48 L471.00,431.50 L479.00,430.29 L491.00,427.29 L507.00,421.29 L534.00,407.71 L543.00,405.52 L554.00,405.52 L559.00,406.71 L568.41,412.00 L574.28,419.00 L576.48,426.00 L576.48,434.00 L573.29,445.00 L563.50,460.00 L550.41,473.00 L534.00,484.30 L522.00,491.30 L506.00,498.29 L488.00,504.29 L469.00,508.29 L455.00,509.52 L452.00,510.48 L418.00,510.48 L415.00,509.52 L409.00,509.48 L395.00,507.29 L373.00,502.29 L358.00,497.29 L341.00,490.29 L321.00,479.30 L310.59,472.00 L296.00,459.49 L284.70,447.00 L277.70,437.00 L271.71,426.00 L264.71,406.00 L261.52,385.00 L261.52,375.00 L262.48,372.00 L262.52,367.00 L264.71,356.00 L268.71,343.00 L277.70,325.00 L289.51,309.00 L303.59,295.00 L323.00,280.70 L333.00,274.70 L356.00,263.71 L369.00,258.71 L396.00,250.29 L407.00,242.70 L428.00,231.71 L446.00,225.71 L469.00,221.71 Z"/></clipPath>
+<linearGradient id="gb" gradientUnits="userSpaceOnUse" x1="275" y1="350" x2="570" y2="475"><stop stop-color="#081b80"/><stop offset=".39" stop-color="#1425d4"/><stop offset=".68" stop-color="#4638ee"/><stop offset="1" stop-color="#824be6"/></linearGradient>
+<linearGradient id="gr" gradientUnits="userSpaceOnUse" x1="277" y1="450" x2="560" y2="238"><stop stop-color="#1264ef"/><stop offset=".52" stop-color="#009af1"/><stop offset="1" stop-color="#12d6d6"/></linearGradient>
+<symbol id="mark" viewBox="240 200 360 330"><g clip-path="url(#sil)"><path d="M469.00,221.71 L501.00,221.52 L520.00,224.71 L536.00,229.71 L546.00,234.70 L555.41,241.00 L561.49,247.00 L564.30,251.00 L568.29,259.00 L570.48,268.00 L570.48,275.00 L569.29,282.00 L566.30,290.00 L561.30,298.00 L554.00,305.49 L547.00,310.30 L541.00,313.29 L532.00,315.48 L518.00,315.29 L499.00,307.71 L484.00,304.52 L460.00,304.52 L452.00,305.71 L437.00,309.71 L423.00,315.70 L403.00,326.70 L388.00,336.70 L373.59,348.00 L365.51,356.00 L362.70,360.00 L359.71,368.00 L359.71,373.00 L369.51,388.00 L385.00,403.49 L395.00,411.30 L403.00,416.30 L419.00,424.29 L440.00,430.48 L446.00,431.48 L471.00,431.50 L479.00,430.29 L491.00,427.29 L507.00,421.29 L534.00,407.71 L543.00,405.52 L554.00,405.52 L559.00,406.71 L568.41,412.00 L574.28,419.00 L576.48,426.00 L576.48,434.00 L573.29,445.00 L563.50,460.00 L550.41,473.00 L534.00,484.30 L522.00,491.30 L506.00,498.29 L488.00,504.29 L469.00,508.29 L455.00,509.52 L452.00,510.48 L418.00,510.48 L415.00,509.52 L409.00,509.48 L395.00,507.29 L373.00,502.29 L358.00,497.29 L341.00,490.29 L321.00,479.30 L310.59,472.00 L296.00,459.49 L284.70,447.00 L277.70,437.00 L271.71,426.00 L264.71,406.00 L261.52,385.00 L261.52,375.00 L262.48,372.00 L262.52,367.00 L264.71,356.00 L268.71,343.00 L277.70,325.00 L289.51,309.00 L303.59,295.00 L323.00,280.70 L333.00,274.70 L356.00,263.71 L369.00,258.71 L396.00,250.29 L407.00,242.70 L428.00,231.71 L446.00,225.71 L469.00,221.71 Z" fill="url(#gb)"/><path d="M253 431 C278 377 331 306 394 252 C427 221 469 211 504 218 C551 221 586 245 579 280 C575 306 554 326 523 314 C473 293 435 312 403 337 C373 362 333 397 313 431 C296 456 298 476 326 488 L292 487 L249 441Z" fill="url(#gr)"/></g></symbol>
+</defs></svg>
+
+<header class="band"><div class="wrap top">
+  <div>
+    <div class="brand"><svg><use href="#mark"/></svg>CueRoster</div>
+    <h1>Prosjektforståelse og designforslag</h1>
+    <p class="lede">CueRoster er et kontrollrom for konkurransemusikk. Arrangøren setter opp hele eventet med haller, soner og lag, og deler det med de frivillige. Hver PC kjører én sone: programmet spilles med én tast, og pausemusikken ligger ett klikk unna.</p>
+  </div>
+  <div class="facts">
+    <span>Lisens</span><b>MIT, åpen kildekode</b>
+    <span>Plattform</span><b>Windows, Linux, macOS</b>
+    <span>Teknologi</span><b>C# · .NET 10 · CQRS</b>
+    <span>Språk i appen</span><b>Engelsk + norsk</b>
+    <span>Utseende</span><b>Lys og mørk modus</b>
+    <span>Status</span><b>Konsept, versjon 3</b>
+  </div>
+</div></header>
+
+<section class="stage" aria-label="Skisse av hovedvinduet">
+<div class="scroll">
+<div class="win" id="win">
+  <div class="tb"><svg><use href="#mark"/></svg><span>Lagret</span><span class="t">Vårstevnet 2027.cueroster – CueRoster</span><button class="mode" id="mode" type="button">Mørk modus</button><span class="w"><span>—</span><span>☐</span><span>✕</span></span></div>
+  <div class="tabs"><span class="file">Fil</span><span class="on">Hjem</span><span>Event</span><span>Lag og påmelding</span><span>Program</span><span>Lyd</span><span>Visning</span></div>
+  <div class="rib">
+    <div class="grp"><div class="b">
+      <button class="btn go" data-a="go"><i>GO</i>Spill neste</button>
+      <button class="btn" data-a="pause"><i>II</i>Pause</button>
+      <button class="btn" data-a="fade"><i>↘</i>Fade ut</button>
+    </div><div class="l">Avspilling</div></div>
+    <div class="grp"><div class="b">
+      <button class="btn" data-a="prev"><i>⏮</i>Forrige</button>
+      <button class="btn" data-a="next"><i>⏭</i>Neste</button>
+      <div class="small"><span>Spill valgt spor</span><span>Gå til innslag …</span><span>Merk som ferdig</span></div>
+    </div><div class="l">Navigering</div></div>
+    <div class="grp"><div class="b">
+      <button class="btn" data-f="0"><i>★</i>Pausemusikk</button>
+      <div class="small"><span>Legg til favoritt</span><span>Tilbake til program</span></div>
+    </div><div class="l">Favoritter</div></div>
+    <div class="grp"><div class="b">
+      <button class="btn"><i>+</i>Innslag</button>
+      <div class="small"><span>Flytt opp</span><span>Flytt ned</span><span>Endringslogg</span></div>
+    </div><div class="l">Program</div></div>
+    <div class="grp"><div class="b">
+      <button class="btn"><i>♫</i>Importer</button>
+      <div class="small"><span>Forhåndslytt</span><span>Klipp start/slutt</span><span>Normaliser lydnivå</span></div>
+    </div><div class="l">Musikk</div></div>
+    <div class="grp"><div class="b"><div><div class="small"><span>Denne PC-en kjører</span></div><div class="sel">Hall A · Sone 1 ▾</div></div></div><div class="l">Sone</div></div>
+  </div>
+  <div class="body">
+    <div class="nav">
+      <h4>Navigasjon</h4>
+      <div>▾ Vårstevnet 2027</div>
+      <div style="--d:1">▾ Hall A – Hovedarena</div>
+      <div style="--d:2" class="cur">Sone 1</div>
+      <div style="--d:2">Sone 2</div>
+      <div style="--d:1">▸ Hall B – Flerbrukshall</div>
+      <div style="--d:1">▾ Lag (8)</div>
+      <div style="--d:2">Nordlys Drill</div>
+      <div style="--d:2">Fjordbyen Drillkorps</div>
+      <div style="--d:2">Solsiden Twirl</div>
+      <div style="--d:2">Kystlaget</div>
+      <div style="--d:2">… 4 til</div>
+      <div style="--d:1">▾ Musikk (23 filer)</div>
+      <div style="--d:2" class="wn">⚠ 1 innslag over maks tid</div>
+      <div style="--d:2">2 mangler fil</div>
+      <div style="--d:1">▾ Favoritter (4)</div>
+      <div style="--d:2">3 fra eventet</div>
+      <div style="--d:2">1 på denne PC-en</div>
+      <div style="--d:1">Endringslogg (2 i dag)</div>
+    </div>
+    <div class="canvas"><div class="page">
+      <h5>Program – Hall A, sone 1</h5>
+      <div class="sub">Lørdag 13. mars 2027 · start 10:00 · 14 innslag</div>
+      <table class="ro"><thead><tr><th class="n">#</th><th>Lag / spor</th><th>Klasse</th><th class="d">Tid</th><th>Status</th></tr></thead><tbody id="ro"></tbody></table>
+    </div></div>
+    <div class="now">
+      <div><div class="k" id="nk">Spilles nå</div><div class="tt" id="nt">–</div><div class="tag" id="ns" style="color:var(--wm)"></div></div>
+      <div><div class="k">Gjenstår</div><div class="clock" id="clk">0:00</div></div>
+      <div><div class="k">Innslaget mot maks tid</div><div class="mx" id="mx"><span id="mxb"></span></div><div class="tag" id="mxt" style="color:var(--wm)"></div></div>
+      <div class="wave" id="wave"></div>
+      <div class="tp"><button data-a="prev" aria-label="Forrige">⏮</button><button class="g" data-a="go" id="gob">GO</button><button data-a="fade" aria-label="Fade ut">↘</button></div>
+      <div class="nx"><div class="k">Neste i programmet</div><div id="nn">–</div></div>
+      <div class="nx"><div class="k">Favoritter</div><div class="fav" id="fav"></div><button class="back" id="back" data-a="back">Tilbake til programmet</button></div>
+    </div>
+  </div>
+  <div class="sb"><span>Hall A · Sone 1</span><span id="sbp">Innslag 3 av 14</span><span>Endringer logges</span><span class="sp"></span><span>Autolagret 10:42</span><span>Mellomrom = GO · Esc = fade · F1–F4 = favoritt</span></div>
+</div>
+</div>
+<p class="note">Eksempeldata. Skissen virker: klikk på et spor, trykk GO, Forrige eller en favoritt, se tiden mot maks gå over i utgangsmusikken, og prøv knappen for mørk modus. Mobil: dra sidelengs.</p>
+</section>
+
+<main>
+<section class="band"><div class="wrap cols">
+  <div>
+    <h2>Slik forstår jeg oppgaven</h2>
+    <p>I norsk drill konkurrerer tropper, lag og enkeltpersoner med oppvisninger til musikk. Musikken leveres inn på forhånd og spilles fra en vanlig musikkspiller. Det er der det går galt: feil fil, feil rekkefølge, noen må lete mens dommerne venter.</p>
+    <p>CueRoster dekker hele løpet: oppsett av eventet, mottak og kontroll av musikk, deling med de frivillige og selve avviklingen. <b>Cue</b> er signalet til å starte, <b>roster</b> er listen over hvem som skal på. Ingenting er låst til drill.</p>
+    <p>Word-følelsen er bevisst. De fleste har brukt Word, og frivillige på en hallkant skal ikke måtte lære noe nytt: menybånd med faner, en Fil-side, navigasjonsrute til venstre og programmet som et «ark» i midten. I lys og mørk modus, slik operativsystemet er satt opp, eller valgt i Alternativer.</p>
+  </div>
+  <div>
+    <h3>Begrepene</h3>
+    <div class="model">
+      <div class="ent"><b>Event</b><small>Stevnet. Ett dokument.</small></div>
+      <div class="ent"><b>Hall</b><small>Bygget eller arenaen</small></div>
+      <div class="ent"><b>Sone</b><small>Del av en hall. Én PC per sone.</small></div>
+      <div class="ent"><b>Lag</b><small>Tropp, lag eller enkeltperson</small></div>
+      <div class="ent"><b>Innslag</b><small>Én oppvisning, ev. med maks tid</small></div>
+      <div class="ent"><b>Spor</b><small>Ett eller flere per innslag</small></div>
+    </div>
+    <p>Et event har haller, en hall har én eller flere soner, og hver sone har sitt eget <b>program</b>: en ordnet liste av innslag med pauser og premieutdelinger. Et lag melder på ett eller flere innslag, og hvert innslag har så mange spor det trenger.</p>
+    <p><b>Maks tid</b> settes på innslaget når den er gitt, og kan stå tom. Er den satt, varsler CueRoster før stevnet når sporene til sammen er for lange, og viser tiden mot maks under oppvisningen.</p>
+    <p><b>Favoritter</b> er spor som alltid ligger klare: pausemusikk, fanfare, premieutdeling. De finnes på to nivåer: eventets, lagt inn av arrangøren og delt med alle soner, og maskinens egne. Ett klikk, og programmet venter der det var.</p>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Før, under og etter eventet</h2>
+  <div class="flow">
+    <div><h3>Før (arrangør)</h3><ul>
+      <li>Opprett eventet fra mal, med haller, soner og dager.</li>
+      <li>Registrer lag og innslag, eller importer fra regneark (CSV).</li>
+      <li>Ta imot musikken lokalt: dra inn filer, eller importer en mappe der filnavnene sier hvem det gjelder.</li>
+      <li>Automatisk kontroll: format, manglende filer, maks tid der den er satt, stillhet i start og slutt, lydnivå.</li>
+      <li>Fordel innslagene på soner og del eventet med de frivillige.</li>
+    </ul></div>
+    <div><h3>Under (frivillig per sone)</h3><ul>
+      <li>Åpne eventet og velg sone. Bare den sonen vises.</li>
+      <li><b>GO</b> spiller neste spor. Mellomrom gjør det samme.</li>
+      <li>Gå tilbake, start et hvilket som helst spor eller hele innslaget på nytt.</li>
+      <li>Favoritt med ett klikk eller F1–F4. «Tilbake til programmet» fortsetter der du var.</li>
+      <li>Fade ut med Esc, pause og fortsett, forhåndslytt på hodetelefoner.</li>
+      <li>Flytt innslag eller legg til nye ved behov. Live-lås hindrer endringer mens et spor spilles, og hver endring logges.</li>
+      <li>Tiden for innslaget telles mot maks tid, og blir oransje når den går over.</li>
+    </ul></div>
+    <div><h3>Etter</h3><ul>
+      <li>Logg over hva som ble spilt og når, nyttig ved protester.</li>
+      <li>Spilt-logg og endringslogg fra hver sone sendes tilbake til arrangøren, så du kan svare ut spørsmål og protester senere.</li>
+      <li>Eventet kan brukes som mal for neste år, med lag og musikk.</li>
+    </ul></div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap cols">
+  <div>
+    <h2>Deling med de frivillige</h2>
+    <p>Eventet lagres som én fil, <code>.cueroster</code>. Som <code>.docx</code> er det en ZIP med data og musikk inni, så hele stevnet får plass på en minnepinne. Ved åpning pakkes musikken ut til en lokal arbeidsmappe, så avspillingen aldri leser fra ZIP eller minnepinne.</p>
+    <p>Begge deler støttes: hele eventet, eller en <b>sonepakke</b> med bare musikken og programmet for én sone, som er mindre og lettere å sende. Når en frivillig åpner en fil, spør CueRoster hvilken sone denne PC-en skal kjøre, og husker svaret.</p>
+    <p>Den frivillige får en enkel <b>avviklingsmodus</b> med program, favoritter og avspilling. Programmet kan endres på dagen, men hver endring logges med tidspunkt, sone og navnet operatøren oppga ved start. Loggen kan ikke redigeres, bare eksporteres. Autolagring og gjenoppretting etter krasj er med fra første versjon.</p>
+  </div>
+  <div class="scroll"><div class="bs" aria-label="Skisse av sonevalg ved åpning">
+    <nav><div>← Tilbake</div><div>Nytt</div><div class="on">Åpne</div><div>Lagre</div><div>Lagre som</div><hr><div>Lag sonepakke</div><div>Skriv ut program</div><hr><div>Alternativer</div></nav>
+    <main><h4>Hvilken sone kjører denne PC-en?</h4>
+      <div class="zone">
+        <label><input type="radio" name="z" checked>Hall A · Sone 1<span>14 innslag</span></label>
+        <label><input type="radio" name="z">Hall A · Sone 2<span>12 innslag</span></label>
+        <label><input type="radio" name="z">Hall B · Sone 1<span>9 innslag</span></label>
+        <input type="text" id="opname" value="Ingrid Hansen" aria-label="Ditt navn, brukes i endringsloggen">
+      </div>
+      <span class="ok">Start avvikling</span>
+    </main>
+  </div></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Arkitektur og teknologivalg</h2>
+  <div class="cols">
+    <div>
+      <p>Koden deles i lag som bare peker innover. Domenet vet ingenting om skjerm eller lyd, og UI-et snakker bare med applikasjonslaget gjennom kommandoer og spørringer (CQRS).</p>
+<pre>src/
+  CueRoster.Domain/          entities, rules, events
+  CueRoster.Application/     commands, queries, handlers
+  CueRoster.Infrastructure/  SQLite, .cueroster files, import
+  CueRoster.Audio/           playback engine, devices
+  CueRoster.Desktop/         Avalonia UI, ribbon, themes
+tests/
+  CueRoster.*.Tests/</pre>
+      <p><b>Kommandoer</b> endrer noe: <code>CreateEvent</code>, <code>AddZone</code>, <code>RegisterTeam</code>, <code>AttachTrack</code>, <code>ReorderProgram</code>, <code>PlayFavorite</code>. <b>Spørringer</b> leser: <code>GetRunOrder</code>, <code>GetZoneOverview</code>, <code>GetValidationIssues</code>, <code>GetChangeLog</code>. Alle endringer går gjennom kommandoer, så endringsloggen, angre og gjør om får vi nesten gratis.</p>
+      <p>Avspilling er det eneste som ikke får feile. Lydmotoren går på egen tråd, laster neste spor i forkant og påvirkes ikke av at UI-et henger.</p>
+    </div>
+    <div><table class="t stack">
+      <thead><tr><th>Del</th><th>Forslag</th><th>Hvorfor</th></tr></thead>
+      <tbody>
+        <tr><td data-l="Del">UI</td><td data-l="Forslag">Avalonia UI 12</td><td data-l="Hvorfor">MIT, kjører likt på Windows, Linux og macOS. XAML som WPF.</td></tr>
+        <tr><td data-l="Del">Menybånd</td><td data-l="Forslag">Egen ribbon-kontroll</td><td data-l="Hvorfor">Vi lager alt selv: enkel, riktig og under vår kontroll.</td></tr>
+        <tr><td data-l="Del">Tema</td><td data-l="Forslag">Lys og mørk via Avalonia ThemeVariant</td><td data-l="Hvorfor">Følger operativsystemet, kan overstyres. Alle farger som ressurser, ingen hardkodet.</td></tr>
+        <tr><td data-l="Del">Lyd</td><td data-l="Forslag">miniaudio, egne bindinger</td><td data-l="Hvorfor">Fri lisens. WASAPI, ALSA/PulseAudio og CoreAudio.</td></tr>
+        <tr><td data-l="Del">Formater</td><td data-l="Forslag">MP3, WAV, FLAC direkte; M4A/AAC konverteres ved import</td><td data-l="Hvorfor">Lag sender ofte M4A fra telefon. FFmpeg som valgfritt eksternt verktøy.</td></tr>
+        <tr><td data-l="Del">CQRS</td><td data-l="Forslag">Egen liten dispatcher</td><td data-l="Hvorfor">MediatR er ikke lenger fritt for kommersiell bruk. Ingen lisensbinding.</td></tr>
+        <tr><td data-l="Del">Lagring</td><td data-l="Forslag">SQLite i <code>.cueroster</code>-fil</td><td data-l="Hvorfor">Én fil per event eller sone, robust og lett å flytte.</td></tr>
+        <tr><td data-l="Del">Språk</td><td data-l="Forslag">.resx, en-US og nb-NO</td><td data-l="Hvorfor">Bytt språk i Alternativer. Ingen tekst i koden.</td></tr>
+        <tr><td data-l="Del">Pakking</td><td data-l="Forslag">Windows: installer · Linux: AppImage og .deb · macOS: .dmg (arm64 + x64)</td><td data-l="Hvorfor">macOS usignert foreløpig: første gang åpnes appen med høyreklikk og «Åpne».</td></tr>
+      </tbody>
+    </table></div>
+  </div>
+  <h3 style="margin-top:18px">macOS-hensyn</h3>
+  <p>På Mac beholder vi menybåndet i vinduet, men legger også de viktigste kommandoene i den globale menylinjen øverst. Snarveier bruker <code>Cmd</code> i stedet for <code>Ctrl</code>. GO, Esc og F1–F4 er like på alle plattformer. Mørk modus følger macOS sin innstilling.</p>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Regler for koden</h2>
+  <div class="rule">
+    <div><b>Engelsk kode</b>Navn, kommentarer og commit-meldinger på engelsk.</div>
+    <div><b>To språk i appen</b>Engelsk og norsk fra dag én, all tekst i ressursfiler.</div>
+    <div><b>Lys og mørk</b>Alle farger hentes fra temaressurser, så begge modusene alltid er komplette.</div>
+    <div><b>Grundig dokumentert</b>XML-dokumentasjon på alt offentlig, kommentarer der logikken ikke er åpenbar, arkitektur i <code>docs/</code>.</div>
+    <div><b>Maks 300 linjer</b>Ingen kodefil over 300 linjer. Større deles i mindre typer eller partial-klasser.</div>
+    <div><b>Changelog</b><code>CHANGELOG.md</code> etter Keep a Changelog, oppdatert i samme commit som endringen.</div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Forslag til rekkefølge</h2>
+  <div class="phase">
+    <div><b>0.1 Kjerne</b><p>Event-fil med haller, soner, lag, innslag og spor. Program med GO, forrige og enkeltspor. Favoritter på event og maskin. Tid mot maks. Endringslogg. Engelsk og norsk, lys og mørk.</p></div>
+    <div><b>0.2 Klar til stevne</b><p>Import fra mappe og CSV, filkontroll, maks tid, normalisering, autolagring, utskrift av program.</p></div>
+    <div><b>0.3 Deling</b><p>Hele eventet eller sonepakke, sonevalg og operatørnavn ved åpning, avviklingsmodus, logger tilbake til arrangør.</p></div>
+    <div><b>Senere</b><p>Nettportal der lagene laster opp selv, egen skjerm for speaker, signert macOS-versjon.</p></div>
+  </div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Avklart</h2>
+  <div class="scroll"><table class="t stack">
+    <thead><tr><th>Spørsmål</th><th>Svar</th><th>Betyr for designet</th></tr></thead>
+    <tbody>
+      <tr><td data-l="Spørsmål">Innsending av musikk</td><td data-l="Svar">Tas imot lokalt</td><td data-l="Betyr">Import fra filer og mapper. Nettportal flyttet til «senere».</td></tr>
+      <tr><td data-l="Spørsmål">Antall spor per innslag</td><td data-l="Svar">Varierer</td><td data-l="Betyr">Innslag har 1 til mange spor, i fri rekkefølge.</td></tr>
+      <tr><td data-l="Spørsmål">Flere haller</td><td data-l="Svar">Haller deles i soner, én PC per sone, oppsettet deles med frivillige</td><td data-l="Betyr">Ny modell: Event › Hall › Sone. Sonepakker og sonevalg.</td></tr>
+      <tr><td data-l="Spørsmål">Maks tid</td><td data-l="Svar">Ingen regler per klasse, men ofte gitt per innslag</td><td data-l="Betyr">Valgfritt felt på innslaget, varsel når det overskrides.</td></tr>
+      <tr><td data-l="Spørsmål">Fra den gamle spilleren</td><td data-l="Svar">Favorittliste for pausemusikk</td><td data-l="Betyr">Favoritter i menybåndet og i sidepanelet, F1–F4.</td></tr>
+      <tr><td data-l="Spørsmål">UI-rammeverk</td><td data-l="Svar">Avalonia, alt lages selv</td><td data-l="Betyr">Egen ribbon og egne kontroller, ingen tredjeparts UI-pakker.</td></tr>
+      <tr><td data-l="Spørsmål">macOS-signering</td><td data-l="Svar">Ikke ennå</td><td data-l="Betyr">Usignert .dmg, åpnes med høyreklikk første gang.</td></tr>
+      <tr><td data-l="Spørsmål">Egen visning for speaker</td><td data-l="Svar">Ikke nå</td><td data-l="Betyr">Én maskin, ett vindu per sone.</td></tr>
+      <tr><td data-l="Spørsmål">Endringer på dagen</td><td data-l="Svar">Frivillige kan endre, og det skal logges</td><td data-l="Betyr">Endringslogg som ikke kan redigeres, med operatørnavn. Følger med tilbake.</td></tr>
+      <tr><td data-l="Spørsmål">Hvor favoritter hører til</td><td data-l="Svar">Begge</td><td data-l="Betyr">Eventets favoritter deles med alle soner, maskinens egne ligger lokalt.</td></tr>
+      <tr><td data-l="Spørsmål">Maks tid under oppvisning</td><td data-l="Svar">Ja, også under</td><td data-l="Betyr">Måler i sidepanelet som teller hele innslaget, oransje over maks.</td></tr>
+      <tr><td data-l="Spørsmål">Sonepakke eller hele eventet</td><td data-l="Svar">Begge</td><td data-l="Betyr">«Lagre» gir hele eventet, «Lag sonepakke» gir én sone.</td></tr>
+    </tbody>
+  </table></div>
+</div></section>
+
+<section class="band sec"><div class="wrap">
+  <h2>Neste steg: grunnmuren for 0.1</h2>
+  <ol class="q">
+    <li>Løsningen i .NET 10 med de fem prosjektene og testprosjekter, pluss <code>CHANGELOG.md</code>, <code>CLAUDE.md</code> med reglene og <code>docs/</code> for arkitektur.</li>
+    <li>Domenemodell og kommandoer for event, hall, sone, lag, innslag, spor og favoritter, med tester og endringslogg.</li>
+    <li>Prototype av lydmotoren på Windows, Linux og macOS. Det er den største tekniske risikoen, så den testes tidlig.</li>
+    <li>Hovedvinduet med egen ribbon, lys og mørk modus, og engelsk og norsk fra første skjerm.</li>
+  </ol>
+</div></section>
+</main>
+
+<script>
+{
+const prog=[
+ {team:"Nordlys Drill",cls:"Tropp junior",max:300,tr:[["Inngang",38],["Oppvisning",212],["Utgang",24]]},
+ {team:"Solsiden Twirl",cls:"Solo senior",max:180,tr:[["Oppvisning",165]]},
+ {team:"Fjordbyen Drillkorps",cls:"Tropp senior",max:270,tr:[["Inngang",31],["Oppvisning",238],["Utgang",27]]},
+ {team:"Kystlaget",cls:"Duo junior",max:0,tr:[["Oppvisning",148]]},
+ {team:"Nordlys Drill",cls:"Solo junior",max:150,tr:[["Oppvisning",142]]}
+];
+const favs=[["Pausemusikk 1",240],["Pausemusikk 2",210],["Fanfare",18,1],["Premieutdeling",95]];
+const flat=[];prog.forEach((e,i)=>e.tr.forEach((t,j)=>flat.push({e:i,name:t[0],dur:t[1]})));
+let cur=5,pos=71,playing=false,timer=null,fav=-1,fpos=0;
+const $=id=>document.getElementById(id);
+const fmt=s=>Math.floor(s/60)+":"+String(Math.floor(s%60)).padStart(2,"0");
+const sum=e=>e.tr.reduce((a,t)=>a+t[1],0);
+const bars=Array.from({length:56},(_,i)=>20+Math.round(70*Math.abs(Math.sin(i*1.7)*Math.cos(i*.37))));
+$("wave").innerHTML=bars.map(h=>`<span style="height:${h}%"></span>`).join("");
+$("fav").innerHTML=favs.map((f,i)=>`<button data-f="${i}">F${i+1} ${f[0]}${f[2]?"<small>PC</small>":""}</button>`).join("");
+function render(){
+  let h="",k=0;
+  prog.forEach((e,i)=>{
+    const over=e.max&&sum(e)>e.max;
+    const mx=e.max?"maks "+fmt(e.max):"ingen maks";
+    h+=`<tr class="ent"><td class="n">${i+1}</td><td>${e.team}</td><td>${e.cls}</td><td class="d">${mx}</td><td>${over?'<span class="st w">Over maks</span>':""}</td></tr>`;
+    e.tr.forEach(t=>{const n=k++;const c=n===cur?"play":n<cur?"done":"";
+      const st=n<cur?"Spilt":n===cur?(playing&&fav<0?"Spiller":"Klar"):'<span class="st">Klar</span>';
+      h+=`<tr class="trk ${c}" data-i="${n}"><td></td><td>${t[0]}</td><td></td><td class="d">${fmt(t[1])}</td><td>${st}</td></tr>`;});
+  });
+  $("ro").innerHTML=h;
+  const f=flat[cur],e=prog[f.e],nx=flat[cur+1];
+  if(fav>=0){$("nk").textContent="Favoritt spilles";$("nt").textContent=favs[fav][0];$("ns").textContent="Programmet venter på "+e.team+" – "+f.name;$("clk").textContent=fmt(favs[fav][1]-fpos);}
+  else{$("nk").textContent="Spilles nå";$("nt").textContent=e.team+" – "+f.name;$("ns").textContent=e.cls+" · innslag "+(f.e+1);$("clk").textContent=fmt(f.dur-pos);}
+  const el=flat.slice(0,cur).filter(x=>x.e===f.e).reduce((a,x)=>a+x.dur,0)+pos;
+  const mx=$("mx");mx.classList.toggle("over",!!e.max&&el>e.max);
+  $("mxb").style.width=e.max?Math.min(100,el/e.max*100)+"%":"0";
+  $("mxt").textContent=e.max?fmt(el)+" av maks "+fmt(e.max)+(el>e.max?" · over med "+fmt(el-e.max):""):"Ingen maks tid for dette innslaget";
+  $("nn").textContent=nx?prog[nx.e].team+" – "+nx.name:"Slutt på programmet";
+  $("sbp").textContent="Innslag "+(f.e+1)+" av 14";
+  $("gob").textContent=playing&&fav<0?"Spiller …":"GO";
+  [...$("fav").children].forEach((b,i)=>b.classList.toggle("on",i===fav));
+  $("back").style.display=fav>=0?"block":"none";
+  const p=(fav>=0?fpos/favs[fav][1]:pos/f.dur)*bars.length;
+  [...$("wave").children].forEach((b,i)=>b.classList.toggle("p",i<p));
+}
+function halt(){playing=false;clearInterval(timer);}
+function tick(){
+  if(fav>=0){fpos++;if(fpos>=favs[fav][1]){fpos=0;}}
+  else{pos++;if(pos>=flat[cur].dur){halt();pos=0;if(cur<flat.length-1)cur++;}}
+  render();
+}
+function play(){if(playing)return;playing=true;timer=setInterval(tick,250);}
+function toProgram(){fav=-1;fpos=0;}
+function act(a){
+  if(a==="go"){halt();if(fav>=0)toProgram();else if(pos>0){pos=0;if(cur<flat.length-1)cur++;}play();}
+  else if(a==="pause"){if(playing)halt();else play();}
+  else if(a==="fade"){halt();if(fav>=0)toProgram();else{pos=0;if(cur<flat.length-1)cur++;}}
+  else if(a==="prev"){halt();toProgram();pos=0;if(cur>0)cur--;}
+  else if(a==="next"){halt();toProgram();pos=0;if(cur<flat.length-1)cur++;}
+  else if(a==="back"){halt();toProgram();}
+  render();
+}
+$("win").addEventListener("click",ev=>{
+  const fb=ev.target.closest("[data-f]");if(fb){halt();fav=+fb.dataset.f;fpos=0;play();render();return;}
+  const b=ev.target.closest("[data-a]");if(b){act(b.dataset.a);return;}
+  const r=ev.target.closest("tr.trk");if(r){halt();toProgram();pos=0;cur=+r.dataset.i;render();}
+});
+const win=$("win"),mb=$("mode");
+const root=document.documentElement;
+const pageDark=()=>root.dataset.theme==="dark"||(root.dataset.theme!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches);
+let dark=pageDark();
+function setMode(){win.dataset.mode=dark?"dark":"light";mb.textContent=dark?"Lys modus":"Mørk modus";}
+mb.addEventListener("click",ev=>{ev.stopPropagation();dark=!dark;setMode();});
+setMode();render();play();
+}
+</script>
+</body>
+</html>

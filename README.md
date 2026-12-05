@@ -4,8 +4,47 @@
 
 # CueRoster
 
-Logofiler (SVG, PNG, ICO, WebP) ligger i [`assets/`](assets/).
+**Organise and play competition music: from registration to the last cue.**
 
-## Forfatter
+CueRoster is a free, open-source desktop application for events where teams
+perform to music. It was born from Norwegian drill, but fits dance,
+cheerleading, rhythmic gymnastics, figure skating and similar sports.
 
-Kjell Arne Brudvik – [github.com/brudvik](https://github.com/brudvik)
+- An **event** has halls, each split into **zones**; one PC runs one zone.
+- **Teams** register **entries**, each with one or more music **tracks** and
+  an optional maximum time.
+- The organiser sets up the whole event and shares it with volunteers, as the
+  whole event or as a package for one zone.
+- During the show the operator plays the **program** with one key (GO), can
+  go back, start any single track, and switch to **favorites** such as break
+  music without losing the place.
+- Every change made on the day is logged.
+
+The interface feels like Microsoft Word, so first-time volunteers find their
+way. English and Norwegian, light and dark mode, on Windows, Linux and macOS.
+
+> **Status:** early development (0.1 in progress). See the
+> [concept](docs/konsept/index.html) (Norwegian) and the
+> [changelog](CHANGELOG.md).
+
+## Build
+
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+
+```sh
+dotnet build CueRoster.slnx
+dotnet test CueRoster.slnx
+dotnet run --project src/CueRoster.Desktop
+```
+
+Options: `--lang en|nb` and `--theme system|light|dark`.
+
+## Documentation
+
+- [Architecture](docs/architecture.md)
+- [Contributing](CONTRIBUTING.md)
+- [Changelog](CHANGELOG.md)
+
+## Licence
+
+[MIT](LICENSE) © 2026 Kjell Arne Brudvik – [github.com/brudvik](https://github.com/brudvik)

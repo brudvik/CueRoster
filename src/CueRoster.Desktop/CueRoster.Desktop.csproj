@@ -1,0 +1,43 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+  <!--
+    The desktop application (Avalonia UI): Windows, Linux and macOS.
+    Composition root: wires Application, Infrastructure and Audio together.
+  -->
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <RootNamespace>CueRoster.Desktop</RootNamespace>
+    <AssemblyName>CueRoster</AssemblyName>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>..\..\assets\ico\cueroster-mark-light.ico</ApplicationIcon>
+    <AvaloniaUseCompiledBindingsByDefault>true</AvaloniaUseCompiledBindingsByDefault>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The window icon comes from the shared brand assets, not a copy. -->
+    <AvaloniaResource Include="..\..\assets\ico\cueroster-mark-light.ico" Link="Assets\cueroster.ico" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- UI text lives in resource files: Strings.resx (English) and Strings.nb.resx (Norwegian). -->
+    <EmbeddedResource Update="Localization\Strings.resx" />
+    <EmbeddedResource Update="Localization\Strings.nb.resx" DependentUpon="Strings.resx" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Avalonia" />
+    <PackageReference Include="Avalonia.Desktop" />
+    <PackageReference Include="Avalonia.Themes.Fluent2" />
+    <PackageReference Include="Avalonia.Fonts.Inter" />
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection" />
+    <PackageReference Include="AvaloniaUI.DiagnosticsSupport">
+      <IncludeAssets Condition="'$(Configuration)' != 'Debug'">None</IncludeAssets>
+      <PrivateAssets Condition="'$(Configuration)' != 'Debug'">All</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\CueRoster.Application\CueRoster.Application.csproj" />
+    <ProjectReference Include="..\CueRoster.Infrastructure\CueRoster.Infrastructure.csproj" />
+    <ProjectReference Include="..\CueRoster.Audio\CueRoster.Audio.csproj" />
+  </ItemGroup>
+</Project>

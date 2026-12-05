@@ -1,0 +1,22 @@
+<!--
+  Application root. RequestedThemeVariant="Default" follows the operating
+  system's light or dark setting; the command line can override it
+  (see StartupOptions).
+-->
+<Application xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="CueRoster.Desktop.App"
+             RequestedThemeVariant="Default">
+
+  <Application.Resources>
+    <ResourceDictionary>
+      <ResourceDictionary.MergedDictionaries>
+        <ResourceInclude Source="avares://CueRoster/Themes/BrandResources.axaml" />
+      </ResourceDictionary.MergedDictionaries>
+    </ResourceDictionary>
+  </Application.Resources>
+
+  <Application.Styles>
+    <Fluent2Theme />
+  </Application.Styles>
+</Application>

@@ -1,0 +1,56 @@
+<!--
+  CueRoster brand colours for light and dark mode.
+
+  Every colour the UI uses beyond the Fluent theme is defined here, once per
+  theme variant. Views refer to these keys with {DynamicResource ...} and never
+  hard-code a colour, so both modes always stay complete and switching follows
+  the operating system (or the user's choice) without a restart.
+
+  Brand source: assets/svg/cueroster-mark-light.svg (blue #1425D4, violet
+  #824BE6, cyan #12D6D6).
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <ResourceDictionary.ThemeDictionaries>
+
+    <ResourceDictionary x:Key="Light">
+      <!-- Title bar, tab strip and status bar: the brand blue, like Word's blue frame. -->
+      <SolidColorBrush x:Key="CueRoster.FrameBrush" Color="#1425D4" />
+      <SolidColorBrush x:Key="CueRoster.FrameForegroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CueRoster.FrameMutedBrush" Color="#E4E7FF" />
+      <!-- Ribbon body and navigation pane. -->
+      <SolidColorBrush x:Key="CueRoster.RibbonBrush" Color="#FBFBFD" />
+      <SolidColorBrush x:Key="CueRoster.PaneBrush" Color="#FFFFFF" />
+      <!-- The grey "desk" behind the run-order page, and the page itself. -->
+      <SolidColorBrush x:Key="CueRoster.CanvasBrush" Color="#E7E8EF" />
+      <SolidColorBrush x:Key="CueRoster.PageBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CueRoster.InkBrush" Color="#1D1F33" />
+      <SolidColorBrush x:Key="CueRoster.MutedBrush" Color="#6B6F87" />
+      <SolidColorBrush x:Key="CueRoster.LineBrush" Color="#DCDEE8" />
+      <!-- Accent for selection and the GO button; warning for over max time. -->
+      <SolidColorBrush x:Key="CueRoster.AccentBrush" Color="#1425D4" />
+      <SolidColorBrush x:Key="CueRoster.AccentSoftBrush" Color="#ECEEFE" />
+      <SolidColorBrush x:Key="CueRoster.WarningBrush" Color="#A35A00" />
+    </ResourceDictionary>
+
+    <ResourceDictionary x:Key="Dark">
+      <SolidColorBrush x:Key="CueRoster.FrameBrush" Color="#121433" />
+      <SolidColorBrush x:Key="CueRoster.FrameForegroundBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CueRoster.FrameMutedBrush" Color="#B9BEEA" />
+      <SolidColorBrush x:Key="CueRoster.RibbonBrush" Color="#1F2142" />
+      <SolidColorBrush x:Key="CueRoster.PaneBrush" Color="#25284D" />
+      <SolidColorBrush x:Key="CueRoster.CanvasBrush" Color="#14162D" />
+      <SolidColorBrush x:Key="CueRoster.PageBrush" Color="#25284D" />
+      <SolidColorBrush x:Key="CueRoster.InkBrush" Color="#E6E8FF" />
+      <SolidColorBrush x:Key="CueRoster.MutedBrush" Color="#A0A4C6" />
+      <SolidColorBrush x:Key="CueRoster.LineBrush" Color="#34386A" />
+      <SolidColorBrush x:Key="CueRoster.AccentBrush" Color="#8F9AFF" />
+      <SolidColorBrush x:Key="CueRoster.AccentSoftBrush" Color="#2B2F63" />
+      <SolidColorBrush x:Key="CueRoster.WarningBrush" Color="#FFB547" />
+    </ResourceDictionary>
+
+  </ResourceDictionary.ThemeDictionaries>
+
+  <!-- Same in both modes: the GO button is always solid brand blue with white text. -->
+  <SolidColorBrush x:Key="CueRoster.GoBrush" Color="#1425D4" />
+</ResourceDictionary>
