@@ -1,0 +1,61 @@
+using CueRoster.Domain.Music;
+using CueRoster.Domain.Snapshots;
+
+namespace CueRoster.Domain;
+
+// Turning an event into a snapshot (for saving). The opposite direction is in
+// CompetitionEvent.Restore.cs.
+public sealed partial class CompetitionEvent
+{
+    /// <summary>Copies the whole event into plain data, ready to be saved.</summary>
+    /// <returns>A snapshot of the event as it is now.</returns>
+    public EventSnapshot ToSnapshot() =>
+        new(
+            EventSnapshot.CurrentFormatVersion,
+            Id.Value,
+            Name,
+            Date,
+            _halls.Select(hall => new HallSnapshot(
+                    hall.Id.Value,
+                    hall.Name,
+                    hall.Zones.Select(zone => new ZoneSnapshot(zone.Id.Value, zone.Name)).ToList()))
+                .ToList(),
+            _teams.Select(team => new TeamSnapshot(
+                    team.Id.Value,
+                    team.Name,
+                    team.Club,
+                    team.Entries.Select(entry => new EntrySnapshot(
+                            entry.Id.Value,
+                            entry.Title,
+                            entry.Category,
+                            entry.MaxDuration,
+                            entry.Tracks.Select(track => new TrackSnapshot(
+                                    track.Id.Value, track.Title, ToSnapshot(track.Asset), track.Start, track.End))
+                                .ToList()))
+                        .ToList()))
+                .ToList(),
+            // Run orders follow the display order of zones, so the file reads naturally.
+            Zones.Select(zone => GetRunOrder(zone.Id))
+                .Select(runOrder => new RunOrderSnapshot(
+                    runOrder.ZoneId.Value,
+                    runOrder.Items.Select(item => new ProgramItemSnapshot(
+                            item.Id.Value, item.Kind, item.EntryId?.Value, item.Label))
+                        .ToList()))
+                .ToList(),
+            _favorites.Select(favorite => new FavoriteSnapshot(
+                    favorite.Id.Value, favorite.Title, ToSnapshot(favorite.Asset)))
+                .ToList(),
+            ChangeLog.Entries.Select(entry => new ChangeLogEntrySnapshot(
+                    entry.Timestamp, entry.Operator, entry.Machine, entry.Zone?.Value, entry.Action, entry.Details))
+                .ToList());
+
+    /// <summary>Gets the content hashes of every music file the event refers to.</summary>
+    /// <returns>Each hash once, for tracks and favorites.</returns>
+    public IReadOnlySet<string> GetReferencedAudio() =>
+        Entries.SelectMany(entry => entry.Tracks).Select(track => track.Asset.ContentHash)
+            .Concat(_favorites.Select(favorite => favorite.Asset.ContentHash))
+            .ToHashSet(StringComparer.Ordinal);
+
+    private static AudioAssetSnapshot ToSnapshot(AudioAsset asset) =>
+        new(asset.ContentHash, asset.FileName, asset.Duration);
+}

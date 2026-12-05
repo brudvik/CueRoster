@@ -1,10 +1,14 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Persistence (SQLite inside .cueroster files), import and file storage. Implements Application ports. -->
+  <!-- Persistence (.cueroster documents), the local media store and import. Implements Application ports. -->
   <PropertyGroup>
     <RootNamespace>CueRoster.Infrastructure</RootNamespace>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\CueRoster.Application\CueRoster.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
   </ItemGroup>
 </Project>

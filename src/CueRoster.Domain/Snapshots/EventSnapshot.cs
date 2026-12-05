@@ -1,0 +1,105 @@
+using CueRoster.Domain.Scheduling;
+
+namespace CueRoster.Domain.Snapshots;
+
+// Plain data copies of an event, used to save and restore it.
+//
+// Snapshots are the stored format: what is written to event.json inside a
+// .cueroster document. They hold only simple values (GUIDs, strings, times),
+// so the file is readable and independent of the domain classes. Changing a
+// snapshot changes the file format: bump EventSnapshot.CurrentFormatVersion
+// and keep older versions readable.
+
+/// <summary>Everything in one event, as plain data.</summary>
+/// <param name="FormatVersion">The snapshot format version; see <see cref="CurrentFormatVersion"/>.</param>
+/// <param name="Id">The event identifier.</param>
+/// <param name="Name">The event name.</param>
+/// <param name="Date">The (first) day, if known.</param>
+/// <param name="Halls">The halls with their zones.</param>
+/// <param name="Teams">The teams with their entries and tracks.</param>
+/// <param name="RunOrders">One run order per zone.</param>
+/// <param name="Favorites">The event favorites.</param>
+/// <param name="ChangeLog">The change log, oldest first.</param>
+public sealed record EventSnapshot(
+    int FormatVersion,
+    Guid Id,
+    string Name,
+    DateOnly? Date,
+    IReadOnlyList<HallSnapshot> Halls,
+    IReadOnlyList<TeamSnapshot> Teams,
+    IReadOnlyList<RunOrderSnapshot> RunOrders,
+    IReadOnlyList<FavoriteSnapshot> Favorites,
+    IReadOnlyList<ChangeLogEntrySnapshot> ChangeLog)
+{
+    /// <summary>The format version written by this version of CueRoster.</summary>
+    public const int CurrentFormatVersion = 1;
+}
+
+/// <summary>A hall as plain data.</summary>
+/// <param name="Id">The hall identifier.</param>
+/// <param name="Name">The hall name.</param>
+/// <param name="Zones">The zones in display order.</param>
+public sealed record HallSnapshot(Guid Id, string Name, IReadOnlyList<ZoneSnapshot> Zones);
+
+/// <summary>A zone as plain data.</summary>
+/// <param name="Id">The zone identifier.</param>
+/// <param name="Name">The zone name.</param>
+public sealed record ZoneSnapshot(Guid Id, string Name);
+
+/// <summary>A team as plain data.</summary>
+/// <param name="Id">The team identifier.</param>
+/// <param name="Name">The team name.</param>
+/// <param name="Club">The club, if any.</param>
+/// <param name="Entries">The entries in registration order.</param>
+public sealed record TeamSnapshot(Guid Id, string Name, string? Club, IReadOnlyList<EntrySnapshot> Entries);
+
+/// <summary>An entry as plain data.</summary>
+/// <param name="Id">The entry identifier.</param>
+/// <param name="Title">The entry title.</param>
+/// <param name="Category">The category, if any.</param>
+/// <param name="MaxDuration">The maximum time, if any.</param>
+/// <param name="Tracks">The tracks in playing order.</param>
+public sealed record EntrySnapshot(
+    Guid Id, string Title, string? Category, TimeSpan? MaxDuration, IReadOnlyList<TrackSnapshot> Tracks);
+
+/// <summary>A track as plain data.</summary>
+/// <param name="Id">The track identifier.</param>
+/// <param name="Title">The track title.</param>
+/// <param name="Asset">The music file.</param>
+/// <param name="Start">Where playback starts.</param>
+/// <param name="End">Where playback stops, or <see langword="null"/> for the end of the file.</param>
+public sealed record TrackSnapshot(Guid Id, string Title, AudioAssetSnapshot Asset, TimeSpan Start, TimeSpan? End);
+
+/// <summary>A music file reference as plain data.</summary>
+/// <param name="ContentHash">SHA-256 of the file, 64 hexadecimal characters.</param>
+/// <param name="FileName">The original file name.</param>
+/// <param name="Duration">The playing time of the whole file.</param>
+public sealed record AudioAssetSnapshot(string ContentHash, string FileName, TimeSpan Duration);
+
+/// <summary>A zone's run order as plain data.</summary>
+/// <param name="ZoneId">The zone.</param>
+/// <param name="Items">The lines in playing order.</param>
+public sealed record RunOrderSnapshot(Guid ZoneId, IReadOnlyList<ProgramItemSnapshot> Items);
+
+/// <summary>A run-order line as plain data.</summary>
+/// <param name="Id">The line identifier.</param>
+/// <param name="Kind">Entry or break.</param>
+/// <param name="EntryId">The scheduled entry, for entry lines.</param>
+/// <param name="Label">The text, for breaks.</param>
+public sealed record ProgramItemSnapshot(Guid Id, ProgramItemKind Kind, Guid? EntryId, string? Label);
+
+/// <summary>A favorite as plain data.</summary>
+/// <param name="Id">The favorite identifier.</param>
+/// <param name="Title">The name shown on the button.</param>
+/// <param name="Asset">The music file.</param>
+public sealed record FavoriteSnapshot(Guid Id, string Title, AudioAssetSnapshot Asset);
+
+/// <summary>A change-log entry as plain data.</summary>
+/// <param name="Timestamp">When the change was made.</param>
+/// <param name="Operator">Who made it.</param>
+/// <param name="Machine">On which computer.</param>
+/// <param name="Zone">While running which zone, if any.</param>
+/// <param name="Action">The command name.</param>
+/// <param name="Details">The command's values as JSON.</param>
+public sealed record ChangeLogEntrySnapshot(
+    DateTimeOffset Timestamp, string Operator, string Machine, Guid? Zone, string Action, string Details);

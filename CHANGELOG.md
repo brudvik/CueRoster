@@ -25,7 +25,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   overview, validation issues and the change log.
 - Command pipeline (`ICommandBehavior`) in the dispatcher; the change log is
   written by one pipeline step, so no command can forget to log itself.
-- Event session holding the open event, the operator and unsaved-changes state.
+- Event session holding the open event, the operator, its file and
+  unsaved-changes state.
+- `.cueroster` documents: a ZIP archive with a manifest, the event as JSON and
+  each music file once. Saving goes through a temporary file, so a crash never
+  leaves a half-written document; opening checks the format version and every
+  domain rule.
+- Local media store that keeps music files by SHA-256, so each file exists
+  once per computer; music extracted from a document is verified against its
+  hash.
+- `OpenEvent` and `SaveEvent` commands ("Save" and "Save as"); music missing
+  on the computer is reported but does not block saving.
+- Snapshots (`ToSnapshot` / `FromSnapshot`) as the stored format of an event.
 
 - Solution skeleton for .NET 10 with the layers `CueRoster.Domain`,
   `CueRoster.Application`, `CueRoster.Infrastructure`, `CueRoster.Audio` and

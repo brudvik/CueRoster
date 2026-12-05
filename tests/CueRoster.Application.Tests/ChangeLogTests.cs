@@ -101,7 +101,7 @@ public sealed class ChangeLogTests
     public async Task A_change_marks_the_event_as_unsaved()
     {
         await CreateEventWithZoneAsync();
-        _host.Session.MarkSaved();
+        _host.Session.MarkSaved("spring.cueroster");
 
         await _host.Send(new RenameEvent("Spring Cup 2027"));
 

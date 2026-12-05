@@ -10,5 +10,6 @@
     <Project Path="tests/CueRoster.Application.Tests/CueRoster.Application.Tests.csproj" />
     <Project Path="tests/CueRoster.Architecture.Tests/CueRoster.Architecture.Tests.csproj" />
     <Project Path="tests/CueRoster.Domain.Tests/CueRoster.Domain.Tests.csproj" />
+    <Project Path="tests/CueRoster.Infrastructure.Tests/CueRoster.Infrastructure.Tests.csproj" />
   </Folder>
 </Solution>

@@ -1,0 +1,56 @@
+using CueRoster.Application.Messaging;
+using CueRoster.Application.Session;
+using CueRoster.Domain;
+
+namespace CueRoster.Application.Persistence;
+
+// Opening and saving are not changes to the event, so they are not
+// IEventChange and do not appear in the change log.
+
+/// <summary>Opens a <c>.cueroster</c> document, replacing any open event.</summary>
+/// <param name="Path">The document path.</param>
+public sealed record OpenEvent(string Path) : ICommand<EventId>;
+
+/// <summary>Saves the open event.</summary>
+/// <param name="Path">
+/// Where to save ("Save as"), or <see langword="null"/> to save to the file it
+/// was opened from or last saved to.
+/// </param>
+public sealed record SaveEvent(string? Path) : ICommand<SaveResult>;
+
+/// <summary>Handles <see cref="OpenEvent"/>.</summary>
+/// <param name="session">The session the event is opened in.</param>
+/// <param name="documents">Reads the document.</param>
+public sealed class OpenEventCommandHandler(IEventSession session, IEventDocumentStore documents)
+    : ICommandHandler<OpenEvent, EventId>
+{
+    /// <inheritdoc />
+    public async Task<EventId> HandleAsync(OpenEvent command, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        var evt = await documents.OpenAsync(command.Path, cancellationToken).ConfigureAwait(false);
+        session.Open(evt, command.Path);
+        return evt.Id;
+    }
+}
+
+/// <summary>Handles <see cref="SaveEvent"/>.</summary>
+/// <param name="session">The session holding the open event.</param>
+/// <param name="documents">Writes the document.</param>
+public sealed class SaveEventCommandHandler(IEventSession session, IEventDocumentStore documents)
+    : ICommandHandler<SaveEvent, SaveResult>
+{
+    /// <inheritdoc />
+    /// <exception cref="InvalidOperationException">No path is given and the event has never been saved.</exception>
+    public async Task<SaveResult> HandleAsync(SaveEvent command, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        var evt = session.RequireCurrent();
+        var path = command.Path ?? session.FilePath
+            ?? throw new InvalidOperationException("The event has not been saved before; a path is required.");
+
+        var result = await documents.SaveAsync(evt, path, cancellationToken).ConfigureAwait(false);
+        session.MarkSaved(path);
+        return result;
+    }
+}

@@ -37,6 +37,9 @@ public interface IEventSession
     /// <summary>Gets whether the open event has changes that are not saved yet.</summary>
     bool HasUnsavedChanges { get; }
 
+    /// <summary>Gets the document the open event was opened from or last saved to; <see langword="null"/> for a new event.</summary>
+    string? FilePath { get; }
+
     /// <summary>Gets the open event.</summary>
     /// <returns>The open event.</returns>
     /// <exception cref="NoEventOpenException">No event is open.</exception>
@@ -44,8 +47,8 @@ public interface IEventSession
 
     /// <summary>Makes <paramref name="evt"/> the open event, replacing any other.</summary>
     /// <param name="evt">The event to open.</param>
-    /// <param name="isNew"><see langword="true"/> for a new event that has never been saved.</param>
-    void Open(CompetitionEvent evt, bool isNew);
+    /// <param name="filePath">The document it came from, or <see langword="null"/> for a new, unsaved event.</param>
+    void Open(CompetitionEvent evt, string? filePath);
 
     /// <summary>Closes the open event, if any.</summary>
     void Close();
@@ -58,7 +61,8 @@ public interface IEventSession
     void MarkChanged();
 
     /// <summary>Records that the open event has just been saved.</summary>
-    void MarkSaved();
+    /// <param name="filePath">The document it was saved to.</param>
+    void MarkSaved(string filePath);
 }
 
 /// <summary>In-memory <see cref="IEventSession"/>; one instance per running application.</summary>
@@ -77,14 +81,18 @@ public sealed class EventSession : IEventSession
     public bool HasUnsavedChanges { get; private set; }
 
     /// <inheritdoc />
+    public string? FilePath { get; private set; }
+
+    /// <inheritdoc />
     public CompetitionEvent RequireCurrent() => Current ?? throw new NoEventOpenException();
 
     /// <inheritdoc />
-    public void Open(CompetitionEvent evt, bool isNew)
+    public void Open(CompetitionEvent evt, string? filePath)
     {
         ArgumentNullException.ThrowIfNull(evt);
         Current = evt;
-        HasUnsavedChanges = isNew;
+        FilePath = filePath;
+        HasUnsavedChanges = filePath is null;
         RaiseChanged();
     }
 
@@ -92,6 +100,7 @@ public sealed class EventSession : IEventSession
     public void Close()
     {
         Current = null;
+        FilePath = null;
         HasUnsavedChanges = false;
         RaiseChanged();
     }
@@ -112,8 +121,10 @@ public sealed class EventSession : IEventSession
     }
 
     /// <inheritdoc />
-    public void MarkSaved()
+    public void MarkSaved(string filePath)
     {
+        ArgumentException.ThrowIfNullOrWhiteSpace(filePath);
+        FilePath = filePath;
         HasUnsavedChanges = false;
         RaiseChanged();
     }

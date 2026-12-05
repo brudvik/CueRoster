@@ -102,6 +102,37 @@ machine, zone, command name and the command as JSON) and marks the session
 as changed. Failed commands change nothing and are not logged. Setting the
 operator is itself logged, so the log shows who was at the controls when.
 
+## Documents and music files
+
+An event is saved as one `.cueroster` file, a ZIP archive like `.docx`:
+
+```
+manifest.json          format name and version, saving application, time
+event.json             the event as an EventSnapshot (readable JSON)
+media/<hash>.<ext>     each music file once, named by its SHA-256
+```
+
+- **JSON, not an embedded database.** An event is small, JSON needs no native
+  libraries on any platform, and the file stays readable when something must
+  be investigated. (The concept proposed SQLite; this was simpler and safer.)
+- **Snapshots are the format.** `CompetitionEvent.ToSnapshot()` produces plain
+  records (`Domain/Snapshots`), and `FromSnapshot()` rebuilds the event,
+  checking every domain rule, so a damaged or hand-edited file fails clearly
+  instead of producing an inconsistent event. Changing a snapshot record
+  changes the file format: bump the version and keep old versions readable.
+- **Safe saving.** The document is written to a temporary file next to the
+  target and then moved over it, so a crash never leaves half a document.
+- **Music by content.** `IMediaStore` (`FileMediaStore`) keeps files in a
+  local folder named by SHA-256, so each file exists once per computer.
+  Playback reads only from this store, never from a USB stick or the ZIP.
+  When a document is opened, its music is extracted into the store and each
+  file's hash is checked against its name, so damage is detected.
+- **Missing music does not block saving.** `SaveResult.MissingAudio` lists it,
+  and validation shows the affected tracks.
+
+Opening and saving are commands (`OpenEvent`, `SaveEvent`) but not
+`IEventChange`, so they do not appear in the change log.
+
 ## Desktop
 
 - **Theme:** `Fluent2Theme` plus `Themes/BrandResources.axaml`, which defines

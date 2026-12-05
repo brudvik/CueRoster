@@ -331,7 +331,7 @@ tests/
         <tr><td data-l="Del">Lyd</td><td data-l="Forslag">miniaudio, egne bindinger</td><td data-l="Hvorfor">Fri lisens. WASAPI, ALSA/PulseAudio og CoreAudio.</td></tr>
         <tr><td data-l="Del">Formater</td><td data-l="Forslag">MP3, WAV, FLAC direkte; M4A/AAC konverteres ved import</td><td data-l="Hvorfor">Lag sender ofte M4A fra telefon. FFmpeg som valgfritt eksternt verktøy.</td></tr>
         <tr><td data-l="Del">CQRS</td><td data-l="Forslag">Egen liten dispatcher</td><td data-l="Hvorfor">MediatR er ikke lenger fritt for kommersiell bruk. Ingen lisensbinding.</td></tr>
-        <tr><td data-l="Del">Lagring</td><td data-l="Forslag">SQLite i <code>.cueroster</code>-fil</td><td data-l="Hvorfor">Én fil per event eller sone, robust og lett å flytte.</td></tr>
+        <tr><td data-l="Del">Lagring</td><td data-l="Forslag">JSON i <code>.cueroster</code>-fil (ZIP)</td><td data-l="Hvorfor">Én fil per event eller sone. Ingen native biblioteker, lesbart ved feilsøking.</td></tr>
         <tr><td data-l="Del">Språk</td><td data-l="Forslag">.resx, en-US og nb-NO</td><td data-l="Hvorfor">Bytt språk i Alternativer. Ingen tekst i koden.</td></tr>
         <tr><td data-l="Del">Pakking</td><td data-l="Forslag">Windows: installer · Linux: AppImage og .deb · macOS: .dmg (arm64 + x64)</td><td data-l="Hvorfor">macOS usignert foreløpig: første gang åpnes appen med høyreklikk og «Åpne».</td></tr>
       </tbody>

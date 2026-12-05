@@ -35,7 +35,7 @@ public sealed class CreateEventCommandHandler(IEventSession session) : ICommandH
     {
         ArgumentNullException.ThrowIfNull(command);
         var evt = CompetitionEvent.Create(command.Name, command.Date);
-        session.Open(evt, isNew: true);
+        session.Open(evt, filePath: null);
         return Task.FromResult(evt.Id);
     }
 }
