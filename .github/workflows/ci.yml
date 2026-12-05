@@ -24,6 +24,16 @@ jobs:
         with:
           global-json-file: global.json
 
+      # The native audio library (miniaudio wrapper) is built for each platform.
+      - name: Build native audio (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./native/build.ps1
+
+      - name: Build native audio (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: sh native/build.sh
+
       - name: Restore
         run: dotnet restore CueRoster.slnx
 

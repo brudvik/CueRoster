@@ -25,6 +25,8 @@ The project owner writes in Norwegian; answer in Norwegian. Code is English.
   smaller types, partial classes, one handler per file. A test enforces it.
 - **Changelog.** Update `CHANGELOG.md` (Keep a Changelog, under
   `[Unreleased]`) in the same commit as the change.
+- **Native code** (`native/cueroster_audio.c`) follows the same rules: English,
+  commented, under 300 lines. `native/miniaudio/` is third-party and unmodified.
 - **Warnings are errors.** Fix analyzer warnings; suppress only with a
   comment explaining why.
 
@@ -39,6 +41,7 @@ dispatcher. No third-party UI control libraries: the ribbon is our own.
 ## Commands
 
 ```sh
+./native/build.ps1          # once: native audio library (Windows; build.sh elsewhere)
 dotnet build CueRoster.slnx
 dotnet test CueRoster.slnx
 dotnet run --project src/CueRoster.Desktop -- --lang nb --theme dark

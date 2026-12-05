@@ -1,10 +1,30 @@
 <Project Sdk="Microsoft.NET.Sdk">
-  <!-- Playback engine and audio devices. Implements the playback port defined in Application. -->
+  <!--
+    Playback engine: thin bindings to the native cueroster_audio library
+    (native/cueroster_audio.c over miniaudio). Implements the playback ports
+    defined in Application.
+  -->
   <PropertyGroup>
     <RootNamespace>CueRoster.Audio</RootNamespace>
+    <!-- Required by the LibraryImport source generator for native calls. -->
+    <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
   </PropertyGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\CueRoster.Application\CueRoster.Application.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      Native libraries built by native/build.ps1 (Windows) and native/build.sh
+      (Linux, macOS) land in runtimes/<rid>/native/. They are copied to the
+      output with the same folder layout, and NativeLibraryResolver loads the
+      one for the current platform.
+    -->
+    <None Include="runtimes\**\*" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 </Project>

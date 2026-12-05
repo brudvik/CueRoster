@@ -31,3 +31,6 @@ node_modules/
 
 # Claude Code local settings
 .claude/settings.local.json
+
+# Native audio library: built per platform by native/build.ps1 or native/build.sh
+src/CueRoster.Audio/runtimes/

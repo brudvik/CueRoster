@@ -3,6 +3,7 @@ using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using CueRoster.Application;
+using CueRoster.Audio;
 using CueRoster.Infrastructure;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -26,6 +27,7 @@ public sealed partial class App : Avalonia.Application
         Services = new ServiceCollection()
             .AddCueRosterApplication()
             .AddCueRosterInfrastructure()
+            .AddCueRosterAudio()
             .BuildServiceProvider();
 
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)

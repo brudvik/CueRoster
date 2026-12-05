@@ -37,6 +37,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - `OpenEvent` and `SaveEvent` commands ("Save" and "Save as"); music missing
   on the computer is reported but does not block saving.
 - Snapshots (`ToSnapshot` / `FromSnapshot`) as the stored format of an event.
+- Audio engine on miniaudio 0.11.26 through a small native wrapper
+  (`native/cueroster_audio.c`) with own C# bindings: streamed playback, pause,
+  seek, volume, fade, device list and file length without a sound device.
+  File paths with Norwegian characters work on every platform.
+- Native build scripts for Windows (`native/build.ps1`) and Linux/macOS
+  (`native/build.sh`, universal binary on macOS); CI builds the native
+  library on each platform before testing.
+- `ImportAudio` command: stores a music file by content and reads its length.
+- Third-party notices.
 
 - Solution skeleton for .NET 10 with the layers `CueRoster.Domain`,
   `CueRoster.Application`, `CueRoster.Infrastructure`, `CueRoster.Audio` and

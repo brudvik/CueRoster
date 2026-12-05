@@ -133,6 +133,35 @@ media/<hash>.<ext>     each music file once, named by its SHA-256
 Opening and saving are commands (`OpenEvent`, `SaveEvent`) but not
 `IEventChange`, so they do not appear in the change log.
 
+## Audio
+
+Playback must never fail during a show, on any of three platforms, so the
+audio stack is small and owned by the project:
+
+```
+CueRoster.Audio (C#)            ports from Application.Playback
+   │  LibraryImport, SafeHandles
+native/cueroster_audio.c        ~20 functions, opaque handles, UTF-8 paths
+   │
+native/miniaudio/miniaudio.h    miniaudio 0.11.26 (public domain / MIT-0)
+```
+
+- **Why a C wrapper.** miniaudio's structs are large and differ per platform;
+  binding them from C# would tie .NET code to struct layouts. The wrapper
+  keeps them in C and exposes only handles and numbers.
+- **Ports** (`Application/Playback`): `IAudioProbe` (length of a file, no
+  device needed), `IAudioDevices`, `IAudioOutputFactory` → `IAudioOutput` (one
+  device) → `IAudioClip` (one streamed file: play, pause, seek, volume, fade).
+  The show logic will use these ports, so it can be tested with fakes.
+- **Paths with æøå.** The wrapper converts UTF-8 to UTF-16 on Windows before
+  opening files; a test plays a file named `Lydprøve æøå – Nordlys.wav`.
+- **Building.** `native/build.ps1` (Windows, MSVC, static runtime) and
+  `native/build.sh` (Linux `.so`; macOS universal `.dylib`) write to
+  `src/CueRoster.Audio/runtimes/<rid>/native/`. Binaries are not committed;
+  CI builds them on each platform. `NativeLibraryResolver` loads the right one.
+- **Import.** `ImportAudio` copies a file into the media store and probes the
+  stored copy's length, giving an `AudioAsset` to attach to an entry.
+
 ## Desktop
 
 - **Theme:** `Fluent2Theme` plus `Themes/BrandResources.axaml`, which defines

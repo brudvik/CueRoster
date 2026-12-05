@@ -29,7 +29,16 @@ way. English and Norwegian, light and dark mode, on Windows, Linux and macOS.
 
 ## Build
 
-Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download).
+Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) and a C
+compiler for the native audio library (Visual Studio Build Tools with C++ on
+Windows, `cc` on Linux and macOS). Build the native library once:
+
+```sh
+./native/build.ps1     # Windows (PowerShell)
+sh native/build.sh     # Linux and macOS
+```
+
+Then:
 
 ```sh
 dotnet build CueRoster.slnx
@@ -44,6 +53,7 @@ Options: `--lang en|nb` and `--theme system|light|dark`.
 - [Architecture](docs/architecture.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
+- [Third-party notices](THIRD-PARTY-NOTICES.md)
 
 ## Licence
 
