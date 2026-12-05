@@ -1,6 +1,7 @@
 using System.Reflection;
 using CueRoster.Application.Auditing;
 using CueRoster.Application.Messaging;
+using CueRoster.Application.Playback;
 using CueRoster.Application.Session;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
@@ -31,6 +32,11 @@ public static class DependencyInjection
         services.AddSingleton<IEventSession, EventSession>();
         services.TryAddSingleton(TimeProvider.System);
         services.AddTransient(typeof(ICommandBehavior<,>), typeof(ChangeLogBehavior<,>));
+
+        // The player is a singleton: there is one sound device and one show.
+        // It needs IMediaStore and IAudioOutputFactory from the outer layers.
+        services.AddSingleton<ShowPlayer>();
+        services.AddSingleton<PlaybackTicker>();
         return services.AddHandlersFrom(ApplicationAssembly.Assembly);
     }
 

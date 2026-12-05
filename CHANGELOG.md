@@ -46,6 +46,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   library on each platform before testing.
 - `ImportAudio` command: stores a music file by content and reads its length.
 - Third-party notices.
+- Show logic (`ShowPlayer`): GO through a zone's program track by track,
+  breaks passed silently, back and skip, jump to a line, single tracks,
+  favorites that fade out the playing track and keep the place in the
+  program, pause, stop with fade, start and end points honoured, and the next
+  track preloaded. The cursor follows its line when the program is reordered
+  during the show.
+- Live playback status: elapsed and remaining time, and the time used by the
+  whole entry against its maximum time.
+- Playback commands and `GetPlaybackStatus`; playback is not logged as a
+  change to the event.
 
 - Solution skeleton for .NET 10 with the layers `CueRoster.Domain`,
   `CueRoster.Application`, `CueRoster.Infrastructure`, `CueRoster.Audio` and

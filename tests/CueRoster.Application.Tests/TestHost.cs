@@ -1,4 +1,7 @@
 using CueRoster.Application.Messaging;
+using CueRoster.Application.Persistence;
+using CueRoster.Application.Playback;
+using CueRoster.Application.Tests.Playback;
 using CueRoster.Application.Session;
 using CueRoster.Domain.Music;
 using Microsoft.Extensions.DependencyInjection;
@@ -28,11 +31,14 @@ internal sealed class TestHost
     {
         var provider = new ServiceCollection()
             .AddSingleton<TimeProvider>(Clock)
+            .AddSingleton<IMediaStore>(Media)
+            .AddSingleton<IAudioOutputFactory>(Sound)
             .AddCueRosterApplication()
             .BuildServiceProvider();
 
         Dispatcher = provider.GetRequiredService<IDispatcher>();
         Session = provider.GetRequiredService<IEventSession>();
+        Player = provider.GetRequiredService<ShowPlayer>();
     }
 
     public FixedClock Clock { get; } = new(Start);
@@ -40,6 +46,12 @@ internal sealed class TestHost
     public IDispatcher Dispatcher { get; }
 
     public IEventSession Session { get; }
+
+    public FakeMediaStore Media { get; } = new();
+
+    public FakeAudio Sound { get; } = new();
+
+    public ShowPlayer Player { get; }
 
     public Task<T> Send<T>(ICommand<T> command) => Dispatcher.SendAsync(command);
 

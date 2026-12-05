@@ -162,6 +162,26 @@ native/miniaudio/miniaudio.h    miniaudio 0.11.26 (public domain / MIT-0)
 - **Import.** `ImportAudio` copies a file into the media store and probes the
   stored copy's length, giving an `AudioAsset` to attach to an entry.
 
+## The show
+
+`ShowPlayer` (Application/Playback) runs one zone's music. The program is
+flattened into **cues**, one per track (an entry with three tracks is three
+cues; a break or an entry without music is one silent cue), so GO, back and
+skip are index moves. The cursor stores the program line and track number,
+not an index, so it stays put when volunteers reorder the program.
+
+- **GO** stops what plays, starts the next cue at its start point and moves
+  the cursor. If the music cannot be played, the cursor does not move.
+- **Favorites and single tracks** never touch the cursor; a favorite fades
+  out the playing track. After break music, GO continues the program.
+- **End points**: `PlaybackTicker` calls `Tick()` every 40 ms on a timer
+  thread, which stops a track at its end point and releases finished fades.
+- **Preloading**: the next cue's file is opened ahead of time.
+- **Thread safety**: one lock around all state; the audio itself runs on the
+  audio library's thread, so a busy UI never stutters the music.
+- Playback commands (`Go`, `StepBack`, `PlayFavorite`, ...) are commands
+  without `IEventChange`: they change what is heard, not the event.
+
 ## Desktop
 
 - **Theme:** `Fluent2Theme` plus `Themes/BrandResources.axaml`, which defines
