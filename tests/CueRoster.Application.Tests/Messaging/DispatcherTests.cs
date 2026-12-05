@@ -76,6 +76,36 @@ public sealed class DispatcherTests
         Assert.Contains(nameof(Unhandled), error.Message, StringComparison.Ordinal);
     }
 
+    /// <summary>Records when it runs, to check the order of behaviors.</summary>
+    private sealed class RecordingBehavior(string name, List<string> calls) : ICommandBehavior<Sum, int>
+    {
+        public async Task<int> HandleAsync(Sum command, Func<Task<int>> continuation, CancellationToken cancellationToken)
+        {
+            calls.Add($"{name} before");
+            var result = await continuation();
+            calls.Add($"{name} after");
+            return result;
+        }
+    }
+
+    [Fact]
+    public async Task Behaviors_wrap_the_handler_with_the_first_registered_outermost()
+    {
+        var calls = new List<string>();
+        var dispatcher = new ServiceCollection()
+            .AddCueRosterApplication()
+            .AddHandlersFrom(typeof(DispatcherTests).Assembly)
+            .AddSingleton<ICommandBehavior<Sum, int>>(new RecordingBehavior("outer", calls))
+            .AddSingleton<ICommandBehavior<Sum, int>>(new RecordingBehavior("inner", calls))
+            .BuildServiceProvider()
+            .GetRequiredService<IDispatcher>();
+
+        var result = await dispatcher.SendAsync(new Sum(4, 5));
+
+        Assert.Equal(9, result);
+        Assert.Equal(["outer before", "inner before", "inner after", "outer after"], calls);
+    }
+
     [Fact]
     public async Task SendAsync_with_null_throws_ArgumentNullException()
     {

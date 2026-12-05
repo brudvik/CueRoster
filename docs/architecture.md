@@ -40,7 +40,10 @@ checked by `tests/CueRoster.Architecture.Tests/LayerDependencyTests.cs`.
 - The UI only talks to `IDispatcher` (`SendAsync` / `QueryAsync`).
 
 Because every change passes through a command handler, the change log, undo
-and redo are added in one place rather than in every view.
+and redo are added in one place rather than in every view. Such cross-cutting
+steps are `ICommandBehavior<TCommand, TResult>` implementations; the
+dispatcher wraps each handler in all registered behaviors, the first
+registered outermost.
 
 The dispatcher is our own (`Application/Messaging/Dispatcher.cs`). MediatR is
 no longer free for commercial use, and the dispatcher is about a hundred
@@ -52,18 +55,52 @@ Handlers are registered by scanning an assembly
 (`services.AddHandlersFrom(assembly)`); `AddCueRosterApplication()` scans the
 Application assembly.
 
-## Domain vocabulary (planned for 0.1)
+## Domain
 
-| Term     | Meaning                                                    |
-|----------|------------------------------------------------------------|
-| Event    | A competition. Stored as one `.cueroster` document.        |
-| Hall     | A building or arena.                                       |
-| Zone     | A part of a hall. One PC runs one zone.                    |
-| Team     | A squad, team or individual performer.                     |
-| Entry    | One performance, optionally with a maximum time.           |
-| Track    | One music file in an entry; an entry has one or more.      |
-| Program  | The ordered run order of one zone.                         |
-| Favorite | A track always ready (break music); per event or per PC.   |
+| UI term  | Code type          | Meaning                                                  |
+|----------|--------------------|----------------------------------------------------------|
+| Event    | `CompetitionEvent` | A competition; one `.cueroster` document. Aggregate root. |
+| Hall     | `Hall`             | A building or arena.                                     |
+| Zone     | `Zone`             | A part of a hall. One PC runs one zone.                  |
+| Team     | `Team`             | A squad, team or individual performer.                   |
+| Entry    | `Entry`            | One performance, optionally with a maximum time.         |
+| Track    | `Track`            | One music file in an entry, optionally trimmed.          |
+| Program  | `RunOrder`         | The ordered lines (entries and breaks) of one zone.      |
+| Favorite | `Favorite`         | A track always ready (break music); per event or per PC. |
+| –        | `AudioAsset`       | A music file identified by its SHA-256 content hash.     |
+| –        | `ChangeLog`        | Append-only record of every change to the event.         |
+
+Two names differ from the UI on purpose: `Event` is a reserved word in some
+.NET languages, and `Program` clashes with the application entry point.
+
+**One aggregate.** Everything in an event is changed through
+`CompetitionEvent`, which is split into partial files by area (venues, teams,
+scheduling, favorites). Child entities have internal setters, so rules that
+span several parts always hold: unique names, an entry scheduled at most once
+in the whole event, and run orders cleaned up when teams, entries, zones or
+halls are removed. A method either completes or throws `DomainException`
+without changing anything. The exception carries a `DomainErrorCode`, which
+the UI translates (resource key `Error_<Code>`), so the domain contains no
+user-facing text.
+
+**Read-only collections.** Lists are exposed as read-only wrappers, so they
+cannot be cast back and changed behind the aggregate's back. This matters
+most for the change log, which must stay append-only.
+
+## The open event and the change log
+
+`IEventSession` holds the event that is open (one at a time, like a document),
+the current operator (`OperatorContext`: name, machine, zone) and whether
+there are unsaved changes. Handlers derive from `EventCommandHandler` or
+`EventQueryHandler`, which fetch the open event and fail with
+`NoEventOpenException` when there is none.
+
+Commands that change the event implement the marker `IEventChange`. The
+`ChangeLogBehavior` pipeline step runs after the handler and, if it
+succeeded, appends a `ChangeLogEntry` (time from `TimeProvider`, operator,
+machine, zone, command name and the command as JSON) and marks the session
+as changed. Failed commands change nothing and are not logged. Setting the
+operator is itself logged, so the log shows who was at the controls when.
 
 ## Desktop
 

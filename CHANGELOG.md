@@ -9,6 +9,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- Domain model: `CompetitionEvent` (aggregate root) with halls, zones, teams,
+  entries, tracks, run orders per zone and event favorites. Rules enforced in
+  the domain: unique names where needed, an entry scheduled at most once in
+  the whole event, optional positive maximum time per entry, valid track trim
+  points, and clean-up of run orders when teams, entries, zones or halls are
+  removed.
+- Strongly typed identifiers for every entity, based on version 7 GUIDs.
+- Audio files referenced by content (SHA-256), so identical files are stored
+  once and survive being moved between PCs.
+- Append-only change log in the event: every change is recorded with time,
+  operator, machine, zone, command name and its values as JSON.
+- Commands for events, halls, zones, teams, entries, tracks, run orders,
+  favorites and the current operator; queries for the run order, an event
+  overview, validation issues and the change log.
+- Command pipeline (`ICommandBehavior`) in the dispatcher; the change log is
+  written by one pipeline step, so no command can forget to log itself.
+- Event session holding the open event, the operator and unsaved-changes state.
+
 - Solution skeleton for .NET 10 with the layers `CueRoster.Domain`,
   `CueRoster.Application`, `CueRoster.Infrastructure`, `CueRoster.Audio` and
   `CueRoster.Desktop` (Avalonia UI 12), plus test projects.

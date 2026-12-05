@@ -58,7 +58,10 @@ public sealed class Dispatcher(IServiceProvider services) : IDispatcher
         Task<TResult> InvokeAsync(IServiceProvider services, object request, CancellationToken cancellationToken);
     }
 
-    /// <summary>Typed bridge from a command to its <see cref="ICommandHandler{TCommand, TResult}"/>.</summary>
+    /// <summary>
+    /// Typed bridge from a command to its <see cref="ICommandHandler{TCommand, TResult}"/>,
+    /// wrapped in every registered <see cref="ICommandBehavior{TCommand, TResult}"/>.
+    /// </summary>
     private sealed class CommandInvoker<TCommand, TResult> : IInvoker<TResult>
         where TCommand : ICommand<TResult>
     {
@@ -66,7 +69,19 @@ public sealed class Dispatcher(IServiceProvider services) : IDispatcher
         {
             var handler = services.GetService<ICommandHandler<TCommand, TResult>>()
                 ?? throw MissingHandler(typeof(TCommand));
-            return handler.HandleAsync((TCommand)request, cancellationToken);
+            var command = (TCommand)request;
+
+            // Build the pipeline from the inside out: the handler is the core,
+            // and each behavior wraps what is inside it. Reversing the list makes
+            // the first registered behavior the outermost one.
+            Func<Task<TResult>> pipeline = () => handler.HandleAsync(command, cancellationToken);
+            foreach (var behavior in services.GetServices<ICommandBehavior<TCommand, TResult>>().Reverse())
+            {
+                var inner = pipeline;
+                pipeline = () => behavior.HandleAsync(command, inner, cancellationToken);
+            }
+
+            return pipeline();
         }
     }
 

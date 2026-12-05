@@ -1,0 +1,54 @@
+using CueRoster.Application.Messaging;
+using CueRoster.Application.Session;
+using CueRoster.Domain.Music;
+using Microsoft.Extensions.DependencyInjection;
+
+namespace CueRoster.Application.Tests;
+
+/// <summary>A clock that stands still until told to move, so log times are predictable.</summary>
+internal sealed class FixedClock(DateTimeOffset start) : TimeProvider
+{
+    private DateTimeOffset _now = start;
+
+    public override TimeZoneInfo LocalTimeZone => TimeZoneInfo.Utc;
+
+    public override DateTimeOffset GetUtcNow() => _now;
+
+    public void Advance(TimeSpan by) => _now += by;
+}
+
+/// <summary>The application layer wired up as in the real app, with a fixed clock.</summary>
+internal sealed class TestHost
+{
+    public static readonly DateTimeOffset Start = new(2027, 3, 13, 9, 58, 0, TimeSpan.Zero);
+
+    private static int _hashCounter;
+
+    public TestHost()
+    {
+        var provider = new ServiceCollection()
+            .AddSingleton<TimeProvider>(Clock)
+            .AddCueRosterApplication()
+            .BuildServiceProvider();
+
+        Dispatcher = provider.GetRequiredService<IDispatcher>();
+        Session = provider.GetRequiredService<IEventSession>();
+    }
+
+    public FixedClock Clock { get; } = new(Start);
+
+    public IDispatcher Dispatcher { get; }
+
+    public IEventSession Session { get; }
+
+    public Task<T> Send<T>(ICommand<T> command) => Dispatcher.SendAsync(command);
+
+    public Task<T> Query<T>(IQuery<T> query) => Dispatcher.QueryAsync(query);
+
+    /// <summary>Creates an audio asset with a unique hash and the given length in seconds.</summary>
+    public static AudioAsset Audio(double seconds, string fileName = "music.mp3") =>
+        new(
+            Interlocked.Increment(ref _hashCounter).ToString("x64", System.Globalization.CultureInfo.InvariantCulture),
+            fileName,
+            TimeSpan.FromSeconds(seconds));
+}

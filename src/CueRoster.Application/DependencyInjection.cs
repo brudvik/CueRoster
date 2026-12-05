@@ -1,6 +1,9 @@
 using System.Reflection;
+using CueRoster.Application.Auditing;
 using CueRoster.Application.Messaging;
+using CueRoster.Application.Session;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace CueRoster.Application;
 
@@ -10,9 +13,14 @@ namespace CueRoster.Application;
 public static class DependencyInjection
 {
     /// <summary>
-    /// Adds the <see cref="IDispatcher"/> and every command and query handler
-    /// found in the Application assembly.
+    /// Adds the <see cref="IDispatcher"/>, the event session, the change-log
+    /// pipeline step and every command and query handler found in the
+    /// Application assembly.
     /// </summary>
+    /// <remarks>
+    /// <see cref="TimeProvider"/> is only added if none is registered, so tests
+    /// can register a fixed clock first.
+    /// </remarks>
     /// <param name="services">The container to add to.</param>
     /// <returns>The same container, for chaining.</returns>
     public static IServiceCollection AddCueRosterApplication(this IServiceCollection services)
@@ -20,6 +28,9 @@ public static class DependencyInjection
         ArgumentNullException.ThrowIfNull(services);
 
         services.AddSingleton<IDispatcher, Dispatcher>();
+        services.AddSingleton<IEventSession, EventSession>();
+        services.TryAddSingleton(TimeProvider.System);
+        services.AddTransient(typeof(ICommandBehavior<,>), typeof(ChangeLogBehavior<,>));
         return services.AddHandlersFrom(ApplicationAssembly.Assembly);
     }
 
