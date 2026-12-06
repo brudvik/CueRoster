@@ -223,9 +223,6 @@
   <data name="Cmd_Pause" xml:space="preserve">
     <value>Pause</value>
   </data>
-  <data name="Cmd_PlayFavorite" xml:space="preserve">
-    <value>Spill favoritt</value>
-  </data>
   <data name="Cmd_PlayTrack" xml:space="preserve">
     <value>Spill dette sporet</value>
   </data>
@@ -1796,5 +1793,20 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   </data>
   <data name="Signal_Seeked" xml:space="preserve">
     <value>Hoppet</value>
+  </data>
+  <data name="Cmd_Resume" xml:space="preserve">
+    <value>Fortsett</value>
+  </data>
+  <data name="Favorite_PlayNow" xml:space="preserve">
+    <value>Spill nå</value>
+  </data>
+  <data name="Favorite_PlayNowKey" xml:space="preserve">
+    <value>Spill nå ({0})</value>
+  </data>
+  <data name="Favorite_Tip" xml:space="preserve">
+    <value>Klikk for å spille, gi nytt navn eller fjerne den.</value>
+  </data>
+  <data name="Favorite_TipKey" xml:space="preserve">
+    <value>Klikk for å spille, gi nytt navn eller fjerne den. {0} spiller den med en gang.</value>
   </data>
 </root>

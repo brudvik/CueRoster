@@ -165,8 +165,12 @@
         <Button Classes="transport" Command="{Binding BackCommand}" ToolTip.Tip="{loc:Localize Cmd_Back}">
           <Path Data="{StaticResource Icon.Back}" />
         </Button>
-        <Button Classes="transport" Command="{Binding PauseCommand}" ToolTip.Tip="{loc:Localize Cmd_Pause}">
-          <Path Data="{StaticResource Icon.Pause}" />
+        <!-- Pause becomes play while paused, so the operator sees how to go on -->
+        <Button Classes="transport" Command="{Binding PauseCommand}" ToolTip.Tip="{Binding PauseText}">
+          <Panel>
+            <Path Data="{StaticResource Icon.Pause}" IsVisible="{Binding !IsPaused}" />
+            <Path Data="{StaticResource Icon.Go}" IsVisible="{Binding IsPaused}" />
+          </Panel>
         </Button>
         <Button Classes="transport" Command="{Binding FadeOutCommand}" ToolTip.Tip="{loc:Localize Cmd_FadeOut}">
           <Path Data="{StaticResource Icon.Fade}" />

@@ -223,9 +223,6 @@
   <data name="Cmd_Pause" xml:space="preserve">
     <value>Pause</value>
   </data>
-  <data name="Cmd_PlayFavorite" xml:space="preserve">
-    <value>Play favorite</value>
-  </data>
   <data name="Cmd_PlayTrack" xml:space="preserve">
     <value>Play this track</value>
   </data>
@@ -1796,5 +1793,20 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   </data>
   <data name="Signal_Seeked" xml:space="preserve">
     <value>Jumped</value>
+  </data>
+  <data name="Cmd_Resume" xml:space="preserve">
+    <value>Resume</value>
+  </data>
+  <data name="Favorite_PlayNow" xml:space="preserve">
+    <value>Play now</value>
+  </data>
+  <data name="Favorite_PlayNowKey" xml:space="preserve">
+    <value>Play now ({0})</value>
+  </data>
+  <data name="Favorite_Tip" xml:space="preserve">
+    <value>Click to play, rename or remove it.</value>
+  </data>
+  <data name="Favorite_TipKey" xml:space="preserve">
+    <value>Click to play, rename or remove it. {0} plays it at once.</value>
   </data>
 </root>

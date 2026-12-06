@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- The pause button shows play, and is called Resume on the ribbon, while
+  the music is paused, so the operator sees how to go on.
+- A click on a favorite opens its choices (play now, rename, remove)
+  instead of playing at once, so a stray click never cuts into the show.
+  Ctrl+1 to Ctrl+9 still play at once, and the menu shows the key.
+
 ### Fixed
 
 - The README and the release notes name the Linux download as it is

@@ -39,7 +39,7 @@ The **level meter** under it shows the sound that goes out, in dB.
 | Button | Key | Does |
 |---|---|---|
 | Back | Page Up (clicker) | Moves GO one cue back, without changing what plays |
-| Pause | | Pauses and resumes |
+| Pause | | Pauses; while paused the button shows play and is called Resume |
 | Fade out | Esc | Fades out what plays |
 | Stop | | Stops at once |
 | Skip | | Moves GO one cue forward (skips a cue), without changing what plays |
@@ -62,9 +62,12 @@ music, a fanfare or the prize-giving music:
 - **This computer** holds music you want at every event on this computer,
   such as your own jingle.
 
-The first nine have the keys **Ctrl+1** to **Ctrl+9**. A favorite takes
-over from what plays, and GO afterwards carries on with the program where it
-was: the place is never lost.
+A click on a favorite opens its choices: **Play now**, **Rename** and
+**Remove**, so a stray click never cuts into the show. The first nine also
+have the keys **Ctrl+1** to **Ctrl+9**, which play at once (the menu and the
+list show each favorite's key). A favorite takes over from what plays, and
+GO afterwards carries on with the program where it was: the place is never
+lost.
 
 ## Sound
 

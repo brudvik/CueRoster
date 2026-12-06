@@ -51,7 +51,11 @@
           </ctl:RibbonGroup>
           <ctl:RibbonGroup Header="{loc:Localize Group_Playback}">
             <StackPanel Orientation="Horizontal">
-              <ctl:RibbonButton Icon="{StaticResource Icon.Pause}" Label="{loc:Localize Cmd_Pause}" Command="{Binding Playback.PauseCommand}" />
+              <!-- One of the two shows: Resume while paused, otherwise Pause -->
+              <ctl:RibbonButton Icon="{StaticResource Icon.Pause}" Label="{loc:Localize Cmd_Pause}" Command="{Binding Playback.PauseCommand}"
+                                IsVisible="{Binding !Playback.IsPaused}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Go}" Label="{loc:Localize Cmd_Resume}" Command="{Binding Playback.PauseCommand}"
+                                IsVisible="{Binding Playback.IsPaused}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Fade}" Label="{loc:Localize Cmd_FadeOut}" Command="{Binding Playback.FadeOutCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Stop}" Label="{loc:Localize Cmd_Stop}" Command="{Binding Playback.StopCommand}" />
             </StackPanel>

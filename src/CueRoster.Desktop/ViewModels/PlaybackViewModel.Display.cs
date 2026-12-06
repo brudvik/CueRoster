@@ -24,6 +24,9 @@ public sealed partial class PlaybackViewModel
     /// <summary>Gets whether something is paused.</summary>
     public bool IsPaused => _status?.State == PlaybackState.Paused;
 
+    /// <summary>Gets what the pause button does now: "Pause", or "Resume" while paused.</summary>
+    public string PauseText => Localizer.Get(IsPaused ? "Cmd_Resume" : "Cmd_Pause");
+
     /// <summary>Gets whether a zone is chosen, so GO has a program to play.</summary>
     public bool HasZone => _selectedZone is not null;
 
@@ -119,7 +122,7 @@ public sealed partial class PlaybackViewModel
                      nameof(IsPlaying), nameof(IsPaused), nameof(IsIdle), nameof(Title), nameof(Detail),
                      nameof(ElapsedText), nameof(RemainingText), nameof(Progress), nameof(HasMax),
                      nameof(MaxText), nameof(MaxProgress), nameof(IsOverMax), nameof(ShowReady), nameof(ShowChooseZone),
-                     nameof(HasZone), nameof(StateText),
+                     nameof(HasZone), nameof(StateText), nameof(PauseText),
                  })
         {
             OnPropertyChanged(name);
