@@ -22,7 +22,7 @@ public sealed record GetReadyLine(string Time, string Text);
 /// It follows the zone this computer plays, or a zone played on another
 /// computer that shares its status on the local network.
 /// </summary>
-public sealed class HallScreenViewModel : ViewModelBase, IDisposable
+public sealed partial class HallScreenViewModel : ViewModelBase, IDisposable
 {
     // Twice a second: the screen follows GO without visible delay.
     private static readonly TimeSpan PollInterval = TimeSpan.FromMilliseconds(500);
@@ -58,6 +58,7 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
             () => _network is not null && !_isListening);
         _timer = new DispatcherTimer(PollInterval, DispatcherPriority.Background, async (_, _) => await PollAsync().ConfigureAwait(true));
         _timer.Start();
+        StartLevels();
         _ = PollAsync();
     }
 
@@ -150,6 +151,7 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
     public void Dispose()
     {
         _timer.Stop();
+        StopLevels();
         if (_isListening)
         {
             _network?.StopListening();
@@ -182,6 +184,11 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
                      nameof(HasNext), nameof(NextTitle), nameof(NextDetail), nameof(NextTime), nameof(GetReady),
                      nameof(HasGetReady), nameof(DelayText), nameof(WarmUpText), nameof(IsSearching), nameof(BreakText), nameof(IsBreakOver),
                  })
+        {
+            OnPropertyChanged(name);
+        }
+
+        foreach (var name in MusicProperties)
         {
             OnPropertyChanged(name);
         }

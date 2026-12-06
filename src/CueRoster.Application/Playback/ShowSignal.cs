@@ -32,6 +32,9 @@ public enum ShowSignalKind
 
     /// <summary>A favorite started, such as break music.</summary>
     FavoriteStarted,
+
+    /// <summary>A sequence stopped after a track and waits for the operator's GO; <see cref="ShowSignal.Track"/> is the track that GO starts.</summary>
+    HoldStarted,
 }
 
 /// <summary>

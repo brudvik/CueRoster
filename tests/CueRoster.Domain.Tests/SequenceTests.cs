@@ -35,6 +35,18 @@ public sealed class SequenceTests
     }
 
     [Fact]
+    public void A_stop_survives_saving_has_no_pause_and_is_never_a_crossfade()
+    {
+        _evt.SetSequence(_entry, EntrySequence.Straight with { Transitions = [new TrackTransition(_second, TimeSpan.FromSeconds(4), false, Hold: true)] });
+
+        var restored = CompetitionEvent.FromSnapshot(_evt.ToSnapshot()).GetEntry(_entry).Sequence!;
+
+        Assert.Equal(new TrackTransition(_second, TimeSpan.Zero, false, true), restored.TransitionInto(_second));
+        Assert.Throws<DomainException>(() => _evt.SetSequence(_entry,
+            EntrySequence.Straight with { Transitions = [new TrackTransition(_second, TimeSpan.FromSeconds(2), true, true)] }));
+    }
+
+    [Fact]
     public void A_track_without_a_transition_follows_straight_on()
     {
         _evt.SetSequence(_entry, EntrySequence.Straight);

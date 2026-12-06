@@ -52,13 +52,30 @@ public sealed partial class ShowPlayer
         }
     }
 
-    /// <summary>Reads the show output's levels since the last read; silence when no output is open.</summary>
+    // Reading the output's levels starts collecting again, so two readers (the
+    // meters and a hall screen) would each see half the music. Reads closer
+    // together than this share one reading instead.
+    private static readonly TimeSpan LevelShareWindow = TimeSpan.FromMilliseconds(30);
+
+    private (DateTimeOffset At, AudioLevels Levels) _lastLevels = (DateTimeOffset.MinValue, AudioLevels.Silent);
+
+    /// <summary>
+    /// Reads the show output's levels since the last reading; silence when no
+    /// output is open. Readers asking within a few milliseconds of each other
+    /// get the same reading.
+    /// </summary>
     /// <returns>The levels.</returns>
     public AudioLevels ReadLevels()
     {
         lock (_gate)
         {
-            return _output?.ReadLevels() ?? AudioLevels.Silent;
+            var now = _clock.GetUtcNow();
+            if (now - _lastLevels.At >= LevelShareWindow)
+            {
+                _lastLevels = (now, _output?.ReadLevels() ?? AudioLevels.Silent);
+            }
+
+            return _lastLevels.Levels;
         }
     }
 

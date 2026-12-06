@@ -69,7 +69,7 @@ public sealed partial class CompetitionEvent
     private static SequenceSnapshot? ToSnapshot(EntrySequence? sequence) =>
         sequence is null ? null : new SequenceSnapshot(
             sequence.StartDelay,
-            [.. sequence.Transitions.Select(t => new TransitionSnapshot(t.Track.Value, t.Duration, t.Crossfade))],
+            [.. sequence.Transitions.Select(t => new TransitionSnapshot(t.Track.Value, t.Duration, t.Crossfade, t.Hold))],
             sequence.FadeOut,
             [.. sequence.CuePoints.Select(c => new CuePointSnapshot(c.Id, c.Track.Value, c.At, c.Name))]);
 }

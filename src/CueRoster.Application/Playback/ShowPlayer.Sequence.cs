@@ -139,6 +139,14 @@ public sealed partial class ShowPlayer
         }
 
         var transition = cue.Entry!.Sequence!.TransitionInto(cues[next].Track!.Id);
+        if (transition.Hold)
+        {
+            // Armed with no time: the tick never starts it; GO does, as GO during a wait.
+            _pending = new PendingCue(cues[next].Item, cues[next].TrackIndex, DateTimeOffset.MaxValue);
+            Emit(ShowSignalKind.HoldStarted, cues[next].Item, cues[next].Entry, cues[next].Track);
+            return;
+        }
+
         var pause = transition.Crossfade ? TimeSpan.Zero : transition.Duration;
         if (pause <= TimeSpan.Zero)
         {

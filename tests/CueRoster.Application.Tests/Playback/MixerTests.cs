@@ -66,8 +66,24 @@ public sealed class MixerTests
         Assert.Equal(AudioLevels.Silent, await _host.Query(new GetOutputLevels()));
         await StartMusic();
         _host.Sound.Levels = new AudioLevels(0.9f, 0.8f, 0.3f, 0.2f);
+        _host.Clock.Advance(TimeSpan.FromMilliseconds(40));
 
         Assert.Equal(0.9f, (await _host.Query(new GetOutputLevels())).PeakLeft);
+    }
+
+    [Fact]
+    public async Task Readers_close_together_share_one_reading_so_neither_misses_the_music()
+    {
+        await StartMusic();
+        _host.Clock.Advance(TimeSpan.FromMilliseconds(40));
+        _host.Sound.Levels = new AudioLevels(0.9f, 0.8f, 0.3f, 0.2f);
+        var meters = await _host.Query(new GetOutputLevels());
+
+        _host.Sound.Levels = AudioLevels.Silent;            // the output started collecting again
+        _host.Clock.Advance(TimeSpan.FromMilliseconds(10));
+        var hallScreen = await _host.Query(new GetOutputLevels());
+
+        Assert.Equal(meters, hallScreen);
     }
 
     [Fact]

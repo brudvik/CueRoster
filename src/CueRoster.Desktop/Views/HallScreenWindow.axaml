@@ -3,12 +3,14 @@
   ready, for a projector or TV. Always dark (easier on a projector), and
   laid out on a fixed 1600×900 canvas inside a Viewbox, so it fills any
   screen at the same proportions. F11 or a double-click toggles full screen;
-  the bar with the source list hides in full screen.
+  the bar with the source list hides in full screen. While a track plays,
+  its title, progress and a live picture of the music show under the team.
 -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="using:CueRoster.Desktop.Localization"
         xmlns:vm="using:CueRoster.Desktop.ViewModels"
+        xmlns:ctl="using:CueRoster.Desktop.Controls"
         x:Class="CueRoster.Desktop.Views.HallScreenWindow"
         x:DataType="vm:HallScreenViewModel"
         Title="{loc:Localize Hall_Title}" Width="1024" Height="640"
@@ -64,6 +66,20 @@
                          Foreground="{DynamicResource CueRoster.InkBrush}" />
               <TextBlock Text="{Binding NowDetail}" FontSize="44" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}"
                          IsVisible="{Binding NowDetail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+              <!-- The music on the floor: its title, how far it has come and a picture that moves with it -->
+              <StackPanel IsVisible="{Binding IsPlayingMusic}" Spacing="10" Margin="0,20,0,0">
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Right" Text="{Binding TrackNumberText}" FontSize="30" VerticalAlignment="Center"
+                             Foreground="{DynamicResource CueRoster.MutedBrush}" />
+                  <Path DockPanel.Dock="Left" Data="{StaticResource Icon.Music}" Width="36" Height="36" Stretch="Uniform"
+                        Fill="{DynamicResource CueRoster.AccentBrush}" Margin="0,0,16,0" />
+                  <TextBlock Text="{Binding TrackTitle}" FontSize="44" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                             Foreground="{DynamicResource CueRoster.AccentBrush}" />
+                </DockPanel>
+                <ProgressBar Value="{Binding TrackProgress}" Maximum="100" Height="6" />
+                <ctl:MusicVisual Height="170" Level="{Binding Level}" IsVisible="{Binding ShowsVisual}" Margin="0,14,0,0"
+                                 BarBrush="{DynamicResource CueRoster.AccentBrush}" />
+              </StackPanel>
               <!-- A break with a planned length counts down; over time it turns to the warning colour -->
               <TextBlock Text="{Binding BreakText}" FontSize="72" FontWeight="SemiBold" FontFeatures="+tnum" Margin="0,12,0,0"
                          Classes="countdown" Classes.over="{Binding IsBreakOver}"

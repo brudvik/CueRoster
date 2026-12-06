@@ -71,8 +71,8 @@ public sealed partial class SequenceTimeline : Control
                 case TimelineKind.Track:
                     DrawTrack(context, segment, x1, x2);
                     break;
-                case TimelineKind.Crossfade:
-                    break;   // drawn after the tracks, on top of the overlap
+                case TimelineKind.Crossfade or TimelineKind.Hold:
+                    break;   // drawn after the tracks, on top of them
                 case TimelineKind.FadeOut:
                     var (top, height) = Row(segment.TrackIndex);
                     var ramp = new StreamGeometry();
@@ -92,6 +92,14 @@ public sealed partial class SequenceTimeline : Control
         foreach (var crossfade in layout.Segments.Where(s => s.Kind == TimelineKind.Crossfade))
         {
             DrawPill(context, $"⤫ {crossfade.Label}", (X(crossfade.From) + X(crossfade.To)) / 2, Row(1).Top - (RowGap / 2));
+        }
+
+        // A stop: a line through both rows, and "⏸ GO" where the next track waits
+        foreach (var hold in layout.Segments.Where(s => s.Kind == TimelineKind.Hold))
+        {
+            var x = X(hold.From);
+            context.DrawLine(new Pen(PlayheadBrush, 2, new DashStyle([3, 3], 0)), new Point(x, laneTop), new Point(x, Bounds.Height - 4));
+            DrawPill(context, $"‖ {hold.Label}", x, Row(1).Top - (RowGap / 2));
         }
 
         foreach (var cue in layout.Cues)

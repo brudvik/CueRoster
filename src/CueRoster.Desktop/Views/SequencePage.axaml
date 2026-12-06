@@ -88,9 +88,12 @@
                       <ComboBox SelectedIndex="{Binding KindIndex}" HorizontalAlignment="Stretch">
                         <ComboBoxItem Content="{loc:Localize Sequence_Pause}" />
                         <ComboBoxItem Content="{loc:Localize Sequence_Crossfade}" />
+                        <ComboBoxItem Content="{loc:Localize Sequence_Hold}" ToolTip.Tip="{loc:Localize Sequence_HoldTip}" />
                       </ComboBox>
-                      <NumericUpDown Grid.Column="2" Value="{Binding Seconds}" Minimum="0" Maximum="{Binding MaxSeconds}"
+                      <NumericUpDown Grid.Column="2" Value="{Binding Seconds}" IsVisible="{Binding HasSeconds}" Minimum="0" Maximum="{Binding MaxSeconds}"
                                      Increment="0.5" FormatString="0.0" InnerRightContent="s" />
+                      <TextBlock Grid.Column="2" Text="{loc:Localize Sequence_HoldText}" IsVisible="{Binding IsHold}"
+                                 Classes="muted" VerticalAlignment="Center" TextWrapping="Wrap" />
                     </Grid>
                   </StackPanel>
                 </DataTemplate>

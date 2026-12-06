@@ -17,6 +17,7 @@ on without knowing the event.
 | `EntryEnded` | The last track of an entry ended. |
 | `Stopped` | The operator stopped the music. |
 | `FavoriteStarted` | A favorite started, such as break music. |
+| `HoldStarted` | A sequence stopped after a track and waits for the operator's GO; `Track` is the track GO starts. |
 
 Every signal carries the zone, program line, entry and track (as GUIDs), the
 team's name and the track's title, so an output can choose by any of them.

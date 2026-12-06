@@ -105,4 +105,22 @@ public sealed class SequencePlaybackTests
         Assert.DoesNotContain(_host.Sound.Live, c => c.IsPlaying);
         Assert.Null((await _host.Query(new GetPlaybackStatus())).Waiting);
     }
+
+    [Fact]
+    public async Task A_stop_waits_for_go_and_go_plays_on()
+    {
+        await SetUp((_, show) => EntrySequence.Straight with { Transitions = [new TrackTransition(show, TimeSpan.FromSeconds(5), false, Hold: true)] });
+
+        await _host.Send(new Go());
+        At(TimeSpan.FromSeconds(30));                      // the intro ends: the stop
+        Wait(TimeSpan.FromMinutes(5));                     // however long the speech takes
+
+        var waiting = (await _host.Query(new GetPlaybackStatus())).Waiting!;
+        Assert.True(waiting.IsHold);
+        Assert.DoesNotContain(_host.Sound.Live, c => c.IsPlaying);
+
+        await _host.Send(new Go());
+        Assert.Equal(TimeSpan.FromSeconds(5), _host.Sound.Playing.Position);   // the show, from its trim point
+        Assert.Contains(ShowSignalKind.HoldStarted, (await _host.Query(new GetRecentSignals())).Select(s => s.Kind));
+    }
 }

@@ -1398,4 +1398,28 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   <data name="Playback_SequenceTip" xml:space="preserve">
     <value>The entry runs as a sequence: its tracks, pauses, crossfades and fade follow on their own.</value>
   </data>
+  <data name="Sequence_Hold" xml:space="preserve">
+    <value>Stop – wait for GO</value>
+  </data>
+  <data name="Sequence_HoldTip" xml:space="preserve">
+    <value>The sequence stops after the track before, for a speech, a prize or a part without music. The operator's GO plays on to the end or the next stop.</value>
+  </data>
+  <data name="Sequence_HoldText" xml:space="preserve">
+    <value>Plays on when the operator presses GO.</value>
+  </data>
+  <data name="Playback_Held" xml:space="preserve">
+    <value>Stopped – waiting for GO</value>
+  </data>
+  <data name="Playback_HeldNext" xml:space="preserve">
+    <value>Next: {0}</value>
+  </data>
+  <data name="Playback_HeldGo" xml:space="preserve">
+    <value>Press GO to play on.</value>
+  </data>
+  <data name="Hall_TrackOf" xml:space="preserve">
+    <value>Track {0} of {1}</value>
+  </data>
+  <data name="Sequence_SummaryStops" xml:space="preserve">
+    <value> · {0} stop(s) waiting for GO, not counted</value>
+  </data>
 </root>

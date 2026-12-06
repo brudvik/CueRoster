@@ -21,6 +21,9 @@ public enum TimelineKind
 
     /// <summary>The fade at the end of the last track.</summary>
     FadeOut,
+
+    /// <summary>A stop: the sequence waits for GO here (no length on the timeline).</summary>
+    Hold,
 }
 
 /// <summary>A piece of the timeline, in seconds from GO.</summary>
@@ -80,7 +83,11 @@ public sealed record SequenceLayout(IReadOnlyList<TimelineSegment> Segments, IRe
             {
                 var transition = sequence.TransitionInto(track.Track);
                 var length = transition.Duration.TotalSeconds;
-                if (transition.Crossfade)
+                if (transition.Hold)
+                {
+                    segments.Add(new TimelineSegment(TimelineKind.Hold, time, time, i, "GO"));
+                }
+                else if (transition.Crossfade)
                 {
                     time -= length;
                     segments.Add(new TimelineSegment(TimelineKind.Crossfade, time, time + length, i, Seconds(length)));

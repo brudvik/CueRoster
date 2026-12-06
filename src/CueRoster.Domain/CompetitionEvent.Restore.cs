@@ -121,7 +121,7 @@ public sealed partial class CompetitionEvent
                 {
                     entry.Sequence = new EntrySequence(
                         sequence.StartDelay,
-                        [.. Stored(sequence.Transitions).Select(t => new TrackTransition(new TrackId(t.Track), t.Duration, t.Crossfade))],
+                        [.. Stored(sequence.Transitions).Select(t => new TrackTransition(new TrackId(t.Track), t.Duration, t.Crossfade, t.Hold))],
                         sequence.FadeOut,
                         [.. Stored(sequence.CuePoints).Select(c => new CuePoint(c.Id, new TrackId(c.Track), c.At, c.Name))])
                         .Validated(entry);

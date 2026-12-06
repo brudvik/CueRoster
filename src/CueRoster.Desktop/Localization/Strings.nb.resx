@@ -1398,4 +1398,28 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   <data name="Playback_SequenceTip" xml:space="preserve">
     <value>Innslaget kjøres som sekvens: spor, pauser, kryssfader og fade følger av seg selv.</value>
   </data>
+  <data name="Sequence_Hold" xml:space="preserve">
+    <value>Stopp – vent på GO</value>
+  </data>
+  <data name="Sequence_HoldTip" xml:space="preserve">
+    <value>Sekvensen stopper etter sporet før, for en tale, en premie eller en del uten musikk. Operatørens GO spiller videre til slutten eller neste stopp.</value>
+  </data>
+  <data name="Sequence_HoldText" xml:space="preserve">
+    <value>Spiller videre når operatøren trykker GO.</value>
+  </data>
+  <data name="Playback_Held" xml:space="preserve">
+    <value>Stopp – venter på GO</value>
+  </data>
+  <data name="Playback_HeldNext" xml:space="preserve">
+    <value>Neste: {0}</value>
+  </data>
+  <data name="Playback_HeldGo" xml:space="preserve">
+    <value>Trykk GO for å spille videre.</value>
+  </data>
+  <data name="Hall_TrackOf" xml:space="preserve">
+    <value>Spor {0} av {1}</value>
+  </data>
+  <data name="Sequence_SummaryStops" xml:space="preserve">
+    <value> · {0} stopp som venter på GO, ikke medregnet</value>
+  </data>
 </root>

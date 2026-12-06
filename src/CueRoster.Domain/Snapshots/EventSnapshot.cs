@@ -79,7 +79,8 @@ public sealed record SequenceSnapshot(
 /// <param name="Track">The track it leads into.</param>
 /// <param name="Duration">The pause, or the overlap of a crossfade.</param>
 /// <param name="Crossfade">Whether the tracks overlap.</param>
-public sealed record TransitionSnapshot(Guid Track, TimeSpan Duration, bool Crossfade);
+/// <param name="Hold">Whether the sequence stops before the track and waits for GO (absent in older files).</param>
+public sealed record TransitionSnapshot(Guid Track, TimeSpan Duration, bool Crossfade, bool Hold = false);
 
 /// <summary>A cue point as plain data.</summary>
 /// <param name="Id">The cue point's identity.</param>

@@ -83,6 +83,9 @@ internal sealed record LiveStatusMessage(string App, int Version, Guid Sender, H
             BreakRemaining = display.BreakRemaining is { } left && left.Duration() <= TimeSpan.FromHours(12) ? left : null,
             Now = display.Now is { } now ? Clean(now) : null,
             Upcoming = [.. display.Upcoming.Take(MaxLines).Select(Clean)],
+            Playing = display.Playing is { Number: >= 1 and <= MaxTrack, Count: >= 1 and <= MaxTrack } playing
+                ? playing with { Title = Text(playing.Title), Progress = double.IsFinite(playing.Progress) ? Math.Clamp(playing.Progress, 0, 1) : 0 }
+                : null,
             Position = display.Position is { ElapsedMs: >= 0 and <= MaxElapsedMs, NextTrack: >= 0 and <= MaxTrack } position ? position : null,
         };
 

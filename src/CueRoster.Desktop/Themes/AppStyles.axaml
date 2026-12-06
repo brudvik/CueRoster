@@ -4,7 +4,13 @@
   Views use these classes instead of repeating colours and sizes.
 -->
 <Styles xmlns="https://github.com/avaloniaui"
-        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization">
+
+  <!-- Number fields write decimals the way the UI's language does (5.0 or 5,0), like the times beside them -->
+  <Style Selector="NumericUpDown">
+    <Setter Property="NumberFormat" Value="{x:Static loc:Localizer.NumberFormat}" />
+  </Style>
 
   <Style Selector="TextBlock.heading">
     <Setter Property="FontSize" Value="22" />

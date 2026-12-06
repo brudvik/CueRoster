@@ -48,7 +48,17 @@ public sealed record HallDisplay(
 
     /// <summary>Gets the team whose music plays in the warm-up area, or <see langword="null"/>.</summary>
     public string? WarmUp { get; init; }
+
+    /// <summary>Gets the program track playing on the floor, or <see langword="null"/> (older versions too).</summary>
+    public HallTrack? Playing { get; init; }
 }
+
+/// <summary>The track playing on the floor, for the hall screen.</summary>
+/// <param name="Title">The track's title.</param>
+/// <param name="Number">Its number in the entry, from 1.</param>
+/// <param name="Count">How many tracks the entry has.</param>
+/// <param name="Progress">How far it has played, from 0 to 1.</param>
+public sealed record HallTrack(string Title, int Number, int Count, double Progress);
 
 /// <summary>One line on a hall screen.</summary>
 /// <param name="Title">The team, or the break's text.</param>
@@ -84,7 +94,9 @@ public sealed class GetHallDisplayHandler(IEventSession session, ShowPlayer play
         HallDisplayLine Line(ProgramItem item) => ToLine(evt, item, schedule.Find(item.Id)?.Expected);
 
         var next = status.NextItem is { } n ? items.ToList().FindIndex(i => i.Id == n) : -1;
-        var upcoming = next < 0 ? [] : items.Skip(next).Take(Math.Clamp(query.Upcoming, 1, 20)).Select(Line).ToList();
+        // The next track of the entry on the floor is not "next" for the hall: the team is.
+        var upcoming = next < 0 ? [] : items.Skip(next).Where(i => i.Id != status.CurrentItem)
+            .Take(Math.Clamp(query.Upcoming, 1, 20)).Select(Line).ToList();
         var now = items.FirstOrDefault(i => i.Id == status.CurrentItem) is { } current ? Line(current) : null;
         var zoneInfo = evt.GetZone(zone);
         return Task.FromResult<HallDisplay?>(new HallDisplay(
@@ -94,7 +106,22 @@ public sealed class GetHallDisplayHandler(IEventSession session, ShowPlayer play
             Position = ShowPosition.From(evt, status),
             BreakRemaining = BreakCountdown.From(evt, status, time.GetLocalNow())?.Remaining,
             WarmUp = warmUp.GetStatus() is { IsPlaying: true, Title: { } team } ? team : null,
+            Playing = Playing(evt, status),
         });
+    }
+
+    /// <summary>The program track playing (not a favorite or a track played by hand), if any.</summary>
+    private static HallTrack? Playing(CompetitionEvent evt, PlaybackStatus status)
+    {
+        if (status is not { State: PlaybackState.Playing, Source: PlaybackSource.Program, Entry: { } id, Track: { } trackId })
+        {
+            return null;
+        }
+
+        var tracks = evt.GetEntry(id).Tracks.ToList();
+        var index = tracks.FindIndex(t => t.Id == trackId);
+        var progress = status.Length > TimeSpan.Zero ? Math.Clamp(status.Elapsed / status.Length, 0, 1) : 0;
+        return index < 0 ? null : new HallTrack(tracks[index].Title, index + 1, tracks.Count, progress);
     }
 
     private static HallDisplayLine ToLine(CompetitionEvent evt, ProgramItem item, TimeOnly? expected)

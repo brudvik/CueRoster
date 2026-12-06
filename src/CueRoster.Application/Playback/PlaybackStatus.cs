@@ -123,4 +123,5 @@ public sealed record PlayingMedia(string ContentHash, TimeSpan Start, TimeSpan F
 /// <param name="Team">The team.</param>
 /// <param name="Track">The track's title.</param>
 /// <param name="IsFirst">Whether it is the entry's first track (the wait after GO) rather than a pause between tracks.</param>
-public sealed record PendingStart(TimeSpan Left, string Team, string Track, bool IsFirst);
+/// <param name="IsHold">Whether the sequence stopped and waits for GO, with no time (<paramref name="Left"/> is zero).</param>
+public sealed record PendingStart(TimeSpan Left, string Team, string Track, bool IsFirst, bool IsHold = false);

@@ -49,6 +49,9 @@ public static class Localizer
         CultureInfo.CurrentUICulture = Culture;
     }
 
+    /// <summary>Gets how the UI's language writes numbers (the decimal separator), for number fields.</summary>
+    public static NumberFormatInfo NumberFormat => Culture.NumberFormat;
+
     /// <summary>Gets the text for <paramref name="key"/> in the current language.</summary>
     /// <param name="key">The resource key, for example <c>Tab_Home</c>.</param>
     /// <returns>

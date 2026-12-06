@@ -58,12 +58,14 @@ public sealed partial class ShowPlayer
         }
 
         var cue = Cue.Build(evt, z).FirstOrDefault(c => c.Item == pending.Item && c.TrackIndex == pending.TrackIndex);
-        var left = pending.At - _clock.GetUtcNow();
+        var isHold = pending.At == DateTimeOffset.MaxValue;
+        var left = isHold ? TimeSpan.Zero : pending.At - _clock.GetUtcNow();
         return cue?.Track is null ? null : new PendingStart(
             left > TimeSpan.Zero ? left : TimeSpan.Zero,
             evt.GetTeam(cue.Entry!.TeamId).Name,
             cue.Track.Title,
-            cue.TrackIndex == 0);
+            cue.TrackIndex == 0,
+            isHold);
     }
 
     /// <summary>Whether the line on the floor is an entry with a sequence.</summary>

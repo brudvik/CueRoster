@@ -267,6 +267,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Show signals: GO, waits, track starts and ends, cue points, fades, stops
   and favorites raise a signal with the line, entry and track, for later
   outputs such as a lighting desk (see `docs/show-signals.md`).
+- A transition in a sequence can be a stop: the sequence stops after the
+  track before and waits for the operator's GO (for a speech, a prize or a
+  part without music), then plays on to the end or the next stop. The player
+  shows "Stopped – waiting for GO" and the timeline marks the stop.
+- While a track of the program plays, the hall screen shows its title, which
+  track of how many, how far it has come and a live picture of the music:
+  the loudness of the last few seconds as scrolling bars (on the computer
+  that plays; screens following another computer show title and progress).
 
 ### Changed
 
@@ -323,6 +331,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- The level meters showed too little while a hall screen was open: each
+  reading of the output's levels starts collecting again, so the two shared
+  the music between them. Readings close together are now shared.
+- Number fields write decimals the way the UI's language does ("5.0" in
+  English), like the times beside them.
 - GO after program edits: once a line has played, GO goes to whatever now
   comes after it. Moving a team that is not ready further down no longer
   drags GO along, and an entry added after the end is reached. A line chosen

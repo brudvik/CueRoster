@@ -10,23 +10,28 @@ public sealed partial class PlaybackViewModel
     /// <summary>Gets whether a sequence's track waits to start.</summary>
     public bool IsWaiting => _status?.Waiting is not null;
 
-    /// <summary>Gets what waits: "Starts in" after GO, "Next track in" in a pause.</summary>
+    /// <summary>Gets what waits: "Starts in" after GO, "Next track in" in a pause, "Stopped" at a stop.</summary>
     public string WaitTitle => _status?.Waiting is { } w
-        ? Localizer.Get(w.IsFirst ? "Playback_StartsIn" : "Playback_NextTrackIn")
+        ? Localizer.Get(w.IsHold ? "Playback_Held" : w.IsFirst ? "Playback_StartsIn" : "Playback_NextTrackIn")
         : string.Empty;
+
+    /// <summary>Gets whether the wait has a time (a stop waits for GO with none).</summary>
+    public bool IsTimedWait => _status?.Waiting is { IsHold: false };
 
     /// <summary>Gets the time left of the wait, such as "0:04".</summary>
     public string WaitTimeText => _status?.Waiting is { } w ? TimeText.Format(w.Left + TimeSpan.FromSeconds(0.999)) : string.Empty;
 
     /// <summary>Gets the team and the track that will start.</summary>
-    public string WaitDetail => _status?.Waiting is { } w ? $"{w.Team} · {w.Track}" : string.Empty;
+    public string WaitDetail => _status?.Waiting is { } w
+        ? w.IsHold ? Localizer.Format("Playback_HeldNext", w.Track) : $"{w.Team} · {w.Track}"
+        : string.Empty;
 
     /// <summary>Gets whether the line on the floor runs as a sequence (its tracks follow on their own).</summary>
     public bool InSequence => _status?.InSequence ?? false;
 
     private void RaiseSequence()
     {
-        foreach (var name in new[] { nameof(IsWaiting), nameof(WaitTitle), nameof(WaitTimeText), nameof(WaitDetail), nameof(InSequence) })
+        foreach (var name in new[] { nameof(IsWaiting), nameof(IsTimedWait), nameof(WaitTitle), nameof(WaitTimeText), nameof(WaitDetail), nameof(InSequence) })
         {
             OnPropertyChanged(name);
         }

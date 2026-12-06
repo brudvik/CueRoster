@@ -65,6 +65,11 @@ public sealed record EntrySequence(
                 throw new DomainException(DomainErrorCode.NotFound, $"Track {transition.Track} is not a track after the first of the entry.");
             }
 
+            if (transition.Hold && transition.Crossfade)
+            {
+                throw new DomainException(DomainErrorCode.InvalidDuration, "A stop cannot also be a crossfade.");
+            }
+
             Within(transition.Duration, transition.Crossfade ? MaxCrossfade : MaxWait, "A transition");
             if (transition.Crossfade && transition.Duration <= TimeSpan.Zero)
             {
@@ -93,6 +98,8 @@ public sealed record EntrySequence(
 
             return c with { Name = Guard.Name(c.Name, "Cue point") };
         }).ToList();
+        // A stop waits for GO however long it takes: a pause given with it means nothing.
+        transitions = [.. transitions.Select(t => t.Hold ? t with { Duration = TimeSpan.Zero } : t)];
         return this with { Transitions = transitions, CuePoints = tidied };
     }
 
@@ -109,7 +116,11 @@ public sealed record EntrySequence(
 /// <param name="Track">The track the transition leads into.</param>
 /// <param name="Duration">The pause between the two tracks, or how long they overlap in a crossfade.</param>
 /// <param name="Crossfade">Whether the tracks overlap, the first fading out while the next starts.</param>
-public sealed record TrackTransition(TrackId Track, TimeSpan Duration, bool Crossfade);
+/// <param name="Hold">
+/// Whether the sequence stops after the track before and waits for the
+/// operator's GO, for a speech, a prize or a part without music.
+/// </param>
+public sealed record TrackTransition(TrackId Track, TimeSpan Duration, bool Crossfade, bool Hold = false);
 
 /// <summary>A named moment in a track that sends a signal when it is played, such as "Lights to blue".</summary>
 /// <param name="Id">The cue point's identity.</param>

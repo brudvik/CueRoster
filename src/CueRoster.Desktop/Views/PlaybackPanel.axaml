@@ -89,9 +89,10 @@
                   Fill="{DynamicResource CueRoster.AccentBrush}" Margin="0,0,8,0" />
             <TextBlock Text="{Binding WaitTitle}" Classes="ink" FontWeight="SemiBold" VerticalAlignment="Center" />
           </DockPanel>
-          <TextBlock Text="{Binding WaitTimeText}" Classes="clock" />
+          <TextBlock Text="{Binding WaitTimeText}" Classes="clock" IsVisible="{Binding IsTimedWait}" />
           <TextBlock Text="{Binding WaitDetail}" Classes="muted" TextWrapping="Wrap" />
-          <TextBlock Text="{loc:Localize Playback_GoNow}" Classes="muted" TextWrapping="Wrap" />
+          <TextBlock Text="{loc:Localize Playback_GoNow}" Classes="muted" TextWrapping="Wrap" IsVisible="{Binding IsTimedWait}" />
+          <TextBlock Text="{loc:Localize Playback_HeldGo}" Classes="ink" FontWeight="SemiBold" TextWrapping="Wrap" IsVisible="{Binding !IsTimedWait}" />
         </StackPanel>
       </Border>
 

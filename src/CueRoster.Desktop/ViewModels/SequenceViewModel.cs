@@ -53,7 +53,8 @@ public sealed partial class SequenceViewModel : PageViewModel
 
     /// <summary>Gets the number of tracks and the time from GO to the end.</summary>
     public string Summary => _entry is null ? string.Empty
-        : Localizer.Format("Sequence_Summary", _entry.Tracks.Count, TimeText.Format(TimeSpan.FromSeconds(_layout.Length)));
+        : Localizer.Format("Sequence_Summary", _entry.Tracks.Count, TimeText.Format(TimeSpan.FromSeconds(_layout.Length)))
+          + (Transitions.Count(t => t.IsHold) is var stops and > 0 ? Localizer.Format("Sequence_SummaryStops", stops) : string.Empty);
 
     /// <summary>Gets or sets whether the entry runs as a sequence after one GO.</summary>
     public bool IsSequence
@@ -175,7 +176,7 @@ public sealed partial class SequenceViewModel : PageViewModel
         for (var i = 1; i < tracks.Count; i++)
         {
             var transition = sequence.TransitionInto(tracks[i].Track);
-            Transitions.Add(new TransitionRow(tracks[i].Track, $"{i + 1}. {tracks[i].Title}", transition.Crossfade, (decimal)transition.Duration.TotalSeconds, Changed));
+            Transitions.Add(new TransitionRow(tracks[i].Track, $"{i + 1}. {tracks[i].Title}", transition, Changed));
         }
 
         FillCues(sequence);
@@ -185,7 +186,7 @@ public sealed partial class SequenceViewModel : PageViewModel
     /// <summary>The sequence as the fields describe it.</summary>
     private EntrySequence Build() => new(
         TimeSpan.FromSeconds((double)StartDelay),
-        [.. Transitions.Where(t => t.Seconds > 0).Select(t => new TrackTransition(t.Track, TimeSpan.FromSeconds((double)t.Seconds), t.IsCrossfade))],
+        [.. Transitions.Where(t => t.IsSet).Select(t => t.ToTransition())],
         FadeOut > 0 ? TimeSpan.FromSeconds((double)FadeOut) : null,
         [.. Cues.Select(c => new CuePoint(c.Id, c.Track, c.At, string.IsNullOrWhiteSpace(c.Name) ? "Cue" : c.Name))]);
 
