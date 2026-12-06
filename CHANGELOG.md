@@ -84,6 +84,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Zone choice on open: an event with several zones asks which zone this
   computer runs; the answer is remembered per event on this computer.
 
+- Zone packages ("Save zone package" on the Event tab and the File page): a
+  `.cueroster` file with one zone, its program, the entries in it with their
+  music, all favorites and the full change log. The event keeps its identity,
+  so the receiving computer remembers its zone.
+
 ### Changed
 
 - The default operator name is the computer's user account instead of

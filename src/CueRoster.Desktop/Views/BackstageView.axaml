@@ -29,6 +29,7 @@
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Open}" Label="{loc:Localize Cmd_Open}" Command="{Binding OpenCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_Save}" Command="{Binding SaveCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_SaveAs}" Command="{Binding SaveAsCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_SaveZonePackage}" Command="{Binding SaveZonePackageCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Close}" Label="{loc:Localize Cmd_Close}" Command="{Binding CloseCommand}" />
       </StackPanel>
     </Border>

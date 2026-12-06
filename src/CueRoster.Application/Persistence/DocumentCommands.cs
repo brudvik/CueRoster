@@ -1,6 +1,7 @@
 using CueRoster.Application.Messaging;
 using CueRoster.Application.Session;
 using CueRoster.Domain;
+using CueRoster.Domain.Snapshots;
 
 namespace CueRoster.Application.Persistence;
 
@@ -52,5 +53,28 @@ public sealed class SaveEventCommandHandler(IEventSession session, IEventDocumen
         var result = await documents.SaveAsync(evt, path, cancellationToken).ConfigureAwait(false);
         session.MarkSaved(path);
         return result;
+    }
+}
+
+/// <summary>
+/// Saves a zone package: the open event cut down to one zone, with only the
+/// music that zone needs. The open event and its file are not changed.
+/// </summary>
+/// <param name="Zone">The zone.</param>
+/// <param name="Path">Where to save the package.</param>
+public sealed record SaveZonePackage(ZoneId Zone, string Path) : ICommand<SaveResult>;
+
+/// <summary>Handles <see cref="SaveZonePackage"/>.</summary>
+/// <param name="session">The open event.</param>
+/// <param name="documents">Writes the package.</param>
+public sealed class SaveZonePackageCommandHandler(IEventSession session, IEventDocumentStore documents)
+    : ICommandHandler<SaveZonePackage, SaveResult>
+{
+    /// <inheritdoc />
+    public Task<SaveResult> HandleAsync(SaveZonePackage command, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        var snapshot = ZonePackage.Create(session.RequireCurrent().ToSnapshot(), command.Zone.Value);
+        return documents.SaveAsync(CompetitionEvent.FromSnapshot(snapshot), command.Path, cancellationToken);
     }
 }

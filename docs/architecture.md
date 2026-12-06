@@ -133,6 +133,14 @@ media/<hash>.<ext>     each music file once, named by its SHA-256
 Opening and saving are commands (`OpenEvent`, `SaveEvent`) but not
 `IEventChange`, so they do not appear in the change log.
 
+### Zone packages
+
+`ZonePackage.Create` (Domain/Snapshots) cuts an event snapshot down to one
+zone: its hall with only that zone, its run order, the teams and entries in it,
+every favorite and the whole change log. The package keeps the event's
+identity. `SaveZonePackage` writes it with the normal document store, so it
+carries only the music that zone needs; the open event is not changed.
+
 ## Audio
 
 Playback must never fail during a show, on any of three platforms, so the

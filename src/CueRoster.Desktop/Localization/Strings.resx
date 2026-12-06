@@ -217,6 +217,9 @@
   <data name="Cmd_SaveAs" xml:space="preserve">
     <value>Save as</value>
   </data>
+  <data name="Cmd_SaveZonePackage" xml:space="preserve">
+    <value>Save zone package</value>
+  </data>
   <data name="Cmd_Schedule" xml:space="preserve">
     <value>Add to program</value>
   </data>
@@ -585,5 +588,11 @@
   </data>
   <data name="Welcome_Open" xml:space="preserve">
     <value>Open event …</value>
+  </data>
+  <data name="ZonePackage_Choose" xml:space="preserve">
+    <value>Which zone is the package for? It gets the program of that zone, its entries and their music.</value>
+  </data>
+  <data name="ZonePackage_Saved" xml:space="preserve">
+    <value>The zone package for {0} is saved.</value>
   </data>
 </root>

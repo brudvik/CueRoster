@@ -82,6 +82,9 @@ public sealed class NavigationViewModel : PageViewModel
     /// <summary>Gets the command that removes the chosen hall or zone.</summary>
     public RelayCommand RemoveCommand { get; }
 
+    /// <summary>Gets the zone selected in the tree, if a zone (not a hall) is selected.</summary>
+    public ZoneId? SelectedZone => Selected?.Zone;
+
     /// <summary>Selects the row of <paramref name="zone"/>, if shown.</summary>
     /// <param name="zone">The zone.</param>
     public void SelectZone(ZoneId zone) => Selected = Nodes.FirstOrDefault(n => n.Zone == zone);

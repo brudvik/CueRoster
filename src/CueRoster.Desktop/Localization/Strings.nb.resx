@@ -217,6 +217,9 @@
   <data name="Cmd_SaveAs" xml:space="preserve">
     <value>Lagre som</value>
   </data>
+  <data name="Cmd_SaveZonePackage" xml:space="preserve">
+    <value>Lagre sonepakke</value>
+  </data>
   <data name="Cmd_Schedule" xml:space="preserve">
     <value>Legg i programmet</value>
   </data>
@@ -585,5 +588,11 @@
   </data>
   <data name="Welcome_Open" xml:space="preserve">
     <value>Åpne event …</value>
+  </data>
+  <data name="ZonePackage_Choose" xml:space="preserve">
+    <value>Hvilken sone er pakken for? Den får sonens program, innslagene der og musikken deres.</value>
+  </data>
+  <data name="ZonePackage_Saved" xml:space="preserve">
+    <value>Sonepakken for {0} er lagret.</value>
   </data>
 </root>
