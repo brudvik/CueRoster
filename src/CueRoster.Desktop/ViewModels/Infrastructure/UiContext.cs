@@ -61,6 +61,10 @@ public sealed class UiContext(IDispatcher dispatcher, IUserInteraction ui)
         {
             message = Localizer.Format("Error_Document", ex.Message);
         }
+        catch (Application.Import.EntrySheetException ex)
+        {
+            message = $"{Localizer.Get("Error_EntrySheet")}{Environment.NewLine}{Environment.NewLine}{ex.Message}";
+        }
         catch (NoEventOpenException)
         {
             message = Localizer.Get("Error_NoEvent");

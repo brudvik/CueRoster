@@ -117,6 +117,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its peak allows, so nothing clips. Music from older files is measured in the
   background when the event is opened. Can be turned off in the settings.
 
+- Import entries from a registration list (.csv or .xlsx; Teams tab). The
+  first row names the columns in English or Norwegian (Team/Lag, Club/Klubb,
+  Entry/Innslag, Category/Klasse, Max time/Maks tid, Music file/Musikkfil).
+  CSV may be comma, semicolon or tab separated, in UTF-8 or Windows-1252.
+  Music is found in a chosen folder by the named file, or by a file name that
+  contains the team and the entry. Existing teams are reused and existing
+  entries left alone, so importing twice adds nothing. The import is one
+  change in the log and one undo step, and a bad row changes nothing.
+  .xlsx files are read with the .NET libraries only, defensively (no DTDs,
+  size limits, no formulas run).
+
 ### Changed
 
 - Choosing the zone that is already chosen keeps the place in its program.

@@ -184,6 +184,9 @@
   <data name="Cmd_Go" xml:space="preserve">
     <value>GO</value>
   </data>
+  <data name="Cmd_ImportEntries" xml:space="preserve">
+    <value>Import entries</value>
+  </data>
   <data name="Cmd_Light" xml:space="preserve">
     <value>Light</value>
   </data>
@@ -307,6 +310,9 @@
   <data name="Error_DuplicateName" xml:space="preserve">
     <value>The name is already in use here.</value>
   </data>
+  <data name="Error_EntrySheet" xml:space="preserve">
+    <value>The list could not be read. The first row must name the columns, at least Team and Entry.</value>
+  </data>
   <data name="Error_File" xml:space="preserve">
     <value>The file could not be read or written: {0}</value>
   </data>
@@ -400,6 +406,9 @@
   <data name="File_TypeEvent" xml:space="preserve">
     <value>CueRoster event</value>
   </data>
+  <data name="File_TypeSheet" xml:space="preserve">
+    <value>Registration list</value>
+  </data>
   <data name="Group_Document" xml:space="preserve">
     <value>Document</value>
   </data>
@@ -438,6 +447,18 @@
   </data>
   <data name="Group_Venues" xml:space="preserve">
     <value>Halls and zones</value>
+  </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>Found {0} entries from {1} teams; music for {2} of them. {3} rows could not be read. Import?</value>
+  </data>
+  <data name="Import_Done" xml:space="preserve">
+    <value>Added {0} teams, {1} entries and {2} music files. {3} entries were already there.</value>
+  </data>
+  <data name="Import_MusicFolder" xml:space="preserve">
+    <value>Choose the folder with the music files (or cancel to import without music)</value>
+  </data>
+  <data name="Import_NoRows" xml:space="preserve">
+    <value>No entries were found in the list.</value>
   </data>
   <data name="Nav_Empty" xml:space="preserve">
     <value>No event is open.</value>
@@ -629,6 +650,9 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   </data>
   <data name="Teams_Tracks" xml:space="preserve">
     <value>Music</value>
+  </data>
+  <data name="Tip_ImportEntries" xml:space="preserve">
+    <value>Adds teams and entries from a .csv or .xlsx list whose first row names the columns: Team, Club, Entry, Category, Max time, Music file (English or Norwegian).</value>
   </data>
   <data name="Tip_Lock" xml:space="preserve">
     <value>Locks halls, zones, teams, entries and music for the show. The program and favorites can still be changed, and everything is logged.</value>

@@ -167,6 +167,17 @@ or closing removes it, and so does a normal exit; only a crash leaves one
 behind. At start, `GetRecoveryPoints` lists them and `RecoverEvent` opens one
 as unsaved and cues the player on the same line.
 
+### Registration lists
+
+`IEntrySheetReader` (`Infrastructure/Import`) reads .csv (`CsvParser`) and
+.xlsx (`XlsxParser`, the first worksheet, through `System.IO.Compression`
+and `XmlReader` with DTDs prohibited) into `EntryRow`s, mapping columns by
+their header in English or Norwegian. `MusicMatcher` pairs rows with files in
+a folder, by file name only (so a list cannot point outside the folder). The
+desktop imports the music with `ImportAudio` and then sends one
+`ImportEntries`, which tries every row on a copy of the event before changing
+the real one.
+
 ## Audio
 
 Playback must never fail during a show, on any of three platforms, so the

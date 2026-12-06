@@ -184,6 +184,9 @@
   <data name="Cmd_Go" xml:space="preserve">
     <value>GO</value>
   </data>
+  <data name="Cmd_ImportEntries" xml:space="preserve">
+    <value>Importer påmeldinger</value>
+  </data>
   <data name="Cmd_Light" xml:space="preserve">
     <value>Lys</value>
   </data>
@@ -307,6 +310,9 @@
   <data name="Error_DuplicateName" xml:space="preserve">
     <value>Navnet er allerede i bruk her.</value>
   </data>
+  <data name="Error_EntrySheet" xml:space="preserve">
+    <value>Listen kunne ikke leses. Første rad må navngi kolonnene, minst Lag og Innslag.</value>
+  </data>
   <data name="Error_File" xml:space="preserve">
     <value>Filen kunne ikke leses eller skrives: {0}</value>
   </data>
@@ -400,6 +406,9 @@
   <data name="File_TypeEvent" xml:space="preserve">
     <value>CueRoster-event</value>
   </data>
+  <data name="File_TypeSheet" xml:space="preserve">
+    <value>Påmeldingsliste</value>
+  </data>
   <data name="Group_Document" xml:space="preserve">
     <value>Dokument</value>
   </data>
@@ -438,6 +447,18 @@
   </data>
   <data name="Group_Venues" xml:space="preserve">
     <value>Haller og soner</value>
+  </data>
+  <data name="Import_Confirm" xml:space="preserve">
+    <value>Fant {0} innslag fra {1} lag, med musikk til {2} av dem. {3} rader kunne ikke leses. Importere?</value>
+  </data>
+  <data name="Import_Done" xml:space="preserve">
+    <value>La til {0} lag, {1} innslag og {2} musikkfiler. {3} innslag fantes fra før.</value>
+  </data>
+  <data name="Import_MusicFolder" xml:space="preserve">
+    <value>Velg mappen med musikkfilene (eller avbryt for å importere uten musikk)</value>
+  </data>
+  <data name="Import_NoRows" xml:space="preserve">
+    <value>Fant ingen innslag i listen.</value>
   </data>
   <data name="Nav_Empty" xml:space="preserve">
     <value>Ingen event er åpent.</value>
@@ -629,6 +650,9 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   </data>
   <data name="Teams_Tracks" xml:space="preserve">
     <value>Musikk</value>
+  </data>
+  <data name="Tip_ImportEntries" xml:space="preserve">
+    <value>Legger til lag og innslag fra en .csv- eller .xlsx-liste der første rad navngir kolonnene: Lag, Klubb, Innslag, Klasse, Maks tid, Musikkfil.</value>
   </data>
   <data name="Tip_Lock" xml:space="preserve">
     <value>Låser haller, soner, lag, innslag og musikk for stevnet. Programmet og favorittene kan fortsatt endres, og alt logges.</value>

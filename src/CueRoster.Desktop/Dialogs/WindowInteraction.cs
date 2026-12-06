@@ -71,6 +71,29 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
         return files.Select(f => f.TryGetLocalPath()).OfType<string>().ToList();
     }
 
+    /// <inheritdoc />
+    public async Task<string?> PickSheetAsync()
+    {
+        var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = Localizer.Get("Cmd_ImportEntries"),
+            AllowMultiple = false,
+            FileTypeFilter = [new FilePickerFileType(Localizer.Get("File_TypeSheet")) { Patterns = ["*.csv", "*.xlsx", "*.CSV", "*.XLSX"] }],
+        }).ConfigureAwait(true);
+        return files.Count > 0 ? files[0].TryGetLocalPath() : null;
+    }
+
+    /// <inheritdoc />
+    public async Task<string?> PickFolderAsync(string title)
+    {
+        var folders = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        {
+            Title = title,
+            AllowMultiple = false,
+        }).ConfigureAwait(true);
+        return folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
+    }
+
     private static FilePickerFileType EventFileType() =>
         new(Localizer.Get("File_TypeEvent")) { Patterns = ["*.cueroster"] };
 }

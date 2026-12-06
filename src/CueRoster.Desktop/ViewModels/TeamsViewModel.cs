@@ -23,6 +23,7 @@ public sealed partial class TeamsViewModel : PageViewModel
         : base(context)
     {
         AddTeamCommand = Command(AddTeamAsync, () => _hasEvent);
+        ImportEntriesCommand = Command(ImportEntriesAsync, () => _hasEvent);
         EditTeamCommand = Command(EditTeamAsync, () => _selectedTeam is not null);
         RemoveTeamCommand = Command(RemoveTeamAsync, () => _selectedTeam is not null);
         AddEntryCommand = Command(AddEntryAsync, () => _selectedTeam is not null);
@@ -142,7 +143,7 @@ public sealed partial class TeamsViewModel : PageViewModel
     {
         foreach (var command in new[]
                  {
-                     AddTeamCommand, EditTeamCommand, RemoveTeamCommand, AddEntryCommand, EditEntryCommand,
+                     AddTeamCommand, ImportEntriesCommand, EditTeamCommand, RemoveTeamCommand, AddEntryCommand, EditEntryCommand,
                      RemoveEntryCommand, AddTracksCommand, EditTrackCommand, RemoveTrackCommand,
                      MoveTrackUpCommand, MoveTrackDownCommand, PlayTrackCommand,
                  })

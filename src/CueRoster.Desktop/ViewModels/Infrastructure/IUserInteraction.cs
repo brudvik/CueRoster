@@ -60,6 +60,15 @@ public interface IUserInteraction
     /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
     Task<string?> PickEventToSaveAsync(string suggestedName);
 
+    /// <summary>Asks for a registration list (.csv or .xlsx).</summary>
+    /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
+    Task<string?> PickSheetAsync();
+
+    /// <summary>Asks for a folder.</summary>
+    /// <param name="title">What the folder is for.</param>
+    /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
+    Task<string?> PickFolderAsync(string title);
+
     /// <summary>Asks for one or more music files.</summary>
     /// <returns>The paths; empty when cancelled.</returns>
     Task<IReadOnlyList<string>> PickAudioFilesAsync();

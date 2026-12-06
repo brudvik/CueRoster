@@ -107,6 +107,8 @@
           <ctl:RibbonGroup Header="{loc:Localize Group_Teams}">
             <StackPanel Orientation="Horizontal">
               <ctl:RibbonButton Icon="{StaticResource Icon.Team}" Label="{loc:Localize Cmd_AddTeam}" Command="{Binding Teams.AddTeamCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Import}" Label="{loc:Localize Cmd_ImportEntries}" Command="{Binding Teams.ImportEntriesCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_ImportEntries}" />
               <StackPanel VerticalAlignment="Center" Spacing="2">
                 <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_Edit}" Command="{Binding Teams.EditTeamCommand}" />
                 <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Remove}" Label="{loc:Localize Cmd_Remove}" Command="{Binding Teams.RemoveTeamCommand}" />
