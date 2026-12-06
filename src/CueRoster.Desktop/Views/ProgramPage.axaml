@@ -17,7 +17,7 @@
       <DockPanel>
         <StackPanel DockPanel.Dock="Top" Spacing="2" Margin="0,0,0,14" IsVisible="{Binding HasZone}">
           <TextBlock Classes="heading" Text="{Binding Heading}" />
-          <TextBlock Classes="muted" Text="{Binding ScheduleText}" FontFeatures="+tnum" />
+          <TextBlock Classes="muted" Text="{Binding ScheduleText}" FontFeatures="+tnum" TextWrapping="Wrap" />
           <TextBlock Classes="muted" Text="{loc:Localize Program_Hint}" TextWrapping="Wrap" />
         </StackPanel>
         <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding !HasZone}" Icon="{StaticResource Icon.Zone}"
@@ -29,9 +29,10 @@
                  DoubleTapped="OnLineDoubleTapped">
           <ListBox.ItemTemplate>
             <DataTemplate x:DataType="vm:ProgramLineViewModel">
-              <Grid ColumnDefinitions="50,36,*,Auto" Margin="0,4">
-                <!-- Planned start, and the expected one when the show is behind or ahead -->
-                <StackPanel VerticalAlignment="Top" Spacing="1">
+              <Grid ColumnDefinitions="Auto,36,*,Auto" Margin="0,4">
+                <!-- Planned start, and the expected one when the show is behind or ahead (hidden without times) -->
+                <StackPanel VerticalAlignment="Top" Spacing="1" Width="50"
+                            IsVisible="{Binding ClockText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                   <TextBlock Text="{Binding ClockText}" Classes="ink" FontSize="13" FontFeatures="+tnum" />
                   <TextBlock Text="{Binding ExpectedText}" Classes="warning" FontSize="11" FontFeatures="+tnum" />
                 </StackPanel>
@@ -89,17 +90,33 @@
     <!-- Entries not yet in any program -->
     <DockPanel Grid.Column="1" Margin="16,0,0,0">
       <TextBlock DockPanel.Dock="Top" Classes="section" Text="{loc:Localize Program_Unscheduled}" />
-      <Button DockPanel.Dock="Bottom" Content="{loc:Localize Cmd_Schedule}" Command="{Binding ScheduleCommand}"
-              HorizontalAlignment="Stretch" Margin="0,8,0,0" />
+      <Button DockPanel.Dock="Bottom" Classes="add" Command="{Binding ScheduleCommand}" Margin="0,8,0,0">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Path Data="{StaticResource Icon.Add}" />
+          <TextBlock Text="{loc:Localize Cmd_Schedule}" />
+        </StackPanel>
+      </Button>
       <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{loc:Localize Program_AllScheduled}" TextWrapping="Wrap"
                  Margin="2,0,0,8" IsVisible="{Binding !Unscheduled.Count}" />
       <ListBox ItemsSource="{Binding Unscheduled}" SelectedItem="{Binding SelectedUnscheduled}"
                Background="{DynamicResource CueRoster.PaneBrush}" DoubleTapped="OnUnscheduledDoubleTapped">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="vm:UnscheduledEntry">
+            <!-- An entry tile, or a warning tile and "no music" when it has none -->
             <DockPanel>
-              <TextBlock DockPanel.Dock="Right" Text="{Binding DurationText}" Classes="muted" Margin="8,0,0,0" />
-              <TextBlock Text="{Binding Text}" Classes="ink" TextWrapping="Wrap" />
+              <Border DockPanel.Dock="Left" Classes="tile small" IsVisible="{Binding HasMusic}">
+                <Path Data="{StaticResource Icon.Entry}" />
+              </Border>
+              <Border DockPanel.Dock="Left" Classes="tile small warning" IsVisible="{Binding HasNoMusic}"
+                      ToolTip.Tip="{loc:Localize Program_NoMusic}">
+                <Path Data="{StaticResource Icon.Warning}" />
+              </Border>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding DurationText}" Classes="muted" Margin="8,0,0,0"
+                         VerticalAlignment="Center" IsVisible="{Binding HasMusic}" FontFeatures="+tnum" />
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Text}" Classes="ink" TextWrapping="Wrap" />
+                <TextBlock Text="{loc:Localize Program_NoMusic}" Classes="warning" FontSize="11" IsVisible="{Binding HasNoMusic}" />
+              </StackPanel>
             </DockPanel>
           </DataTemplate>
         </ListBox.ItemTemplate>

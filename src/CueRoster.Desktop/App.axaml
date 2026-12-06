@@ -22,5 +22,6 @@
   <Application.Styles>
     <Fluent2Theme />
     <StyleInclude Source="avares://CueRoster/Themes/AppStyles.axaml" />
+    <StyleInclude Source="avares://CueRoster/Themes/ControlStyles.axaml" />
   </Application.Styles>
 </Application>

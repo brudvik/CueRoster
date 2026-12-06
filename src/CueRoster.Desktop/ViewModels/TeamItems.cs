@@ -29,7 +29,7 @@ public sealed record EntryItem(TeamEntryView View)
     /// <summary>Gets the entry title.</summary>
     public string Title => View.Entry.Title;
 
-    /// <summary>Gets the category, maximum time and the zone it is scheduled in.</summary>
+    /// <summary>Gets the category, maximum time and whether a speaker text is written.</summary>
     public string Detail
     {
         get
@@ -50,18 +50,26 @@ public sealed record EntryItem(TeamEntryView View)
                 parts.Add(Localizer.Get("Teams_HasAnnouncement"));
             }
 
-            parts.Add(View.ScheduledZoneName is { } zone
-                ? Localizer.Format("Teams_ScheduledIn", zone)
-                : Localizer.Get("Teams_NotScheduled"));
             return string.Join(" · ", parts);
         }
     }
+
+    /// <summary>Gets the zone it is scheduled in, or that it is in no program.</summary>
+    public string ZoneText => View.ScheduledZoneName is { } zone
+        ? Localizer.Format("Teams_ScheduledIn", zone)
+        : Localizer.Get("Teams_NotScheduled");
 
     /// <summary>Gets the total playing time.</summary>
     public string DurationText => TimeText.Format(View.Entry.TotalDuration);
 
     /// <summary>Gets whether the music is longer than the maximum time.</summary>
     public bool IsOver => View.Entry.Overrun is not null;
+
+    /// <summary>Gets whether the entry has no music yet.</summary>
+    public bool HasNoMusic => View.Entry.TotalDuration == TimeSpan.Zero;
+
+    /// <summary>Gets whether the entry has music.</summary>
+    public bool HasMusic => !HasNoMusic;
 }
 
 /// <summary>A track in the Teams page's third column.</summary>

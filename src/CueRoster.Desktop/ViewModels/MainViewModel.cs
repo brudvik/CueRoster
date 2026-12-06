@@ -99,9 +99,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     /// <summary>Gets whether no event is open (the welcome page shows).</summary>
     public bool HasNoEvent => !_document.IsOpen;
 
-    /// <summary>Gets the window title: event name, a dot for unsaved changes, and the app name.</summary>
+    /// <summary>Gets the window title: a dot in front for unsaved changes, the event name and the app name.</summary>
     public string WindowTitle => _document.Name is { } name
-        ? $"{name}{(_document.HasUnsavedChanges ? " •" : string.Empty)} – {Localizer.Get("App_Title")}"
+        ? $"{(_document.HasUnsavedChanges ? "● " : string.Empty)}{name} – {Localizer.Get("App_Title")}"
         : Localizer.Get("App_Title");
 
     /// <summary>Gets the status bar text.</summary>

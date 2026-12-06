@@ -13,7 +13,12 @@ namespace CueRoster.Desktop.ViewModels;
 /// <param name="Entry">The entry.</param>
 /// <param name="Text">Team and entry title.</param>
 /// <param name="DurationText">The entry's playing time.</param>
-public sealed record UnscheduledEntry(EntryId Entry, string Text, string DurationText);
+/// <param name="HasNoMusic">Whether it has no music yet (shown with a warning tile).</param>
+public sealed record UnscheduledEntry(EntryId Entry, string Text, string DurationText, bool HasNoMusic = false)
+{
+    /// <summary>Gets whether it has music.</summary>
+    public bool HasMusic => !HasNoMusic;
+}
 
 /// <summary>
 /// The program page: the run order of one zone, like a page in a document,
@@ -171,7 +176,8 @@ public sealed partial class ProgramViewModel : PageViewModel
             foreach (var entry in team.Entries.Where(e => e.ScheduledZone is null))
             {
                 Unscheduled.Add(new UnscheduledEntry(
-                    entry.Entry.Entry, $"{team.Name} – {entry.Entry.Title}", TimeText.Format(entry.Entry.TotalDuration)));
+                    entry.Entry.Entry, $"{team.Name} – {entry.Entry.Title}", TimeText.Format(entry.Entry.TotalDuration),
+                    entry.Entry.TotalDuration == TimeSpan.Zero));
             }
         }
 

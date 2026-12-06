@@ -1,6 +1,7 @@
 <!--
   The Teams page: teams, the selected team's entries, and the selected
-  entry's tracks, side by side, each with an empty state that says what to
+  entry's tracks, side by side, each row with an icon tile (a warning tile
+  for an entry without music), each column with an empty state that says what to
   do next. The Teams ribbon tab holds the commands;
   double-clicking a row edits it.
 -->
@@ -12,7 +13,7 @@
              x:Class="CueRoster.Desktop.Views.TeamsPage"
              x:DataType="vm:TeamsViewModel">
   <Border Classes="page" Margin="24">
-    <Grid ColumnDefinitions="*,16,*,16,*" RowDefinitions="Auto,*,Auto">
+    <Grid ColumnDefinitions="*,16,1.1*,16,*" RowDefinitions="Auto,*,Auto">
       <TextBlock Classes="section" Text="{loc:Localize Teams_Teams}" />
       <TextBlock Grid.Column="2" Classes="section" Text="{loc:Localize Teams_Entries}" />
       <TextBlock Grid.Column="4" Classes="section" Text="{loc:Localize Teams_Tracks}" />
@@ -21,10 +22,15 @@
                DoubleTapped="OnTeamDoubleTapped" IsVisible="{Binding !ShowNoTeams}">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="vm:TeamItem">
-            <StackPanel>
-              <TextBlock Text="{Binding Name}" Classes="ink" FontWeight="SemiBold" />
-              <TextBlock Text="{Binding Detail}" Classes="muted" />
-            </StackPanel>
+            <DockPanel>
+              <Border DockPanel.Dock="Left" Classes="tile accent">
+                <Path Data="{StaticResource Icon.Team}" />
+              </Border>
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Name}" Classes="ink" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Detail}" Classes="muted" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </DockPanel>
           </DataTemplate>
         </ListBox.ItemTemplate>
       </ListBox>
@@ -34,14 +40,23 @@
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="vm:EntryItem">
             <DockPanel>
-              <StackPanel DockPanel.Dock="Right" Margin="8,0,0,0">
-                <TextBlock Text="{Binding DurationText}" Classes="ink" HorizontalAlignment="Right" />
+              <Border DockPanel.Dock="Left" Classes="tile" IsVisible="{Binding HasMusic}">
+                <Path Data="{StaticResource Icon.Entry}" />
+              </Border>
+              <Border DockPanel.Dock="Left" Classes="tile warning" IsVisible="{Binding HasNoMusic}"
+                      ToolTip.Tip="{loc:Localize Program_NoMusic}">
+                <Path Data="{StaticResource Icon.Warning}" />
+              </Border>
+              <StackPanel DockPanel.Dock="Right" Margin="8,0,0,0" VerticalAlignment="Center">
+                <TextBlock Text="{Binding DurationText}" Classes="ink" HorizontalAlignment="Right" FontFeatures="+tnum"
+                           IsVisible="{Binding HasMusic}" />
                 <TextBlock Text="{loc:Localize Teams_OverMax}" Classes="warning" FontSize="11"
                            IsVisible="{Binding IsOver}" HorizontalAlignment="Right" />
               </StackPanel>
-              <StackPanel>
-                <TextBlock Text="{Binding Title}" Classes="ink" FontWeight="SemiBold" />
-                <TextBlock Text="{Binding Detail}" Classes="muted" TextWrapping="Wrap" />
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" Classes="ink" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding Detail}" Classes="muted" TextTrimming="CharacterEllipsis" />
+                <TextBlock Text="{Binding ZoneText}" Classes="muted" TextTrimming="CharacterEllipsis" />
               </StackPanel>
             </DockPanel>
           </DataTemplate>
@@ -53,9 +68,13 @@
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="vm:TrackItem">
             <DockPanel>
-              <TextBlock DockPanel.Dock="Right" Text="{Binding DurationText}" Classes="ink" Margin="8,0,0,0" />
-              <StackPanel>
-                <TextBlock Text="{Binding Title}" Classes="ink" />
+              <Border DockPanel.Dock="Left" Classes="tile">
+                <Path Data="{StaticResource Icon.Music}" />
+              </Border>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding DurationText}" Classes="ink" Margin="8,0,0,0"
+                         VerticalAlignment="Center" FontFeatures="+tnum" />
+              <StackPanel VerticalAlignment="Center">
+                <TextBlock Text="{Binding Title}" Classes="ink" FontWeight="SemiBold" />
                 <TextBlock Text="{Binding Detail}" Classes="muted" TextTrimming="CharacterEllipsis" />
               </StackPanel>
             </DockPanel>
@@ -77,12 +96,24 @@
       <ctl:EmptyState Grid.Row="1" Grid.Column="4" IsCompact="True" IsVisible="{Binding ShowNoTracks}" Icon="{StaticResource Icon.Music}"
                       Title="{loc:Localize Teams_NoTracksTitle}" Text="{loc:Localize Teams_NoTracks}" />
 
-      <Button Grid.Row="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
-              Content="{loc:Localize Cmd_AddTeam}" Command="{Binding AddTeamCommand}" />
-      <Button Grid.Row="2" Grid.Column="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
-              Content="{loc:Localize Cmd_AddEntry}" Command="{Binding AddEntryCommand}" />
-      <Button Grid.Row="2" Grid.Column="4" Margin="0,8,0,0" HorizontalAlignment="Stretch"
-              Content="{loc:Localize Cmd_AddMusic}" Command="{Binding AddTracksCommand}" />
+      <Button Grid.Row="2" Classes="add" Margin="0,8,0,0" Command="{Binding AddTeamCommand}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Path Data="{StaticResource Icon.Add}" />
+          <TextBlock Text="{loc:Localize Cmd_AddTeam}" />
+        </StackPanel>
+      </Button>
+      <Button Grid.Row="2" Grid.Column="2" Classes="add" Margin="0,8,0,0" Command="{Binding AddEntryCommand}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Path Data="{StaticResource Icon.Add}" />
+          <TextBlock Text="{loc:Localize Cmd_AddEntry}" />
+        </StackPanel>
+      </Button>
+      <Button Grid.Row="2" Grid.Column="4" Classes="add" Margin="0,8,0,0" Command="{Binding AddTracksCommand}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Path Data="{StaticResource Icon.Add}" />
+          <TextBlock Text="{loc:Localize Cmd_AddMusic}" />
+        </StackPanel>
+      </Button>
     </Grid>
   </Border>
 </UserControl>

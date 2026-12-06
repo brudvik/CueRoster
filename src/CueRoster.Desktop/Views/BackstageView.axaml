@@ -21,7 +21,7 @@
   </UserControl.Styles>
 
   <DockPanel Background="{DynamicResource CueRoster.CanvasBrush}">
-    <Border DockPanel.Dock="Left" Width="220" Background="{DynamicResource CueRoster.FrameBrush}" Padding="10,16">
+    <Border DockPanel.Dock="Left" Width="220" Background="{DynamicResource CueRoster.RailBrush}" Padding="10,16">
       <StackPanel Spacing="6">
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Return}" Label="{loc:Localize Cmd_BackToEvent}"
                           Command="{Binding CloseBackstageCommand}" Margin="0,0,0,14" />
@@ -32,8 +32,8 @@
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_SaveZonePackage}" Command="{Binding SaveZonePackageCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Print}" Label="{loc:Localize Cmd_PrintProgram}" Command="{Binding PrintProgramCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Mic}" Label="{loc:Localize Cmd_SpeakerScript}" Command="{Binding PrintSpeakerScriptCommand}" />
-        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Clock}" Label="{loc:Localize Cmd_TimeReport}" Command="{Binding PrintTimeReportCommand}" />
-        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Log}" Label="{loc:Localize Cmd_ExportChangeLog}" Command="{Binding ExportChangeLogCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Stopwatch}" Label="{loc:Localize Cmd_TimeReport}" Command="{Binding PrintTimeReportCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Export}" Label="{loc:Localize Cmd_ExportChangeLog}" Command="{Binding ExportChangeLogCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Screen}" Label="{loc:Localize Cmd_HallScreen}" Command="{Binding OpenHallScreenCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Close}" Label="{loc:Localize Cmd_Close}" Command="{Binding CloseCommand}" />
       </StackPanel>
@@ -66,40 +66,42 @@
         <StackPanel Spacing="12" Margin="0,18,0,0" DataContext="{Binding Settings}" x:DataType="vm:SettingsViewModel">
           <TextBlock Classes="heading" Text="{loc:Localize Settings_Title}" />
           <TextBlock Classes="muted" Text="{loc:Localize Settings_Hint}" TextWrapping="Wrap" />
-          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
-            <TextBlock Classes="ink" Text="{loc:Localize Settings_Language}" VerticalAlignment="Center" />
-            <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
+          <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+            <TextBlock Classes="ink" Text="{loc:Localize Settings_Language}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+            <!-- The restart note sits under the language, so no empty row adds space when it is hidden -->
+            <StackPanel Grid.Column="1" Spacing="4">
+              <ComboBox ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
+                        HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
+              <TextBlock Classes="muted" Text="{loc:Localize Settings_Restart}" IsVisible="{Binding RestartNeeded}" />
+            </StackPanel>
+            <TextBlock Grid.Row="1" Classes="ink" Text="{loc:Localize Settings_Theme}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+            <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
-            <TextBlock Grid.Row="1" Grid.Column="1" Classes="muted" Text="{loc:Localize Settings_Restart}"
-                       IsVisible="{Binding RestartNeeded}" />
-            <TextBlock Grid.Row="2" Classes="ink" Text="{loc:Localize Settings_Theme}" VerticalAlignment="Center" />
-            <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}"
+            <TextBlock Grid.Row="2" Classes="ink" Text="{loc:Localize Settings_Device}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+            <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding Device}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
-            <TextBlock Grid.Row="3" Classes="ink" Text="{loc:Localize Settings_Device}" VerticalAlignment="Center" />
-            <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding Device}"
+            <TextBlock Grid.Row="3" Classes="ink" Text="{loc:Localize Settings_Preview}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+            <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding PreviewDevices}" SelectedItem="{Binding PreviewDevice}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
-            <TextBlock Grid.Row="4" Classes="ink" Text="{loc:Localize Settings_Preview}" VerticalAlignment="Center" />
-            <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding PreviewDevices}" SelectedItem="{Binding PreviewDevice}"
-                      HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
-            <TextBlock Grid.Row="5" Classes="ink" Text="{loc:Localize Settings_WarmUp}" VerticalAlignment="Center" />
-            <ComboBox Grid.Row="5" Grid.Column="1" ItemsSource="{Binding WarmUpDevices}" SelectedItem="{Binding WarmUpDevice}"
+            <TextBlock Grid.Row="4" Classes="ink" Text="{loc:Localize Settings_WarmUp}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
+            <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding WarmUpDevices}" SelectedItem="{Binding WarmUpDevice}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}"
                       ToolTip.Tip="{loc:Localize Settings_WarmUpHint}" />
-            <CheckBox Grid.Row="6" Grid.Column="1" IsChecked="{Binding NormalizeLoudness}">
+            <CheckBox Grid.Row="5" Grid.Column="1" IsChecked="{Binding NormalizeLoudness}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_Normalize}" TextWrapping="Wrap" />
             </CheckBox>
-            <CheckBox Grid.Row="7" Grid.Column="1" IsChecked="{Binding PresenterKeys}">
+            <CheckBox Grid.Row="6" Grid.Column="1" IsChecked="{Binding PresenterKeys}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_PresenterKeys}" TextWrapping="Wrap" />
             </CheckBox>
-            <CheckBox Grid.Row="8" Grid.Column="1" IsChecked="{Binding ShareLiveStatus}">
+            <CheckBox Grid.Row="7" Grid.Column="1" IsChecked="{Binding ShareLiveStatus}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_ShareLiveStatus}" TextWrapping="Wrap" />
             </CheckBox>
-            <CheckBox Grid.Row="9" Grid.Column="1" IsChecked="{Binding CheckForUpdates}" ToolTip.Tip="{loc:Localize Settings_UpdatesHint}">
+            <CheckBox Grid.Row="8" Grid.Column="1" IsChecked="{Binding CheckForUpdates}" ToolTip.Tip="{loc:Localize Settings_UpdatesHint}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_Updates}" TextWrapping="Wrap" />
             </CheckBox>
           </Grid>
           <!-- New versions: look now, and what the last look found -->
-          <StackPanel Orientation="Horizontal" Spacing="12" Margin="160,0,0,0"
+          <StackPanel Orientation="Horizontal" Spacing="12" Margin="200,0,0,0"
                       DataContext="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Updates}" x:DataType="vm:UpdatesViewModel">
             <Button Content="{loc:Localize Update_CheckNow}" Command="{Binding CheckNowCommand}" />
             <Button Content="{Binding ReadyText}" Command="{Binding RestartCommand}" IsVisible="{Binding IsReady}" Classes="accent" />

@@ -371,7 +371,7 @@
     <value>Velg en utgang for forhåndslytting (hodetelefoner) i innstillingene på Fil-siden. Den må være en annen utgang enn den hallen hører.</value>
   </data>
   <data name="Error_SetupLocked" xml:space="preserve">
-    <value>Oppsettet er låst for stevnet. Lås det opp på Hjem-fanen for å endre haller, soner, lag, innslag eller musikk.</value>
+    <value>Oppsettet er låst for eventet. Lås det opp på Hjem-fanen for å endre haller, soner, lag, innslag eller musikk.</value>
   </data>
   <data name="Error_Title" xml:space="preserve">
     <value>Noe gikk galt</value>
@@ -470,7 +470,7 @@
     <value>Avvikling</value>
   </data>
   <data name="Group_ShowDay" xml:space="preserve">
-    <value>Stevnedag</value>
+    <value>Eventdag</value>
   </data>
   <data name="Group_Teams" xml:space="preserve">
     <value>Lag</value>
@@ -709,7 +709,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>{0} innslag</value>
   </data>
   <data name="Teams_NotScheduled" xml:space="preserve">
-    <value>ikke i program</value>
+    <value>Ikke i noe program</value>
   </data>
   <data name="Teams_OverMax" xml:space="preserve">
     <value>over maks</value>
@@ -718,7 +718,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>spiller {0}–{1}</value>
   </data>
   <data name="Teams_ScheduledIn" xml:space="preserve">
-    <value>i {0}</value>
+    <value>Program: {0}</value>
   </data>
   <data name="Teams_Teams" xml:space="preserve">
     <value>Lag</value>
@@ -730,7 +730,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Legger til lag og innslag fra en .csv- eller .xlsx-liste der første rad navngir kolonnene: Lag, Klubb, Innslag, Klasse, Maks tid, Musikkfil (norsk eller engelsk).</value>
   </data>
   <data name="Tip_Lock" xml:space="preserve">
-    <value>Låser haller, soner, lag, innslag og musikk for stevnet. Programmet og favorittene kan fortsatt endres, og alt logges.</value>
+    <value>Låser haller, soner, lag, innslag og musikk for eventet. Programmet og favorittene kan fortsatt endres, og alt logges.</value>
   </data>
   <data name="Tip_Preview" xml:space="preserve">
     <value>Spiller sporet på forhåndslyttingsutgangen (hodetelefoner), så bare du hører det. Velg utgang i innstillingene.</value>
@@ -844,19 +844,19 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Del salskjermen til denne PC-en på det lokale nettverket, så salskjermer på andre PC-er kan følge sonen</value>
   </data>
   <data name="Page_Check" xml:space="preserve">
-    <value>Kontroll før stevnet</value>
+    <value>Kontroll før eventet</value>
   </data>
   <data name="Cmd_Check" xml:space="preserve">
     <value>Kontroll</value>
   </data>
   <data name="Tip_Check" xml:space="preserve">
-    <value>Viser hva som bør rettes før stevnet: innslag uten musikk eller over makstiden, innslag som ikke er i et program, og musikk med stillhet i starten eller på slutten.</value>
+    <value>Viser hva som bør rettes før eventet: innslag uten musikk eller over makstiden, innslag som ikke er i et program, og musikk med stillhet i starten eller på slutten.</value>
   </data>
   <data name="Check_Hint" xml:space="preserve">
     <value>Rett dette før dørene åpner. Stillhet kan trimmes her; litt av den beholdes, så en myk start aldri kuttes.</value>
   </data>
   <data name="Check_Clean" xml:space="preserve">
-    <value>Ingenting å rette. Lykke til med stevnet!</value>
+    <value>Ingenting å rette. Lykke til med eventet!</value>
   </data>
   <data name="Check_NoMusic" xml:space="preserve">
     <value>Mangler musikk.</value>
@@ -1007,7 +1007,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Ingen favoritter ennå. Legg til pausemusikk eller en fanfare med +, så spilles den med ett klikk.</value>
   </data>
   <data name="Favorites_MachineEmpty" xml:space="preserve">
-    <value>Musikk du vil ha på denne PC-en på alle stevner, for eksempel en jingle.</value>
+    <value>Musikk du vil ha på denne PC-en på alle eventer, for eksempel en jingle.</value>
   </data>
   <data name="Program_NoZoneTitle" xml:space="preserve">
     <value>Ingen sone valgt</value>
@@ -1022,7 +1022,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Ingen endringer ennå</value>
   </data>
   <data name="ChangeLog_Empty" xml:space="preserve">
-    <value>Hver endring av stevnet listes her med hvem som gjorde den, så spørsmål etter stevnet kan besvares.</value>
+    <value>Hver endring av eventet listes her med hvem som gjorde den, så spørsmål etter eventet kan besvares.</value>
   </data>
   <data name="Check_CleanTitle" xml:space="preserve">
     <value>Alt ser bra ut</value>
@@ -1061,7 +1061,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Programmet starter snart. Denne skjermen viser hvem som er på gulvet og hvem som skal gjøre seg klar.</value>
   </data>
   <data name="Trim_Length" xml:space="preserve">
-    <value>Spiller {0} av {1}</value>
+    <value>Spilletid {0} (filen er {1})</value>
   </data>
   <data name="Trim_Reading" xml:space="preserve">
     <value>Leser bølgeformen …</value>
@@ -1106,7 +1106,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>ikke spilt</value>
   </data>
   <data name="Report_TimeReportNote" xml:space="preserve">
-    <value>Tider slik CueRoster spilte dem, fra stevnets endringslogg; et spor som er spilt to ganger teller én gang (den siste).</value>
+    <value>Tider slik CueRoster spilte dem, fra eventets endringslogg; et spor som er spilt to ganger teller én gang (den siste).</value>
   </data>
   <data name="Action_TrackPlayed" xml:space="preserve">
     <value>Musikk spilt</value>
@@ -1115,10 +1115,10 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Hurtigtaster</value>
   </data>
   <data name="Keys_Show" xml:space="preserve">
-    <value>Under stevnet</value>
+    <value>Under eventet</value>
   </data>
   <data name="Keys_Document" xml:space="preserve">
-    <value>Stevnet</value>
+    <value>Eventet</value>
   </data>
   <data name="Keys_Other" xml:space="preserve">
     <value>Annet</value>
@@ -1154,7 +1154,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Vær reserve for en annen PC …</value>
   </data>
   <data name="Standby_Hint" xml:space="preserve">
-    <value>Følger PC-en som kjører en sone i dette stevnet, så denne kan overta hvis den svikter. Den PC-en må dele på nettverket (Fil, Innstillinger), og denne må ha samme stevnefil.</value>
+    <value>Følger PC-en som kjører en sone i dette eventet, så denne kan overta hvis den svikter. Den PC-en må dele på nettverket (Fil, Innstillinger), og denne må ha samme eventfil.</value>
   </data>
   <data name="Standby_Title" xml:space="preserve">
     <value>Reserve</value>
@@ -1163,10 +1163,10 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Avslutt</value>
   </data>
   <data name="Standby_Searching" xml:space="preserve">
-    <value>Ser etter en PC som kjører dette stevnet …</value>
+    <value>Ser etter en PC som kjører dette eventet …</value>
   </data>
   <data name="Standby_SearchingHint" xml:space="preserve">
-    <value>Slå på deling på nettverket på PC-en som kjører sonen (Fil, Innstillinger). Begge må være på samme nettverk og ha samme stevnefil.</value>
+    <value>Slå på deling på nettverket på PC-en som kjører sonen (Fil, Innstillinger). Begge må være på samme nettverk og ha samme eventfil.</value>
   </data>
   <data name="Standby_Status" xml:space="preserve">
     <value>Spiller: {0} · {1} · hørt for {2} s siden</value>
@@ -1181,7 +1181,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Overta: klar for neste</value>
   </data>
   <data name="Standby_Mismatch" xml:space="preserve">
-    <value>Stevnet på denne PC-en stemmer ikke med den andre PC-en. Åpne samme stevnefil (eller sonepakke) og prøv igjen.</value>
+    <value>Eventet på denne PC-en stemmer ikke med den andre PC-en. Åpne samme eventfil (eller sonepakke) og prøv igjen.</value>
   </data>
   <data name="Settings_WarmUp" xml:space="preserve">
     <value>Utgang for oppvarming</value>
@@ -1190,7 +1190,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Ingen</value>
   </data>
   <data name="Settings_WarmUpHint" xml:space="preserve">
-    <value>Høyttalere i oppvarmingsområdet, der de neste lagene øver til sin egen musikk. Må være en annen enn stevnets utgang.</value>
+    <value>Høyttalere i oppvarmingsområdet, der de neste lagene øver til sin egen musikk. Må være en annen enn eventets utgang.</value>
   </data>
   <data name="Cmd_WarmUp" xml:space="preserve">
     <value>Oppvarming</value>
@@ -1208,13 +1208,13 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Oppvarming: {0}</value>
   </data>
   <data name="Error_WarmUpOutputNeeded" xml:space="preserve">
-    <value>Velg en utgang for oppvarming under Fil, Innstillinger først. Den må være en annen enn stevnets utgang.</value>
+    <value>Velg en utgang for oppvarming under Fil, Innstillinger først. Den må være en annen enn eventets utgang.</value>
   </data>
   <data name="Settings_Updates" xml:space="preserve">
     <value>Se etter nye versjoner automatisk</value>
   </data>
   <data name="Settings_UpdatesHint" xml:space="preserve">
-    <value>Ett minutt etter oppstart og deretter én gang om dagen spør CueRoster prosjektets GitHub-releaser etter en ny versjon og laster den ned. Den tas i bruk ved neste oppstart; ingenting starter på nytt av seg selv. Ingenting om deg, denne PC-en eller stevnet sendes.</value>
+    <value>Ett minutt etter oppstart og deretter én gang om dagen spør CueRoster prosjektets GitHub-releaser etter en ny versjon og laster den ned. Den tas i bruk ved neste oppstart; ingenting starter på nytt av seg selv. Ingenting om deg, denne PC-en eller eventet sendes.</value>
   </data>
   <data name="Update_Title" xml:space="preserve">
     <value>Ny versjon</value>
@@ -1243,5 +1243,8 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
 Venter du, tas versjon {0} i bruk ved neste oppstart.
 
 Starte på nytt nå?</value>
+  </data>
+  <data name="Keys_Space" xml:space="preserve">
+    <value>Mellomrom</value>
   </data>
 </root>

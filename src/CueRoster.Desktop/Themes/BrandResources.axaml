@@ -39,6 +39,22 @@
       <!-- Waveform: the part not yet played, and the parts cut off by start and end points. -->
       <SolidColorBrush x:Key="CueRoster.WaveBrush" Color="#B8BCD6" />
       <SolidColorBrush x:Key="CueRoster.WaveTrimmedBrush" Color="#E3E5EF" />
+      <!-- Ordinary buttons: a soft fill, so they never look like text fields. -->
+      <SolidColorBrush x:Key="CueRoster.ButtonBrush" Color="#EEF0F7" />
+      <!-- The File page's command column. -->
+      <SolidColorBrush x:Key="CueRoster.RailBrush" Color="#1425D4" />
+      <!-- The Fluent theme's accent (check boxes, sliders, focus): the brand blue, not the system's. -->
+      <Color x:Key="SystemAccentColor">#1425D4</Color>
+      <Color x:Key="SystemAccentColorDark1">#1020B8</Color>
+      <Color x:Key="SystemAccentColorDark2">#0C199A</Color>
+      <Color x:Key="SystemAccentColorDark3">#08127C</Color>
+      <Color x:Key="SystemAccentColorLight1">#3A49E0</Color>
+      <Color x:Key="SystemAccentColorLight2">#6370E8</Color>
+      <Color x:Key="SystemAccentColorLight3">#8F9AFF</Color>
+      <SolidColorBrush x:Key="CueRoster.ButtonHoverBrush" Color="#E1E4F4" />
+      <!-- Icon tiles in lists: teams, entries, tracks; and a warning tile. -->
+      <SolidColorBrush x:Key="CueRoster.TileBrush" Color="#F1F2F8" />
+      <SolidColorBrush x:Key="CueRoster.WarningSoftBrush" Color="#FFF3E0" />
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
@@ -61,6 +77,18 @@
       <SolidColorBrush x:Key="CueRoster.MeterTrackBrush" Color="#1B1D3D" />
       <SolidColorBrush x:Key="CueRoster.WaveBrush" Color="#4E5389" />
       <SolidColorBrush x:Key="CueRoster.WaveTrimmedBrush" Color="#2E3160" />
+      <SolidColorBrush x:Key="CueRoster.ButtonBrush" Color="#30345F" />
+      <SolidColorBrush x:Key="CueRoster.RailBrush" Color="#262A5C" />
+      <Color x:Key="SystemAccentColor">#8F9AFF</Color>
+      <Color x:Key="SystemAccentColorDark1">#7A86F5</Color>
+      <Color x:Key="SystemAccentColorDark2">#6370E8</Color>
+      <Color x:Key="SystemAccentColorDark3">#4B58D8</Color>
+      <Color x:Key="SystemAccentColorLight1">#A5AEFF</Color>
+      <Color x:Key="SystemAccentColorLight2">#BCC3FF</Color>
+      <Color x:Key="SystemAccentColorLight3">#D3D8FF</Color>
+      <SolidColorBrush x:Key="CueRoster.ButtonHoverBrush" Color="#3B4074" />
+      <SolidColorBrush x:Key="CueRoster.TileBrush" Color="#2E3260" />
+      <SolidColorBrush x:Key="CueRoster.WarningSoftBrush" Color="#3D3020" />
     </ResourceDictionary>
 
   </ResourceDictionary.ThemeDictionaries>

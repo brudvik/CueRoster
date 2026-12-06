@@ -20,7 +20,7 @@
             <Path Data="{TemplateBinding Icon}" Fill="{TemplateBinding Foreground}"
                   Stretch="Uniform" Width="24" Height="24" HorizontalAlignment="Center" />
             <TextBlock Text="{TemplateBinding Label}" FontSize="12" TextAlignment="Center"
-                       TextWrapping="Wrap" MaxWidth="80" HorizontalAlignment="Center" />
+                       TextWrapping="Wrap" MaxWidth="96" HorizontalAlignment="Center" />
           </StackPanel>
         </Border>
       </ControlTemplate>

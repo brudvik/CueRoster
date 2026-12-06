@@ -3,7 +3,7 @@
   now (clocks, waveform with the play position and the max-time line, and
   the max-time meter), the stereo level meter, GO with what comes next, the
   transport buttons, preview and warm-up badges, the sound section (MixerPanel) and the favorites
-  (FavoritesPanel). When nothing plays, a card says what GO will start; with
+  (FavoritesPanel), and standby for another computer (StandbyPanel). When nothing plays, a card says what GO will start; with
   no zone chosen, a card says to choose one.
   Space is GO and Escape fades out anywhere in the window (MainWindow.axaml.cs).
 -->
@@ -27,9 +27,6 @@
           </DataTemplate>
         </ComboBox.ItemTemplate>
       </ComboBox>
-
-      <!-- Standby: follow another computer of this event and take over its zone -->
-      <views:StandbyPanel DataContext="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Standby}" />
 
       <!-- The sound output is missing (unplugged): say so, and offer the system default -->
       <Border IsVisible="{Binding HasOutputAlert}" BorderBrush="{DynamicResource CueRoster.WarningBrush}"
@@ -165,6 +162,9 @@
       <views:MixerPanel DataContext="{Binding Mixer}" Margin="0,6,0,0" />
 
       <views:FavoritesPanel DataContext="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Favorites}" Margin="0,12,0,0" />
+
+      <!-- Standby: follow another computer of this event and take over its zone -->
+      <views:StandbyPanel DataContext="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Standby}" Margin="0,8,0,0" />
     </StackPanel>
   </ScrollViewer>
 </UserControl>

@@ -57,7 +57,7 @@
       </Border>
 
       <!-- Navigation pane -->
-      <Border DockPanel.Dock="Left" Width="230" Classes="pane" BorderThickness="0,0,1,0">
+      <Border DockPanel.Dock="Left" Width="250" Classes="pane" BorderThickness="0,0,1,0">
         <views:NavigationPane DataContext="{Binding Navigation}" />
       </Border>
 

@@ -29,7 +29,7 @@ public sealed partial class MainViewModel
     private IReadOnlyList<ShortcutLine> Shortcuts() =>
     [
         new(Localizer.Get("Keys_Show"), string.Empty, IsHeading: true),
-        new("Space", Localizer.Get("Keys_Go")),
+        new(Localizer.Get("Keys_Space"), Localizer.Get("Keys_Go")),
         new("Esc", Localizer.Get("Keys_Fade")),
         new("Ctrl+1 … 9", Localizer.Get("Keys_Favorites")),
         new("Page Down / Page Up", Localizer.Get(Settings.PresenterKeys ? "Keys_Presenter" : "Keys_PresenterOff")),

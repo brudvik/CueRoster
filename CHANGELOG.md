@@ -236,6 +236,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- Visual polish:
+  - Ordinary buttons have a soft fill, so they no longer look like text
+    fields. The default choice in dialogs is brand blue, and so are check
+    boxes and sliders, whatever the system's accent colour is.
+  - Lists have icon tiles: halls and zones in the navigation pane, and
+    teams, entries and tracks on the Teams page. An entry without music
+    gets a warning tile and "Missing music" instead of "0:00".
+  - The "+ New …" buttons under lists have a plus icon.
+  - Time report, change log export, keyboard shortcuts and "follow the
+    system" have their own icons.
+  - The program list no longer leaves an empty time column when no times
+    are planned.
+  - The settings no longer cut off long labels or leave an uneven gap.
+  - Standby has moved to the bottom of the playback panel.
+  - The window title shows unsaved changes as a dot in front.
+  - The Norwegian text says "event" throughout, as in the concept.
 - Choosing the zone that is already chosen keeps the place in its program.
 - Clearer Norwegian wording in several places ("Sett som neste", "spilt manuelt",
   "Ulagrede endringer"); the file filter for music lists AAC.

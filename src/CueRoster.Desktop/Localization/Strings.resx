@@ -709,7 +709,7 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
     <value>{0} entry</value>
   </data>
   <data name="Teams_NotScheduled" xml:space="preserve">
-    <value>not in a program</value>
+    <value>Not in a program</value>
   </data>
   <data name="Teams_OverMax" xml:space="preserve">
     <value>over max</value>
@@ -718,7 +718,7 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
     <value>plays {0}–{1}</value>
   </data>
   <data name="Teams_ScheduledIn" xml:space="preserve">
-    <value>in {0}</value>
+    <value>Program: {0}</value>
   </data>
   <data name="Teams_Teams" xml:space="preserve">
     <value>Teams</value>
@@ -1061,7 +1061,7 @@ Trim the silence away? A little of it is kept.</value>
     <value>The program starts soon. This screen shows who is on the floor and who should get ready.</value>
   </data>
   <data name="Trim_Length" xml:space="preserve">
-    <value>Plays {0} of {1}</value>
+    <value>Playing time {0} (the file is {1})</value>
   </data>
   <data name="Trim_Reading" xml:space="preserve">
     <value>Reading the waveform…</value>
@@ -1243,5 +1243,8 @@ Trim the silence away? A little of it is kept.</value>
 If you wait, version {0} is used from the next start.
 
 Restart now?</value>
+  </data>
+  <data name="Keys_Space" xml:space="preserve">
+    <value>Space</value>
   </data>
 </root>

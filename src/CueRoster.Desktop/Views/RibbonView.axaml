@@ -179,9 +179,9 @@
               <ctl:RibbonButton Icon="{StaticResource Icon.Print}" Label="{loc:Localize Cmd_PrintProgram}" Command="{Binding PrintProgramCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Mic}" Label="{loc:Localize Cmd_SpeakerScript}" Command="{Binding PrintSpeakerScriptCommand}"
                                 ToolTip.Tip="{loc:Localize Tip_SpeakerScript}" />
-              <ctl:RibbonButton Icon="{StaticResource Icon.Clock}" Label="{loc:Localize Cmd_TimeReport}" Command="{Binding PrintTimeReportCommand}"
+              <ctl:RibbonButton Icon="{StaticResource Icon.Stopwatch}" Label="{loc:Localize Cmd_TimeReport}" Command="{Binding PrintTimeReportCommand}"
                                 ToolTip.Tip="{loc:Localize Tip_TimeReport}" />
-              <ctl:RibbonButton Icon="{StaticResource Icon.Log}" Label="{loc:Localize Cmd_ExportChangeLog}" Command="{Binding ExportChangeLogCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Export}" Label="{loc:Localize Cmd_ExportChangeLog}" Command="{Binding ExportChangeLogCommand}" />
             </StackPanel>
           </ctl:RibbonGroup>
         </StackPanel>
@@ -195,7 +195,7 @@
               <ctl:RibbonButton Icon="{StaticResource Icon.Team}" Label="{loc:Localize Tab_Teams}" Command="{Binding ShowTeamsCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Log}" Label="{loc:Localize Page_ChangeLog}" Command="{Binding ShowChangeLogCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Check}" Label="{loc:Localize Cmd_Check}" Command="{Binding ShowCheckCommand}" />
-              <ctl:RibbonButton Icon="{StaticResource Icon.List}" Label="{loc:Localize Keys_Title}" Command="{Binding ShowShortcutsCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Keyboard}" Label="{loc:Localize Keys_Title}" Command="{Binding ShowShortcutsCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Screen}" Label="{loc:Localize Cmd_HallScreen}" Command="{Binding OpenHallScreenCommand}" />
             </StackPanel>
           </ctl:RibbonGroup>

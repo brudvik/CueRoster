@@ -1,0 +1,100 @@
+<!--
+  Shared looks for ordinary controls, so every page feels the same:
+  - Buttons have a soft fill (a white button with a border reads as a text field).
+  - Button.add is the "+ New ..." button under a list: plus icon, accent text.
+  - Border.tile is the small rounded icon square in front of list rows
+    (halls, zones, teams, entries, tracks); .accent, .warning and .small vary it.
+  - Button.accent is the default choice: solid brand blue.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Style Selector="Button">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.ButtonBrush}" />
+    <Setter Property="BorderThickness" Value="0" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.ButtonHoverBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
+  </Style>
+  <Style Selector="Button:disabled /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.ButtonBrush}" />
+    <Setter Property="Opacity" Value="0.55" />
+  </Style>
+
+  <!-- "+ New team" and friends under lists. -->
+  <Style Selector="Button.add">
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Left" />
+    <Setter Property="Padding" Value="10,7" />
+  </Style>
+  <Style Selector="Button.add Path">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="Fill" Value="{DynamicResource CueRoster.AccentBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.add TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+  </Style>
+
+  <!-- Icon tiles in front of list rows. -->
+  <Style Selector="Border.tile">
+    <Setter Property="Width" Value="32" />
+    <Setter Property="Height" Value="32" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Background" Value="{DynamicResource CueRoster.TileBrush}" />
+    <Setter Property="VerticalAlignment" Value="Center" />
+    <Setter Property="Margin" Value="0,0,10,0" />
+  </Style>
+  <Style Selector="Border.tile > Path">
+    <Setter Property="Width" Value="16" />
+    <Setter Property="Height" Value="16" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="Fill" Value="{DynamicResource CueRoster.MutedBrush}" />
+  </Style>
+  <Style Selector="Border.tile.accent">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.AccentSoftBrush}" />
+  </Style>
+  <Style Selector="Border.tile.accent > Path">
+    <Setter Property="Fill" Value="{DynamicResource CueRoster.AccentBrush}" />
+  </Style>
+  <Style Selector="Border.tile.warning">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.WarningSoftBrush}" />
+  </Style>
+  <Style Selector="Border.tile.warning > Path">
+    <Setter Property="Fill" Value="{DynamicResource CueRoster.WarningBrush}" />
+  </Style>
+  <Style Selector="Border.tile.small">
+    <Setter Property="Width" Value="24" />
+    <Setter Property="Height" Value="24" />
+    <Setter Property="CornerRadius" Value="6" />
+    <Setter Property="Margin" Value="0,0,8,0" />
+  </Style>
+  <Style Selector="Border.tile.small > Path">
+    <Setter Property="Width" Value="12" />
+    <Setter Property="Height" Value="12" />
+  </Style>
+
+  <!-- The default choice in dialogs and key actions: solid brand blue in both modes. -->
+  <Style Selector="Button.accent">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.GoBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
+  </Style>
+  <!-- The Fluent theme paints .accent in its template, so the template is set too. -->
+  <Style Selector="Button.accent /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.GoBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
+  </Style>
+  <Style Selector="Button.accent:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.GoBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+</Styles>
