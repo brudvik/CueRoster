@@ -59,13 +59,20 @@ public sealed partial class ShowPlayer : IDisposable
 
     /// <summary>
     /// Chooses the zone whose program GO plays; <see langword="null"/> uses the
-    /// operator's zone, or the first zone of the event. Starts at the top.
+    /// operator's zone, or the first zone of the event. Starts at the top,
+    /// unless the zone was already chosen: choosing it again keeps the place
+    /// (opening a recovered event chooses its zone a second time).
     /// </summary>
     /// <param name="zone">The zone, or <see langword="null"/>.</param>
     public void SelectZone(ZoneId? zone)
     {
         lock (_gate)
         {
+            if (zone is not null && zone == _selectedZone)
+            {
+                return;
+            }
+
             _selectedZone = zone;
             ResetProgram();
         }

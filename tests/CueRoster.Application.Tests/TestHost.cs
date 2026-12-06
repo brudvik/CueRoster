@@ -27,14 +27,16 @@ internal sealed class TestHost
 
     private static int _hashCounter;
 
-    public TestHost()
+    public TestHost(MemoryRecoveryStore? recovery = null)
     {
+        Recovery = recovery ?? new MemoryRecoveryStore();
         var provider = new ServiceCollection()
             .AddSingleton<TimeProvider>(Clock)
             .AddSingleton<IMediaStore>(Media)
             .AddSingleton<IAudioOutputFactory>(Sound)
             .AddSingleton<IAudioDevices>(new FakeDevices())
             .AddSingleton<CueRoster.Application.Settings.IMachineSettingsStore>(Settings)
+            .AddSingleton<IRecoveryStore>(Recovery)
             .AddCueRosterApplication()
             .BuildServiceProvider();
 
@@ -54,6 +56,8 @@ internal sealed class TestHost
     public FakeAudio Sound { get; } = new();
 
     public MemorySettingsStore Settings { get; } = new();
+
+    public MemoryRecoveryStore Recovery { get; }
 
     public ShowPlayer Player { get; }
 

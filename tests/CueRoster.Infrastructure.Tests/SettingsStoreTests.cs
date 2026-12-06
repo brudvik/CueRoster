@@ -51,3 +51,30 @@ public sealed class SettingsStoreTests : IDisposable
         Assert.True(File.Exists(path + ".bad"));
     }
 }
+
+/// <summary>The recovery files.</summary>
+public sealed class RecoveryStoreTests : IDisposable
+{
+    private readonly TempFolder _temp = new();
+
+    public void Dispose() => _temp.Dispose();
+
+    [Fact]
+    public void A_recovery_point_survives_and_can_be_deleted()
+    {
+        var store = new CueRoster.Infrastructure.Documents.JsonRecoveryStore(_temp.Path);
+        var evt = CompetitionEvent.Create("Vårstevnet");
+        var zone = ZoneId.New();
+        var point = new CueRoster.Application.Persistence.RecoveryPoint(
+            evt.ToSnapshot(), "C:/stevner/vår.cueroster", DateTimeOffset.Now, zone, null);
+
+        store.Save(point);
+        File.WriteAllText(Path.Combine(_temp.Path, "broken.json"), "{");
+        var loaded = Assert.Single(store.LoadAll());
+
+        Assert.Equal(("Vårstevnet", point.FilePath, zone), (loaded.Event.Name, loaded.FilePath, loaded.Zone));
+
+        store.Delete(evt.Id);
+        Assert.Empty(store.LoadAll());
+    }
+}

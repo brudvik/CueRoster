@@ -105,7 +105,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   the file is converted to FLAC with ffmpeg, if installed, and cached per
   computer. The original file is what the event keeps.
 
+- Autosave for crash recovery: every 20 seconds, unsaved changes are copied to
+  a recovery point in the local application data (the event only; its music
+  is already in the media store). After a crash, the next start offers to
+  recover the event, unsaved, with the player standing on the same program
+  line. Saving, closing or a normal exit removes the recovery point.
+
 ### Changed
+
+- Choosing the zone that is already chosen keeps the place in its program.
 
 - The default operator name is the computer's user account instead of
   "Unknown".

@@ -182,6 +182,12 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     public async Task InitializeAsync(string? filePath)
     {
         await RefreshAllAsync().ConfigureAwait(true);
+        StartAutosave();
+        if (await OfferRecoveryAsync().ConfigureAwait(true))
+        {
+            return;
+        }
+
         if (filePath is not null)
         {
             await _context.RunAsync(() => _context.Send(new Application.Persistence.OpenEvent(filePath))).ConfigureAwait(true);
@@ -192,6 +198,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     public void Dispose()
     {
         _session.Changed -= OnSessionChanged;
+        _autosave?.Stop();
         Playback.Dispose();
     }
 

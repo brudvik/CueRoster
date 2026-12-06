@@ -44,6 +44,7 @@ public sealed partial class MainWindow : Window
         e.Cancel = true;
         if (await ViewModel.CanCloseAsync().ConfigureAwait(true))
         {
+            await ViewModel.ForgetRecoveryAsync().ConfigureAwait(true);
             _closeConfirmed = true;
             Close();
         }

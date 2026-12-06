@@ -532,6 +532,14 @@
   <data name="Program_Unscheduled" xml:space="preserve">
     <value>Not in any program</value>
   </data>
+  <data name="Recovery_Question" xml:space="preserve">
+    <value>CueRoster did not close properly. Recover "{0}" as it was at {1}?
+
+Yes opens it with the unsaved changes, standing on the same program line. No throws the copy away. Cancel asks again next time.</value>
+  </data>
+  <data name="Recovery_Title" xml:space="preserve">
+    <value>Recover unsaved changes</value>
+  </data>
   <data name="Settings_DefaultDevice" xml:space="preserve">
     <value>System default</value>
   </data>

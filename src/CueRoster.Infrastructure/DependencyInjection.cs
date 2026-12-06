@@ -21,15 +21,21 @@ public static class DependencyInjection
     /// The settings file, or <see langword="null"/> for
     /// <see cref="JsonMachineSettingsStore.DefaultPath"/>. Tests pass a temporary file.
     /// </param>
+    /// <param name="recoveryRoot">
+    /// The folder for recovery points, or <see langword="null"/> for
+    /// <see cref="JsonRecoveryStore.DefaultRoot"/>. Tests pass a temporary folder.
+    /// </param>
     /// <returns>The same container, for chaining.</returns>
     public static IServiceCollection AddCueRosterInfrastructure(
-        this IServiceCollection services, string? mediaRoot = null, string? settingsPath = null)
+        this IServiceCollection services, string? mediaRoot = null, string? settingsPath = null, string? recoveryRoot = null)
     {
         ArgumentNullException.ThrowIfNull(services);
 
         services.TryAddSingleton(TimeProvider.System);
         services.AddSingleton<IMediaStore>(_ => new FileMediaStore(mediaRoot ?? FileMediaStore.DefaultRoot));
         services.AddSingleton<IEventDocumentStore, ZipEventDocumentStore>();
+        services.AddSingleton<IRecoveryStore>(_ =>
+            new JsonRecoveryStore(recoveryRoot ?? JsonRecoveryStore.DefaultRoot));
         services.AddSingleton<IMachineSettingsStore>(_ =>
             new JsonMachineSettingsStore(settingsPath ?? JsonMachineSettingsStore.DefaultPath));
         return services;

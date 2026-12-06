@@ -532,6 +532,14 @@
   <data name="Program_Unscheduled" xml:space="preserve">
     <value>Ikke i noe program</value>
   </data>
+  <data name="Recovery_Question" xml:space="preserve">
+    <value>CueRoster ble ikke avsluttet riktig. Vil du hente tilbake «{0}» slik det var {1}?
+
+Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kaster kopien. Avbryt spør igjen neste gang.</value>
+  </data>
+  <data name="Recovery_Title" xml:space="preserve">
+    <value>Gjenopprette ulagrede endringer</value>
+  </data>
   <data name="Settings_DefaultDevice" xml:space="preserve">
     <value>Systemets standard</value>
   </data>

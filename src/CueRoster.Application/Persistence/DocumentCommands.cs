@@ -38,7 +38,8 @@ public sealed class OpenEventCommandHandler(IEventSession session, IEventDocumen
 /// <summary>Handles <see cref="SaveEvent"/>.</summary>
 /// <param name="session">The session holding the open event.</param>
 /// <param name="documents">Writes the document.</param>
-public sealed class SaveEventCommandHandler(IEventSession session, IEventDocumentStore documents)
+/// <param name="recovery">Its recovery point is removed once the event is safely saved.</param>
+public sealed class SaveEventCommandHandler(IEventSession session, IEventDocumentStore documents, IRecoveryStore recovery)
     : ICommandHandler<SaveEvent, SaveResult>
 {
     /// <inheritdoc />
@@ -52,6 +53,7 @@ public sealed class SaveEventCommandHandler(IEventSession session, IEventDocumen
 
         var result = await documents.SaveAsync(evt, path, cancellationToken).ConfigureAwait(false);
         session.MarkSaved(path);
+        recovery.Delete(evt.Id);
         return result;
     }
 }

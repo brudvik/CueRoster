@@ -158,6 +158,15 @@ every favorite and the whole change log. The package keeps the event's
 identity. `SaveZonePackage` writes it with the normal document store, so it
 carries only the music that zone needs; the open event is not changed.
 
+### Recovery points
+
+While an event has unsaved changes, the desktop sends `SaveRecoveryPoint`
+every 20 seconds. `IRecoveryStore` (`JsonRecoveryStore`) keeps one JSON file
+per event with the snapshot, its file path and where the player stood. Saving
+or closing removes it, and so does a normal exit; only a crash leaves one
+behind. At start, `GetRecoveryPoints` lists them and `RecoverEvent` opens one
+as unsaved and cues the player on the same line.
+
 ## Audio
 
 Playback must never fail during a show, on any of three platforms, so the
