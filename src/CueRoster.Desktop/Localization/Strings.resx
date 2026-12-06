@@ -37,6 +37,9 @@
   <data name="Action_CreateEvent" xml:space="preserve">
     <value>Event created</value>
   </data>
+  <data name="Action_ImportEntries" xml:space="preserve">
+    <value>Entries imported</value>
+  </data>
   <data name="Action_LockSetup" xml:space="preserve">
     <value>Setup locked</value>
   </data>
@@ -167,7 +170,7 @@
     <value>Close</value>
   </data>
   <data name="Cmd_Cue" xml:space="preserve">
-    <value>Next for GO</value>
+    <value>Set as next</value>
   </data>
   <data name="Cmd_Dark" xml:space="preserve">
     <value>Dark</value>
@@ -412,6 +415,9 @@
   <data name="Field_Title" xml:space="preserve">
     <value>Title</value>
   </data>
+  <data name="File_DefaultName" xml:space="preserve">
+    <value>event</value>
+  </data>
   <data name="File_MissingAudio" xml:space="preserve">
     <value>Saved. {0} music files are missing on this computer and were not included.</value>
   </data>
@@ -419,7 +425,7 @@
     <value>Not saved yet</value>
   </data>
   <data name="File_TypeAudio" xml:space="preserve">
-    <value>Music (MP3, WAV, FLAC)</value>
+    <value>Music (MP3, WAV, FLAC, AAC)</value>
   </data>
   <data name="File_TypeCsv" xml:space="preserve">
     <value>CSV for spreadsheets</value>
@@ -557,7 +563,7 @@
     <value>The program is empty. Add entries from the list on the right.</value>
   </data>
   <data name="Program_Hint" xml:space="preserve">
-    <value>Double-click a line to make it the next for GO. Each track can also be played by hand.</value>
+    <value>Double-click a line to set it as next. Each track can also be played manually.</value>
   </data>
   <data name="Program_Max" xml:space="preserve">
     <value>max {0}</value>

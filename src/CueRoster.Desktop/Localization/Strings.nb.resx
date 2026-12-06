@@ -37,6 +37,9 @@
   <data name="Action_CreateEvent" xml:space="preserve">
     <value>Event opprettet</value>
   </data>
+  <data name="Action_ImportEntries" xml:space="preserve">
+    <value>Påmeldinger importert</value>
+  </data>
   <data name="Action_LockSetup" xml:space="preserve">
     <value>Oppsettet låst</value>
   </data>
@@ -44,7 +47,7 @@
     <value>Favoritt flyttet</value>
   </data>
   <data name="Action_MoveProgramItem" xml:space="preserve">
-    <value>Programmet endret rekkefølge</value>
+    <value>Rekkefølgen i programmet endret</value>
   </data>
   <data name="Action_MoveTrack" xml:space="preserve">
     <value>Spor flyttet</value>
@@ -167,7 +170,7 @@
     <value>Lukk</value>
   </data>
   <data name="Cmd_Cue" xml:space="preserve">
-    <value>Neste for GO</value>
+    <value>Sett som neste</value>
   </data>
   <data name="Cmd_Dark" xml:space="preserve">
     <value>Mørk</value>
@@ -365,7 +368,7 @@
     <value>Det er ingenting å angre.</value>
   </data>
   <data name="Error_PreviewOutputNeeded" xml:space="preserve">
-    <value>Velg en utgang for forhåndslytting (hodetelefoner) i innstillingene på Fil-siden. Den må være en annen utgang enn den salen hører.</value>
+    <value>Velg en utgang for forhåndslytting (hodetelefoner) i innstillingene på Fil-siden. Den må være en annen utgang enn den hallen hører.</value>
   </data>
   <data name="Error_SetupLocked" xml:space="preserve">
     <value>Oppsettet er låst for stevnet. Lås det opp på Hjem-fanen for å endre haller, soner, lag, innslag eller musikk.</value>
@@ -412,6 +415,9 @@
   <data name="Field_Title" xml:space="preserve">
     <value>Tittel</value>
   </data>
+  <data name="File_DefaultName" xml:space="preserve">
+    <value>event</value>
+  </data>
   <data name="File_MissingAudio" xml:space="preserve">
     <value>Lagret. {0} musikkfiler mangler på denne maskinen og ble ikke tatt med.</value>
   </data>
@@ -419,7 +425,7 @@
     <value>Ikke lagret ennå</value>
   </data>
   <data name="File_TypeAudio" xml:space="preserve">
-    <value>Musikk (MP3, WAV, FLAC)</value>
+    <value>Musikk (MP3, WAV, FLAC, AAC)</value>
   </data>
   <data name="File_TypeCsv" xml:space="preserve">
     <value>CSV for regneark</value>
@@ -536,7 +542,7 @@
     <value>Over maks tid</value>
   </data>
   <data name="Playback_Single" xml:space="preserve">
-    <value>spilt for hånd</value>
+    <value>spilt manuelt</value>
   </data>
   <data name="Playback_TrackOf" xml:space="preserve">
     <value>spor {0} av {1}</value>
@@ -557,7 +563,7 @@
     <value>Programmet er tomt. Legg til innslag fra listen til høyre.</value>
   </data>
   <data name="Program_Hint" xml:space="preserve">
-    <value>Dobbeltklikk en linje for å gjøre den til neste for GO. Hvert spor kan også spilles for hånd.</value>
+    <value>Dobbeltklikk en linje for å sette den som neste. Hvert spor kan også spilles manuelt.</value>
   </data>
   <data name="Program_Max" xml:space="preserve">
     <value>maks {0}</value>
@@ -670,7 +676,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Alle endringer er lagret</value>
   </data>
   <data name="Status_Unsaved" xml:space="preserve">
-    <value>Endringer som ikke er lagret</value>
+    <value>Ulagrede endringer</value>
   </data>
   <data name="Status_Version" xml:space="preserve">
     <value>Versjon {0}</value>
@@ -721,7 +727,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Musikk</value>
   </data>
   <data name="Tip_ImportEntries" xml:space="preserve">
-    <value>Legger til lag og innslag fra en .csv- eller .xlsx-liste der første rad navngir kolonnene: Lag, Klubb, Innslag, Klasse, Maks tid, Musikkfil.</value>
+    <value>Legger til lag og innslag fra en .csv- eller .xlsx-liste der første rad navngir kolonnene: Lag, Klubb, Innslag, Klasse, Maks tid, Musikkfil (norsk eller engelsk).</value>
   </data>
   <data name="Tip_Lock" xml:space="preserve">
     <value>Låser haller, soner, lag, innslag og musikk for stevnet. Programmet og favorittene kan fortsatt endres, og alt logges.</value>

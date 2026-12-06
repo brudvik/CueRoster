@@ -60,6 +60,15 @@ public sealed partial class MainViewModel
         }
     }
 
-    private static string Tip(string key, string? action) =>
-        action is null ? Localizer.Get(key) : $"{Localizer.Get(key)}: {Localizer.Get("Action_" + action)}";
+    private static string Tip(string key, string? action)
+    {
+        if (action is null)
+        {
+            return Localizer.Get(key);
+        }
+
+        // A command from a newer version may have no translation: show its name.
+        var name = Localizer.Get("Action_" + action);
+        return $"{Localizer.Get(key)}: {(name.StartsWith('[') ? action : name)}";
+    }
 }

@@ -140,7 +140,7 @@ public sealed partial class MainViewModel
     /// <summary>Saves to <paramref name="path"/>, or asks where when it is <see langword="null"/>.</summary>
     private async Task<bool> SaveAsync(string? path)
     {
-        path ??= await _context.Ui.PickEventToSaveAsync(_document.Name ?? "event").ConfigureAwait(true);
+        path ??= await _context.Ui.PickEventToSaveAsync(_document.Name ?? Localizer.Get("File_DefaultName")).ConfigureAwait(true);
         if (path is null)
         {
             return false;

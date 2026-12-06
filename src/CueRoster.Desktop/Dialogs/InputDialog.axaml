@@ -23,7 +23,7 @@
         <DataTemplate x:DataType="dlg:InputFieldEditor">
           <StackPanel Spacing="4">
             <TextBlock Text="{Binding Label}" Classes="ink" />
-            <TextBox Text="{Binding Value}" Watermark="{Binding Hint}" />
+            <TextBox Text="{Binding Value}" PlaceholderText="{Binding Hint}" />
           </StackPanel>
         </DataTemplate>
       </ItemsControl.ItemTemplate>
