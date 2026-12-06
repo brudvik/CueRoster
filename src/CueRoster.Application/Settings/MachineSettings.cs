@@ -49,6 +49,14 @@ public sealed record MachineSettings(
     /// <summary>Gets where this computer sends its show signals (lighting desks, mixers, timecode).</summary>
     public CueRoster.Application.Outputs.ShowOutputs Outputs { get; init; } = CueRoster.Application.Outputs.ShowOutputs.None;
 
+    /// <summary>
+    /// Gets whether the advanced features are shown: show outputs (OSC, MIDI,
+    /// timecode), standing by for another computer and cue points in
+    /// sequences. Off for a new computer, so a first-time volunteer sees only
+    /// what a show needs; what is set up keeps working while hidden.
+    /// </summary>
+    public bool ShowAdvanced { get; init; }
+
     /// <summary>Gets the sequence templates kept on this computer.</summary>
     public IReadOnlyList<Teams.SequenceTemplate> SequenceTemplates { get; init; } = [];
 

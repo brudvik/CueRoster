@@ -9,6 +9,9 @@ QLab can start a video, and a timecode reader can follow the music.
 computer, are saved as you change them, and are sent only while the
 computer plays a zone (a computer on standby sends nothing).
 
+Show outputs are an advanced feature: turn on **Show advanced features** in
+the settings (File) to see the Outputs button.
+
 This page shows the window. The exact messages are listed in
 [show signals](../show-signals.md), and how several computers fit together
 on one network is drawn in [connections](../connections.md).

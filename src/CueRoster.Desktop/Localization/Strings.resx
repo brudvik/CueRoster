@@ -640,7 +640,7 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
     <value>None</value>
   </data>
   <data name="Settings_Normalize" xml:space="preserve">
-    <value>Play all music at the same loudness (EBU R128)</value>
+    <value>Play all music equally loud</value>
   </data>
   <data name="Settings_Preview" xml:space="preserve">
     <value>Preview output (headphones)</value>
@@ -1956,5 +1956,17 @@ No: each track waits for its own GO.</value>
   </data>
   <data name="Check_OpenProgram" xml:space="preserve">
     <value>Open program</value>
+  </data>
+  <data name="Tip_Normalize" xml:space="preserve">
+    <value>Measures every track's loudness (EBU R128) and plays them all at the same loudness, so a quietly recorded track sounds as loud as a loud one and the volume need not be changed between teams.</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Show advanced features</value>
+  </data>
+  <data name="Settings_AdvancedHint" xml:space="preserve">
+    <value>Show outputs (OSC, MIDI, timecode), standing by for another computer, and cue points in sequences. What is set up keeps working while hidden.</value>
+  </data>
+  <data name="Sequence_HintSimple" xml:space="preserve">
+    <value>Click the timeline to set the position. Changes are saved by themselves.</value>
   </data>
 </root>

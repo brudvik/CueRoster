@@ -49,6 +49,7 @@ public sealed partial class App : Avalonia.Application
 
             var window = new MainWindow();
             var context = new UiContext(_services.GetRequiredService<IDispatcher>(), new WindowInteraction(window));
+            context.Mode.ShowAdvanced = settings.ShowAdvanced;
             var viewModel = new MainViewModel(
                 context, _services.GetRequiredService<IEventSession>(), ApplyTheme, _services.GetRequiredService<IAudioDevices>(),
                 _services.GetRequiredService<ILiveStatusChannel>());

@@ -27,6 +27,9 @@ All the entry's tracks are drawn on one timeline, in the order they play:
   headphone button (on the preview output).
 - Double-click to add a cue point, or press **Cue point here**.
 - Drag a cue point's flag to move it.
+- Cue points, the beat and the cue point list are advanced features: turn
+  on **Show advanced features** in the settings (File) to edit them. Cue
+  points already made are still drawn and still fire while hidden.
 - Zoom with the slider.
 - Undo and redo work inside the window. Changes are stored as you make
   them.

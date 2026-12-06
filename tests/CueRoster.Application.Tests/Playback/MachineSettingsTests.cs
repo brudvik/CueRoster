@@ -70,4 +70,14 @@ public sealed class MachineSettingsTests
         var settings = await _host.Query(new GetMachineSettings());
         Assert.Equal(("nb", "dark", "Kari"), (settings.Language, settings.Theme, settings.OperatorName));
     }
+
+    [Fact]
+    public async Task Advanced_features_are_hidden_on_a_new_computer_and_the_choice_is_kept()
+    {
+        Assert.False((await _host.Query(new GetMachineSettings())).ShowAdvanced);
+
+        await _host.Send(new SetShowAdvanced(true));
+
+        Assert.True(_host.Settings.Current.ShowAdvanced);
+    }
 }

@@ -119,29 +119,30 @@
       <!-- What works without an event -->
       <StackPanel Spacing="10">
         <TextBlock Text="{loc:Localize Welcome_WithoutEvent}" Classes="section" />
-        <Grid ColumnDefinitions="*,12,*,12,*">
-          <Button Classes="tile small" Command="{Binding OpenHallScreenCommand}">
+        <!-- A uniform row skips hidden tiles, so hiding the outputs (an advanced feature) leaves no gap -->
+        <UniformGrid Rows="1" Margin="-6,0">
+          <Button Classes="tile small" Margin="6,0" Command="{Binding OpenHallScreenCommand}">
             <StackPanel Spacing="8">
               <Border Classes="tileIcon"><Path Data="{StaticResource Icon.Screen}" /></Border>
               <TextBlock Classes="title" Text="{loc:Localize Cmd_HallScreen}" />
               <TextBlock Classes="help" Text="{loc:Localize Welcome_HallScreenHelp}" />
             </StackPanel>
           </Button>
-          <Button Grid.Column="2" Classes="tile small" Command="{Binding OpenOutputsCommand}">
+          <Button Classes="tile small" Margin="6,0" Command="{Binding OpenOutputsCommand}" IsVisible="{Binding Mode.ShowAdvanced}">
             <StackPanel Spacing="8">
               <Border Classes="tileIcon"><Path Data="{StaticResource Icon.Network}" /></Border>
               <TextBlock Classes="title" Text="{loc:Localize Outputs_Title}" />
               <TextBlock Classes="help" Text="{loc:Localize Welcome_OutputsHelp}" />
             </StackPanel>
           </Button>
-          <Button Grid.Column="4" Classes="tile small" Command="{Binding OpenBackstageCommand}">
+          <Button Classes="tile small" Margin="6,0" Command="{Binding OpenBackstageCommand}">
             <StackPanel Spacing="8">
               <Border Classes="tileIcon"><Path Data="{StaticResource Icon.Sliders}" /></Border>
               <TextBlock Classes="title" Text="{loc:Localize Welcome_Settings}" />
               <TextBlock Classes="help" Text="{loc:Localize Welcome_SettingsHelp}" />
             </StackPanel>
           </Button>
-        </Grid>
+        </UniformGrid>
       </StackPanel>
     </StackPanel>
   </ScrollViewer>

@@ -27,7 +27,8 @@
           <StackPanel Spacing="2">
             <TextBlock Classes="heading" Text="{Binding Heading}" />
             <TextBlock Classes="muted" Text="{Binding Summary}" />
-            <TextBlock Classes="muted" Text="{loc:Localize Sequence_Hint}" TextWrapping="Wrap" />
+            <TextBlock Classes="muted" Text="{loc:Localize Sequence_Hint}" TextWrapping="Wrap" IsVisible="{Binding Mode.ShowAdvanced}" />
+            <TextBlock Classes="muted" Text="{loc:Localize Sequence_HintSimple}" TextWrapping="Wrap" IsVisible="{Binding !Mode.ShowAdvanced}" />
           </StackPanel>
         </DockPanel>
 
@@ -80,7 +81,7 @@
               <Path Data="{StaticResource Icon.Stop}" />
             </Button>
             <TextBlock Text="{Binding PlayheadText}" FontSize="20" FontFeatures="+tnum" Classes="ink" VerticalAlignment="Center" Margin="8,0" />
-            <Button Classes="add" Command="{Binding AddCueHereCommand}" VerticalAlignment="Center">
+            <Button Classes="add" Command="{Binding AddCueHereCommand}" VerticalAlignment="Center" IsVisible="{Binding Mode.ShowAdvanced}">
               <StackPanel Orientation="Horizontal" Spacing="6">
                 <Path Data="{StaticResource Icon.Cue}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource CueRoster.AccentBrush}" />
                 <TextBlock Text="{loc:Localize Sequence_AddCue}" />
@@ -94,12 +95,13 @@
             <Button Content="{loc:Localize Sequence_StopRehearsal}" Command="{Binding StopRehearsalCommand}" IsVisible="{Binding IsRehearsing}"
                     VerticalAlignment="Center" Margin="6,0,0,0" />
             <CheckBox Content="{loc:Localize Sequence_RehearsalToOutputs}" IsChecked="{Binding RehearsalToOutputs}" VerticalAlignment="Center"
+                      IsVisible="{Binding Mode.ShowAdvanced}"
                       Margin="8,0,0,0" ToolTip.Tip="{loc:Localize Sequence_RehearsalToOutputsTip}" />
           </StackPanel>
         </DockPanel>
 
-        <!-- The beat of the track at the play position: found, tapped or typed; cue points snap to it -->
-        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8" ItemSpacing="6" LineSpacing="6">
+        <!-- The beat of the track at the play position: found, tapped or typed; cue points snap to it (advanced) -->
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8" ItemSpacing="6" LineSpacing="6" IsVisible="{Binding Mode.ShowAdvanced}">
           <TextBlock Classes="ink" FontWeight="SemiBold" Text="{Binding BeatTrackTitle}" VerticalAlignment="Center" Margin="0,0,6,0" />
           <NumericUpDown Value="{Binding Bpm}" Minimum="0" Maximum="250" Increment="0.5" FormatString="0.0" InnerRightContent="BPM" Width="175"
                          ToolTip.Tip="{loc:Localize Sequence_BpmTip}" />
@@ -192,7 +194,8 @@
             </ItemsControl>
           </StackPanel>
 
-          <DockPanel Grid.Column="4">
+          <!-- Cue points send signals to show outputs, so they are advanced too; flags on the timeline still show -->
+          <DockPanel Grid.Column="4" IsVisible="{Binding Mode.ShowAdvanced}">
             <TextBlock DockPanel.Dock="Top" Classes="ink" FontWeight="SemiBold" FontSize="15" Text="{loc:Localize Sequence_CuePoints}" Margin="0,0,0,10" />
             <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{loc:Localize Sequence_NoCues}" IsVisible="{Binding !HasCues}" TextWrapping="Wrap" />
             <ListBox ItemsSource="{Binding Cues}" SelectedItem="{Binding SelectedCue}" Background="Transparent">

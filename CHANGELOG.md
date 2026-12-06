@@ -52,6 +52,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   fil for ett gulv (zone package) and fjern stillhet (trim silence), with
   grammar and gender to match.
 - An import list may call the music column Song (or Låt).
+- **Show advanced features** in the settings, off on a new computer, shows
+  the show outputs, standing by for another computer and sequence cue
+  points and beats. Hidden, they keep working. A computer that already has
+  show outputs set up keeps them in view after the update.
+- "Equal loudness (EBU R128)" is now "Play all music equally loud", with the
+  details in its tooltip.
 
 - The pause button shows play, and is called Resume on the ribbon, while
   the music is paused, so the operator sees how to go on.

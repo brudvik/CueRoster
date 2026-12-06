@@ -22,7 +22,7 @@ public sealed class SettingsStoreTests : IDisposable
             [new MachineFavorite(FavoriteId.New(), "Pause", asset)],
             new Dictionary<EventId, ZoneId> { [EventId.New()] = ZoneId.New() },
             PresenterKeys: true,
-            ShareLiveStatus: true);
+            ShareLiveStatus: true) { ShowAdvanced = true };
 
         new JsonMachineSettingsStore(path).Save(settings);
         var loaded = new JsonMachineSettingsStore(path).Load();
@@ -31,7 +31,19 @@ public sealed class SettingsStoreTests : IDisposable
             (loaded.Language, loaded.Theme, loaded.AudioDevice, loaded.OperatorName));
         Assert.Equal(settings.Favorites, loaded.Favorites);
         Assert.Equal(settings.ZoneByEvent, loaded.ZoneByEvent);
-        Assert.Equal((true, true), (loaded.PresenterKeys, loaded.ShareLiveStatus));
+        Assert.Equal((true, true, true), (loaded.PresenterKeys, loaded.ShareLiveStatus, loaded.ShowAdvanced));
+    }
+
+    [Fact]
+    public void A_file_from_before_the_advanced_switch_shows_advanced_only_when_outputs_are_set_up()
+    {
+        var plain = Path.Combine(_temp.Path, "plain.json");
+        var withLtc = Path.Combine(_temp.Path, "ltc.json");
+        File.WriteAllText(plain, """{ "Version": 1, "Theme": "dark" }""");
+        File.WriteAllText(withLtc, """{ "Version": 1, "Outputs": { "Osc": [], "Midi": [], "Ltc": { "Enabled": true, "Fps": 25, "Level": 0.5 } } }""");
+
+        Assert.False(new JsonMachineSettingsStore(plain).Load().ShowAdvanced);
+        Assert.True(new JsonMachineSettingsStore(withLtc).Load().ShowAdvanced);
     }
 
     [Fact]

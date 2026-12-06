@@ -24,6 +24,9 @@ public sealed class StandbyViewModel : ViewModelBase, IDisposable
     /// <summary>How long the other computer may be silent before it counts as lost (it sends every second).</summary>
     public static readonly TimeSpan LostAfter = TimeSpan.FromSeconds(3);
 
+    /// <summary>Gets how much of the interface is shown; starting standby is an advanced feature.</summary>
+    public InterfaceMode Mode => _context.Mode;
+
     private readonly UiContext _context;
     private readonly ILiveStatusChannel _channel;
     private readonly Func<ZoneId, Task> _tookOver;

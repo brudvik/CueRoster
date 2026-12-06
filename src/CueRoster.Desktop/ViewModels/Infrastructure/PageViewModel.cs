@@ -11,6 +11,9 @@ public abstract class PageViewModel(UiContext context) : ViewModelBase
     /// <summary>Gets the dispatcher and dialogs.</summary>
     protected UiContext Context { get; } = context;
 
+    /// <summary>Gets how much of the interface is shown, for views that hide advanced parts.</summary>
+    public InterfaceMode Mode => Context.Mode;
+
     /// <summary>Reloads the data shown, keeping the selection where possible.</summary>
     /// <param name="hasEvent">Whether an event is open; when not, the page clears itself.</param>
     /// <returns>A task that completes when the data is loaded.</returns>

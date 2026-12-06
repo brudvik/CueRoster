@@ -39,6 +39,10 @@ public sealed record SetPresenterKeys(bool Enabled) : ICommand<Unit>;
 /// <param name="Enabled">Whether to share.</param>
 public sealed record SetShareLiveStatus(bool Enabled) : ICommand<Unit>;
 
+/// <summary>Shows or hides the advanced features on this computer.</summary>
+/// <param name="Enabled">Whether they are shown.</param>
+public sealed record SetShowAdvanced(bool Enabled) : ICommand<Unit>;
+
 /// <summary>Adds a favorite to this computer.</summary>
 /// <param name="Title">The title.</param>
 /// <param name="Asset">The music, already imported.</param>
@@ -69,6 +73,7 @@ public sealed class MachineSettingsHandler(
     ICommandHandler<SetNormalizeLoudness, Unit>,
     ICommandHandler<SetPresenterKeys, Unit>,
     ICommandHandler<SetShareLiveStatus, Unit>,
+    ICommandHandler<SetShowAdvanced, Unit>,
     ICommandHandler<AddMachineFavorite, FavoriteId>,
     ICommandHandler<RenameMachineFavorite, Unit>,
     ICommandHandler<RemoveMachineFavorite, Unit>
@@ -109,6 +114,10 @@ public sealed class MachineSettingsHandler(
     /// <inheritdoc />
     public Task<Unit> HandleAsync(SetShareLiveStatus command, CancellationToken cancellationToken) =>
         Update(s => s with { ShareLiveStatus = command?.Enabled ?? false });
+
+    /// <inheritdoc />
+    public Task<Unit> HandleAsync(SetShowAdvanced command, CancellationToken cancellationToken) =>
+        Update(s => s with { ShowAdvanced = command?.Enabled ?? false });
 
     /// <inheritdoc />
     public Task<Unit> HandleAsync(SetNormalizeLoudness command, CancellationToken cancellationToken)

@@ -107,12 +107,21 @@ computer, not in the event:
 - **Test sound** next to each output plays a short chime on it, so you hear
   which speakers or headphones it is. If the preview or warm-up output is the
   same as the sound output, a warning says so: the hall would hear it.
-- **Equal loudness** (EBU R128): plays every track at the same loudness, so
-  a quiet recording and a loud one sound alike. It is on by default.
+- **Play all music equally loud**: measures every track (EBU R128) and plays
+  them at the same loudness, so a quiet recording and a loud one sound alike.
+  It is on by default.
 - **Presenter clicker**: Page Down is GO and Page Up steps back.
 - **Share on the local network**, so hall screens and standby computers can
   follow this computer.
 - **Look for new versions by itself**, and **Check for updates** now.
+- **Show advanced features**: the [show outputs](show-outputs.md) (OSC,
+  MIDI, timecode), [standing by](running-the-show.md#a-standby-computer) for
+  another computer, and cue points and beats in
+  [sequences](sequences.md). They are hidden on a new computer, so a
+  first-time volunteer sees only what a show needs. Hiding them changes only
+  what is shown: outputs that are set up keep sending, and cue points keep
+  firing. A computer that already had show outputs set up before this switch
+  came keeps them in view.
 
 ## Keyboard shortcuts
 

@@ -8,6 +8,9 @@ public sealed partial class MainViewModel
 {
     private RelayCommand? _openOutputsCommand;
 
+    /// <summary>Gets how much of the interface is shown; the outputs are an advanced feature.</summary>
+    public InterfaceMode Mode => _context.Mode;
+
     /// <summary>Gets the show outputs window's content.</summary>
     public OutputsViewModel Outputs { get; }
 

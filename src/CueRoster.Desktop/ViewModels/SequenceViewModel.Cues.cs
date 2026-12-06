@@ -92,7 +92,9 @@ public sealed partial class SequenceViewModel
     private void InitializeCueCommands()
     {
         PickCommand = new RelayCommand(p => Pick(p is double s ? s : 0));
-        AddCueCommand = new RelayCommand(p => AddCue(p is double s ? s : 0));
+        // Cue points are an advanced feature: a double-click on the timeline
+        // adds one only while advanced features are shown.
+        AddCueCommand = new RelayCommand(p => AddCue(p is double s ? s : 0), () => Mode.ShowAdvanced);
         AddCueHereCommand = new RelayCommand(() => AddCue(Playhead ?? 0), () => HasEntry);
         SelectCueCommand = new RelayCommand(p =>
         {

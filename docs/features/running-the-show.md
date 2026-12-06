@@ -146,7 +146,8 @@ CueRoster takes it back by itself; nothing needs to be restarted.
 
 For an important zone, a second computer can stand by. Open the same event
 file (or zone package) on it and press **Stand by for another computer** at
-the bottom of the right-hand panel. It follows the computer that plays the
+the bottom of the right-hand panel (an advanced feature: turn on **Show
+advanced features** in the settings first). It follows the computer that plays the
 zone over the local network, and shows what it plays and when it last
 heard from it.
 

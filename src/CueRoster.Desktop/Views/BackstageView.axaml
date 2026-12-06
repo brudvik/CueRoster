@@ -66,7 +66,7 @@
         <StackPanel Spacing="12" Margin="0,18,0,0" DataContext="{Binding Settings}" x:DataType="vm:SettingsViewModel">
           <TextBlock Classes="heading" Text="{loc:Localize Settings_Title}" />
           <TextBlock Classes="muted" Text="{loc:Localize Settings_Hint}" TextWrapping="Wrap" />
-          <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+          <Grid ColumnDefinitions="200,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
             <TextBlock Classes="ink" Text="{loc:Localize Settings_Language}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
             <!-- The restart note sits under the language, so no empty row adds space when it is hidden -->
             <StackPanel Grid.Column="1" Spacing="4">
@@ -106,7 +106,7 @@
               </DockPanel>
               <TextBlock Classes="warning" Text="{loc:Localize Settings_WarmUpIsShow}" TextWrapping="Wrap" IsVisible="{Binding WarmUpIsShowOutput}" />
             </StackPanel>
-            <CheckBox Grid.Row="5" Grid.Column="1" IsChecked="{Binding NormalizeLoudness}">
+            <CheckBox Grid.Row="5" Grid.Column="1" IsChecked="{Binding NormalizeLoudness}" ToolTip.Tip="{loc:Localize Tip_Normalize}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_Normalize}" TextWrapping="Wrap" />
             </CheckBox>
             <CheckBox Grid.Row="6" Grid.Column="1" IsChecked="{Binding PresenterKeys}">
@@ -117,6 +117,12 @@
             </CheckBox>
             <CheckBox Grid.Row="8" Grid.Column="1" IsChecked="{Binding CheckForUpdates}" ToolTip.Tip="{loc:Localize Settings_UpdatesHint}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_Updates}" TextWrapping="Wrap" />
+            </CheckBox>
+            <CheckBox Grid.Row="9" Grid.Column="1" IsChecked="{Binding ShowAdvanced}" ToolTip.Tip="{loc:Localize Settings_AdvancedHint}">
+              <StackPanel Spacing="2">
+                <TextBlock Classes="ink" Text="{loc:Localize Settings_Advanced}" TextWrapping="Wrap" />
+                <TextBlock Classes="muted" Text="{loc:Localize Settings_AdvancedHint}" TextWrapping="Wrap" />
+              </StackPanel>
             </CheckBox>
           </Grid>
           <!-- New versions: look now, and what the last look found -->

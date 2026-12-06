@@ -21,6 +21,9 @@ public sealed class UiContext(IDispatcher dispatcher, IUserInteraction ui)
     /// <summary>Gets the dialogs.</summary>
     public IUserInteraction Ui { get; } = ui;
 
+    /// <summary>Gets how much of the interface this computer shows, shared by every page.</summary>
+    public InterfaceMode Mode { get; } = new();
+
     /// <summary>Sends a command.</summary>
     /// <typeparam name="T">The result type.</typeparam>
     /// <param name="command">The command.</param>

@@ -108,7 +108,15 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
                 ? outputs with { Ltc = outputs.Ltc with { Device = Device(outputs.Ltc.Device) } }
                 : ShowOutputs.None,
             SequenceTemplates = [.. (file.SequenceTemplates ?? []).Where(t => t is not null).Take(SequenceTemplate.MaxTemplates).Select(t => t.Clean())],
+
+            // A computer from before the switch keeps the advanced features
+            // in view when it has show outputs set up, so nothing it uses
+            // disappears after an update.
+            ShowAdvanced = file.ShowAdvanced ?? UsesOutputs(file.Outputs),
         };
+
+    private static bool UsesOutputs(ShowOutputs? outputs) =>
+        outputs is not null && (outputs.Osc.Count > 0 || outputs.Midi.Count > 0 || outputs.Ltc.Enabled);
 
     /// <summary>
     /// A stored device name up to its first null character. Earlier builds
@@ -149,6 +157,7 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
             MasterVolume = settings.MasterVolume,
             Outputs = settings.Outputs,
             SequenceTemplates = [.. settings.SequenceTemplates],
+            ShowAdvanced = settings.ShowAdvanced,
         };
 
     /// <summary>The settings file as stored.</summary>
@@ -191,6 +200,8 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
         public ShowOutputs? Outputs { get; set; }
 
         public List<SequenceTemplate>? SequenceTemplates { get; set; }
+
+        public bool? ShowAdvanced { get; set; }
     }
 
     /// <summary>A machine favorite as stored.</summary>

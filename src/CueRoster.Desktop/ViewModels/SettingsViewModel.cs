@@ -233,6 +233,7 @@ public sealed partial class SettingsViewModel : PageViewModel
             PresenterKeys = settings.PresenterKeys;
             ShareLiveStatus = settings.ShareLiveStatus;
             CheckForUpdates = settings.CheckForUpdates;
+            ShowAdvanced = settings.ShowAdvanced;
         }
         finally
         {

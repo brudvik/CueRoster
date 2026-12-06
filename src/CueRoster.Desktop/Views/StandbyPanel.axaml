@@ -12,12 +12,15 @@
              x:Class="CueRoster.Desktop.Views.StandbyPanel"
              x:DataType="vm:StandbyViewModel">
   <StackPanel>
-    <Button Classes="add" Command="{Binding StartCommand}" IsVisible="{Binding !IsActive}" ToolTip.Tip="{loc:Localize Standby_Hint}">
-      <StackPanel Orientation="Horizontal" Spacing="8">
-        <Path Data="{StaticResource Icon.Network}" />
-        <TextBlock Text="{loc:Localize Standby_Start}" />
-      </StackPanel>
-    </Button>
+    <!-- Starting standby is an advanced feature; a standby already running always shows -->
+    <Panel IsVisible="{Binding Mode.ShowAdvanced}">
+      <Button Classes="add" Command="{Binding StartCommand}" IsVisible="{Binding !IsActive}" ToolTip.Tip="{loc:Localize Standby_Hint}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Path Data="{StaticResource Icon.Network}" />
+          <TextBlock Text="{loc:Localize Standby_Start}" />
+        </StackPanel>
+      </Button>
+    </Panel>
 
     <Border IsVisible="{Binding IsActive}" Classes="card" BorderThickness="2" Margin="0,6,0,0"
             BorderBrush="{DynamicResource CueRoster.AccentBrush}" Classes.lost="{Binding IsLost}">

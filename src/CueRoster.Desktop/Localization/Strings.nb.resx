@@ -640,7 +640,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Ingen</value>
   </data>
   <data name="Settings_Normalize" xml:space="preserve">
-    <value>Spill all musikk med lik lydstyrke (EBU R128)</value>
+    <value>Spill all musikk like høyt</value>
   </data>
   <data name="Settings_Preview" xml:space="preserve">
     <value>Forhåndslytting (hodetelefoner)</value>
@@ -1956,5 +1956,17 @@ Nei: hver låt venter på sitt eget GO.</value>
   </data>
   <data name="Check_OpenProgram" xml:space="preserve">
     <value>Åpne programmet</value>
+  </data>
+  <data name="Tip_Normalize" xml:space="preserve">
+    <value>Måler lydstyrken i hver låt (EBU R128) og spiller alle like høyt, så en lavt innspilt låt høres like høy ut som en høy, og volumet ikke må endres mellom lagene.</value>
+  </data>
+  <data name="Settings_Advanced" xml:space="preserve">
+    <value>Vis avanserte funksjoner</value>
+  </data>
+  <data name="Settings_AdvancedHint" xml:space="preserve">
+    <value>Showutganger (OSC, MIDI, tidskode), reserve for en annen PC og cue points i sekvenser. Det som er satt opp, virker også når det er skjult.</value>
+  </data>
+  <data name="Sequence_HintSimple" xml:space="preserve">
+    <value>Klikk på tidslinjen for å sette posisjonen. Endringer lagres av seg selv.</value>
   </data>
 </root>
