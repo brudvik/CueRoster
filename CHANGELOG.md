@@ -182,8 +182,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
-- Friendly empty states in the playback panel: choose a zone, ready for the
-  next team, and what favorites are for.
+- Friendly, illustrated empty states everywhere: the playback panel (choose
+  a zone, ready for the next team, favorites), the program (no zone, empty
+  program, everything scheduled), the Teams page (import or add teams, and
+  per column what to do next), the navigation, the change log, the check
+  page and a welcome on the hall screen before the program starts.
 - Speaker's text per entry (Teams tab, "Speaker's text"), and a speaker's
   script: the zone's program as a PDF with planned times and, under every
   team, the club, the speaker's text and the music titles.

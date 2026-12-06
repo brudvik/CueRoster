@@ -78,6 +78,9 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
     /// <summary>Gets whether a line is on the floor.</summary>
     public bool HasNow => _display?.Now is not null;
 
+    /// <summary>Gets whether there is nothing to show yet: no team on the floor and none next.</summary>
+    public bool IsWaiting => !HasNow && !HasNext;
+
     /// <summary>Gets the team on the floor, or the break.</summary>
     public string NowTitle => _display?.Now?.Title ?? string.Empty;
 
@@ -131,7 +134,7 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
             : _network?.Received.FirstOrDefault(r => SourceKey(r) == _source.Key)?.Display;
         foreach (var name in new[]
                  {
-                     nameof(Heading), nameof(EventName), nameof(ClockText), nameof(HasNow), nameof(NowTitle), nameof(NowDetail),
+                     nameof(Heading), nameof(EventName), nameof(ClockText), nameof(HasNow), nameof(IsWaiting), nameof(NowTitle), nameof(NowDetail),
                      nameof(HasNext), nameof(NextTitle), nameof(NextDetail), nameof(NextTime), nameof(GetReady),
                      nameof(HasGetReady), nameof(DelayText),
                  })

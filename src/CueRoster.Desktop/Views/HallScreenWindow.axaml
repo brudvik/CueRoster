@@ -37,6 +37,16 @@
 
         <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="48" Margin="0,40,0,0">
           <StackPanel Spacing="36">
+            <!-- Waiting: before the program starts, or before another computer is heard -->
+            <StackPanel IsVisible="{Binding IsWaiting}" Spacing="24" Margin="0,60,0,0">
+              <Border Background="{DynamicResource CueRoster.AccentSoftBrush}" Width="160" Height="160" CornerRadius="80"
+                      HorizontalAlignment="Left">
+                <Path Data="{StaticResource Icon.Music}" Width="72" Height="72" Stretch="Uniform" Fill="{DynamicResource CueRoster.AccentBrush}" />
+              </Border>
+              <TextBlock Text="{loc:Localize Hall_WaitingTitle}" FontSize="64" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.InkBrush}" />
+              <TextBlock Text="{loc:Localize Hall_WaitingText}" FontSize="32" TextWrapping="Wrap" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+            </StackPanel>
+
             <!-- On the floor -->
             <StackPanel IsVisible="{Binding HasNow}" Spacing="4">
               <TextBlock Text="{loc:Localize Hall_Now}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />

@@ -15,8 +15,8 @@
     <TextBlock DockPanel.Dock="Top" Classes="section" Text="{loc:Localize Nav_Title}" Margin="4,0,0,8" />
     <Button DockPanel.Dock="Bottom" Content="{loc:Localize Cmd_AddHall}" Command="{Binding AddHallCommand}"
             HorizontalAlignment="Stretch" Margin="0,8,0,0" IsVisible="{Binding HasEvent}" />
-    <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{loc:Localize Nav_NoHalls}" TextWrapping="Wrap"
-               Margin="4,0" IsVisible="{Binding ShowNoHalls}" />
+    <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding ShowNoHalls}" IsCompact="True" Icon="{StaticResource Icon.Hall}"
+                    Title="{loc:Localize Nav_NoHallsTitle}" Text="{loc:Localize Nav_NoHalls}" />
 
     <ListBox ItemsSource="{Binding Nodes}" SelectedItem="{Binding Selected}" Background="Transparent">
       <ListBox.ContextMenu>

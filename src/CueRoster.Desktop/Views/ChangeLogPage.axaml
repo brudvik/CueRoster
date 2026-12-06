@@ -7,6 +7,7 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="using:CueRoster.Desktop.Localization"
              xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             xmlns:ctl="using:CueRoster.Desktop.Controls"
              x:Class="CueRoster.Desktop.Views.ChangeLogPage"
              x:DataType="vm:ChangeLogViewModel">
   <Border Classes="page" Margin="24">
@@ -15,6 +16,8 @@
         <TextBlock Classes="heading" Text="{loc:Localize Page_ChangeLog}" />
         <TextBlock Classes="muted" Text="{loc:Localize ChangeLog_Hint}" TextWrapping="Wrap" />
       </StackPanel>
+      <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding !Lines.Count}" Icon="{StaticResource Icon.Log}"
+                      Title="{loc:Localize ChangeLog_EmptyTitle}" Text="{loc:Localize ChangeLog_Empty}" Margin="0,40,0,0" />
       <ListBox ItemsSource="{Binding Lines}" Background="Transparent">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="vm:ChangeLogLine">

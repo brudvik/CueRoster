@@ -1009,4 +1009,55 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   <data name="Favorites_MachineEmpty" xml:space="preserve">
     <value>Musikk du vil ha på denne PC-en på alle stevner, for eksempel en jingle.</value>
   </data>
+  <data name="Program_NoZoneTitle" xml:space="preserve">
+    <value>Ingen sone valgt</value>
+  </data>
+  <data name="Program_EmptyTitle" xml:space="preserve">
+    <value>Programmet er tomt</value>
+  </data>
+  <data name="Program_AllScheduled" xml:space="preserve">
+    <value>Alle innslag er med i et program. Nye innslag legges til i fanen Lag og påmelding.</value>
+  </data>
+  <data name="ChangeLog_EmptyTitle" xml:space="preserve">
+    <value>Ingen endringer ennå</value>
+  </data>
+  <data name="ChangeLog_Empty" xml:space="preserve">
+    <value>Hver endring av stevnet listes her med hvem som gjorde den, så spørsmål etter stevnet kan besvares.</value>
+  </data>
+  <data name="Check_CleanTitle" xml:space="preserve">
+    <value>Alt ser bra ut</value>
+  </data>
+  <data name="Nav_NoHallsTitle" xml:space="preserve">
+    <value>Ingen haller ennå</value>
+  </data>
+  <data name="Teams_NoTeamsTitle" xml:space="preserve">
+    <value>Ingen lag ennå</value>
+  </data>
+  <data name="Teams_NoTeams" xml:space="preserve">
+    <value>Importer påmeldingslisten fra Excel eller CSV, med musikkfiler koblet etter navn, eller legg til lagene ett og ett.</value>
+  </data>
+  <data name="Teams_ChooseTeam" xml:space="preserve">
+    <value>Velg et lag for å se innslagene</value>
+  </data>
+  <data name="Teams_NoEntriesTitle" xml:space="preserve">
+    <value>Ingen innslag</value>
+  </data>
+  <data name="Teams_NoEntries" xml:space="preserve">
+    <value>Et innslag er det laget fremfører, for eksempel et show eller en solo. Legg til et nedenfor.</value>
+  </data>
+  <data name="Teams_ChooseEntry" xml:space="preserve">
+    <value>Velg et innslag for å se musikken</value>
+  </data>
+  <data name="Teams_NoTracksTitle" xml:space="preserve">
+    <value>Mangler musikk</value>
+  </data>
+  <data name="Teams_NoTracks" xml:space="preserve">
+    <value>Legg til musikkfilene. Et innslag kan ha flere, for eksempel innmarsj og program.</value>
+  </data>
+  <data name="Hall_WaitingTitle" xml:space="preserve">
+    <value>Velkommen!</value>
+  </data>
+  <data name="Hall_WaitingText" xml:space="preserve">
+    <value>Programmet starter snart. Denne skjermen viser hvem som er på gulvet og hvem som skal gjøre seg klar.</value>
+  </data>
 </root>

@@ -1009,4 +1009,55 @@ Trim the silence away? A little of it is kept.</value>
   <data name="Favorites_MachineEmpty" xml:space="preserve">
     <value>Music you want on this computer at every event, such as a jingle.</value>
   </data>
+  <data name="Program_NoZoneTitle" xml:space="preserve">
+    <value>No zone chosen</value>
+  </data>
+  <data name="Program_EmptyTitle" xml:space="preserve">
+    <value>The program is empty</value>
+  </data>
+  <data name="Program_AllScheduled" xml:space="preserve">
+    <value>Every entry is in a program. New entries are added on the Teams tab.</value>
+  </data>
+  <data name="ChangeLog_EmptyTitle" xml:space="preserve">
+    <value>No changes yet</value>
+  </data>
+  <data name="ChangeLog_Empty" xml:space="preserve">
+    <value>Every change to the event is listed here with who made it, so questions after the show can be answered.</value>
+  </data>
+  <data name="Check_CleanTitle" xml:space="preserve">
+    <value>Everything looks good</value>
+  </data>
+  <data name="Nav_NoHallsTitle" xml:space="preserve">
+    <value>No halls yet</value>
+  </data>
+  <data name="Teams_NoTeamsTitle" xml:space="preserve">
+    <value>No teams yet</value>
+  </data>
+  <data name="Teams_NoTeams" xml:space="preserve">
+    <value>Import the registration list from Excel or CSV, with music files matched by name, or add the teams one by one.</value>
+  </data>
+  <data name="Teams_ChooseTeam" xml:space="preserve">
+    <value>Choose a team to see its entries</value>
+  </data>
+  <data name="Teams_NoEntriesTitle" xml:space="preserve">
+    <value>No entries</value>
+  </data>
+  <data name="Teams_NoEntries" xml:space="preserve">
+    <value>An entry is what the team performs, such as a show or a solo. Add one below.</value>
+  </data>
+  <data name="Teams_ChooseEntry" xml:space="preserve">
+    <value>Choose an entry to see its music</value>
+  </data>
+  <data name="Teams_NoTracksTitle" xml:space="preserve">
+    <value>No music yet</value>
+  </data>
+  <data name="Teams_NoTracks" xml:space="preserve">
+    <value>Add the music files. An entry can have several, such as march-in and program.</value>
+  </data>
+  <data name="Hall_WaitingTitle" xml:space="preserve">
+    <value>Welcome!</value>
+  </data>
+  <data name="Hall_WaitingText" xml:space="preserve">
+    <value>The program starts soon. This screen shows who is on the floor and who should get ready.</value>
+  </data>
 </root>

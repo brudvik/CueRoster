@@ -1,12 +1,14 @@
 <!--
   The Teams page: teams, the selected team's entries, and the selected
-  entry's tracks, side by side. The Teams ribbon tab holds the commands;
+  entry's tracks, side by side, each with an empty state that says what to
+  do next. The Teams ribbon tab holds the commands;
   double-clicking a row edits it.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="using:CueRoster.Desktop.Localization"
              xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             xmlns:ctl="using:CueRoster.Desktop.Controls"
              x:Class="CueRoster.Desktop.Views.TeamsPage"
              x:DataType="vm:TeamsViewModel">
   <Border Classes="page" Margin="24">
@@ -16,7 +18,7 @@
       <TextBlock Grid.Column="4" Classes="section" Text="{loc:Localize Teams_Tracks}" />
 
       <ListBox Grid.Row="1" ItemsSource="{Binding Teams}" SelectedItem="{Binding SelectedTeam}"
-               DoubleTapped="OnTeamDoubleTapped">
+               DoubleTapped="OnTeamDoubleTapped" IsVisible="{Binding !ShowNoTeams}">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="vm:TeamItem">
             <StackPanel>
@@ -60,6 +62,20 @@
           </DataTemplate>
         </ListBox.ItemTemplate>
       </ListBox>
+
+      <!-- Empty states: over the whole page with no teams, per column otherwise -->
+      <ctl:EmptyState Grid.Row="1" Grid.ColumnSpan="5" IsVisible="{Binding ShowNoTeams}" Icon="{StaticResource Icon.Team}"
+                      Title="{loc:Localize Teams_NoTeamsTitle}" Text="{loc:Localize Teams_NoTeams}"
+                      ActionText="{loc:Localize Cmd_ImportEntries}" ActionCommand="{Binding ImportEntriesCommand}"
+                      SecondActionText="{loc:Localize Cmd_AddTeam}" SecondActionCommand="{Binding AddTeamCommand}" />
+      <ctl:EmptyState Grid.Row="1" Grid.Column="2" IsCompact="True" IsVisible="{Binding ShowChooseTeam}" Icon="{StaticResource Icon.Team}"
+                      Title="{loc:Localize Teams_ChooseTeam}" />
+      <ctl:EmptyState Grid.Row="1" Grid.Column="2" IsCompact="True" IsVisible="{Binding ShowNoEntries}" Icon="{StaticResource Icon.Entry}"
+                      Title="{loc:Localize Teams_NoEntriesTitle}" Text="{loc:Localize Teams_NoEntries}" />
+      <ctl:EmptyState Grid.Row="1" Grid.Column="4" IsCompact="True" IsVisible="{Binding ShowChooseEntry}" Icon="{StaticResource Icon.Entry}"
+                      Title="{loc:Localize Teams_ChooseEntry}" />
+      <ctl:EmptyState Grid.Row="1" Grid.Column="4" IsCompact="True" IsVisible="{Binding ShowNoTracks}" Icon="{StaticResource Icon.Music}"
+                      Title="{loc:Localize Teams_NoTracksTitle}" Text="{loc:Localize Teams_NoTracks}" />
 
       <Button Grid.Row="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
               Content="{loc:Localize Cmd_AddTeam}" Command="{Binding AddTeamCommand}" />

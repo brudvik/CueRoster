@@ -87,6 +87,21 @@ public sealed partial class TeamsViewModel : PageViewModel
         }
     }
 
+    /// <summary>Gets whether the event has no teams yet (the page's main empty state).</summary>
+    public bool ShowNoTeams => _hasEvent && Teams.Count == 0;
+
+    /// <summary>Gets whether the selected team has no entries.</summary>
+    public bool ShowNoEntries => _selectedTeam is not null && Entries.Count == 0;
+
+    /// <summary>Gets whether the selected entry has no music.</summary>
+    public bool ShowNoTracks => _selectedEntry is not null && Tracks.Count == 0;
+
+    /// <summary>Gets whether there are teams but none is selected.</summary>
+    public bool ShowChooseTeam => _selectedTeam is null && Teams.Count > 0;
+
+    /// <summary>Gets whether a team with entries is selected but no entry.</summary>
+    public bool ShowChooseEntry => _selectedEntry is null && Entries.Count > 0;
+
     private int TrackIndex => _selectedTrack is null ? -1 : Tracks.IndexOf(_selectedTrack);
 
     /// <inheritdoc />
@@ -138,6 +153,11 @@ public sealed partial class TeamsViewModel : PageViewModel
 
         _selectedTrack = Tracks.FirstOrDefault(t => t.View.Track == keep);
         OnPropertyChanged(nameof(SelectedTrack));
+        foreach (var name in new[] { nameof(ShowNoTeams), nameof(ShowNoEntries), nameof(ShowNoTracks), nameof(ShowChooseTeam), nameof(ShowChooseEntry) })
+        {
+            OnPropertyChanged(name);
+        }
+
         RaiseCanExecute();
     }
 

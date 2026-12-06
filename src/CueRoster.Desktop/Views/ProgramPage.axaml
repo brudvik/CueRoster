@@ -20,10 +20,10 @@
           <TextBlock Classes="muted" Text="{Binding ScheduleText}" FontFeatures="+tnum" />
           <TextBlock Classes="muted" Text="{loc:Localize Program_Hint}" TextWrapping="Wrap" />
         </StackPanel>
-        <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{loc:Localize Program_NoZone}"
-                   IsVisible="{Binding !HasZone}" TextWrapping="Wrap" />
-        <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{loc:Localize Program_Empty}" TextWrapping="Wrap"
-                   IsVisible="{Binding IsEmpty}" />
+        <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding !HasZone}" Icon="{StaticResource Icon.Zone}"
+                        Title="{loc:Localize Program_NoZoneTitle}" Text="{loc:Localize Program_NoZone}" Margin="0,40,0,0" />
+        <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding IsEmpty}" Icon="{StaticResource Icon.List}"
+                        Title="{loc:Localize Program_EmptyTitle}" Text="{loc:Localize Program_Empty}" Margin="0,40,0,0" />
 
         <ListBox ItemsSource="{Binding Lines}" SelectedItem="{Binding SelectedLine}" Background="Transparent"
                  DoubleTapped="OnLineDoubleTapped">
@@ -91,6 +91,8 @@
       <TextBlock DockPanel.Dock="Top" Classes="section" Text="{loc:Localize Program_Unscheduled}" />
       <Button DockPanel.Dock="Bottom" Content="{loc:Localize Cmd_Schedule}" Command="{Binding ScheduleCommand}"
               HorizontalAlignment="Stretch" Margin="0,8,0,0" />
+      <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{loc:Localize Program_AllScheduled}" TextWrapping="Wrap"
+                 Margin="2,0,0,8" IsVisible="{Binding !Unscheduled.Count}" />
       <ListBox ItemsSource="{Binding Unscheduled}" SelectedItem="{Binding SelectedUnscheduled}"
                Background="{DynamicResource CueRoster.PaneBrush}" DoubleTapped="OnUnscheduledDoubleTapped">
         <ListBox.ItemTemplate>
