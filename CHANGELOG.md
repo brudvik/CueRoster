@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The release notes on GitHub hold the version's changelog section again
+  instead of only the title.
+
 ## [0.2.0] - 2026-12-07
 
 ### Added

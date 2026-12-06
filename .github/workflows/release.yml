@@ -111,7 +111,9 @@ jobs:
           path: out
           merge-multiple: true
 
-      # The changelog section of the version becomes the release notes. A
+      # The changelog section of the version becomes the release notes. The
+      # heading is found with index(), not a regex: in an awk string "\[" is
+      # just "[", which would start a bracket expression and never match. A
       # version with a pre-release part (0.2.0-beta.1) becomes a pre-release,
       # which installed release versions do not update to.
       - name: Create the release
@@ -119,7 +121,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           version="${GITHUB_REF_NAME#v}"
-          awk -v v="$version" '$0 ~ "^## \[" v "\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          awk -v v="$version" 'index($0, "## [" v "]") == 1 {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
           [ -s notes.md ] || echo "CueRoster $version" > notes.md
           pre=""; case "$version" in *-*) pre="--prerelease" ;; esac
           gh release create "$GITHUB_REF_NAME" out/* --title "CueRoster $version" --notes-file notes.md $pre
