@@ -47,6 +47,27 @@ public sealed class SequenceTests
     }
 
     [Fact]
+    public void Fade_in_curve_beats_and_cue_kinds_survive_saving()
+    {
+        var cue = new CuePoint(Guid.NewGuid(), _first, TimeSpan.FromSeconds(4), "Blue", CueKind.Light, " 12.5 ");
+        _evt.SetSequence(_entry, EntrySequence.Straight with
+        {
+            CuePoints = [cue],
+            FadeIn = TimeSpan.FromSeconds(3),
+            Curve = FadeCurve.EqualPower,
+            Beats = [new BeatGrid(_first, 120, TimeSpan.FromSeconds(0.25))],
+        });
+
+        var restored = CompetitionEvent.FromSnapshot(_evt.ToSnapshot()).GetEntry(_entry).Sequence!;
+
+        Assert.Equal((TimeSpan.FromSeconds(3), FadeCurve.EqualPower), (restored.FadeIn, restored.Curve));
+        Assert.Equal(cue with { Value = "12.5" }, Assert.Single(restored.CuePoints));
+        Assert.Equal(TimeSpan.FromSeconds(2.25), restored.BeatsOf(_first)!.Nearest(TimeSpan.FromSeconds(2.1)));
+        Assert.Throws<DomainException>(() => _evt.SetSequence(_entry,
+            EntrySequence.Straight with { Beats = [new BeatGrid(_first, 300, TimeSpan.Zero)] }));
+    }
+
+    [Fact]
     public void A_track_without_a_transition_follows_straight_on()
     {
         _evt.SetSequence(_entry, EntrySequence.Straight);

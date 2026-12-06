@@ -44,9 +44,10 @@ public static class DependencyInjection
         services.AddSingleton<ShowPlayer>();
         services.AddSingleton<PlaybackTicker>();
 
-        // Show signals go to every registered IShowSignalOutput (none yet: a
-        // lighting desk output over OSC, MIDI or DMX registers itself here).
+        // Show signals go to every registered IShowSignalOutput (OSC from
+        // Infrastructure, MIDI and timecode from Audio), set up per computer.
         services.AddSingleton<ShowSignalRelay>();
+        services.AddSingleton<Outputs.ShowOutputConfig>();
         services.AddSingleton<PreviewPlayer>();
         services.AddSingleton<WaveformCache>();
         services.AddSingleton(sp => new WarmUpPlayer(new PreviewPlayer(

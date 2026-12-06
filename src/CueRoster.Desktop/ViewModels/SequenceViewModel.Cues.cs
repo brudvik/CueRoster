@@ -124,7 +124,7 @@ public sealed partial class SequenceViewModel
             if (index >= 0)
             {
                 var fromGo = TimeSpan.FromSeconds(layout.TrackStart(index)) + (cue.At - tracks[index].Start);
-                Cues.Add(new CueRow(cue.Id, cue.Track, $"{index + 1}. {tracks[index].Title}", cue.At, fromGo, cue.Name, Changed));
+                Cues.Add(new CueRow(cue, $"{index + 1}. {tracks[index].Title}", fromGo, Changed));
             }
         }
 
@@ -179,7 +179,7 @@ public sealed partial class SequenceViewModel
 
         var track = _entry.Tracks[spot.TrackIndex];
         var at = TimeSpan.FromSeconds(Math.Round(spot.FileFraction * track.FileLength.TotalSeconds, 1));
-        return new CueRow(id, track.Track, $"{spot.TrackIndex + 1}. {track.Title}", at, TimeSpan.FromSeconds(seconds), name, Changed);
+        return new CueRow(new CuePoint(id, track.Track, at, name), $"{spot.TrackIndex + 1}. {track.Title}", TimeSpan.FromSeconds(seconds), Changed);
     }
 
     private void CuesChanged()

@@ -69,6 +69,13 @@
             <NumericUpDown Value="{Binding StartDelay}" Minimum="0" Maximum="600" Increment="0.5" FormatString="0.0" InnerRightContent="s" />
             <TextBlock Classes="muted" Text="{loc:Localize Sequence_FadeOut}" TextWrapping="Wrap" />
             <NumericUpDown Value="{Binding FadeOut}" Minimum="0" Maximum="60" Increment="0.5" FormatString="0.0" InnerRightContent="s" />
+            <TextBlock Classes="muted" Text="{loc:Localize Sequence_FadeIn}" TextWrapping="Wrap" />
+            <NumericUpDown Value="{Binding FadeIn}" Minimum="0" Maximum="30" Increment="0.5" FormatString="0.0" InnerRightContent="s" />
+            <TextBlock Classes="muted" Text="{loc:Localize Sequence_Curve}" TextWrapping="Wrap" />
+            <ComboBox SelectedIndex="{Binding CurveIndex}" HorizontalAlignment="Stretch" ToolTip.Tip="{loc:Localize Sequence_CurveTip}">
+              <ComboBoxItem Content="{loc:Localize Sequence_CurveLinear}" />
+              <ComboBoxItem Content="{loc:Localize Sequence_CurveEqualPower}" />
+            </ComboBox>
           </StackPanel>
 
           <StackPanel Grid.Column="2" Spacing="10">
@@ -114,8 +121,20 @@
                       <Path Data="{StaticResource Icon.Remove}" Width="14" Height="14" />
                     </Button>
                     <TextBlock DockPanel.Dock="Left" Text="{Binding TimeText}" Width="64" FontFeatures="+tnum" Classes="ink" VerticalAlignment="Center" />
-                    <StackPanel Spacing="2">
+                    <StackPanel Spacing="4">
                       <TextBox Text="{Binding Name}" />
+                      <!-- Which equipment, and what it should do (a desk's cue number, a note or a text) -->
+                      <Grid ColumnDefinitions="Auto,6,*">
+                        <ComboBox SelectedIndex="{Binding KindIndex}" MinWidth="110" ToolTip.Tip="{loc:Localize Sequence_KindTip}">
+                          <ComboBoxItem Content="{loc:Localize CueKind_General}" />
+                          <ComboBoxItem Content="{loc:Localize CueKind_Light}" />
+                          <ComboBoxItem Content="{loc:Localize CueKind_Sound}" />
+                          <ComboBoxItem Content="{loc:Localize CueKind_Effect}" />
+                          <ComboBoxItem Content="{loc:Localize CueKind_Video}" />
+                          <ComboBoxItem Content="{loc:Localize CueKind_Text}" />
+                        </ComboBox>
+                        <TextBox Grid.Column="2" Text="{Binding Value}" Watermark="{Binding ValueHint}" />
+                      </Grid>
                       <TextBlock Text="{Binding Detail}" Classes="muted" TextTrimming="CharacterEllipsis" />
                     </StackPanel>
                   </DockPanel>

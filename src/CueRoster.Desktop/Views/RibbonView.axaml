@@ -77,6 +77,8 @@
                               ToolTip.Tip="{loc:Localize SoundCheck_Tip}" />
             <ctl:RibbonButton Icon="{StaticResource Icon.Screen}" Label="{loc:Localize Cmd_HallScreen}" Command="{Binding OpenHallScreenCommand}"
                               ToolTip.Tip="{loc:Localize Tip_HallScreen}" />
+            <ctl:RibbonButton Icon="{StaticResource Icon.Network}" Label="{loc:Localize Cmd_Outputs}" Command="{Binding OpenOutputsCommand}"
+                              ToolTip.Tip="{loc:Localize Tip_Outputs}" />
             <Panel>
               <ctl:RibbonButton Icon="{StaticResource Icon.Lock}" Label="{loc:Localize Cmd_Lock}" Command="{Binding ToggleLockCommand}"
                                 ToolTip.Tip="{loc:Localize Tip_Lock}" IsVisible="{Binding !IsSetupLocked}" />

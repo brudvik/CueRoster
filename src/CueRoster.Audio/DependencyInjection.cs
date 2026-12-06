@@ -18,6 +18,9 @@ public static class DependencyInjection
         services.AddSingleton<IAudioDevices, MiniaudioDevices>();
         services.AddSingleton<IAudioOutputFactory, MiniaudioOutputFactory>();
         services.AddSingleton<IWaveformReader, MiniaudioWaveformReader>();
+        services.AddSingleton<Application.Outputs.IMidiPortList, Midi.MidiPortList>();
+        services.AddSingleton<IShowSignalOutput, Midi.MidiOutput>();
+        services.AddSingleton<IShowSignalOutput, LtcOutput>();
         return services;
     }
 }

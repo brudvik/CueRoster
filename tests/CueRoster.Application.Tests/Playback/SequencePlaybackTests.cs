@@ -123,4 +123,43 @@ public sealed class SequencePlaybackTests
         Assert.Equal(TimeSpan.FromSeconds(5), _host.Sound.Playing.Position);   // the show, from its trim point
         Assert.Contains(ShowSignalKind.HoldStarted, (await _host.Query(new GetRecentSignals())).Select(s => s.Kind));
     }
+
+    [Fact]
+    public async Task The_first_track_fades_in_and_an_equal_power_crossfade_follows_a_curve()
+    {
+        await SetUp((_, show) => EntrySequence.Straight with
+        {
+            Transitions = [new TrackTransition(show, TimeSpan.FromSeconds(4), true)],
+            FadeIn = TimeSpan.FromSeconds(2),
+            Curve = FadeCurve.EqualPower,
+        });
+
+        await _host.Send(new Go());
+        var intro = _host.Sound.Playing;
+        Assert.Equal(0f, intro.Volume);                    // starts silent ...
+        Assert.InRange(intro.FadeTarget!.Value, 0.01f, 0.1f);   // ... and rises along the curve (sin), first step small
+
+        At(TimeSpan.FromSeconds(26));                      // the crossfade begins: 4 s before the end
+        var show = _host.Sound.Live.Single(c => c != intro);
+        Assert.Equal(0f, show.Volume);
+        Wait(TimeSpan.FromSeconds(2));                     // halfway
+        Assert.InRange(intro.FadeTarget!.Value, 0.65f, 0.75f);  // cos(45°) ≈ 0.71, not the linear 0.5
+        Assert.InRange(show.FadeTarget!.Value, 0.65f, 0.75f);
+    }
+
+    [Fact]
+    public async Task A_cue_point_signal_names_its_kind_value_zone_and_computer()
+    {
+        await SetUp((intro, _) => EntrySequence.Straight with
+        {
+            CuePoints = [new CuePoint(Guid.NewGuid(), intro, TimeSpan.FromSeconds(2), "Blue", CueKind.Light, "12.5")],
+        });
+
+        await _host.Send(new Go());
+        At(TimeSpan.FromSeconds(2));
+
+        var signal = (await _host.Query(new GetRecentSignals())).Single(s => s.Kind == ShowSignalKind.CuePoint);
+        Assert.Equal((CueKind.Light, "12.5", "Sone 1"), (signal.CueKind, signal.Value, signal.ZoneName));
+        Assert.NotNull(signal.Machine);
+    }
 }

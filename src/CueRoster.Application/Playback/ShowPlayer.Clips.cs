@@ -130,9 +130,12 @@ public sealed partial class ShowPlayer
             changed = CheckOutput(now);
             foreach (var done in _fading.Where(f => f.Until <= now).ToList())
             {
+                DropCurves(done.Clip);
                 done.Clip.Dispose();
                 _fading.Remove(done);
             }
+
+            TickCurves(now);
 
             changed |= TickSequence(now);
             changed |= _signals.Count > 0;
@@ -176,7 +179,7 @@ public sealed partial class ShowPlayer
         return Output().Load(path);
     }
 
-    private void StopCurrent(TimeSpan fade)
+    private void StopCurrent(TimeSpan fade, FadeCurve curve = FadeCurve.Linear)
     {
         if (_now is not { } playing)
         {
@@ -187,12 +190,13 @@ public sealed partial class ShowPlayer
         RecordPlayed(playing);
         if (fade <= TimeSpan.Zero || !playing.Clip.IsPlaying)
         {
+            DropCurves(playing.Clip);
             playing.Clip.Dispose();
             return;
         }
 
         // The clip keeps playing while it fades; Tick releases it afterwards.
-        playing.Clip.FadeTo(0f, fade);
+        Fade(playing.Clip, VolumeFor(playing.Asset), 0f, fade, curve);
         _fading.Add((playing.Clip, _clock.GetUtcNow() + fade));
     }
 
@@ -201,6 +205,7 @@ public sealed partial class ShowPlayer
         StopCurrent(TimeSpan.Zero);
         _fading.ForEach(f => f.Clip.Dispose());
         _fading.Clear();
+        _curves.Clear();
         _pending = null;
         DropPreload();
     }

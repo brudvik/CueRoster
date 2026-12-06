@@ -45,6 +45,7 @@ public static class DependencyInjection
         services.AddSingleton<IRecoveryStore>(_ =>
             new JsonRecoveryStore(recoveryRoot ?? JsonRecoveryStore.DefaultRoot));
         services.AddSingleton<ILiveStatusChannel, UdpLiveStatusChannel>();
+        services.AddSingleton<Application.Playback.IShowSignalOutput, Outputs.OscOutput>();
         services.TryAddSingleton<Application.Updates.IAppUpdater, Updates.VelopackUpdater>();
         services.AddSingleton<IMachineSettingsStore>(_ =>
             new JsonMachineSettingsStore(settingsPath ?? JsonMachineSettingsStore.DefaultPath));

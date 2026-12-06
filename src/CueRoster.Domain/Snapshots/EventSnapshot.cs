@@ -1,4 +1,5 @@
 using CueRoster.Domain.Scheduling;
+using CueRoster.Domain.Teams;
 
 namespace CueRoster.Domain.Snapshots;
 
@@ -72,8 +73,18 @@ public sealed record EntrySnapshot(
 /// <param name="Transitions">The transitions into the tracks after the first.</param>
 /// <param name="FadeOut">The fade at the end of the last track, if any.</param>
 /// <param name="CuePoints">The named moments in the tracks.</param>
+/// <param name="FadeIn">The fade at the start of the first track, if any (absent in older files).</param>
+/// <param name="Curve">The shape of the fades (absent in older files: linear).</param>
+/// <param name="Beats">The tempo of tracks that have one (absent in older files).</param>
 public sealed record SequenceSnapshot(
-    TimeSpan StartDelay, IReadOnlyList<TransitionSnapshot> Transitions, TimeSpan? FadeOut, IReadOnlyList<CuePointSnapshot> CuePoints);
+    TimeSpan StartDelay, IReadOnlyList<TransitionSnapshot> Transitions, TimeSpan? FadeOut, IReadOnlyList<CuePointSnapshot> CuePoints,
+    TimeSpan? FadeIn = null, FadeCurve Curve = FadeCurve.Linear, IReadOnlyList<BeatSnapshot>? Beats = null);
+
+/// <summary>A track's tempo as plain data.</summary>
+/// <param name="Track">The track.</param>
+/// <param name="Bpm">Beats per minute.</param>
+/// <param name="FirstBeat">The first beat's position in the music file.</param>
+public sealed record BeatSnapshot(Guid Track, double Bpm, TimeSpan FirstBeat);
 
 /// <summary>A transition into a track as plain data.</summary>
 /// <param name="Track">The track it leads into.</param>
@@ -87,7 +98,9 @@ public sealed record TransitionSnapshot(Guid Track, TimeSpan Duration, bool Cros
 /// <param name="Track">The track it belongs to.</param>
 /// <param name="At">The position in the music file.</param>
 /// <param name="Name">What happens.</param>
-public sealed record CuePointSnapshot(Guid Id, Guid Track, TimeSpan At, string Name);
+/// <param name="Kind">What kind of equipment it is for (absent in older files).</param>
+/// <param name="Value">A cue number, note or text, if any (absent in older files).</param>
+public sealed record CuePointSnapshot(Guid Id, Guid Track, TimeSpan At, string Name, CueKind Kind = CueKind.General, string? Value = null);
 
 /// <summary>A track as plain data.</summary>
 /// <param name="Id">The track identifier.</param>

@@ -123,8 +123,13 @@ public sealed partial class CompetitionEvent
                         sequence.StartDelay,
                         [.. Stored(sequence.Transitions).Select(t => new TrackTransition(new TrackId(t.Track), t.Duration, t.Crossfade, t.Hold))],
                         sequence.FadeOut,
-                        [.. Stored(sequence.CuePoints).Select(c => new CuePoint(c.Id, new TrackId(c.Track), c.At, c.Name))])
-                        .Validated(entry);
+                        [.. Stored(sequence.CuePoints).Select(c => new CuePoint(c.Id, new TrackId(c.Track), c.At, c.Name, c.Kind, c.Value))])
+                    {
+                        FadeIn = sequence.FadeIn,
+                        Curve = sequence.Curve,
+                        Beats = [.. (sequence.Beats ?? []).Select(b => new BeatGrid(new TrackId(b.Track), b.Bpm, b.FirstBeat))],
+                    }
+                    .Validated(entry);
                 }
             }
         }

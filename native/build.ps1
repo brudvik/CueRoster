@@ -6,7 +6,8 @@
     Compiles native/cueroster_audio.c (which includes miniaudio) and
     native/cueroster_osdecode.c (AAC through the OS) and
     native/cueroster_loudness.c (loudness measurement), native/cueroster_master.c
-    (equaliser, volume, meters) and native/cueroster_waveform.c with the
+    (equaliser, volume, meters), native/cueroster_waveform.c and
+    native/cueroster_ltc.c (timecode) with the
     Microsoft C compiler and places the result where the CueRoster.Audio
     project picks it up: src/CueRoster.Audio/runtimes/win-<arch>/native/.
 
@@ -26,7 +27,7 @@ $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $sources = (Join-Path $PSScriptRoot 'cueroster_audio.c'), (Join-Path $PSScriptRoot 'cueroster_osdecode.c'),
     (Join-Path $PSScriptRoot 'cueroster_loudness.c'), (Join-Path $PSScriptRoot 'cueroster_master.c'),
-    (Join-Path $PSScriptRoot 'cueroster_waveform.c')
+    (Join-Path $PSScriptRoot 'cueroster_waveform.c'), (Join-Path $PSScriptRoot 'cueroster_ltc.c')
 $sourceArgs = ($sources | ForEach-Object { "`"$_`"" }) -join ' '
 $outDir = Join-Path $root "src/CueRoster.Audio/runtimes/win-$Arch/native"
 New-Item -ItemType Directory -Force $outDir | Out-Null

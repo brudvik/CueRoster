@@ -1,0 +1,197 @@
+<!--
+  Show outputs: where this computer sends its show signals. OSC receivers on
+  the network, MIDI ports and timecode, each with a test, and the latest
+  signals on the right. Kept per computer: several computers on one network
+  each talk to their own equipment.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization"
+        xmlns:vm="using:CueRoster.Desktop.ViewModels.Outputs"
+        x:Class="CueRoster.Desktop.Dialogs.OutputsWindow"
+        x:DataType="vm:OutputsViewModel"
+        Title="{loc:Localize Outputs_Title}" Width="1180" Height="820" MinWidth="900" MinHeight="560"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource CueRoster.CanvasBrush}">
+  <Window.Styles>
+    <Style Selector="TextBlock.h2">
+      <Setter Property="FontSize" Value="16" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
+    </Style>
+    <Style Selector="Border.target">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.PageBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.LineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="8" />
+      <Setter Property="Padding" Value="14,10" />
+    </Style>
+  </Window.Styles>
+
+  <Grid ColumnDefinitions="2*,16,*" Margin="16">
+    <ScrollViewer>
+      <StackPanel Spacing="14" Margin="0,0,8,0">
+        <StackPanel Spacing="2">
+          <TextBlock Classes="heading" Text="{loc:Localize Outputs_Title}" />
+          <TextBlock Classes="muted" Text="{loc:Localize Outputs_Hint}" TextWrapping="Wrap" />
+        </StackPanel>
+
+        <!-- OSC -->
+        <DockPanel>
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
+            <Button Content="{loc:Localize Outputs_AddOsc}" Command="{Binding AddOscCommand}" />
+            <Button Content="QLab" Command="{Binding AddOscCommand}" CommandParameter="qlab" />
+            <Button Content="Companion" Command="{Binding AddOscCommand}" CommandParameter="companion" />
+          </StackPanel>
+          <TextBlock Classes="h2" Text="{loc:Localize Outputs_Osc}" VerticalAlignment="Center" />
+        </DockPanel>
+        <TextBlock Classes="muted" Text="{loc:Localize Outputs_OscHint}" TextWrapping="Wrap" />
+        <ItemsControl ItemsSource="{Binding Osc}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:OscTargetRow">
+              <Border Classes="target">
+                <StackPanel Spacing="8">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
+                      <Button Content="{loc:Localize Outputs_Test}" Command="{Binding $parent[Window].((vm:OutputsViewModel)DataContext).TestCommand}" CommandParameter="{Binding}" />
+                      <Button Content="{loc:Localize Cmd_Remove}" Command="{Binding $parent[Window].((vm:OutputsViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+                    </StackPanel>
+                    <TextBox DockPanel.Dock="Left" Text="{Binding Name}" Width="260" />
+                    <CheckBox Content="{loc:Localize Outputs_Enabled}" IsChecked="{Binding Enabled}" Margin="12,0,0,0" ToolTip.Tip="{loc:Localize Outputs_EnabledTip}" />
+                  </DockPanel>
+                  <Grid ColumnDefinitions="2*,8,*,8,*">
+                    <TextBox Text="{Binding Host}" Watermark="{loc:Localize Outputs_Host}" />
+                    <NumericUpDown Grid.Column="2" Value="{Binding Port}" Minimum="1" Maximum="65535" Increment="1" FormatString="0" ToolTip.Tip="{loc:Localize Outputs_Port}" />
+                    <TextBox Grid.Column="4" Text="{Binding Prefix}" Watermark="/cueroster" ToolTip.Tip="{loc:Localize Outputs_PrefixTip}" />
+                  </Grid>
+                  <TextBox Text="{Binding CueAddress}" Watermark="{loc:Localize Outputs_CueAddress}" ToolTip.Tip="{loc:Localize Outputs_CueAddressTip}" />
+                  <WrapPanel>
+                    <CheckBox Content="{loc:Localize Outputs_AllSignals}" IsChecked="{Binding AllSignals}" Margin="0,0,16,0" />
+                    <ItemsControl ItemsSource="{Binding Kinds}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:KindChoice">
+                          <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" Margin="0,0,12,0" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- MIDI -->
+        <DockPanel Margin="0,8,0,0">
+          <Button DockPanel.Dock="Right" Content="{loc:Localize Outputs_AddMidi}" Command="{Binding AddMidiCommand}" />
+          <TextBlock Classes="h2" Text="MIDI" VerticalAlignment="Center" />
+        </DockPanel>
+        <TextBlock Classes="muted" Text="{loc:Localize Outputs_MidiHint}" TextWrapping="Wrap" />
+        <TextBlock Classes="warning" Text="{loc:Localize Outputs_NoMidi}" TextWrapping="Wrap" IsVisible="{Binding !HasMidiPorts}" />
+        <ItemsControl ItemsSource="{Binding Midi}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate><StackPanel Spacing="8" /></ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:MidiTargetRow">
+              <Border Classes="target">
+                <StackPanel Spacing="8">
+                  <DockPanel>
+                    <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
+                      <Button Content="{loc:Localize Outputs_Test}" Command="{Binding $parent[Window].((vm:OutputsViewModel)DataContext).TestCommand}" CommandParameter="{Binding}" />
+                      <Button Content="{loc:Localize Cmd_Remove}" Command="{Binding $parent[Window].((vm:OutputsViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}" />
+                    </StackPanel>
+                    <TextBox DockPanel.Dock="Left" Text="{Binding Name}" Width="260" />
+                    <CheckBox Content="{loc:Localize Outputs_Enabled}" IsChecked="{Binding Enabled}" Margin="12,0,0,0" ToolTip.Tip="{loc:Localize Outputs_EnabledTip}" />
+                  </DockPanel>
+                  <Grid ColumnDefinitions="2*,8,*">
+                    <ComboBox ItemsSource="{Binding Ports}" SelectedItem="{Binding Port}" HorizontalAlignment="Stretch" />
+                    <ComboBox Grid.Column="2" SelectedIndex="{Binding ModeIndex}" HorizontalAlignment="Stretch">
+                      <ComboBoxItem Content="{loc:Localize Outputs_ModeNotes}" />
+                      <ComboBoxItem Content="{loc:Localize Outputs_ModeMsc}" />
+                    </ComboBox>
+                  </Grid>
+                  <Grid ColumnDefinitions="Auto,8,*,16,Auto,8,*" IsVisible="{Binding IsNotes}">
+                    <TextBlock Classes="muted" Text="{loc:Localize Outputs_Channel}" VerticalAlignment="Center" />
+                    <NumericUpDown Grid.Column="2" Value="{Binding Channel}" Minimum="1" Maximum="16" FormatString="0" />
+                    <TextBlock Grid.Column="4" Classes="muted" Text="{loc:Localize Outputs_BaseNote}" VerticalAlignment="Center" />
+                    <NumericUpDown Grid.Column="6" Value="{Binding BaseNote}" Minimum="0" Maximum="100" FormatString="0" ToolTip.Tip="{loc:Localize Outputs_BaseNoteTip}" />
+                  </Grid>
+                  <Grid ColumnDefinitions="Auto,8,*,16,Auto,8,*" IsVisible="{Binding IsShowControl}">
+                    <TextBlock Classes="muted" Text="{loc:Localize Outputs_DeviceId}" VerticalAlignment="Center" />
+                    <NumericUpDown Grid.Column="2" Value="{Binding DeviceId}" Minimum="0" Maximum="127" FormatString="0" ToolTip.Tip="{loc:Localize Outputs_DeviceIdTip}" />
+                    <TextBlock Grid.Column="4" Classes="muted" Text="{loc:Localize Outputs_CueList}" VerticalAlignment="Center" />
+                    <TextBox Grid.Column="6" Text="{Binding CueList}" />
+                  </Grid>
+                  <WrapPanel>
+                    <CheckBox Content="{loc:Localize Outputs_AllSignals}" IsChecked="{Binding AllSignals}" Margin="0,0,16,0" IsVisible="{Binding IsNotes}" />
+                    <ItemsControl ItemsSource="{Binding Kinds}">
+                      <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                      </ItemsControl.ItemsPanel>
+                      <ItemsControl.ItemTemplate>
+                        <DataTemplate x:DataType="vm:KindChoice">
+                          <CheckBox Content="{Binding Label}" IsChecked="{Binding IsChecked}" Margin="0,0,12,0" />
+                        </DataTemplate>
+                      </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                  </WrapPanel>
+                </StackPanel>
+              </Border>
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+
+        <!-- Timecode -->
+        <TextBlock Classes="h2" Text="{loc:Localize Outputs_Ltc}" Margin="0,8,0,0" />
+        <TextBlock Classes="muted" Text="{loc:Localize Outputs_LtcHint}" TextWrapping="Wrap" />
+        <Border Classes="target">
+          <StackPanel Spacing="8">
+            <CheckBox Content="{loc:Localize Outputs_LtcOn}" IsChecked="{Binding LtcEnabled}" FontWeight="SemiBold" />
+            <Grid ColumnDefinitions="2*,8,*" IsEnabled="{Binding LtcEnabled}">
+              <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding LtcDevice}" HorizontalAlignment="Stretch"
+                        PlaceholderText="{loc:Localize Outputs_LtcDevice}" />
+              <ComboBox Grid.Column="2" SelectedIndex="{Binding LtcFpsIndex}" HorizontalAlignment="Stretch">
+                <ComboBoxItem Content="24 fps" />
+                <ComboBoxItem Content="25 fps (EBU)" />
+                <ComboBoxItem Content="30 fps" />
+              </ComboBox>
+            </Grid>
+            <TextBlock Classes="warning" Text="{loc:Localize Outputs_LtcWarning}" TextWrapping="Wrap" />
+            <CheckBox Content="{loc:Localize Outputs_HourPerEntry}" IsChecked="{Binding LtcHourPerEntry}" IsEnabled="{Binding LtcEnabled}" />
+            <DockPanel IsEnabled="{Binding LtcEnabled}">
+              <TextBlock DockPanel.Dock="Left" Classes="muted" Text="{loc:Localize Outputs_Level}" VerticalAlignment="Center" Margin="0,0,12,0" />
+              <Slider Minimum="0.05" Maximum="1" Value="{Binding LtcLevel}" />
+            </DockPanel>
+          </StackPanel>
+        </Border>
+      </StackPanel>
+    </ScrollViewer>
+
+    <!-- The latest signals -->
+    <Border Grid.Column="2" Classes="target">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Top" Classes="h2" Text="{loc:Localize Outputs_Log}" />
+        <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{loc:Localize Outputs_LogHint}" TextWrapping="Wrap" Margin="0,2,0,8" />
+        <ListBox ItemsSource="{Binding Signals}" Background="Transparent">
+          <ListBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:SignalLine">
+              <StackPanel Spacing="1">
+                <StackPanel Orientation="Horizontal" Spacing="8">
+                  <TextBlock Text="{Binding Time}" Classes="muted" FontFeatures="+tnum" />
+                  <TextBlock Text="{Binding What}" Classes="ink" FontWeight="SemiBold" />
+                </StackPanel>
+                <TextBlock Text="{Binding Detail}" Classes="muted" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </DataTemplate>
+          </ListBox.ItemTemplate>
+        </ListBox>
+      </DockPanel>
+    </Border>
+  </Grid>
+</Window>

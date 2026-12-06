@@ -35,6 +35,9 @@ public enum ShowSignalKind
 
     /// <summary>A sequence stopped after a track and waits for the operator's GO; <see cref="ShowSignal.Track"/> is the track that GO starts.</summary>
     HoldStarted,
+
+    /// <summary>A test from the outputs window, sent to one receiver to check its address.</summary>
+    Test,
 }
 
 /// <summary>
@@ -62,7 +65,29 @@ public sealed record ShowSignal(
     string? Team,
     string? Title,
     string? Label = null,
-    TimeSpan? Duration = null);
+    TimeSpan? Duration = null)
+{
+    /// <summary>Gets the zone's name, so equipment shared by several zones can tell them apart.</summary>
+    public string? ZoneName { get; init; }
+
+    /// <summary>Gets the name of the computer that plays, for the same reason.</summary>
+    public string? Machine { get; init; }
+
+    /// <summary>Gets what kind of equipment a cue point is for, for <see cref="ShowSignalKind.CuePoint"/>.</summary>
+    public Domain.Teams.CueKind? CueKind { get; init; }
+
+    /// <summary>Gets a cue point's value (a desk's cue number, a note or a text), if it has one.</summary>
+    public string? Value { get; init; }
+
+    /// <summary>Gets the entry's number in the program, from 1, for timecode with an hour per entry.</summary>
+    public int? EntryNumber { get; init; }
+
+    /// <summary>Gets whether it comes from a rehearsal in the Sequence window rather than the show.</summary>
+    public bool IsRehearsal { get; init; }
+
+    /// <summary>Gets the one receiver a test is for; <see langword="null"/> for every receiver.</summary>
+    public Guid? OnlyTarget { get; init; }
+}
 
 /// <summary>
 /// Sends show signals on to other equipment, such as a lighting desk. Every
@@ -81,6 +106,8 @@ public sealed class ShowSignalRelay : IDisposable
 {
     private readonly ShowPlayer _player;
     private readonly IReadOnlyList<IShowSignalOutput> _outputs;
+    private readonly Queue<ShowSignal> _sent = new();
+    private readonly Lock _gate = new();
 
     /// <summary>Creates the relay and starts listening.</summary>
     /// <param name="player">The player that raises the signals.</param>
@@ -96,8 +123,31 @@ public sealed class ShowSignalRelay : IDisposable
     /// <summary>Stops listening.</summary>
     public void Dispose() => _player.Signal -= OnSignal;
 
+    /// <summary>Sends a signal that does not come from the player, such as a test or a rehearsal's.</summary>
+    /// <param name="signal">The signal.</param>
+    public void Publish(ShowSignal signal) => OnSignal(this, signal);
+
+    /// <summary>Gets the latest signals sent, tests and rehearsals included, newest last.</summary>
+    /// <returns>Up to <see cref="ShowPlayer.RecentSignalCount"/> signals.</returns>
+    public IReadOnlyList<ShowSignal> GetSent()
+    {
+        lock (_gate)
+        {
+            return [.. _sent];
+        }
+    }
+
     private void OnSignal(object? sender, ShowSignal signal)
     {
+        lock (_gate)
+        {
+            _sent.Enqueue(signal);
+            while (_sent.Count > ShowPlayer.RecentSignalCount)
+            {
+                _sent.Dequeue();
+            }
+        }
+
         foreach (var output in _outputs)
         {
             try
@@ -115,6 +165,18 @@ public sealed class ShowSignalRelay : IDisposable
 
 /// <summary>Gets the latest show signals, newest last.</summary>
 public sealed record GetRecentSignals : Messaging.IQuery<IReadOnlyList<ShowSignal>>;
+
+/// <summary>Gets the latest signals sent to the outputs, tests and rehearsals included, newest last.</summary>
+public sealed record GetSentSignals : Messaging.IQuery<IReadOnlyList<ShowSignal>>;
+
+/// <summary>Handles <see cref="GetSentSignals"/>.</summary>
+/// <param name="relay">The relay that keeps them.</param>
+public sealed class GetSentSignalsHandler(ShowSignalRelay relay) : Messaging.IQueryHandler<GetSentSignals, IReadOnlyList<ShowSignal>>
+{
+    /// <inheritdoc />
+    public Task<IReadOnlyList<ShowSignal>> HandleAsync(GetSentSignals query, CancellationToken cancellationToken) =>
+        Task.FromResult(relay.GetSent());
+}
 
 /// <summary>Handles <see cref="GetRecentSignals"/>.</summary>
 /// <param name="player">The player that keeps them.</param>

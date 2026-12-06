@@ -1,3 +1,4 @@
+using CueRoster.Application.Outputs;
 using CueRoster.Application.Playback;
 using System.Text.Json;
 using CueRoster.Application.Settings;
@@ -102,6 +103,7 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
             MasterVolume = file.MasterVolume is { } volume && double.IsFinite(volume)
                 ? Math.Clamp(volume, 0, ShowPlayer.MaxMasterVolume)
                 : 1,
+            Outputs = (file.Outputs ?? ShowOutputs.None).Clean(),
         };
 
     private static SettingsFile ToFile(MachineSettings settings) =>
@@ -134,6 +136,7 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
             EqMid = settings.Equalizer.Mid,
             EqHigh = settings.Equalizer.High,
             MasterVolume = settings.MasterVolume,
+            Outputs = settings.Outputs,
         };
 
     /// <summary>The settings file as stored.</summary>
@@ -172,6 +175,8 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
         public double? EqHigh { get; set; }
 
         public double? MasterVolume { get; set; }
+
+        public ShowOutputs? Outputs { get; set; }
     }
 
     /// <summary>A machine favorite as stored.</summary>

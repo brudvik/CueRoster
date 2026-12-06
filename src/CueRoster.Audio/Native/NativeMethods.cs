@@ -82,6 +82,18 @@ internal static partial class NativeMethods
     [LibraryImport(Library, EntryPoint = "cra_measure_loudness", StringMarshalling = StringMarshalling.Utf8)]
     public static partial int MeasureLoudness(string path, out double lufs, out double peak, out ulong leadMs, out ulong tailMs);
 
+    [LibraryImport(Library, EntryPoint = "cra_ltc_create")]
+    public static partial int LtcCreate(EngineHandle engine, int fps, float level, out IntPtr ltc);
+
+    [LibraryImport(Library, EntryPoint = "cra_ltc_set")]
+    public static partial int LtcSet(IntPtr ltc, int running, ulong frame);
+
+    [LibraryImport(Library, EntryPoint = "cra_ltc_destroy")]
+    public static partial void LtcDestroy(IntPtr ltc);
+
+    [LibraryImport(Library, EntryPoint = "cra_ltc_frame_bits")]
+    public static unsafe partial int LtcFrameBits(int fps, int hours, int minutes, int seconds, int frames, byte* bits);
+
     /// <summary>Throws an <see cref="Application.Playback.AudioException"/> when a native call failed.</summary>
     /// <param name="result">The value the native function returned.</param>
     /// <param name="what">What was attempted, for the message.</param>

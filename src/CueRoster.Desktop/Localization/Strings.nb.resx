@@ -1422,4 +1422,196 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   <data name="Sequence_SummaryStops" xml:space="preserve">
     <value> · {0} stopp som venter på GO, ikke medregnet</value>
   </data>
+  <data name="Sequence_FadeIn" xml:space="preserve">
+    <value>Fade inn på starten av første spor (0 = ingen)</value>
+  </data>
+  <data name="Sequence_Curve" xml:space="preserve">
+    <value>Form på fadene</value>
+  </data>
+  <data name="Sequence_CurveTip" xml:space="preserve">
+    <value>Lineær endrer volumet jevnt. Lik effekt holder lydstyrken jevn gjennom en kryssfade og holder en fade ut full lenger.</value>
+  </data>
+  <data name="Sequence_CurveLinear" xml:space="preserve">
+    <value>Lineær</value>
+  </data>
+  <data name="Sequence_CurveEqualPower" xml:space="preserve">
+    <value>Lik effekt</value>
+  </data>
+  <data name="Sequence_KindTip" xml:space="preserve">
+    <value>Hvilket utstyr cue pointet er for. Hver utgang kan ta bare sine egne typer.</value>
+  </data>
+  <data name="Sequence_ValueNumber" xml:space="preserve">
+    <value>Cue-nummer eller note (valgfritt)</value>
+  </data>
+  <data name="Sequence_ValueText" xml:space="preserve">
+    <value>Tekst på salskjermen</value>
+  </data>
+  <data name="CueKind_General" xml:space="preserve">
+    <value>Generell</value>
+  </data>
+  <data name="CueKind_Light" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+  <data name="CueKind_Sound" xml:space="preserve">
+    <value>Lyd</value>
+  </data>
+  <data name="CueKind_Effect" xml:space="preserve">
+    <value>Effekt</value>
+  </data>
+  <data name="CueKind_Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="CueKind_Text" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="Cmd_Outputs" xml:space="preserve">
+    <value>Utganger</value>
+  </data>
+  <data name="Tip_Outputs" xml:space="preserve">
+    <value>Hvor denne maskinen sender showsignaler: OSC, MIDI og tidskode til lys, lyd og video.</value>
+  </data>
+  <data name="Outputs_Title" xml:space="preserve">
+    <value>Showutganger</value>
+  </data>
+  <data name="Outputs_Hint" xml:space="preserve">
+    <value>Settes opp for denne maskinen alene. Flere maskiner på samme nettverk sender hver til sine egne mottakere, og bare mens de spiller en sone; en maskin i reserve sender ingenting.</value>
+  </data>
+  <data name="Outputs_Osc" xml:space="preserve">
+    <value>OSC på nettverket</value>
+  </data>
+  <data name="Outputs_OscHint" xml:space="preserve">
+    <value>Sendes rett til hver mottakers adresse (aldri kringkastet). Hver melding har med sonen og maskinen, så et bord kan skille CueRoster-maskiner fra hverandre; et prefiks per mottaker gjør det samme.</value>
+  </data>
+  <data name="Outputs_AddOsc" xml:space="preserve">
+    <value>Legg til OSC</value>
+  </data>
+  <data name="Outputs_NewOsc" xml:space="preserve">
+    <value>OSC-mottaker</value>
+  </data>
+  <data name="Outputs_Host" xml:space="preserve">
+    <value>IP-adresse eller navn, f.eks. 192.168.1.20</value>
+  </data>
+  <data name="Outputs_Port" xml:space="preserve">
+    <value>UDP-port</value>
+  </data>
+  <data name="Outputs_PrefixTip" xml:space="preserve">
+    <value>Starten på hver adresse, f.eks. /hall-a. Lar ett bord skille flere CueRoster-maskiner fra hverandre.</value>
+  </data>
+  <data name="Outputs_CueAddress" xml:space="preserve">
+    <value>Egen cue-adresse (valgfritt), f.eks. /cue/{value}/start</value>
+  </data>
+  <data name="Outputs_CueAddressTip" xml:space="preserve">
+    <value>Sendes i tillegg når et cue-punkt har en verdi. {value}, {name}, {kind} og {zone} fylles inn. QLab: /cue/{value}/start.</value>
+  </data>
+  <data name="Outputs_AllSignals" xml:space="preserve">
+    <value>Også showets øyeblikk (GO, låtstart, fade, slutt)</value>
+  </data>
+  <data name="Outputs_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Outputs_AddMidi" xml:space="preserve">
+    <value>Legg til MIDI</value>
+  </data>
+  <data name="Outputs_NewMidi" xml:space="preserve">
+    <value>MIDI-mottaker</value>
+  </data>
+  <data name="Outputs_MidiHint" xml:space="preserve">
+    <value>Noter: hvert øyeblikk har sin egen note fra grunntonen, og et cue-punkt med et tall 0–127 spiller den noten. MIDI Show Control: et cue-punkt med et cue-nummer (f.eks. 12,5) blir GO på bordet.</value>
+  </data>
+  <data name="Outputs_NoMidi" xml:space="preserve">
+    <value>Fant ingen MIDI-porter på denne maskinen. Koble til et MIDI-grensesnitt, eller bruk OSC. (MIDI støttes ennå ikke på macOS.)</value>
+  </data>
+  <data name="Outputs_ModeNotes" xml:space="preserve">
+    <value>Noter</value>
+  </data>
+  <data name="Outputs_ModeMsc" xml:space="preserve">
+    <value>MIDI Show Control</value>
+  </data>
+  <data name="Outputs_Channel" xml:space="preserve">
+    <value>Kanal</value>
+  </data>
+  <data name="Outputs_BaseNote" xml:space="preserve">
+    <value>Grunntone</value>
+  </data>
+  <data name="Outputs_BaseNoteTip" xml:space="preserve">
+    <value>Noten for GO; showets øyeblikk følger etter, og cue-punkttypene starter 16 noter over.</value>
+  </data>
+  <data name="Outputs_DeviceId" xml:space="preserve">
+    <value>Enhets-id</value>
+  </data>
+  <data name="Outputs_DeviceIdTip" xml:space="preserve">
+    <value>Bordets MSC-enhets-id; 127 når alle.</value>
+  </data>
+  <data name="Outputs_CueList" xml:space="preserve">
+    <value>Cue-liste</value>
+  </data>
+  <data name="Outputs_Ltc" xml:space="preserve">
+    <value>Tidskode (LTC)</value>
+  </data>
+  <data name="Outputs_LtcHint" xml:space="preserve">
+    <value>SMPTE-tidskode som lyd, for bord som kjører sin egen cue-liste på tid. Starter på 0 ved GO, går gjennom ventetid og pauser, står stille ved stopp og stopper ved slutten.</value>
+  </data>
+  <data name="Outputs_LtcDevice" xml:space="preserve">
+    <value>Lydutgang for tidskode</value>
+  </data>
+  <data name="Outputs_LtcWarning" xml:space="preserve">
+    <value>Velg en utgang som ikke brukes til noe annet: tidskode på salens høyttalere er en høy summing.</value>
+  </data>
+  <data name="Outputs_HourPerEntry" xml:space="preserve">
+    <value>Hvert innslag får sin egen time (innslag 3 går fra 03:00:00:00)</value>
+  </data>
+  <data name="Outputs_Level" xml:space="preserve">
+    <value>Nivå</value>
+  </data>
+  <data name="Outputs_Log" xml:space="preserve">
+    <value>Sendte signaler</value>
+  </data>
+  <data name="Outputs_LogHint" xml:space="preserve">
+    <value>De siste signalene, med tester og øving.</value>
+  </data>
+  <data name="Signal_EntryStarted" xml:space="preserve">
+    <value>GO</value>
+  </data>
+  <data name="Signal_BreakStarted" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Signal_WaitStarted" xml:space="preserve">
+    <value>Venter</value>
+  </data>
+  <data name="Signal_TrackStarted" xml:space="preserve">
+    <value>Låtstart</value>
+  </data>
+  <data name="Signal_CuePoint" xml:space="preserve">
+    <value>Cue-punkt</value>
+  </data>
+  <data name="Signal_FadeStarted" xml:space="preserve">
+    <value>Fade</value>
+  </data>
+  <data name="Signal_TrackEnded" xml:space="preserve">
+    <value>Låtslutt</value>
+  </data>
+  <data name="Signal_EntryEnded" xml:space="preserve">
+    <value>Innslag slutt</value>
+  </data>
+  <data name="Signal_Stopped" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="Signal_FavoriteStarted" xml:space="preserve">
+    <value>Favoritt</value>
+  </data>
+  <data name="Signal_HoldStarted" xml:space="preserve">
+    <value>Stopp – venter på GO</value>
+  </data>
+  <data name="Signal_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Outputs_Enabled" xml:space="preserve">
+    <value>I bruk</value>
+  </data>
+  <data name="Outputs_EnabledTip" xml:space="preserve">
+    <value>En ny mottaker starter avslått, så ingenting sendes før adressen er fylt inn. Test virker uansett.</value>
+  </data>
+  <data name="Outputs_LtcOn" xml:space="preserve">
+    <value>Send tidskode</value>
+  </data>
 </root>

@@ -41,12 +41,14 @@ public sealed partial class ShowPlayer
     private void StartCue(CompetitionEvent evt, IReadOnlyList<Cue> cues, int index, TimeSpan fade)
     {
         var cue = cues[index];
-        StopCurrent(fade);
+        var curve = cue.Entry?.Sequence?.Curve ?? FadeCurve.Linear;
+        StopCurrent(fade, curve);
         if (cue is { Entry: { } entry, Track: { } track })
         {
             // Start before moving the cursor: if the file is missing, GO
             // can be pressed again after the problem is fixed.
             StartTrack(evt, entry, track, PlaybackSource.Program);
+            FadeIn(entry.Sequence, cue.TrackIndex, fade);
         }
 
         if (cue.Item != _currentItem)
@@ -62,6 +64,23 @@ public sealed partial class ShowPlayer
         _currentItem = cue.Item;
         _cursor = CueCursor.AfterPlayed(cues, index);
         PreloadCue(cues, index + 1);
+    }
+
+    /// <summary>
+    /// Fades the track just started in: over a crossfade's length, or the
+    /// sequence's fade in on its first track.
+    /// </summary>
+    private void FadeIn(EntrySequence? sequence, int trackIndex, TimeSpan crossfade)
+    {
+        var length = crossfade > TimeSpan.Zero ? crossfade : trackIndex == 0 ? sequence?.FadeIn : null;
+        if (sequence is null || length is not { } fade || fade <= TimeSpan.Zero || _now is not { } started)
+        {
+            return;
+        }
+
+        var volume = VolumeFor(started.Asset);
+        started.Clip.SetVolume(0f);
+        Fade(started.Clip, 0f, volume, fade, sequence.Curve);
     }
 
     /// <summary>
@@ -188,7 +207,7 @@ public sealed partial class ShowPlayer
         }
 
         _endFadeStarted = true;
-        playing.Clip.FadeTo(0f, left > TimeSpan.Zero ? left : TimeSpan.FromMilliseconds(1));
+        Fade(playing.Clip, VolumeFor(playing.Asset), 0f, left, sequence.Curve);
         Emit(ShowSignalKind.FadeStarted, cue.Item, cue.Entry, cue.Track, duration: left);
         return true;
     }
@@ -214,7 +233,7 @@ public sealed partial class ShowPlayer
         {
             if (_firedCuePoints.Add(point.Id))
             {
-                Emit(ShowSignalKind.CuePoint, cue.Item, cue.Entry, track, point.Name);
+                Emit(ShowSignalKind.CuePoint, cue.Item, cue.Entry, track, point.Name, point: point);
             }
         }
     }

@@ -26,8 +26,20 @@ public sealed record EntrySequence(
     /// <summary>The longest fade at the end of the last track.</summary>
     public static readonly TimeSpan MaxFadeOut = TimeSpan.FromSeconds(60);
 
+    /// <summary>The longest fade at the start of the first track.</summary>
+    public static readonly TimeSpan MaxFadeIn = TimeSpan.FromSeconds(30);
+
     /// <summary>The most cue points an entry can have.</summary>
     public const int MaxCuePoints = 200;
+
+    /// <summary>Gets how long the first track fades in from silence, or <see langword="null"/> for none.</summary>
+    public TimeSpan? FadeIn { get; init; }
+
+    /// <summary>Gets the shape of every fade of the sequence: the fade in, crossfades and the end fade.</summary>
+    public FadeCurve Curve { get; init; }
+
+    /// <summary>Gets the tempo and first beat of tracks that have one, for snapping cue points to the beat.</summary>
+    public IReadOnlyList<BeatGrid> Beats { get; init; } = [];
 
     /// <summary>A sequence that plays the tracks straight after each other, with no wait, fade or cue points.</summary>
     public static EntrySequence Straight { get; } = new(TimeSpan.Zero, [], null, []);
@@ -43,6 +55,11 @@ public sealed record EntrySequence(
     /// <returns>The cue points.</returns>
     public IEnumerable<CuePoint> CuePointsOf(TrackId track) => CuePoints.Where(c => c.Track == track).OrderBy(c => c.At);
 
+    /// <summary>Gets the beat grid of <paramref name="track"/>, if it has one.</summary>
+    /// <param name="track">The track.</param>
+    /// <returns>The grid, or <see langword="null"/>.</returns>
+    public BeatGrid? BeatsOf(TrackId track) => Beats.FirstOrDefault(b => b.Track == track);
+
     /// <summary>
     /// Checks the sequence against <paramref name="entry"/>'s tracks and
     /// returns it with names tidied.
@@ -56,6 +73,12 @@ public sealed record EntrySequence(
             throw new DomainException(DomainErrorCode.InvalidDuration, "The fade at the end must be more than zero and at most 60 seconds.");
         }
 
+        if (FadeIn is { } fadeIn && (fadeIn <= TimeSpan.Zero || fadeIn > MaxFadeIn))
+        {
+            throw new DomainException(DomainErrorCode.InvalidDuration, "The fade at the start must be more than zero and at most 30 seconds.");
+        }
+
+        var beats = ValidatedBeats(entry);
         var transitions = (Transitions ?? throw new DomainException("The transitions are missing.")).ToList();
         foreach (var transition in transitions)
         {
@@ -96,11 +119,37 @@ public sealed record EntrySequence(
                 throw new DomainException(DomainErrorCode.InvalidDuration, "A cue point is outside its track.");
             }
 
-            return c with { Name = Guard.Name(c.Name, "Cue point") };
+            var value = c.Value?.Trim();
+            if (value is { Length: > CuePoint.MaxValueLength })
+            {
+                throw new DomainException(DomainErrorCode.InvalidDuration, $"A cue point's value is longer than {CuePoint.MaxValueLength} characters.");
+            }
+
+            return c with { Name = Guard.Name(c.Name, "Cue point"), Value = string.IsNullOrEmpty(value) ? null : value };
         }).ToList();
         // A stop waits for GO however long it takes: a pause given with it means nothing.
         transitions = [.. transitions.Select(t => t.Hold ? t with { Duration = TimeSpan.Zero } : t)];
-        return this with { Transitions = transitions, CuePoints = tidied };
+        return this with { Transitions = transitions, CuePoints = tidied, Beats = beats };
+    }
+
+    private List<BeatGrid> ValidatedBeats(Entry entry)
+    {
+        var beats = (Beats ?? []).ToList();
+        foreach (var grid in beats)
+        {
+            var track = entry.FindTrack(grid.Track) ?? throw Guard.NotFound("Track", grid.Track);
+            if (!(grid.Bpm >= BeatGrid.MinBpm && grid.Bpm <= BeatGrid.MaxBpm) || grid.FirstBeat < TimeSpan.Zero || grid.FirstBeat > track.Asset.Duration)
+            {
+                throw new DomainException(DomainErrorCode.InvalidDuration, "A tempo must be 40–250 BPM, with its first beat inside the track.");
+            }
+        }
+
+        if (beats.Select(b => b.Track).Distinct().Count() != beats.Count)
+        {
+            throw new DomainException(DomainErrorCode.InvalidDuration, "A track has more than one tempo.");
+        }
+
+        return beats;
     }
 
     private static void Within(TimeSpan value, TimeSpan max, string what)
@@ -111,20 +160,3 @@ public sealed record EntrySequence(
         }
     }
 }
-
-/// <summary>The transition into a track from the one before it.</summary>
-/// <param name="Track">The track the transition leads into.</param>
-/// <param name="Duration">The pause between the two tracks, or how long they overlap in a crossfade.</param>
-/// <param name="Crossfade">Whether the tracks overlap, the first fading out while the next starts.</param>
-/// <param name="Hold">
-/// Whether the sequence stops after the track before and waits for the
-/// operator's GO, for a speech, a prize or a part without music.
-/// </param>
-public sealed record TrackTransition(TrackId Track, TimeSpan Duration, bool Crossfade, bool Hold = false);
-
-/// <summary>A named moment in a track that sends a signal when it is played, such as "Lights to blue".</summary>
-/// <param name="Id">The cue point's identity.</param>
-/// <param name="Track">The track it belongs to.</param>
-/// <param name="At">The position in the music file (not affected by trimming).</param>
-/// <param name="Name">What happens, as the signal names it.</param>
-public sealed record CuePoint(Guid Id, TrackId Track, TimeSpan At, string Name);

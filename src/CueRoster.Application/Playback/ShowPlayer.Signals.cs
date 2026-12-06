@@ -28,19 +28,45 @@ public sealed partial class ShowPlayer
         }
     }
 
-    private void Emit(ShowSignalKind kind, ProgramItemId? item, Entry? entry, Track? track, string? label = null, TimeSpan? duration = null)
+    private void Emit(
+        ShowSignalKind kind, ProgramItemId? item, Entry? entry, Track? track, string? label = null, TimeSpan? duration = null, CuePoint? point = null)
     {
         var evt = _session.Current;
         var team = entry is not null && evt is not null ? evt.GetTeam(entry.TeamId).Name : label;
-        var signal = new ShowSignal(kind, _clock.GetLocalNow(), evt is null ? null : EffectiveZone(evt)?.Value, item?.Value,
+        var zone = evt is null ? null : EffectiveZone(evt);
+        var signal = new ShowSignal(kind, _clock.GetLocalNow(), zone?.Value, item?.Value,
             entry?.Id.Value, track?.Id.Value, team, track?.Title, kind is ShowSignalKind.CuePoint or ShowSignalKind.BreakStarted ? label : null,
-            duration);
+            duration)
+        {
+            // Several computers may send to the same network: every signal says where it comes from.
+            ZoneName = zone is { } z ? evt!.GetZone(z).Name : null,
+            Machine = _session.CurrentOperator.Machine,
+            CueKind = point?.Kind,
+            Value = point?.Value,
+            EntryNumber = entry is not null && zone is { } played && item is { } line ? NumberOf(evt!, played, line) : null,
+        };
         _signals.Add(signal);
         _recent.Enqueue(signal);
         while (_recent.Count > RecentSignalCount)
         {
             _recent.Dequeue();
         }
+    }
+
+    /// <summary>The entry's number in the program (breaks are not counted), from 1.</summary>
+    private static int? NumberOf(CompetitionEvent evt, ZoneId zone, ProgramItemId item)
+    {
+        var number = 0;
+        foreach (var line in evt.GetRunOrder(zone).Items)
+        {
+            number += line.EntryId is null ? 0 : 1;
+            if (line.Id == item)
+            {
+                return number;
+            }
+        }
+
+        return null;
     }
 
     private void FlushSignals()

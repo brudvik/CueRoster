@@ -49,6 +49,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         Sequence = new SequenceViewModel(context);
         Playback = new PlaybackViewModel(context);
         Settings = new SettingsViewModel(context, devices, applyTheme);
+        Outputs = new Outputs.OutputsViewModel(context, devices);
 
         Navigation.ZoneChosen += async (_, zone) =>
         {

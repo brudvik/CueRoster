@@ -1422,4 +1422,196 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   <data name="Sequence_SummaryStops" xml:space="preserve">
     <value> · {0} stop(s) waiting for GO, not counted</value>
   </data>
+  <data name="Sequence_FadeIn" xml:space="preserve">
+    <value>Fade in at the start of the first track (0 = none)</value>
+  </data>
+  <data name="Sequence_Curve" xml:space="preserve">
+    <value>Shape of the fades</value>
+  </data>
+  <data name="Sequence_CurveTip" xml:space="preserve">
+    <value>Linear changes the volume evenly. Equal power keeps the loudness steady through a crossfade and holds a fade out full for longer.</value>
+  </data>
+  <data name="Sequence_CurveLinear" xml:space="preserve">
+    <value>Linear</value>
+  </data>
+  <data name="Sequence_CurveEqualPower" xml:space="preserve">
+    <value>Equal power</value>
+  </data>
+  <data name="Sequence_KindTip" xml:space="preserve">
+    <value>Which equipment the cue point is for. Each output can take only its own kinds.</value>
+  </data>
+  <data name="Sequence_ValueNumber" xml:space="preserve">
+    <value>Cue number or note (optional)</value>
+  </data>
+  <data name="Sequence_ValueText" xml:space="preserve">
+    <value>Text on the hall screen</value>
+  </data>
+  <data name="CueKind_General" xml:space="preserve">
+    <value>General</value>
+  </data>
+  <data name="CueKind_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="CueKind_Sound" xml:space="preserve">
+    <value>Sound</value>
+  </data>
+  <data name="CueKind_Effect" xml:space="preserve">
+    <value>Effect</value>
+  </data>
+  <data name="CueKind_Video" xml:space="preserve">
+    <value>Video</value>
+  </data>
+  <data name="CueKind_Text" xml:space="preserve">
+    <value>Text</value>
+  </data>
+  <data name="Cmd_Outputs" xml:space="preserve">
+    <value>Outputs</value>
+  </data>
+  <data name="Tip_Outputs" xml:space="preserve">
+    <value>Where this computer sends show signals: OSC, MIDI and timecode for lighting, sound and video.</value>
+  </data>
+  <data name="Outputs_Title" xml:space="preserve">
+    <value>Show outputs</value>
+  </data>
+  <data name="Outputs_Hint" xml:space="preserve">
+    <value>Set up for this computer only. Several computers on one network each send to their own receivers, and only while they play a zone; a computer on standby sends nothing.</value>
+  </data>
+  <data name="Outputs_Osc" xml:space="preserve">
+    <value>OSC on the network</value>
+  </data>
+  <data name="Outputs_OscHint" xml:space="preserve">
+    <value>Sent straight to each receiver's address (never broadcast). Every message carries the zone and the computer, so a desk can tell CueRoster machines apart; a prefix per receiver does the same.</value>
+  </data>
+  <data name="Outputs_AddOsc" xml:space="preserve">
+    <value>Add OSC</value>
+  </data>
+  <data name="Outputs_NewOsc" xml:space="preserve">
+    <value>OSC receiver</value>
+  </data>
+  <data name="Outputs_Host" xml:space="preserve">
+    <value>IP address or name, such as 192.168.1.20</value>
+  </data>
+  <data name="Outputs_Port" xml:space="preserve">
+    <value>UDP port</value>
+  </data>
+  <data name="Outputs_PrefixTip" xml:space="preserve">
+    <value>The start of every address, such as /hall-a. Lets one desk tell several CueRoster computers apart.</value>
+  </data>
+  <data name="Outputs_CueAddress" xml:space="preserve">
+    <value>Own cue address (optional), such as /cue/{value}/start</value>
+  </data>
+  <data name="Outputs_CueAddressTip" xml:space="preserve">
+    <value>Sent as well when a cue point has a value. {value}, {name}, {kind} and {zone} are filled in. QLab: /cue/{value}/start.</value>
+  </data>
+  <data name="Outputs_AllSignals" xml:space="preserve">
+    <value>The show's moments too (GO, track start, fade, end)</value>
+  </data>
+  <data name="Outputs_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Outputs_AddMidi" xml:space="preserve">
+    <value>Add MIDI</value>
+  </data>
+  <data name="Outputs_NewMidi" xml:space="preserve">
+    <value>MIDI receiver</value>
+  </data>
+  <data name="Outputs_MidiHint" xml:space="preserve">
+    <value>Notes: each moment has its own note from the base note, and a cue point with a number 0–127 plays that note. MIDI Show Control: a cue point with a cue number (such as 12.5) becomes GO on the desk.</value>
+  </data>
+  <data name="Outputs_NoMidi" xml:space="preserve">
+    <value>No MIDI ports were found on this computer. Connect a MIDI interface, or use OSC. (MIDI is not yet supported on macOS.)</value>
+  </data>
+  <data name="Outputs_ModeNotes" xml:space="preserve">
+    <value>Notes</value>
+  </data>
+  <data name="Outputs_ModeMsc" xml:space="preserve">
+    <value>MIDI Show Control</value>
+  </data>
+  <data name="Outputs_Channel" xml:space="preserve">
+    <value>Channel</value>
+  </data>
+  <data name="Outputs_BaseNote" xml:space="preserve">
+    <value>Base note</value>
+  </data>
+  <data name="Outputs_BaseNoteTip" xml:space="preserve">
+    <value>The note for GO; the show's moments follow it, and cue point kinds start 16 notes above.</value>
+  </data>
+  <data name="Outputs_DeviceId" xml:space="preserve">
+    <value>Device id</value>
+  </data>
+  <data name="Outputs_DeviceIdTip" xml:space="preserve">
+    <value>The desk's MSC device id; 127 reaches all.</value>
+  </data>
+  <data name="Outputs_CueList" xml:space="preserve">
+    <value>Cue list</value>
+  </data>
+  <data name="Outputs_Ltc" xml:space="preserve">
+    <value>Timecode (LTC)</value>
+  </data>
+  <data name="Outputs_LtcHint" xml:space="preserve">
+    <value>SMPTE timecode as sound, for desks that run their own cue list on time. Starts at 0 at GO, runs through waits and pauses, holds at a stop and stops at the end.</value>
+  </data>
+  <data name="Outputs_LtcDevice" xml:space="preserve">
+    <value>Sound output for timecode</value>
+  </data>
+  <data name="Outputs_LtcWarning" xml:space="preserve">
+    <value>Choose an output used for nothing else: timecode on the hall's speakers is a loud buzz.</value>
+  </data>
+  <data name="Outputs_HourPerEntry" xml:space="preserve">
+    <value>Each entry gets its own hour (entry 3 runs from 03:00:00:00)</value>
+  </data>
+  <data name="Outputs_Level" xml:space="preserve">
+    <value>Level</value>
+  </data>
+  <data name="Outputs_Log" xml:space="preserve">
+    <value>Signals sent</value>
+  </data>
+  <data name="Outputs_LogHint" xml:space="preserve">
+    <value>The latest signals, tests and rehearsals included.</value>
+  </data>
+  <data name="Signal_EntryStarted" xml:space="preserve">
+    <value>GO</value>
+  </data>
+  <data name="Signal_BreakStarted" xml:space="preserve">
+    <value>Break</value>
+  </data>
+  <data name="Signal_WaitStarted" xml:space="preserve">
+    <value>Wait</value>
+  </data>
+  <data name="Signal_TrackStarted" xml:space="preserve">
+    <value>Track start</value>
+  </data>
+  <data name="Signal_CuePoint" xml:space="preserve">
+    <value>Cue point</value>
+  </data>
+  <data name="Signal_FadeStarted" xml:space="preserve">
+    <value>Fade</value>
+  </data>
+  <data name="Signal_TrackEnded" xml:space="preserve">
+    <value>Track end</value>
+  </data>
+  <data name="Signal_EntryEnded" xml:space="preserve">
+    <value>Entry end</value>
+  </data>
+  <data name="Signal_Stopped" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Signal_FavoriteStarted" xml:space="preserve">
+    <value>Favourite</value>
+  </data>
+  <data name="Signal_HoldStarted" xml:space="preserve">
+    <value>Stop – waiting for GO</value>
+  </data>
+  <data name="Signal_Test" xml:space="preserve">
+    <value>Test</value>
+  </data>
+  <data name="Outputs_Enabled" xml:space="preserve">
+    <value>In use</value>
+  </data>
+  <data name="Outputs_EnabledTip" xml:space="preserve">
+    <value>A new receiver starts switched off, so nothing is sent before its address is filled in. Test works either way.</value>
+  </data>
+  <data name="Outputs_LtcOn" xml:space="preserve">
+    <value>Send timecode</value>
+  </data>
 </root>

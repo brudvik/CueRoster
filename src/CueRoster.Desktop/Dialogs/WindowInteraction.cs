@@ -30,6 +30,9 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     public void ShowSequence(SequenceViewModel sequence) => SequenceWindow.Show(owner, sequence);
 
     /// <inheritdoc />
+    public void ShowOutputs(ViewModels.Outputs.OutputsViewModel outputs) => OutputsWindow.Show(owner, outputs);
+
+    /// <inheritdoc />
     public Task ShowShortcutsAsync(IReadOnlyList<ShortcutLine> lines) => new ShortcutsDialog(lines).ShowDialog(owner);
 
     /// <inheritdoc />

@@ -16,7 +16,7 @@ public sealed partial class CompetitionEvent
     }
 
     /// <summary>
-    /// The sequence as it can be stored: transitions and cue points of tracks
+    /// The sequence as it can be stored: transitions, cue points and tempos of tracks
     /// that have since been removed are left out.
     /// </summary>
     private static EntrySequence? Current(Entry entry) =>
@@ -24,5 +24,6 @@ public sealed partial class CompetitionEvent
         {
             Transitions = [.. sequence.Transitions.Where(t => entry.Tracks.Skip(1).Any(track => track.Id == t.Track))],
             CuePoints = [.. sequence.CuePoints.Where(c => entry.FindTrack(c.Track) is not null)],
+            Beats = [.. sequence.Beats.Where(b => entry.FindTrack(b.Track) is not null)],
         };
 }

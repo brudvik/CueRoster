@@ -164,32 +164,6 @@ public sealed partial class SequenceViewModel : PageViewModel
         }
     }
 
-    private void Fill(EntrySequence? stored)
-    {
-        _loading = true;
-        var sequence = stored ?? EntrySequence.Straight;
-        IsSequence = stored is not null;
-        StartDelay = (decimal)sequence.StartDelay.TotalSeconds;
-        FadeOut = (decimal)(sequence.FadeOut?.TotalSeconds ?? 0);
-        Transitions.Clear();
-        var tracks = _entry?.Tracks ?? [];
-        for (var i = 1; i < tracks.Count; i++)
-        {
-            var transition = sequence.TransitionInto(tracks[i].Track);
-            Transitions.Add(new TransitionRow(tracks[i].Track, $"{i + 1}. {tracks[i].Title}", transition, Changed));
-        }
-
-        FillCues(sequence);
-        _loading = false;
-    }
-
-    /// <summary>The sequence as the fields describe it.</summary>
-    private EntrySequence Build() => new(
-        TimeSpan.FromSeconds((double)StartDelay),
-        [.. Transitions.Where(t => t.IsSet).Select(t => t.ToTransition())],
-        FadeOut > 0 ? TimeSpan.FromSeconds((double)FadeOut) : null,
-        [.. Cues.Select(c => new CuePoint(c.Id, c.Track, c.At, string.IsNullOrWhiteSpace(c.Name) ? "Cue" : c.Name))]);
-
     private void UpdateLayout() =>
         Layout = _entry is null ? SequenceLayout.Empty : SequenceLayout.Build(_entry, Build(), _peaks, SelectedCue?.Id);
 
@@ -213,23 +187,4 @@ public sealed partial class SequenceViewModel : PageViewModel
         _saveTimer.Stop();
         _saveTimer.Start();
     }
-
-    private async Task SaveAsync()
-    {
-        _saveTimer.Stop();
-        if (_entryId is not { } entry || _entry is null)
-        {
-            return;
-        }
-
-        var sequence = _isSequence ? Build() : null;
-        if (!await Context.RunAsync(() => Context.Send(new SetSequence(entry, sequence))).ConfigureAwait(true))
-        {
-            await LoadAsync(rebuild: true).ConfigureAwait(true);   // refused (such as a locked setup): show what is stored
-        }
-    }
-
-    /// <summary>A text that is equal for equal sequences (records with lists compare lists by reference).</summary>
-    private static string Key(EntrySequence? s) => s is null ? "-" :
-        $"{s.StartDelay}|{s.FadeOut}|{string.Join(",", s.Transitions.Select(t => $"{t.Track}:{t.Duration}:{t.Crossfade}"))}|{string.Join(",", s.CuePoints.Select(c => $"{c.Id}:{c.At}:{c.Name}"))}";
 }

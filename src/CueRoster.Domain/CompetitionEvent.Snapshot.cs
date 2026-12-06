@@ -71,5 +71,8 @@ public sealed partial class CompetitionEvent
             sequence.StartDelay,
             [.. sequence.Transitions.Select(t => new TransitionSnapshot(t.Track.Value, t.Duration, t.Crossfade, t.Hold))],
             sequence.FadeOut,
-            [.. sequence.CuePoints.Select(c => new CuePointSnapshot(c.Id, c.Track.Value, c.At, c.Name))]);
+            [.. sequence.CuePoints.Select(c => new CuePointSnapshot(c.Id, c.Track.Value, c.At, c.Name, c.Kind, c.Value))],
+            sequence.FadeIn,
+            sequence.Curve,
+            [.. sequence.Beats.Select(b => new BeatSnapshot(b.Track.Value, b.Bpm, b.FirstBeat))]);
 }

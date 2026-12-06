@@ -97,6 +97,10 @@ public interface IUserInteraction
     /// <param name="sequence">The Sequence page.</param>
     void ShowSequence(SequenceViewModel sequence);
 
+    /// <summary>Shows the show outputs window, or brings it to the front when it is open. It does not block.</summary>
+    /// <param name="outputs">The window's content.</param>
+    void ShowOutputs(Outputs.OutputsViewModel outputs);
+
     /// <summary>Shows the keyboard shortcuts.</summary>
     /// <param name="lines">The shortcuts and headings.</param>
     /// <returns>A task that completes when the window is closed.</returns>

@@ -275,6 +275,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   track of how many, how far it has come and a live picture of the music:
   the loudness of the last few seconds as scrolling bars (on the computer
   that plays; screens following another computer show title and progress).
+- Sequences can fade the first track in, and a crossfade can follow an
+  equal-power curve instead of a straight line, so the music does not dip in
+  the middle.
+- Cue points have a kind (general, light, sound, effect, video, text) and an
+  optional value, such as a cue number for the lighting desk.
+- Show outputs (Home tab, Outputs), set up per computer: OSC to any number of
+  receivers on the network (unicast to an address and port, never broadcast,
+  with a prefix per receiver and the zone and computer in every message, so
+  several CueRoster computers can share a network), MIDI notes or MIDI Show
+  Control on Windows and Linux, and SMPTE timecode (LTC) on a sound output of
+  its own. Each receiver chooses which cue kinds it takes, has a Test button,
+  and the window lists the latest signals sent. Only a computer that plays a
+  zone sends; a computer on standby sends nothing.
 
 ### Changed
 
