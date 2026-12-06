@@ -1,5 +1,6 @@
 using CueRoster.Application.Auditing;
 using CueRoster.Application.Messaging;
+using CueRoster.Application.Playback;
 using CueRoster.Application.Session;
 using CueRoster.Domain;
 
@@ -80,12 +81,22 @@ public sealed class MoveProgramItemHandler(IEventSession session)
 
 /// <summary>Handles <see cref="RemoveProgramItem"/>.</summary>
 /// <param name="session">The session holding the open event.</param>
-public sealed class RemoveProgramItemHandler(IEventSession session)
+/// <param name="player">Tells which line is playing; that line cannot be removed.</param>
+public sealed class RemoveProgramItemHandler(IEventSession session, ShowPlayer player)
     : EventCommandHandler<RemoveProgramItem, Unit>(session)
 {
     /// <inheritdoc />
     protected override Unit Execute(CompetitionEvent evt, RemoveProgramItem command)
     {
+        // Pulling the line that is on the floor out of the program is almost
+        // always a slip; stop or move on first.
+        var status = player.GetStatus();
+        if (status.State != PlaybackState.Idle && status.Source == PlaybackSource.Program
+            && status.CurrentItem == command.Item)
+        {
+            throw new DomainException(DomainErrorCode.ItemIsPlaying, "The program line is playing.");
+        }
+
         evt.RemoveProgramItem(command.Zone, command.Item);
         return Unit.Value;
     }

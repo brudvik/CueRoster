@@ -36,6 +36,15 @@ public enum DomainErrorCode
 
     /// <summary>An audio file reference is malformed (for example a bad content hash).</summary>
     InvalidAudioAsset,
+
+    /// <summary>The setup is locked for the show; unlock it to change it.</summary>
+    SetupLocked,
+
+    /// <summary>The program line is playing and cannot be removed now.</summary>
+    ItemIsPlaying,
+
+    /// <summary>There is nothing to undo or redo.</summary>
+    NothingToUndo,
 }
 
 /// <summary>

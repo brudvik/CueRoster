@@ -220,6 +220,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                  {
                      nameof(HasEvent), nameof(HasNoEvent), nameof(WindowTitle), nameof(StatusText), nameof(FileText),
                      nameof(IsProgramPage), nameof(IsTeamsPage), nameof(IsChangeLogPage), nameof(OperatorName), nameof(EventName),
+                     nameof(IsSetupLocked),
                  })
         {
             OnPropertyChanged(name);
@@ -236,6 +237,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             await PrepareMachineAsync().ConfigureAwait(true);
         }
 
+        await RefreshUndoStateAsync().ConfigureAwait(true);
         RaiseDocumentCanExecute();
     }
 

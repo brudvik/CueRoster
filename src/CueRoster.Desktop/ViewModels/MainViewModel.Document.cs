@@ -85,6 +85,7 @@ public sealed partial class MainViewModel
         RenameEventCommand = DocumentCommand(RenameEventAsync, () => HasEvent);
         SetOperatorCommand = DocumentCommand(SetOperatorAsync, () => HasEvent);
         SaveZonePackageCommand = DocumentCommand(SaveZonePackageAsync, () => HasEvent);
+        CreateShowCommands();
     }
 
     private RelayCommand DocumentCommand(Func<Task> action, Func<bool>? canExecute = null) =>
@@ -92,7 +93,8 @@ public sealed partial class MainViewModel
 
     private void RaiseDocumentCanExecute()
     {
-        foreach (var command in new[] { SaveCommand, SaveAsCommand, CloseCommand, RenameEventCommand, SetOperatorCommand, SaveZonePackageCommand })
+        foreach (var command in new[] { SaveCommand, SaveAsCommand, CloseCommand, RenameEventCommand, SetOperatorCommand, SaveZonePackageCommand,
+                     ToggleLockCommand, UndoCommand, RedoCommand })
         {
             command.RaiseCanExecuteChanged();
         }

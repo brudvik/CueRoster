@@ -20,6 +20,7 @@ namespace CueRoster.Domain.Snapshots;
 /// <param name="RunOrders">One run order per zone.</param>
 /// <param name="Favorites">The event favorites.</param>
 /// <param name="ChangeLog">The change log, oldest first.</param>
+/// <param name="SetupLocked">Whether the setup is locked for the show (missing in older files: unlocked).</param>
 public sealed record EventSnapshot(
     int FormatVersion,
     Guid Id,
@@ -29,7 +30,8 @@ public sealed record EventSnapshot(
     IReadOnlyList<TeamSnapshot> Teams,
     IReadOnlyList<RunOrderSnapshot> RunOrders,
     IReadOnlyList<FavoriteSnapshot> Favorites,
-    IReadOnlyList<ChangeLogEntrySnapshot> ChangeLog)
+    IReadOnlyList<ChangeLogEntrySnapshot> ChangeLog,
+    bool SetupLocked = false)
 {
     /// <summary>The format version written by this version of CueRoster.</summary>
     public const int CurrentFormatVersion = 1;

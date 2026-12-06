@@ -102,6 +102,23 @@ machine, zone, command name and the command as JSON) and marks the session
 as changed. Failed commands change nothing and are not logged. Setting the
 operator is itself logged, so the log shows who was at the controls when.
 
+### Lock and undo
+
+Three command behaviors run in order around every handler:
+
+1. `SetupLockBehavior` refuses `ISetupChange` commands (event details, halls,
+   zones, teams, entries, music) while `CompetitionEvent.IsSetupLocked` is set.
+   It runs first, so a refused command changes nothing and logs nothing.
+2. `UndoBehavior` snapshots the event before each `IEventChange` and, if the
+   command succeeds, records the step in `UndoHistory`. Creating an event,
+   setting the operator and locking or unlocking are not undoable.
+3. `ChangeLogBehavior` writes the log line.
+
+Undo puts back an earlier snapshot in place (`CompetitionEvent.RestoreState`),
+keeping the change log and the lock, and logs an `Undo` line naming what was
+undone. Snapshots instead of inverse commands mean every command is undoable
+and nothing can drift from the domain rules.
+
 ## Documents and music files
 
 An event is saved as one `.cueroster` file, a ZIP archive like `.docx`:

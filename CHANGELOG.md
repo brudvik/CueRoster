@@ -89,6 +89,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   music, all favorites and the full change log. The event keeps its identity,
   so the receiving computer remembers its zone.
 
+- Setup lock for the show (Home tab, "Show day"): while locked, the event
+  details, halls, zones, teams, entries and music cannot be changed; the
+  program and favorites can, and everything is logged. Unlocking asks first
+  and is logged. The lock is saved in the event file. A badge in the status
+  bar shows it.
+- Undo and redo (Ctrl+Z, Ctrl+Y) for every change to the event's content. Undo
+  and redo are themselves logged; the change log is never rewritten. Undoing a
+  setup change is refused while the setup is locked.
+- The program line that is playing cannot be removed.
+
 ### Changed
 
 - The default operator name is the computer's user account instead of

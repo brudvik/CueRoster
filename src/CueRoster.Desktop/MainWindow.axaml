@@ -25,6 +25,9 @@
     <KeyBinding Gesture="Ctrl+O" Command="{Binding OpenCommand}" />
     <KeyBinding Gesture="Ctrl+S" Command="{Binding SaveCommand}" />
     <KeyBinding Gesture="Ctrl+Shift+S" Command="{Binding SaveAsCommand}" />
+    <KeyBinding Gesture="Ctrl+Z" Command="{Binding UndoCommand}" />
+    <KeyBinding Gesture="Ctrl+Y" Command="{Binding RedoCommand}" />
+    <KeyBinding Gesture="Ctrl+Shift+Z" Command="{Binding RedoCommand}" />
   </Window.KeyBindings>
 
   <Panel>
@@ -38,6 +41,13 @@
                      Foreground="{DynamicResource CueRoster.FrameMutedBrush}" FontSize="12" />
           <TextBlock Text="{loc:Localize Status_Keys}" DockPanel.Dock="Right" Margin="0,0,24,0"
                      Foreground="{DynamicResource CueRoster.FrameMutedBrush}" FontSize="12" IsVisible="{Binding HasEvent}" />
+          <Border DockPanel.Dock="Left" Classes="badge" Margin="0,0,10,0" IsVisible="{Binding IsSetupLocked}">
+            <StackPanel Orientation="Horizontal" Spacing="4">
+              <Path Data="{StaticResource Icon.Lock}" Width="10" Height="10" Stretch="Uniform"
+                    Fill="{DynamicResource CueRoster.AccentBrush}" />
+              <TextBlock Text="{loc:Localize Status_Locked}" FontSize="12" />
+            </StackPanel>
+          </Border>
           <TextBlock Text="{Binding StatusText}"
                      Foreground="{DynamicResource CueRoster.FrameMutedBrush}" FontSize="12" />
         </DockPanel>

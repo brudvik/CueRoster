@@ -31,6 +31,12 @@ public static class DependencyInjection
         services.AddSingleton<IDispatcher, Dispatcher>();
         services.AddSingleton<IEventSession, EventSession>();
         services.TryAddSingleton(TimeProvider.System);
+        // Behaviors run in registration order, outermost first: the lock
+        // refuses before anything happens; undo snapshots before the change;
+        // the log is written after it succeeded.
+        services.AddSingleton<UndoHistory>();
+        services.AddTransient(typeof(ICommandBehavior<,>), typeof(SetupLockBehavior<,>));
+        services.AddTransient(typeof(ICommandBehavior<,>), typeof(UndoBehavior<,>));
         services.AddTransient(typeof(ICommandBehavior<,>), typeof(ChangeLogBehavior<,>));
 
         // The player is a singleton: there is one sound device and one show.

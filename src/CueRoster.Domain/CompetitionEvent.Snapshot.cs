@@ -47,7 +47,8 @@ public sealed partial class CompetitionEvent
                 .ToList(),
             ChangeLog.Entries.Select(entry => new ChangeLogEntrySnapshot(
                     entry.Timestamp, entry.Operator, entry.Machine, entry.Zone?.Value, entry.Action, entry.Details))
-                .ToList());
+                .ToList(),
+            IsSetupLocked);
 
     /// <summary>Gets the content hashes of every music file the event refers to.</summary>
     /// <returns>Each hash once, for tracks and favorites.</returns>

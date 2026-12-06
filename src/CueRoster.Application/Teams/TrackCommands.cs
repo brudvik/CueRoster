@@ -12,13 +12,13 @@ namespace CueRoster.Application.Teams;
 /// <param name="Asset">The music file, already imported and hashed.</param>
 /// <param name="Index">Where to insert it, or <see langword="null"/> to add it last.</param>
 public sealed record AttachTrack(EntryId Entry, string Title, AudioAsset Asset, int? Index)
-    : ICommand<TrackId>, IEventChange;
+    : ICommand<TrackId>, ISetupChange;
 
 /// <summary>Renames a track.</summary>
 /// <param name="Entry">The entry the track belongs to.</param>
 /// <param name="Track">The track.</param>
 /// <param name="Title">The new title.</param>
-public sealed record RenameTrack(EntryId Entry, TrackId Track, string Title) : ICommand<Unit>, IEventChange;
+public sealed record RenameTrack(EntryId Entry, TrackId Track, string Title) : ICommand<Unit>, ISetupChange;
 
 /// <summary>Sets where a track starts and stops within its file.</summary>
 /// <param name="Entry">The entry the track belongs to.</param>
@@ -26,18 +26,18 @@ public sealed record RenameTrack(EntryId Entry, TrackId Track, string Title) : I
 /// <param name="Start">Where playback starts.</param>
 /// <param name="End">Where playback stops, or <see langword="null"/> for the end of the file.</param>
 public sealed record TrimTrack(EntryId Entry, TrackId Track, TimeSpan Start, TimeSpan? End)
-    : ICommand<Unit>, IEventChange;
+    : ICommand<Unit>, ISetupChange;
 
 /// <summary>Moves a track within its entry.</summary>
 /// <param name="Entry">The entry the track belongs to.</param>
 /// <param name="Track">The track.</param>
 /// <param name="NewIndex">The position after the move.</param>
-public sealed record MoveTrack(EntryId Entry, TrackId Track, int NewIndex) : ICommand<Unit>, IEventChange;
+public sealed record MoveTrack(EntryId Entry, TrackId Track, int NewIndex) : ICommand<Unit>, ISetupChange;
 
 /// <summary>Removes a track from an entry.</summary>
 /// <param name="Entry">The entry the track belongs to.</param>
 /// <param name="Track">The track.</param>
-public sealed record RemoveTrack(EntryId Entry, TrackId Track) : ICommand<Unit>, IEventChange;
+public sealed record RemoveTrack(EntryId Entry, TrackId Track) : ICommand<Unit>, ISetupChange;
 
 /// <summary>Handles <see cref="AttachTrack"/>.</summary>
 /// <param name="session">The session holding the open event.</param>

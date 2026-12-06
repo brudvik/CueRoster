@@ -59,7 +59,23 @@
             <ctl:RibbonButton Icon="{StaticResource Icon.Star}" Label="{loc:Localize Cmd_AddFavorite}" Command="{Binding Favorites.AddCommand}" />
           </ctl:RibbonGroup>
           <ctl:RibbonGroup Header="{loc:Localize Group_Document}">
-            <ctl:RibbonButton Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_Save}" Command="{Binding SaveCommand}" />
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_Save}" Command="{Binding SaveCommand}" />
+              <StackPanel>
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Undo}" Label="{loc:Localize Cmd_Undo}"
+                                  Command="{Binding UndoCommand}" ToolTip.Tip="{Binding UndoTip}" />
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Redo}" Label="{loc:Localize Cmd_Redo}"
+                                  Command="{Binding RedoCommand}" ToolTip.Tip="{Binding RedoTip}" />
+              </StackPanel>
+            </StackPanel>
+          </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_ShowDay}">
+            <Panel>
+              <ctl:RibbonButton Icon="{StaticResource Icon.Lock}" Label="{loc:Localize Cmd_Lock}" Command="{Binding ToggleLockCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_Lock}" IsVisible="{Binding !IsSetupLocked}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Unlock}" Label="{loc:Localize Cmd_Unlock}" Command="{Binding ToggleLockCommand}"
+                                IsVisible="{Binding IsSetupLocked}" />
+            </Panel>
           </ctl:RibbonGroup>
         </StackPanel>
 

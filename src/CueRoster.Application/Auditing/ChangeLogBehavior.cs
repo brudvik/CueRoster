@@ -1,7 +1,6 @@
 using System.Text.Json;
 using CueRoster.Application.Messaging;
 using CueRoster.Application.Session;
-using CueRoster.Domain.Auditing;
 
 namespace CueRoster.Application.Auditing;
 
@@ -48,17 +47,9 @@ public sealed class ChangeLogBehavior<TCommand, TResult>(IEventSession session, 
 
         // The event is read after the handler ran, so a command that creates or
         // opens an event is logged in that event.
-        if (command is IEventChange && session.Current is { } evt)
+        if (command is IEventChange)
         {
-            var who = session.CurrentOperator;
-            evt.ChangeLog.Append(new ChangeLogEntry(
-                Timestamp: time.GetLocalNow(),
-                Operator: who.Name,
-                Machine: who.Machine,
-                Zone: who.Zone,
-                Action: typeof(TCommand).Name,
-                Details: JsonSerializer.Serialize(command, JsonOptions)));
-            session.MarkChanged();
+            ChangeLogWriter.Append(session, time, typeof(TCommand).Name, JsonSerializer.Serialize(command, JsonOptions));
         }
 
         return result;

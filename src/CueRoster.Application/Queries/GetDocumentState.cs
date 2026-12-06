@@ -19,6 +19,7 @@ public sealed record GetDocumentState : IQuery<DocumentState>;
 /// <param name="HasUnsavedChanges">Whether there are changes since the last save.</param>
 /// <param name="OperatorName">Who is at the controls.</param>
 /// <param name="OperatorZone">The zone this computer runs, if chosen.</param>
+/// <param name="IsSetupLocked">Whether the setup is locked for the show.</param>
 public sealed record DocumentState(
     bool IsOpen,
     EventId? Event,
@@ -27,7 +28,8 @@ public sealed record DocumentState(
     string? FilePath,
     bool HasUnsavedChanges,
     string OperatorName,
-    ZoneId? OperatorZone);
+    ZoneId? OperatorZone,
+    bool IsSetupLocked = false);
 
 /// <summary>Handles <see cref="GetDocumentState"/>.</summary>
 /// <param name="session">The session.</param>
@@ -39,6 +41,7 @@ public sealed class GetDocumentStateHandler(IEventSession session) : IQueryHandl
         var evt = session.Current;
         var who = session.CurrentOperator;
         return Task.FromResult(new DocumentState(
-            evt is not null, evt?.Id, evt?.Name, evt?.Date, session.FilePath, session.HasUnsavedChanges, who.Name, who.Zone));
+            evt is not null, evt?.Id, evt?.Name, evt?.Date, session.FilePath, session.HasUnsavedChanges, who.Name, who.Zone,
+            evt?.IsSetupLocked ?? false));
     }
 }

@@ -37,6 +37,9 @@
   <data name="Action_CreateEvent" xml:space="preserve">
     <value>Event opprettet</value>
   </data>
+  <data name="Action_LockSetup" xml:space="preserve">
+    <value>Oppsettet låst</value>
+  </data>
   <data name="Action_MoveFavorite" xml:space="preserve">
     <value>Favoritt flyttet</value>
   </data>
@@ -45,6 +48,9 @@
   </data>
   <data name="Action_MoveTrack" xml:space="preserve">
     <value>Spor flyttet</value>
+  </data>
+  <data name="Action_Redo" xml:space="preserve">
+    <value>Endring gjort om</value>
   </data>
   <data name="Action_RegisterTeam" xml:space="preserve">
     <value>Lag påmeldt</value>
@@ -99,6 +105,12 @@
   </data>
   <data name="Action_TrimTrack" xml:space="preserve">
     <value>Spor klippet</value>
+  </data>
+  <data name="Action_Undo" xml:space="preserve">
+    <value>Endring angret</value>
+  </data>
+  <data name="Action_UnlockSetup" xml:space="preserve">
+    <value>Oppsettet låst opp</value>
   </data>
   <data name="Action_UpdateEntry" xml:space="preserve">
     <value>Innslag endret</value>
@@ -178,6 +190,9 @@
   <data name="Cmd_Listen" xml:space="preserve">
     <value>Lytt</value>
   </data>
+  <data name="Cmd_Lock" xml:space="preserve">
+    <value>Lås oppsettet</value>
+  </data>
   <data name="Cmd_MoveDown" xml:space="preserve">
     <value>Flytt ned</value>
   </data>
@@ -201,6 +216,9 @@
   </data>
   <data name="Cmd_PlayTrack" xml:space="preserve">
     <value>Spill dette sporet</value>
+  </data>
+  <data name="Cmd_Redo" xml:space="preserve">
+    <value>Gjør om</value>
   </data>
   <data name="Cmd_Remove" xml:space="preserve">
     <value>Fjern</value>
@@ -232,6 +250,12 @@
   <data name="Cmd_SystemTheme" xml:space="preserve">
     <value>Følg systemet</value>
   </data>
+  <data name="Cmd_Undo" xml:space="preserve">
+    <value>Angre</value>
+  </data>
+  <data name="Cmd_Unlock" xml:space="preserve">
+    <value>Lås opp oppsettet</value>
+  </data>
   <data name="Cmd_Unschedule" xml:space="preserve">
     <value>Ta ut av programmet</value>
   </data>
@@ -255,6 +279,9 @@
   </data>
   <data name="Confirm_SaveChanges" xml:space="preserve">
     <value>Vil du lagre endringene i «{0}»?</value>
+  </data>
+  <data name="Confirm_Unlock" xml:space="preserve">
+    <value>Låse opp oppsettet? Da kan lag, innslag og musikk endres igjen. Opplåsingen logges.</value>
   </data>
   <data name="Dialog_Cancel" xml:space="preserve">
     <value>Avbryt</value>
@@ -298,6 +325,9 @@
   <data name="Error_InvalidTrim" xml:space="preserve">
     <value>Start må være før slutt, og begge innenfor musikken.</value>
   </data>
+  <data name="Error_ItemIsPlaying" xml:space="preserve">
+    <value>Den linjen spilles nå. Stopp eller gå videre før du fjerner den.</value>
+  </data>
   <data name="Error_NameRequired" xml:space="preserve">
     <value>Navn må fylles ut.</value>
   </data>
@@ -309,6 +339,12 @@
   </data>
   <data name="Error_NotFound" xml:space="preserve">
     <value>Den finnes ikke lenger; kanskje den er fjernet.</value>
+  </data>
+  <data name="Error_NothingToUndo" xml:space="preserve">
+    <value>Det er ingenting å angre.</value>
+  </data>
+  <data name="Error_SetupLocked" xml:space="preserve">
+    <value>Oppsettet er låst for stevnet. Lås det opp på Hjem-fanen for å endre haller, soner, lag, innslag eller musikk.</value>
   </data>
   <data name="Error_Title" xml:space="preserve">
     <value>Noe gikk galt</value>
@@ -393,6 +429,9 @@
   </data>
   <data name="Group_Show" xml:space="preserve">
     <value>Avvikling</value>
+  </data>
+  <data name="Group_ShowDay" xml:space="preserve">
+    <value>Stevnedag</value>
   </data>
   <data name="Group_Teams" xml:space="preserve">
     <value>Lag</value>
@@ -520,6 +559,9 @@
   <data name="Status_Keys" xml:space="preserve">
     <value>Mellomrom = GO · Esc = fade ut</value>
   </data>
+  <data name="Status_Locked" xml:space="preserve">
+    <value>Oppsett låst</value>
+  </data>
   <data name="Status_Ready" xml:space="preserve">
     <value>Klar</value>
   </data>
@@ -576,6 +618,9 @@
   </data>
   <data name="Teams_Tracks" xml:space="preserve">
     <value>Musikk</value>
+  </data>
+  <data name="Tip_Lock" xml:space="preserve">
+    <value>Låser haller, soner, lag, innslag og musikk for stevnet. Programmet og favorittene kan fortsatt endres, og alt logges.</value>
   </data>
   <data name="Welcome_Body" xml:space="preserve">
     <value>Opprett et event eller åpne et du har fått tilsendt. Et event inneholder haller, soner, lag og musikken deres.</value>

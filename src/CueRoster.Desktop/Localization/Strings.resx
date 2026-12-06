@@ -37,6 +37,9 @@
   <data name="Action_CreateEvent" xml:space="preserve">
     <value>Event created</value>
   </data>
+  <data name="Action_LockSetup" xml:space="preserve">
+    <value>Setup locked</value>
+  </data>
   <data name="Action_MoveFavorite" xml:space="preserve">
     <value>Favorite moved</value>
   </data>
@@ -45,6 +48,9 @@
   </data>
   <data name="Action_MoveTrack" xml:space="preserve">
     <value>Track moved</value>
+  </data>
+  <data name="Action_Redo" xml:space="preserve">
+    <value>Change redone</value>
   </data>
   <data name="Action_RegisterTeam" xml:space="preserve">
     <value>Team registered</value>
@@ -99,6 +105,12 @@
   </data>
   <data name="Action_TrimTrack" xml:space="preserve">
     <value>Track trimmed</value>
+  </data>
+  <data name="Action_Undo" xml:space="preserve">
+    <value>Change undone</value>
+  </data>
+  <data name="Action_UnlockSetup" xml:space="preserve">
+    <value>Setup unlocked</value>
   </data>
   <data name="Action_UpdateEntry" xml:space="preserve">
     <value>Entry changed</value>
@@ -178,6 +190,9 @@
   <data name="Cmd_Listen" xml:space="preserve">
     <value>Listen</value>
   </data>
+  <data name="Cmd_Lock" xml:space="preserve">
+    <value>Lock setup</value>
+  </data>
   <data name="Cmd_MoveDown" xml:space="preserve">
     <value>Move down</value>
   </data>
@@ -201,6 +216,9 @@
   </data>
   <data name="Cmd_PlayTrack" xml:space="preserve">
     <value>Play this track</value>
+  </data>
+  <data name="Cmd_Redo" xml:space="preserve">
+    <value>Redo</value>
   </data>
   <data name="Cmd_Remove" xml:space="preserve">
     <value>Remove</value>
@@ -232,6 +250,12 @@
   <data name="Cmd_SystemTheme" xml:space="preserve">
     <value>Follow system</value>
   </data>
+  <data name="Cmd_Undo" xml:space="preserve">
+    <value>Undo</value>
+  </data>
+  <data name="Cmd_Unlock" xml:space="preserve">
+    <value>Unlock setup</value>
+  </data>
   <data name="Cmd_Unschedule" xml:space="preserve">
     <value>Remove from program</value>
   </data>
@@ -255,6 +279,9 @@
   </data>
   <data name="Confirm_SaveChanges" xml:space="preserve">
     <value>Save the changes to "{0}"?</value>
+  </data>
+  <data name="Confirm_Unlock" xml:space="preserve">
+    <value>Unlock the setup? Teams, entries and music can then be changed again. The unlocking is logged.</value>
   </data>
   <data name="Dialog_Cancel" xml:space="preserve">
     <value>Cancel</value>
@@ -298,6 +325,9 @@
   <data name="Error_InvalidTrim" xml:space="preserve">
     <value>Start must be before end, and both inside the music.</value>
   </data>
+  <data name="Error_ItemIsPlaying" xml:space="preserve">
+    <value>That line is playing now. Stop or move on before removing it.</value>
+  </data>
   <data name="Error_NameRequired" xml:space="preserve">
     <value>A name is required.</value>
   </data>
@@ -309,6 +339,12 @@
   </data>
   <data name="Error_NotFound" xml:space="preserve">
     <value>It no longer exists; it may have been removed.</value>
+  </data>
+  <data name="Error_NothingToUndo" xml:space="preserve">
+    <value>There is nothing to undo.</value>
+  </data>
+  <data name="Error_SetupLocked" xml:space="preserve">
+    <value>The setup is locked for the show. Unlock it on the Home tab to change halls, zones, teams, entries or music.</value>
   </data>
   <data name="Error_Title" xml:space="preserve">
     <value>Something went wrong</value>
@@ -393,6 +429,9 @@
   </data>
   <data name="Group_Show" xml:space="preserve">
     <value>Show</value>
+  </data>
+  <data name="Group_ShowDay" xml:space="preserve">
+    <value>Show day</value>
   </data>
   <data name="Group_Teams" xml:space="preserve">
     <value>Teams</value>
@@ -520,6 +559,9 @@
   <data name="Status_Keys" xml:space="preserve">
     <value>Space = GO · Esc = fade out</value>
   </data>
+  <data name="Status_Locked" xml:space="preserve">
+    <value>Setup locked</value>
+  </data>
   <data name="Status_Ready" xml:space="preserve">
     <value>Ready</value>
   </data>
@@ -576,6 +618,9 @@
   </data>
   <data name="Teams_Tracks" xml:space="preserve">
     <value>Music</value>
+  </data>
+  <data name="Tip_Lock" xml:space="preserve">
+    <value>Locks halls, zones, teams, entries and music for the show. The program and favorites can still be changed, and everything is logged.</value>
   </data>
   <data name="Welcome_Body" xml:space="preserve">
     <value>Create an event or open one you have received. An event holds halls, zones, teams and their music.</value>

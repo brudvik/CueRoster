@@ -12,11 +12,11 @@ public sealed record CreateEvent(string Name, DateOnly? Date) : ICommand<EventId
 
 /// <summary>Renames the open event.</summary>
 /// <param name="Name">The new name.</param>
-public sealed record RenameEvent(string Name) : ICommand<Unit>, IEventChange;
+public sealed record RenameEvent(string Name) : ICommand<Unit>, ISetupChange;
 
 /// <summary>Sets or clears the date of the open event.</summary>
 /// <param name="Date">The new date, or <see langword="null"/> if not decided.</param>
-public sealed record SetEventDate(DateOnly? Date) : ICommand<Unit>, IEventChange;
+public sealed record SetEventDate(DateOnly? Date) : ICommand<Unit>, ISetupChange;
 
 /// <summary>
 /// Records who is operating and which zone this PC runs. Logged, so the change

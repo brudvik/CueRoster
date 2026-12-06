@@ -7,30 +7,30 @@ namespace CueRoster.Application.Venues;
 
 /// <summary>Adds a hall to the open event.</summary>
 /// <param name="Name">The hall name; unique within the event.</param>
-public sealed record AddHall(string Name) : ICommand<HallId>, IEventChange;
+public sealed record AddHall(string Name) : ICommand<HallId>, ISetupChange;
 
 /// <summary>Renames a hall.</summary>
 /// <param name="Hall">The hall.</param>
 /// <param name="Name">The new name.</param>
-public sealed record RenameHall(HallId Hall, string Name) : ICommand<Unit>, IEventChange;
+public sealed record RenameHall(HallId Hall, string Name) : ICommand<Unit>, ISetupChange;
 
 /// <summary>Removes a hall with its zones and their run orders.</summary>
 /// <param name="Hall">The hall.</param>
-public sealed record RemoveHall(HallId Hall) : ICommand<Unit>, IEventChange;
+public sealed record RemoveHall(HallId Hall) : ICommand<Unit>, ISetupChange;
 
 /// <summary>Adds a zone, with an empty run order, to a hall.</summary>
 /// <param name="Hall">The hall.</param>
 /// <param name="Name">The zone name; unique within the hall.</param>
-public sealed record AddZone(HallId Hall, string Name) : ICommand<ZoneId>, IEventChange;
+public sealed record AddZone(HallId Hall, string Name) : ICommand<ZoneId>, ISetupChange;
 
 /// <summary>Renames a zone.</summary>
 /// <param name="Zone">The zone.</param>
 /// <param name="Name">The new name.</param>
-public sealed record RenameZone(ZoneId Zone, string Name) : ICommand<Unit>, IEventChange;
+public sealed record RenameZone(ZoneId Zone, string Name) : ICommand<Unit>, ISetupChange;
 
 /// <summary>Removes a zone and its run order. Its entries stay registered.</summary>
 /// <param name="Zone">The zone.</param>
-public sealed record RemoveZone(ZoneId Zone) : ICommand<Unit>, IEventChange;
+public sealed record RemoveZone(ZoneId Zone) : ICommand<Unit>, ISetupChange;
 
 /// <summary>Handles <see cref="AddHall"/>.</summary>
 /// <param name="session">The session holding the open event.</param>

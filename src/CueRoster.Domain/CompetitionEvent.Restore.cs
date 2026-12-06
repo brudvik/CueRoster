@@ -33,6 +33,7 @@ public sealed partial class CompetitionEvent
         evt.RestoreHalls(snapshot.Halls);
         evt.RestoreTeams(snapshot.Teams);
         evt.RestoreRunOrders(snapshot.RunOrders);
+        evt.IsSetupLocked = snapshot.SetupLocked;
 
         foreach (var favorite in snapshot.Favorites)
         {
