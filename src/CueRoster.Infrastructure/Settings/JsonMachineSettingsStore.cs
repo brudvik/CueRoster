@@ -80,7 +80,7 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
         new(
             file.Language,
             file.Theme,
-            file.AudioDevice,
+            Device(file.AudioDevice),
             file.OperatorName,
             (file.Favorites ?? [])
                 .Select(f => new MachineFavorite(
@@ -93,20 +93,29 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
                 .ToList(),
             (file.ZoneByEvent ?? []).ToDictionary(z => new EventId(z.Key), z => new ZoneId(z.Value)),
             file.NormalizeLoudness ?? true,
-            file.PreviewDevice,
+            Device(file.PreviewDevice),
             file.PresenterKeys ?? false,
             file.ShareLiveStatus ?? false)
         {
             // Clamped: a hand-edited file must never blast the hall at +40 dB.
-            WarmUpDevice = file.WarmUpDevice,
+            WarmUpDevice = Device(file.WarmUpDevice),
             CheckForUpdates = file.CheckForUpdates ?? true,
             Equalizer = new Equalizer(file.EqLow ?? 0, file.EqMid ?? 0, file.EqHigh ?? 0).Clamped(),
             MasterVolume = file.MasterVolume is { } volume && double.IsFinite(volume)
                 ? Math.Clamp(volume, 0, ShowPlayer.MaxMasterVolume)
                 : 1,
-            Outputs = (file.Outputs ?? ShowOutputs.None).Clean(),
+            Outputs = (file.Outputs ?? ShowOutputs.None).Clean() is var outputs
+                ? outputs with { Ltc = outputs.Ltc with { Device = Device(outputs.Ltc.Device) } }
+                : ShowOutputs.None,
             SequenceTemplates = [.. (file.SequenceTemplates ?? []).Where(t => t is not null).Take(SequenceTemplate.MaxTemplates).Select(t => t.Clean())],
         };
+
+    /// <summary>
+    /// A stored device name up to its first null character. Earlier builds
+    /// could store the rest of another device's name after it.
+    /// </summary>
+    private static string? Device(string? name) =>
+        name?.IndexOf('\0', StringComparison.Ordinal) is >= 0 and var end ? name[..end] : name;
 
     private static SettingsFile ToFile(MachineSettings settings) =>
         new()

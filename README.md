@@ -61,6 +61,8 @@ Options: `--lang en|nb` and `--theme system|light|dark`.
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Connections: lighting, sound, video and hall screens](docs/connections.md)
+- [Show signals: OSC, MIDI and timecode](docs/show-signals.md)
 - [Installers, releases and updates](docs/releasing.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)

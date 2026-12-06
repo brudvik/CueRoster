@@ -18,9 +18,90 @@ on without knowing the event.
 | `Stopped` | The operator stopped the music. |
 | `FavoriteStarted` | A favorite started, such as break music. |
 | `HoldStarted` | A sequence stopped after a track and waits for the operator's GO; `Track` is the track GO starts. |
+| `Test` | The Test button in the outputs window; it goes to one receiver only (`OnlyTarget`). |
 
 Every signal carries the zone, program line, entry and track (as GUIDs), the
 team's name and the track's title, so an output can choose by any of them.
+It also carries the zone's name (`ZoneName`), the computer's name
+(`Machine`) and the entry's number in the program (`EntryNumber`). A cue point
+adds its kind (`CueKind`: general, light, sound, effect, video, text) and its
+value (`Value`), such as a desk's cue number. Signals from a rehearsal are
+marked `IsRehearsal`.
+
+How the outputs fit together, with several computers on one network, is
+drawn in [connections](connections.md).
+
+## OSC
+
+Sent over UDP straight to each receiver's address and port (never
+broadcast). The address is the receiver's prefix (default `/cueroster`)
+followed by:
+
+| Signal | Address |
+|---|---|
+| `EntryStarted` | `/entry/start` |
+| `BreakStarted` | `/break/start` |
+| `WaitStarted` | `/wait/start` |
+| `TrackStarted` | `/track/start` |
+| `CuePoint` | `/cue/general`, `/cue/light`, `/cue/sound`, `/cue/effect`, `/cue/video`, `/cue/text` |
+| `FadeStarted` | `/fade/start` |
+| `TrackEnded` | `/track/end` |
+| `EntryEnded` | `/entry/end` |
+| `Stopped` | `/stop` |
+| `FavoriteStarted` | `/favorite/start` |
+| `HoldStarted` | `/hold` |
+| `Test` | `/test` |
+
+A rehearsal's signals have `/rehearsal` in front, such as
+`/cueroster/rehearsal/cue/light`. Every message has seven arguments, always
+in this order: zone (string), computer (string), team (string), track title
+(string), label: the cue point's or break's name (string), value (string) and
+duration in seconds (float, 0 when none).
+
+A receiver can also have its own **cue address**, sent as well when a cue
+point has a value: `{value}`, `{name}`, `{kind}` and `{zone}` are filled in.
+For QLab, `/cue/{value}/start` starts the QLab cue with the cue point's
+number. Rehearsals never send the cue address.
+
+## MIDI
+
+On Windows (winmm) and Linux (ALSA raw MIDI); macOS lists no ports yet.
+
+**Notes** (on the receiver's channel, velocity 127, note off right after),
+counted from the receiver's base note (default 60):
+
+| Note | Signal |
+|---|---|
+| base + 0 | `EntryStarted` (GO) |
+| base + 1 | `TrackStarted` |
+| base + 2 | `FadeStarted` |
+| base + 3 | `TrackEnded` |
+| base + 4 | `EntryEnded` |
+| base + 5 | `Stopped` |
+| base + 6 | `HoldStarted` |
+| base + 7 | `WaitStarted` |
+| base + 8 | `BreakStarted` |
+| base + 9 | `FavoriteStarted` |
+| base + 10 | `Test` |
+| base + 16 + kind | `CuePoint` of a kind (general 0, light 1, sound 2, effect 3, video 4, text 5) |
+
+A cue point whose value is a number 0–127 plays that note instead.
+
+**MIDI Show Control**: a cue point whose value is a cue number (digits and
+points, such as `12.5`) sends `GO` to the receiver's device id (127 for
+all), with the cue list if one is set:
+`F0 7F <device> 02 <format> 01 <cue> [00 <list>] F7`. The command format
+follows the kind: light `01` (lighting), sound `10`, video `30`, effect `60`
+(pyro), others `7F` (all types). Other signals are not sent in this mode.
+
+## Timecode (LTC)
+
+SMPTE linear timecode at 24, 25 or 30 frames per second, as sound on an
+output of its own (it is a loud buzz on speakers). It starts at 00:00:00:00 at
+GO (or at the entry's number as the hour, such as 03:00:00:00 for entry 3),
+runs through waits and pauses as the Sequence window counts them, holds at a
+stop until GO and stops at the end of the entry, at a break or when the
+operator stops.
 
 ## Adding an output
 

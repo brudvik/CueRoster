@@ -11,6 +11,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <InternalsVisibleTo Include="CueRoster.Audio.Tests" />
     <ProjectReference Include="..\CueRoster.Application\CueRoster.Application.csproj" />
   </ItemGroup>
 

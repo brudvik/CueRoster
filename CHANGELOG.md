@@ -306,6 +306,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   play position, with waits, pauses, stops (waiting for a rehearsal GO) and
   cue points listed as they pass. Optionally the signals go to the show
   outputs too, marked as rehearsal (off by default).
+- `docs/connections.md`: diagrams of how CueRoster talks to lighting desks,
+  QLab, Companion, MIDI, timecode and hall screens, which cue goes where, and
+  several computers on one network; `docs/show-signals.md` lists the OSC
+  addresses and arguments, MIDI notes, MIDI Show Control and timecode.
 
 ### Changed
 
@@ -362,6 +366,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Sound output names could carry the end of another device's name (after a
+  hidden null character), so a chosen output was found only while the
+  devices were listed in the same order. Names now end where they should,
+  and names stored that way are repaired when the settings are read.
 - Moving a cue point on the timeline no longer drops its kind and value.
 - Messages from the Sequence and outputs windows show over that window, not
   hidden behind it over the main window.

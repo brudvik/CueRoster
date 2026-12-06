@@ -94,4 +94,13 @@ public sealed class OscOutputTests : IDisposable
         Assert.Equal((MidiMode.ShowControl, 16), (loaded.Midi[0].Mode, loaded.Midi[0].Channel));
         Assert.Equal((true, 25, "USB"), (loaded.Ltc.Enabled, loaded.Ltc.Fps, loaded.Ltc.Device));
     }
+
+    [Fact]
+    public void A_device_name_stored_with_the_rest_of_another_name_is_cut_at_its_end()
+    {
+        var path = Path.Combine(_temp.Path, "settings.json");
+        File.WriteAllText(path, "{\"PreviewDevice\": \"Speakers (Headset)\\u0000k(R) Audio)\\u0000)\"}");
+
+        Assert.Equal("Speakers (Headset)", new JsonMachineSettingsStore(path).Load().PreviewDevice);
+    }
 }

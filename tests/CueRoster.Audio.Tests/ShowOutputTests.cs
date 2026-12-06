@@ -46,4 +46,17 @@ public sealed class ShowOutputTests
         Assert.Equal([0, 0, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 0, 1], bits[64..]);
         Assert.Equal(0, bits.Sum(b => b) % 2);
     }
+
+    [Fact]
+    public void A_device_name_ends_at_its_terminator_not_at_the_end_of_the_buffer()
+    {
+        // The buffer is reused: "Speakers (Headset)" written over "Speakers (Realtek(R) Audio)".
+        var buffer = new byte[64];
+        System.Text.Encoding.UTF8.GetBytes("Speakers (Realtek(R) Audio)").CopyTo(buffer, 0);
+        var shorter = System.Text.Encoding.UTF8.GetBytes("Speakers (Headset)");
+        shorter.CopyTo(buffer, 0);
+        buffer[shorter.Length] = 0;
+
+        Assert.Equal("Speakers (Headset)", MiniaudioDevices.NameIn(buffer));
+    }
 }

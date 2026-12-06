@@ -55,12 +55,23 @@ public sealed class MiniaudioDevices : IAudioDevices
             // 0: a device; 1: the system's default device. A device whose name
             // cannot be read keeps its place, so positions match the engine's.
             var result = NativeMethods.DeviceName(i, buffer, NameBufferSize);
-            var name = result is 0 or 1
-                ? Encoding.UTF8.GetString(new ReadOnlySpan<byte>(buffer, NameBufferSize)).TrimEnd('\0')
-                : $"#{i + 1}";
+            var name = result is 0 or 1 ? NameIn(new ReadOnlySpan<byte>(buffer, NameBufferSize)) : $"#{i + 1}";
             devices.Add((name, result == 1));
         }
 
         return devices;
+    }
+
+    /// <summary>
+    /// The name in the buffer, up to its terminator. The buffer is reused for
+    /// every device, so after a shorter name the rest of a longer one is still
+    /// there: it must not become part of the name.
+    /// </summary>
+    /// <param name="buffer">The bytes written by the native library.</param>
+    /// <returns>The name.</returns>
+    internal static string NameIn(ReadOnlySpan<byte> buffer)
+    {
+        var end = buffer.IndexOf((byte)0);
+        return Encoding.UTF8.GetString(end < 0 ? buffer : buffer[..end]);
     }
 }
