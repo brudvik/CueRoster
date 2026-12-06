@@ -1,5 +1,6 @@
 using CueRoster.Application.Playback;
 using CueRoster.Application.Settings;
+using CueRoster.Application.Updates;
 using CueRoster.Desktop.Localization;
 using CueRoster.Desktop.ViewModels.Infrastructure;
 
@@ -28,6 +29,7 @@ public sealed class SettingsViewModel : PageViewModel
     private bool _normalize = true;
     private bool _presenterKeys;
     private bool _shareLiveStatus;
+    private bool _checkForUpdates = true;
 
     /// <summary>Creates the settings.</summary>
     /// <param name="context">Dispatcher and dialogs.</param>
@@ -175,6 +177,19 @@ public sealed class SettingsViewModel : PageViewModel
         }
     }
 
+    /// <summary>Gets or sets whether CueRoster looks for new versions by itself.</summary>
+    public bool CheckForUpdates
+    {
+        get => _checkForUpdates;
+        set
+        {
+            if (SetProperty(ref _checkForUpdates, value) && !_loading)
+            {
+                _ = Context.RunAsync(() => Context.Send(new SetCheckForUpdates(value)));
+            }
+        }
+    }
+
     /// <summary>Converts a stored mode to a <see cref="ThemeChoice"/>.</summary>
     /// <param name="value">"light", "dark" or <see langword="null"/>.</param>
     /// <returns>The choice.</returns>
@@ -215,6 +230,7 @@ public sealed class SettingsViewModel : PageViewModel
             NormalizeLoudness = settings.NormalizeLoudness;
             PresenterKeys = settings.PresenterKeys;
             ShareLiveStatus = settings.ShareLiveStatus;
+            CheckForUpdates = settings.CheckForUpdates;
         }
         finally
         {

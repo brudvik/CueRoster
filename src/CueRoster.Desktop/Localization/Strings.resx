@@ -1210,4 +1210,38 @@ Trim the silence away? A little of it is kept.</value>
   <data name="Error_WarmUpOutputNeeded" xml:space="preserve">
     <value>Choose a warm-up output under File, Settings first. It must differ from the show's output.</value>
   </data>
+  <data name="Settings_Updates" xml:space="preserve">
+    <value>Look for new versions by itself</value>
+  </data>
+  <data name="Settings_UpdatesHint" xml:space="preserve">
+    <value>A minute after start and then once a day, CueRoster asks the project's GitHub releases for a new version and downloads it. It is used from the next start; nothing restarts on its own. Nothing about you, this computer or the event is sent.</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>New version</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Check for updates</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Looking for a new version…</value>
+  </data>
+  <data name="Update_NotInstalled" xml:space="preserve">
+    <value>This copy was not installed with the installer, so it cannot update itself.</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>You have the newest version.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Could not look for a new version (no network?). It tries again later.</value>
+  </data>
+  <data name="Update_Ready" xml:space="preserve">
+    <value>Version {0} is ready – restart</value>
+  </data>
+  <data name="Update_RestartConfirm" xml:space="preserve">
+    <value>CueRoster closes (you are asked to save first) and starts again with version {0}. Music that plays stops.
+
+If you wait, version {0} is used from the next start.
+
+Restart now?</value>
+  </data>
 </root>

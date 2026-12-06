@@ -2,6 +2,7 @@
 using Avalonia;
 using CueRoster.Desktop.Localization;
 using CueRoster.Infrastructure.Settings;
+using Velopack;
 
 namespace CueRoster.Desktop;
 
@@ -20,6 +21,12 @@ internal static class Program
     [STAThread]
     public static void Main(string[] args)
     {
+        // The installer, updater and uninstaller start CueRoster with their own
+        // arguments; Velopack handles those and ends the process before the UI,
+        // and puts a downloaded version in place. Called here, in Main, because
+        // the packer (vpk) checks that it is.
+        VelopackApp.Build().Run();
+
         // The language must be known before any window or XAML text is created.
         // Order: the command line, then this computer's saved choice, then the
         // operating system's language.

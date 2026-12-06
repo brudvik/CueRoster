@@ -48,6 +48,9 @@
               <TextBlock Text="{loc:Localize Status_Locked}" FontSize="12" />
             </StackPanel>
           </Border>
+          <!-- A new version is downloaded: offer the restart, never force it -->
+          <Button DockPanel.Dock="Right" Margin="0,0,24,0" Padding="8,0" FontSize="12" Classes="accent"
+                  Content="{Binding Updates.ReadyText}" Command="{Binding Updates.RestartCommand}" IsVisible="{Binding Updates.IsReady}" />
           <TextBlock Text="{Binding StatusText}"
                      Foreground="{DynamicResource CueRoster.FrameMutedBrush}" FontSize="12" />
         </DockPanel>

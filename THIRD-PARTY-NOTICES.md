@@ -13,6 +13,7 @@ CueRoster includes or uses the following third-party software.
 
 ## NuGet packages
 
-Avalonia (MIT), Microsoft.Extensions.DependencyInjection (MIT) and the test
+Avalonia (MIT), Microsoft.Extensions.DependencyInjection (MIT), Velopack
+(MIT, installing and updating; <https://github.com/velopack/velopack>) and the test
 packages listed in `Directory.Packages.props`, each under its own licence as
 published on nuget.org.

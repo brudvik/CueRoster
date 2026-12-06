@@ -16,6 +16,9 @@ public sealed partial class MainViewModel
     /// </summary>
     public RelayCommand OpenHallScreenCommand { get; private set; } = null!;
 
+    /// <summary>Gets the new-version section: looking, downloading and offering a restart.</summary>
+    public UpdatesViewModel Updates { get; private set; } = null!;
+
     /// <summary>Gets the standby section: following another computer and taking over its zone.</summary>
     public StandbyViewModel Standby { get; private set; } = null!;
 
@@ -47,6 +50,7 @@ public sealed partial class MainViewModel
     {
         ShowShortcutsCommand = new RelayCommand(() => _context.Ui.ShowShortcutsAsync(Shortcuts()));
         _liveStatus = liveStatus;
+        Updates = new UpdatesViewModel(_context);
         Standby = new StandbyViewModel(_context, liveStatus, Playback.AfterTakeOverAsync);
         _sharer = new LiveStatusSharer(_context, liveStatus, () => Settings.ShareLiveStatus);
         OpenHallScreenCommand = new RelayCommand(() =>

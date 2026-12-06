@@ -15,5 +15,7 @@
 
   <ItemGroup>
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
+    <!-- Installs and updates CueRoster from the GitHub releases (VelopackUpdater). -->
+    <PackageReference Include="Velopack" />
   </ItemGroup>
 </Project>

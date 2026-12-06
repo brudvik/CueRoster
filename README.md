@@ -28,6 +28,15 @@ way. English and Norwegian, light and dark mode, on Windows, Linux and macOS.
 > [concept](docs/konsept/index.html) (Norwegian) and the
 > [changelog](CHANGELOG.md).
 
+## Install
+
+Download the installer for your system from the
+[releases](https://github.com/brudvik/CueRoster/releases):
+`CueRoster-win-Setup.exe` (Windows), `CueRoster-linux.AppImage` (Linux) or
+`CueRoster-osx-Setup.pkg` (macOS; `-osx-x64-` for Intel). CueRoster then keeps
+itself up to date. The packages are not signed yet, so Windows and macOS warn
+the first time; see [releasing](docs/releasing.md#signing).
+
 ## Build
 
 Requires the [.NET 10 SDK](https://dotnet.microsoft.com/download) and a C
@@ -52,6 +61,7 @@ Options: `--lang en|nb` and `--theme system|light|dark`.
 ## Documentation
 
 - [Architecture](docs/architecture.md)
+- [Installers, releases and updates](docs/releasing.md)
 - [Contributing](CONTRIBUTING.md)
 - [Changelog](CHANGELOG.md)
 - [Third-party notices](THIRD-PARTY-NOTICES.md)

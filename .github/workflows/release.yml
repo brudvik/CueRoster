@@ -1,0 +1,125 @@
+# Builds the installers when a version tag (v0.2.0, v0.2.0-beta.1) is pushed,
+# and publishes them as a GitHub release. Installed copies update from these
+# releases (Velopack, see docs/releasing.md).
+#
+#   Windows  CueRoster-win-Setup.exe        installs per user, no admin rights
+#            CueRoster-win-Portable.zip     unpack and run
+#   Linux    CueRoster-linux.AppImage       runs on most distributions
+#   macOS    CueRoster-osx-Setup.pkg        Apple Silicon
+#            CueRoster-osx-x64-Setup.pkg    Intel
+#
+# The packages are not signed: Windows SmartScreen and macOS Gatekeeper warn
+# the first time (see docs/releasing.md).
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  pack:
+    name: Pack (${{ matrix.channel }})
+    strategy:
+      fail-fast: true
+      matrix:
+        include:
+          - { os: windows-latest, rid: win-x64,     channel: win }
+          - { os: ubuntu-22.04,   rid: linux-x64,   channel: linux }
+          - { os: macos-latest,   rid: osx-arm64,   channel: osx }
+          - { os: macos-latest,   rid: osx-x64,     channel: osx-x64 }
+    runs-on: ${{ matrix.os }}
+    env:
+      APP_ID: CueRosterApp   # not "CueRoster": uninstalling deletes the install folder, and %LOCALAPPDATA%\CueRoster holds the music
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-dotnet@v5
+        with:
+          global-json-file: global.json
+
+      - name: Version from the tag
+        shell: bash
+        run: echo "VERSION=${GITHUB_REF_NAME#v}" >> "$GITHUB_ENV"
+
+      - name: Build native audio (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./native/build.ps1
+
+      - name: Build native audio (Linux, macOS)
+        if: runner.os != 'Windows'
+        run: sh native/build.sh
+
+      - name: Test
+        run: dotnet test CueRoster.slnx --configuration Release
+
+      # Self-contained: runs without installing .NET. The version comes from
+      # the tag, so a release is exactly what was tagged.
+      - name: Publish
+        shell: bash
+        run: >
+          dotnet publish src/CueRoster.Desktop -c Release -r ${{ matrix.rid }} --self-contained
+          -p:Version=$VERSION -o publish
+          && cp LICENSE THIRD-PARTY-NOTICES.md publish/
+
+      - name: Icon (macOS)
+        if: runner.os == 'macOS'
+        run: |
+          mkdir -p cueroster.iconset
+          for s in 16 32 128 256 512; do cp assets/png/cueroster-mark-light-$s.png cueroster.iconset/icon_${s}x${s}.png; done
+          for s in 16 32 128 256 512; do d=$((s*2)); [ -f assets/png/cueroster-mark-light-$d.png ] && cp assets/png/cueroster-mark-light-$d.png cueroster.iconset/icon_${s}x${s}@2x.png; done
+          iconutil -c icns cueroster.iconset -o cueroster.icns
+
+      - name: Pack
+        shell: bash
+        run: |
+          dotnet tool restore
+          case "${{ runner.os }}" in
+            Windows) icon=assets/ico/cueroster-mark-light.ico; exe=CueRoster.exe ;;
+            Linux)   icon=assets/png/cueroster-mark-light-256.png; exe=CueRoster ;;
+            macOS)   icon=cueroster.icns; exe=CueRoster ;;
+          esac
+          dotnet vpk pack --packId "$APP_ID" --packVersion "$VERSION" --packDir publish \
+            --mainExe "$exe" --packTitle CueRoster --packAuthors "CueRoster contributors" \
+            --icon "$icon" --runtime ${{ matrix.rid }} --channel ${{ matrix.channel }} --outputDir out
+          # People download "CueRoster-win-Setup.exe", not the internal id.
+          # Only the installers are renamed: updates read the .nupkg and
+          # releases.<channel>.json files by the names vpk gave them.
+          for f in out/CueRosterApp-*; do
+            case "$f" in *.nupkg) ;; *) mv "$f" "out/CueRoster-${f#out/CueRosterApp-}" ;; esac
+          done
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: release-${{ matrix.channel }}
+          path: out/*
+
+  release:
+    name: Publish the release
+    needs: pack
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/download-artifact@v4
+        with:
+          path: out
+          merge-multiple: true
+
+      # The changelog section of the version becomes the release notes. A
+      # version with a pre-release part (0.2.0-beta.1) becomes a pre-release,
+      # which installed release versions do not update to.
+      - name: Create the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          version="${GITHUB_REF_NAME#v}"
+          awk -v v="$version" '$0 ~ "^## \[" v "\]" {on=1; next} /^## \[/ {on=0} on' CHANGELOG.md > notes.md
+          [ -s notes.md ] || echo "CueRoster $version" > notes.md
+          pre=""; case "$version" in *-*) pre="--prerelease" ;; esac
+          gh release create "$GITHUB_REF_NAME" out/* --title "CueRoster $version" --notes-file notes.md $pre

@@ -205,6 +205,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         _autosave?.Stop();
         _sharer?.Dispose();
         Standby.Dispose();
+        Updates.Dispose();
         Playback.Dispose();
     }
 

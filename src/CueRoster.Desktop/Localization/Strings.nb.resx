@@ -1210,4 +1210,38 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   <data name="Error_WarmUpOutputNeeded" xml:space="preserve">
     <value>Velg en utgang for oppvarming under Fil, Innstillinger først. Den må være en annen enn stevnets utgang.</value>
   </data>
+  <data name="Settings_Updates" xml:space="preserve">
+    <value>Se etter nye versjoner automatisk</value>
+  </data>
+  <data name="Settings_UpdatesHint" xml:space="preserve">
+    <value>Ett minutt etter oppstart og deretter én gang om dagen spør CueRoster prosjektets GitHub-releaser etter en ny versjon og laster den ned. Den tas i bruk ved neste oppstart; ingenting starter på nytt av seg selv. Ingenting om deg, denne PC-en eller stevnet sendes.</value>
+  </data>
+  <data name="Update_Title" xml:space="preserve">
+    <value>Ny versjon</value>
+  </data>
+  <data name="Update_CheckNow" xml:space="preserve">
+    <value>Se etter oppdateringer</value>
+  </data>
+  <data name="Update_Checking" xml:space="preserve">
+    <value>Ser etter ny versjon …</value>
+  </data>
+  <data name="Update_NotInstalled" xml:space="preserve">
+    <value>Denne kopien er ikke installert med installasjonsprogrammet, så den kan ikke oppdatere seg selv.</value>
+  </data>
+  <data name="Update_UpToDate" xml:space="preserve">
+    <value>Du har nyeste versjon.</value>
+  </data>
+  <data name="Update_Failed" xml:space="preserve">
+    <value>Kunne ikke se etter ny versjon (uten nett?). Den prøver igjen senere.</value>
+  </data>
+  <data name="Update_Ready" xml:space="preserve">
+    <value>Versjon {0} er klar – start på nytt</value>
+  </data>
+  <data name="Update_RestartConfirm" xml:space="preserve">
+    <value>CueRoster lukkes (du blir spurt om å lagre først) og starter igjen med versjon {0}. Musikk som spilles stopper.
+
+Venter du, tas versjon {0} i bruk ved neste oppstart.
+
+Starte på nytt nå?</value>
+  </data>
 </root>

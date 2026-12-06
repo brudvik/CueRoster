@@ -97,6 +97,7 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
         {
             // Clamped: a hand-edited file must never blast the hall at +40 dB.
             WarmUpDevice = file.WarmUpDevice,
+            CheckForUpdates = file.CheckForUpdates ?? true,
             Equalizer = new Equalizer(file.EqLow ?? 0, file.EqMid ?? 0, file.EqHigh ?? 0).Clamped(),
             MasterVolume = file.MasterVolume is { } volume && double.IsFinite(volume)
                 ? Math.Clamp(volume, 0, ShowPlayer.MaxMasterVolume)
@@ -128,6 +129,7 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
             PresenterKeys = settings.PresenterKeys,
             ShareLiveStatus = settings.ShareLiveStatus,
             WarmUpDevice = settings.WarmUpDevice,
+            CheckForUpdates = settings.CheckForUpdates,
             EqLow = settings.Equalizer.Low,
             EqMid = settings.Equalizer.Mid,
             EqHigh = settings.Equalizer.High,
@@ -160,6 +162,8 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
         public bool? ShareLiveStatus { get; set; }
 
         public string? WarmUpDevice { get; set; }
+
+        public bool? CheckForUpdates { get; set; }
 
         public double? EqLow { get; set; }
 

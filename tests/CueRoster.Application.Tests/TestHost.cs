@@ -42,6 +42,7 @@ internal sealed class TestHost
             .AddSingleton<IWaveformReader>(Waveforms)
             .AddSingleton<CueRoster.Application.Settings.IMachineSettingsStore>(Settings)
             .AddSingleton<IRecoveryStore>(Recovery)
+            .AddSingleton<CueRoster.Application.Updates.IAppUpdater>(Updater)
             .AddCueRosterApplication()
             .BuildServiceProvider();
 
@@ -67,6 +68,8 @@ internal sealed class TestHost
     public FakeLoudnessMeter Meter { get; } = new();
 
     public MemoryRecoveryStore Recovery { get; }
+
+    public FakeUpdater Updater { get; } = new();
 
     public ShowPlayer Player { get; }
 

@@ -182,6 +182,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
+- Installers and updates (Velopack): pushing a version tag builds a Windows
+  installer and portable zip, a Linux AppImage and macOS packages (Apple
+  Silicon and Intel) and publishes them as a GitHub release. An installed
+  CueRoster looks for a new version a minute after start and daily (can be
+  turned off under File, Settings), downloads it in the background and
+  offers a restart in the status bar; it never restarts by itself. See
+  `docs/releasing.md`.
 - Warm-up area: a separate sound output (File, Settings) plays a team's
   track while the show goes on ("Warm-up" on the Teams tab). The playback
   panel shows it with a stop button, and the hall screen shows who warms up.

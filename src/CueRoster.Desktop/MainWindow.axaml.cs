@@ -31,6 +31,19 @@ public sealed partial class MainWindow : Window
     private MainViewModel? ViewModel => DataContext as MainViewModel;
 
     /// <inheritdoc />
+    protected override void OnDataContextChanged(EventArgs e)
+    {
+        base.OnDataContextChanged(e);
+
+        // "Restart into the new version" closes the window the normal way, so
+        // unsaved changes are asked about first.
+        if (ViewModel is { } vm)
+        {
+            vm.Updates.CloseRequested += (_, _) => Close();
+        }
+    }
+
+    /// <inheritdoc />
     protected override async void OnClosing(WindowClosingEventArgs e)
     {
         ArgumentNullException.ThrowIfNull(e);
@@ -46,6 +59,7 @@ public sealed partial class MainWindow : Window
         if (await ViewModel.CanCloseAsync().ConfigureAwait(true))
         {
             await ViewModel.ForgetRecoveryAsync().ConfigureAwait(true);
+            await ViewModel.Updates.OnClosingAsync().ConfigureAwait(true);
             _closeConfirmed = true;
             Close();
         }

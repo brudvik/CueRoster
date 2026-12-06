@@ -37,6 +37,9 @@ public sealed record MachineSettings(
     /// <summary>Gets the equaliser on the show output; flat when never set.</summary>
     public Playback.Equalizer Equalizer { get; init; } = Playback.Equalizer.Flat;
 
+    /// <summary>Gets whether CueRoster asks GitHub for a newer version at start (no personal data is sent).</summary>
+    public bool CheckForUpdates { get; init; } = true;
+
     /// <summary>Gets the sound output of the warm-up area, or <see langword="null"/> for none.</summary>
     public string? WarmUpDevice { get; init; }
 

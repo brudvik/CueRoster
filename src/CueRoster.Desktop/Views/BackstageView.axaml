@@ -66,7 +66,7 @@
         <StackPanel Spacing="12" Margin="0,18,0,0" DataContext="{Binding Settings}" x:DataType="vm:SettingsViewModel">
           <TextBlock Classes="heading" Text="{loc:Localize Settings_Title}" />
           <TextBlock Classes="muted" Text="{loc:Localize Settings_Hint}" TextWrapping="Wrap" />
-          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
             <TextBlock Classes="ink" Text="{loc:Localize Settings_Language}" VerticalAlignment="Center" />
             <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
@@ -94,7 +94,17 @@
             <CheckBox Grid.Row="8" Grid.Column="1" IsChecked="{Binding ShareLiveStatus}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_ShareLiveStatus}" TextWrapping="Wrap" />
             </CheckBox>
+            <CheckBox Grid.Row="9" Grid.Column="1" IsChecked="{Binding CheckForUpdates}" ToolTip.Tip="{loc:Localize Settings_UpdatesHint}">
+              <TextBlock Classes="ink" Text="{loc:Localize Settings_Updates}" TextWrapping="Wrap" />
+            </CheckBox>
           </Grid>
+          <!-- New versions: look now, and what the last look found -->
+          <StackPanel Orientation="Horizontal" Spacing="12" Margin="160,0,0,0"
+                      DataContext="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Updates}" x:DataType="vm:UpdatesViewModel">
+            <Button Content="{loc:Localize Update_CheckNow}" Command="{Binding CheckNowCommand}" />
+            <Button Content="{Binding ReadyText}" Command="{Binding RestartCommand}" IsVisible="{Binding IsReady}" Classes="accent" />
+            <TextBlock Text="{Binding StatusText}" Classes="muted" VerticalAlignment="Center" TextWrapping="Wrap" IsVisible="{Binding !IsReady}" />
+          </StackPanel>
         </StackPanel>
       </StackPanel>
     </ScrollViewer>
