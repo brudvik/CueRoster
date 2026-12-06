@@ -176,6 +176,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with its loudness. When music is added, silence of a second or more at the
   start (two at the end) is offered for trimming at once, keeping a little of
   it, and an entry that is now over its maximum time is told.
+- Speaker's text per entry (Teams tab, "Speaker's text"), and a speaker's
+  script: the zone's program as a PDF with planned times and, under every
+  team, the club, the speaker's text and the music titles.
+- Reports can print a wrapped note under a row; pages are filled by height.
 - Check page ("Check before the show", on the Home and View tabs): entries
   without music or over their maximum time, entries not in a program, empty
   zones, and music with silence, with a Trim button per track and "Trim all".

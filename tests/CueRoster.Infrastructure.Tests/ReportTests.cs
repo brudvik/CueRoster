@@ -62,6 +62,21 @@ public sealed partial class ReportTests : IDisposable
     }
 
     [Fact]
+    public void Notes_are_wrapped_under_their_row_and_take_room_on_the_page()
+    {
+        var path = Path.Combine(_temp.Path, "speaker.pdf");
+        var note = "Klubb: Fjordbyen\nTrener Kari Nordmann. " + string.Join(' ', Enumerable.Repeat("Velkommen på gulvet!", 12));
+        var report = Sample(40) with { Rows = [.. Sample(40).Rows.Select(r => r with { Note = note })] };
+
+        new ReportWriter().Write(report, ReportFormat.Pdf, path);
+
+        var text = Encoding.Latin1.GetString(File.ReadAllBytes(path));
+        Assert.Contains("(Klubb: Fjordbyen) Tj", text, StringComparison.Ordinal);
+        Assert.DoesNotContain("/Count 1 ", text, StringComparison.Ordinal);   // 40 rows fit one page; with notes they do not
+        Assert.All(HelveticaMetrics.Wrap(note, 9, 300), line => Assert.True(HelveticaMetrics.Width(line, 9) <= 300));
+    }
+
+    [Fact]
     public void Text_too_long_for_its_column_is_shortened_with_an_ellipsis()
     {
         var fitted = HelveticaMetrics.Fit(new string('W', 100), 10, 60);

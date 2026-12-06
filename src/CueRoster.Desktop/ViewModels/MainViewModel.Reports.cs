@@ -23,11 +23,8 @@ public sealed partial class MainViewModel
     /// </summary>
     private async Task PrintProgramAsync()
     {
-        var zone = Program.Zone ?? Navigation.SelectedZone
-            ?? (await _context.Query(new GetEventOverview()).ConfigureAwait(true)).Halls.SelectMany(h => h.Zones).Select(z => (Domain.ZoneId?)z.Zone).FirstOrDefault();
-        if (zone is not { } shown)
+        if (await ZoneToPrintAsync(Localizer.Get("Cmd_PrintProgram")).ConfigureAwait(true) is not { } shown)
         {
-            await _context.Ui.ShowMessageAsync(Localizer.Get("Cmd_PrintProgram"), Localizer.Get("Nav_NoHalls")).ConfigureAwait(true);
             return;
         }
 
@@ -78,6 +75,19 @@ public sealed partial class MainViewModel
             [.. ChangeLog.Lines.Select(l => new ReportRow([l.Time, l.Who, l.Zone, l.Action, l.Details]))],
             Footer());
         await SaveReportAsync(report, $"{_document.Name} - {Localizer.Get("Report_ChangeLog")}", allowCsv: true).ConfigureAwait(true);
+    }
+
+    /// <summary>The zone on screen, or the first zone; tells the user when the event has none.</summary>
+    private async Task<Domain.ZoneId?> ZoneToPrintAsync(string title)
+    {
+        var zone = Program.Zone ?? Navigation.SelectedZone
+            ?? (await _context.Query(new GetEventOverview()).ConfigureAwait(true)).Halls.SelectMany(h => h.Zones).Select(z => (Domain.ZoneId?)z.Zone).FirstOrDefault();
+        if (zone is null)
+        {
+            await _context.Ui.ShowMessageAsync(title, Localizer.Get("Nav_NoHalls")).ConfigureAwait(true);
+        }
+
+        return zone;
     }
 
     private async Task SaveReportAsync(Report report, string name, bool allowCsv)

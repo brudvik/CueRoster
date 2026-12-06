@@ -45,6 +45,11 @@ public sealed record EntryItem(TeamEntryView View)
                 parts.Add(Localizer.Format("Program_Max", TimeText.Format(max)));
             }
 
+            if (View.Entry.Announcement is not null)
+            {
+                parts.Add(Localizer.Get("Teams_HasAnnouncement"));
+            }
+
             parts.Add(View.ScheduledZoneName is { } zone
                 ? Localizer.Format("Teams_ScheduledIn", zone)
                 : Localizer.Get("Teams_NotScheduled"));

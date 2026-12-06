@@ -88,6 +88,7 @@ public sealed partial class MainViewModel
         CreateShowCommands();
         PrintProgramCommand = DocumentCommand(PrintProgramAsync, () => HasEvent);
         ExportChangeLogCommand = DocumentCommand(ExportChangeLogAsync, () => HasEvent);
+        PrintSpeakerScriptCommand = DocumentCommand(PrintSpeakerScriptAsync, () => HasEvent);
     }
 
     private RelayCommand DocumentCommand(Func<Task> action, Func<bool>? canExecute = null) =>
@@ -96,7 +97,7 @@ public sealed partial class MainViewModel
     private void RaiseDocumentCanExecute()
     {
         foreach (var command in new[] { SaveCommand, SaveAsCommand, CloseCommand, RenameEventCommand, SetOperatorCommand, SaveZonePackageCommand,
-                     ToggleLockCommand, UndoCommand, RedoCommand, PrintProgramCommand, ExportChangeLogCommand })
+                     ToggleLockCommand, UndoCommand, RedoCommand, PrintProgramCommand, ExportChangeLogCommand, PrintSpeakerScriptCommand })
         {
             command.RaiseCanExecuteChanged();
         }

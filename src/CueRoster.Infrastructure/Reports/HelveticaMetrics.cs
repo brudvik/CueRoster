@@ -46,6 +46,40 @@ internal static class HelveticaMetrics
         return units * size / 1000 * (bold ? 1.05 : 1.0);
     }
 
+    /// <summary>Breaks a text into lines that fit a width, at spaces and at the text's own line breaks.</summary>
+    /// <param name="text">The text.</param>
+    /// <param name="size">The font size.</param>
+    /// <param name="width">The width available, in points.</param>
+    /// <returns>The lines; a word longer than a line is shortened with "…".</returns>
+    public static IReadOnlyList<string> Wrap(string text, double size, double width)
+    {
+        var lines = new List<string>();
+        foreach (var paragraph in text.Replace("\r\n", "\n", StringComparison.Ordinal).Split('\n'))
+        {
+            var line = string.Empty;
+            foreach (var word in paragraph.Split(' ', StringSplitOptions.RemoveEmptyEntries))
+            {
+                var candidate = line.Length == 0 ? word : $"{line} {word}";
+                if (Width(candidate, size) <= width)
+                {
+                    line = candidate;
+                    continue;
+                }
+
+                if (line.Length > 0)
+                {
+                    lines.Add(line);
+                }
+
+                line = Fit(word, size, width);
+            }
+
+            lines.Add(line);
+        }
+
+        return lines;
+    }
+
     /// <summary>Shortens a text with "…" so it fits in a width.</summary>
     /// <param name="text">The text.</param>
     /// <param name="size">The font size.</param>

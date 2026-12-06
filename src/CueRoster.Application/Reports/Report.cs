@@ -34,7 +34,11 @@ public sealed record ReportColumn(string Header, double Weight, ColumnAlign Alig
 /// <summary>A row of a report table.</summary>
 /// <param name="Cells">The cell texts, one per column.</param>
 /// <param name="Style">How the row stands out.</param>
-public sealed record ReportRow(IReadOnlyList<string> Cells, RowStyle Style = RowStyle.Normal);
+/// <param name="Note">
+/// Free text printed under the row across the whole width, wrapped over as
+/// many lines as it needs (such as the speaker's text); in CSV a last cell.
+/// </param>
+public sealed record ReportRow(IReadOnlyList<string> Cells, RowStyle Style = RowStyle.Normal, string? Note = null);
 
 /// <summary>
 /// A printable table, already translated: a title, a few lines about it, the

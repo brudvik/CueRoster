@@ -901,4 +901,31 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   <data name="Action_TrimSilence" xml:space="preserve">
     <value>Stillhet trimmet</value>
   </data>
+  <data name="Cmd_Announcement" xml:space="preserve">
+    <value>Speakertekst</value>
+  </data>
+  <data name="Field_Announcement" xml:space="preserve">
+    <value>Det speakeren sier om {0}</value>
+  </data>
+  <data name="Hint_Announcement" xml:space="preserve">
+    <value>For eksempel trener, tema for showet eller en hilsen</value>
+  </data>
+  <data name="Teams_HasAnnouncement" xml:space="preserve">
+    <value>speakertekst</value>
+  </data>
+  <data name="Cmd_SpeakerScript" xml:space="preserve">
+    <value>Speakermanus</value>
+  </data>
+  <data name="Tip_SpeakerScript" xml:space="preserve">
+    <value>Lagrer programmet for sonen som vises som PDF til speakeren, med klubb, speakertekst og musikk under hvert lag.</value>
+  </data>
+  <data name="Report_SpeakerScript" xml:space="preserve">
+    <value>Speakermanus</value>
+  </data>
+  <data name="Report_Club" xml:space="preserve">
+    <value>Klubb: {0}</value>
+  </data>
+  <data name="Report_MusicTitles" xml:space="preserve">
+    <value>Musikk: {0}</value>
+  </data>
 </root>

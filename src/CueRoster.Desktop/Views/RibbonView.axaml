@@ -126,6 +126,7 @@
               <ctl:RibbonButton Icon="{StaticResource Icon.Entry}" Label="{loc:Localize Cmd_AddEntry}" Command="{Binding Teams.AddEntryCommand}" />
               <StackPanel VerticalAlignment="Center" Spacing="2">
                 <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_Edit}" Command="{Binding Teams.EditEntryCommand}" />
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Mic}" Label="{loc:Localize Cmd_Announcement}" Command="{Binding Teams.SetAnnouncementCommand}" />
                 <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Remove}" Label="{loc:Localize Cmd_Remove}" Command="{Binding Teams.RemoveEntryCommand}" />
               </StackPanel>
             </StackPanel>
@@ -174,6 +175,8 @@
           <ctl:RibbonGroup Header="{loc:Localize Group_Reports}">
             <StackPanel Orientation="Horizontal">
               <ctl:RibbonButton Icon="{StaticResource Icon.Print}" Label="{loc:Localize Cmd_PrintProgram}" Command="{Binding PrintProgramCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Mic}" Label="{loc:Localize Cmd_SpeakerScript}" Command="{Binding PrintSpeakerScriptCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_SpeakerScript}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Log}" Label="{loc:Localize Cmd_ExportChangeLog}" Command="{Binding ExportChangeLogCommand}" />
             </StackPanel>
           </ctl:RibbonGroup>

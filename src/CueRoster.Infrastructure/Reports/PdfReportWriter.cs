@@ -19,6 +19,8 @@ internal static class PdfReportWriter
 {
     private const double PageWidth = 595.28, PageHeight = 841.89, Margin = 42;
     private const double BodySize = 9.5, HeaderSize = 9, TitleSize = 16, RowHeight = 15, Padding = 4;
+    private const double NoteSize = 9, NoteLine = 12, NoteIndent = 18;
+    private const int MaxNoteLines = 40;   // a page holds about fifty: a note never needs a page of its own
     private static readonly Encoding WinAnsi = new WinAnsiEncoding();
 
     /// <summary>Writes the PDF.</summary>
@@ -48,22 +50,37 @@ internal static class PdfReportWriter
         writer.Trailer(5 + (2 * pages.Count), infoObject: 5);
     }
 
-    /// <summary>Splits the rows over pages; the first page has room taken by the title.</summary>
-    private static List<List<ReportRow>> Paginate(Report report)
+    /// <summary>
+    /// Splits the rows over pages by height (a row with a note takes more
+    /// room); the first page has room taken by the title. A row and its note
+    /// always stay on one page.
+    /// </summary>
+    private static List<List<(ReportRow Row, IReadOnlyList<string> Note)>> Paginate(Report report)
     {
         var usable = PageHeight - (2 * Margin) - 30;           // minus the footer
-        var first = (int)((usable - 50 - RowHeight) / RowHeight);  // title, subtitle and table header
-        var rest = (int)((usable - RowHeight) / RowHeight);
-        var pages = new List<List<ReportRow>> { report.Rows.Take(first).ToList() };
-        for (var skip = first; skip < report.Rows.Count; skip += rest)
+        var noteWidth = PageWidth - (2 * Margin) - (2 * Padding) - NoteIndent;
+        var pages = new List<List<(ReportRow, IReadOnlyList<string>)>> { new() };
+        var room = usable - 50 - RowHeight;                    // title, subtitle and table header
+        foreach (var row in report.Rows)
         {
-            pages.Add(report.Rows.Skip(skip).Take(rest).ToList());
+            IReadOnlyList<string> note = row.Note is { Length: > 0 } text
+                ? [.. HelveticaMetrics.Wrap(text, NoteSize, noteWidth).Take(MaxNoteLines)]
+                : [];
+            var height = RowHeight + (note.Count * NoteLine);
+            if (height > room && pages[^1].Count > 0)
+            {
+                pages.Add([]);
+                room = usable - RowHeight;
+            }
+
+            pages[^1].Add((row, note));
+            room -= height;
         }
 
         return pages;
     }
 
-    private static byte[] Page(Report report, List<ReportRow> rows, int number, int count)
+    private static byte[] Page(Report report, List<(ReportRow Row, IReadOnlyList<string> Note)> rows, int number, int count)
     {
         var page = new StringBuilder();
         var y = PageHeight - Margin;
@@ -80,7 +97,7 @@ internal static class PdfReportWriter
         y -= RowHeight;
         Row(page, report.Columns, report.Columns.Select(c => c.Header).ToList(), widths, y, "F2", HeaderSize, 0.25);
         Line(page, y - 4, 0.6);
-        foreach (var row in rows)
+        foreach (var (row, note) in rows)
         {
             y -= RowHeight;
             var gray = row.Style == RowStyle.Muted ? 0.45 : 0;
@@ -91,6 +108,12 @@ internal static class PdfReportWriter
 
             Row(page, report.Columns, row.Cells, widths, y, "F1", BodySize, gray);
             page.Append("0 g\n");
+            foreach (var text in note)
+            {
+                y -= NoteLine;
+                Text(page, "F1", NoteSize, Margin + Padding + NoteIndent, y, text, 0.3);
+            }
+
             Line(page, y - 4, 0.9);
         }
 

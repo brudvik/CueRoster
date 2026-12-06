@@ -41,7 +41,8 @@ public sealed class ReportWriter : IReportWriter
         writer.WriteLine(string.Join(';', report.Columns.Select(c => Cell(c.Header))));
         foreach (var row in report.Rows)
         {
-            writer.WriteLine(string.Join(';', row.Cells.Select(Cell)));
+            var cells = row.Note is null ? row.Cells : [.. row.Cells, row.Note];
+            writer.WriteLine(string.Join(';', cells.Select(Cell)));
         }
     }
 

@@ -901,4 +901,31 @@ Trim the silence away? A little of it is kept.</value>
   <data name="Action_TrimSilence" xml:space="preserve">
     <value>Silence trimmed</value>
   </data>
+  <data name="Cmd_Announcement" xml:space="preserve">
+    <value>Speaker's text</value>
+  </data>
+  <data name="Field_Announcement" xml:space="preserve">
+    <value>What the speaker says about {0}</value>
+  </data>
+  <data name="Hint_Announcement" xml:space="preserve">
+    <value>For example the coach, the theme of the show or a greeting</value>
+  </data>
+  <data name="Teams_HasAnnouncement" xml:space="preserve">
+    <value>speaker's text</value>
+  </data>
+  <data name="Cmd_SpeakerScript" xml:space="preserve">
+    <value>Speaker's script</value>
+  </data>
+  <data name="Tip_SpeakerScript" xml:space="preserve">
+    <value>Saves the program of the zone shown as a PDF for the speaker, with the club, the speaker's text and the music under every team.</value>
+  </data>
+  <data name="Report_SpeakerScript" xml:space="preserve">
+    <value>Speaker's script</value>
+  </data>
+  <data name="Report_Club" xml:space="preserve">
+    <value>Club: {0}</value>
+  </data>
+  <data name="Report_MusicTitles" xml:space="preserve">
+    <value>Music: {0}</value>
+  </data>
 </root>
