@@ -8,10 +8,16 @@ namespace CueRoster.Application.Playback;
 /// <param name="Entry">The entry.</param>
 /// <param name="Track">The track.</param>
 /// <param name="Team">The team's name.</param>
-/// <param name="Title">The entry and the track, such as "Senior troop · Entrance".</param>
+/// <param name="EntryTitle">The entry, such as "Senior troop".</param>
+/// <param name="TrackTitle">The track, such as "Entrance".</param>
 /// <param name="From">Where to start: the track's start point.</param>
 /// <param name="To">Where to stop: a few seconds in, or the track's end when it is shorter.</param>
-public sealed record SoundCheckItem(int Number, EntryId Entry, TrackId Track, string Team, string Title, TimeSpan From, TimeSpan To);
+public sealed record SoundCheckItem(
+    int Number, EntryId Entry, TrackId Track, string Team, string EntryTitle, string TrackTitle, TimeSpan From, TimeSpan To)
+{
+    /// <summary>Gets the entry and the track, such as "Senior troop · Entrance".</summary>
+    public string Title => $"{EntryTitle} · {TrackTitle}";
+}
 
 /// <summary>
 /// The sound check before an event: the opening seconds of every track in a
@@ -44,7 +50,7 @@ public static class SoundCheck
             foreach (var track in entry.Tracks)
             {
                 var length = track.Duration < snippet ? track.Duration : snippet;
-                items.Add(new SoundCheckItem(number, entry.Entry, track.Track, entry.TeamName, $"{entry.Title} · {track.Title}",
+                items.Add(new SoundCheckItem(number, entry.Entry, track.Track, entry.TeamName, entry.Title, track.Title,
                     track.Start, track.Start + length));
             }
         }

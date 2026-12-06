@@ -20,8 +20,11 @@ public sealed class SoundCheckRow : ViewModelBase
     /// <summary>Gets the track and the part to play.</summary>
     public SoundCheckItem Item { get; }
 
-    /// <summary>Gets the line number and the team, such as "3  Fjordbyen".</summary>
-    public string Heading => $"{Item.Number}.  {Item.Team}";
+    /// <summary>Gets the team and the track, such as "Fjordbyen · Entrance".</summary>
+    public string Heading => $"{Item.Team} · {Item.TrackTitle}";
+
+    /// <summary>Gets the program line's number and the entry, such as "1 · Senior troop".</summary>
+    public string Detail => $"{Item.Number} · {Item.EntryTitle}";
 
     /// <summary>Gets whether it plays now.</summary>
     public bool IsCurrent
