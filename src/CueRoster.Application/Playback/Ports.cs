@@ -58,6 +58,18 @@ public interface IAudioOutput : IDisposable
     /// </summary>
     bool IsAvailable { get; }
 
+    /// <summary>Sets the equaliser on everything this output plays.</summary>
+    /// <param name="equalizer">The bands, already clamped.</param>
+    void SetEqualizer(Equalizer equalizer);
+
+    /// <summary>Sets the master volume: 1 is unchanged, 0 silent, at most 2.</summary>
+    /// <param name="volume">The volume factor.</param>
+    void SetMasterVolume(float volume);
+
+    /// <summary>Reads the output's levels since the last read, after equaliser and volume.</summary>
+    /// <returns>The levels.</returns>
+    AudioLevels ReadLevels();
+
     /// <summary>Prepares a music file for playback; it starts stopped at the beginning.</summary>
     /// <param name="path">The file, normally from the media store.</param>
     /// <returns>The prepared clip.</returns>

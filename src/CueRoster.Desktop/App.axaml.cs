@@ -58,6 +58,7 @@ public sealed partial class App : Avalonia.Application
             // The saved sound output, by name; a missing one is shown as a warning.
             var player = _services.GetRequiredService<ShowPlayer>();
             player.NormalizeLoudness = settings.NormalizeLoudness;
+            player.SetMixer(settings.Equalizer, settings.MasterVolume);
             PreviewHandler.Apply(_services.GetRequiredService<PreviewPlayer>(), settings, _services.GetRequiredService<IAudioDevices>());
             player.SelectDevice(settings.AudioDevice);
 

@@ -1,0 +1,73 @@
+<!--
+  The sound section of the playback panel, folded away by default: master
+  volume, a three-band equaliser (bass, middle, treble) as vertical faders
+  like on a mixing desk, presets for common halls, and a reset button.
+  The header shows when anything differs from flat at 0 dB.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             x:Class="CueRoster.Desktop.Views.MixerPanel"
+             x:DataType="vm:MixerViewModel">
+  <Expander HorizontalAlignment="Stretch" HorizontalContentAlignment="Stretch">
+    <Expander.Header>
+      <StackPanel Orientation="Horizontal" Spacing="8">
+        <Path Data="{StaticResource Icon.Sliders}" Width="14" Height="14" Stretch="Uniform"
+              Fill="{DynamicResource CueRoster.InkBrush}" VerticalAlignment="Center" />
+        <TextBlock Text="{loc:Localize Mixer_Title}" Classes="ink" FontWeight="SemiBold" VerticalAlignment="Center" />
+        <Border Classes="badge" IsVisible="{Binding IsActive}" VerticalAlignment="Center">
+          <TextBlock Text="{loc:Localize Mixer_Active}" FontSize="10" Foreground="{DynamicResource CueRoster.FrameForegroundBrush}" />
+        </Border>
+      </StackPanel>
+    </Expander.Header>
+
+    <StackPanel Spacing="12">
+      <!-- Master volume -->
+      <DockPanel>
+        <Path DockPanel.Dock="Left" Data="{StaticResource Icon.Volume}" Width="16" Height="16" Stretch="Uniform"
+              Fill="{DynamicResource CueRoster.MutedBrush}" VerticalAlignment="Center" Margin="0,0,8,0" />
+        <TextBlock DockPanel.Dock="Right" Text="{Binding VolumeText}" Classes="ink" FontFeatures="+tnum" Width="56"
+                   TextAlignment="Right" VerticalAlignment="Center" />
+        <Slider Minimum="-40" Maximum="6" Value="{Binding VolumeDb}" SmallChange="0.5" LargeChange="3"
+                ToolTip.Tip="{loc:Localize Mixer_VolumeHint}" />
+      </DockPanel>
+
+      <!-- Equaliser: three vertical faders -->
+      <TextBlock Classes="section" Text="{loc:Localize Mixer_Equalizer}" Margin="0" />
+      <Grid ColumnDefinitions="*,*,*" Height="150">
+        <StackPanel Grid.Column="0" Spacing="4" HorizontalAlignment="Center">
+          <TextBlock Text="{Binding LowText}" Classes="ink" FontSize="12" FontFeatures="+tnum" HorizontalAlignment="Center" />
+          <Slider Orientation="Vertical" Height="96" Minimum="-12" Maximum="12" Value="{Binding Low}" SmallChange="0.5"
+                  LargeChange="3" TickFrequency="6" TickPlacement="Outside" HorizontalAlignment="Center" />
+          <TextBlock Text="{loc:Localize Mixer_Low}" Classes="muted" HorizontalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Grid.Column="1" Spacing="4" HorizontalAlignment="Center">
+          <TextBlock Text="{Binding MidText}" Classes="ink" FontSize="12" FontFeatures="+tnum" HorizontalAlignment="Center" />
+          <Slider Orientation="Vertical" Height="96" Minimum="-12" Maximum="12" Value="{Binding Mid}" SmallChange="0.5"
+                  LargeChange="3" TickFrequency="6" TickPlacement="Outside" HorizontalAlignment="Center" />
+          <TextBlock Text="{loc:Localize Mixer_Mid}" Classes="muted" HorizontalAlignment="Center" />
+        </StackPanel>
+        <StackPanel Grid.Column="2" Spacing="4" HorizontalAlignment="Center">
+          <TextBlock Text="{Binding HighText}" Classes="ink" FontSize="12" FontFeatures="+tnum" HorizontalAlignment="Center" />
+          <Slider Orientation="Vertical" Height="96" Minimum="-12" Maximum="12" Value="{Binding High}" SmallChange="0.5"
+                  LargeChange="3" TickFrequency="6" TickPlacement="Outside" HorizontalAlignment="Center" />
+          <TextBlock Text="{loc:Localize Mixer_High}" Classes="muted" HorizontalAlignment="Center" />
+        </StackPanel>
+      </Grid>
+
+      <DockPanel>
+        <Button DockPanel.Dock="Right" Content="{loc:Localize Mixer_Reset}" Command="{Binding ResetCommand}" Margin="8,0,0,0" />
+        <ComboBox ItemsSource="{Binding Presets}" SelectedItem="{Binding SelectedPreset}" HorizontalAlignment="Stretch"
+                  PlaceholderText="{loc:Localize Mixer_Custom}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:EqualizerPreset">
+              <TextBlock Text="{Binding Name}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+      </DockPanel>
+      <TextBlock Classes="muted" Text="{loc:Localize Mixer_Hint}" TextWrapping="Wrap" />
+    </StackPanel>
+  </Expander>
+</UserControl>

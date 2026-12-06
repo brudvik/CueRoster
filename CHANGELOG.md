@@ -176,6 +176,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   with its loudness. When music is added, silence of a second or more at the
   start (two at the end) is offered for trimming at once, keeping a little of
   it, and an entry that is now over its maximum time is told.
+- A richer player: the waveform of the music with the play position, the
+  parts cut off by start and end points, and a line where the maximum time
+  runs out (click to jump when paused, or for single tracks and favorites);
+  a stereo level meter with peak hold; and a Sound section with master
+  volume and a three-band equaliser with presets for common halls, saved on
+  this computer.
+- Friendly empty states in the playback panel: choose a zone, ready for the
+  next team, and what favorites are for.
 - Speaker's text per entry (Teams tab, "Speaker's text"), and a speaker's
   script: the zone's program as a PDF with planned times and, under every
   team, the club, the speaker's text and the music titles.

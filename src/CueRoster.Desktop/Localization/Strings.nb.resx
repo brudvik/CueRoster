@@ -928,4 +928,85 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   <data name="Report_MusicTitles" xml:space="preserve">
     <value>Musikk: {0}</value>
   </data>
+  <data name="Playback_StatePlaying" xml:space="preserve">
+    <value>SPILLER</value>
+  </data>
+  <data name="Playback_StatePaused" xml:space="preserve">
+    <value>PAUSE</value>
+  </data>
+  <data name="Playback_StateReady" xml:space="preserve">
+    <value>KLAR</value>
+  </data>
+  <data name="Playback_NoZoneTitle" xml:space="preserve">
+    <value>Hvilken sone spiller denne PC-en?</value>
+  </data>
+  <data name="Playback_NoZoneText" xml:space="preserve">
+    <value>Velg sonen over. Da spiller GO programmet dens fra toppen.</value>
+  </data>
+  <data name="Playback_ReadyTitle" xml:space="preserve">
+    <value>Klar for neste lag</value>
+  </data>
+  <data name="Playback_ReadyText" xml:space="preserve">
+    <value>Trykk GO eller mellomromstasten når laget står på gulvet.</value>
+  </data>
+  <data name="Playback_WaveHint" xml:space="preserve">
+    <value>Musikken: spilt, gjenstående, og den oransje streken der makstiden går ut. Klikk for å hoppe når den er pauset, eller for enkeltspor og favoritter.</value>
+  </data>
+  <data name="Playback_MeterHint" xml:space="preserve">
+    <value>Nivået på det som høres, venstre over høyre, etter volum og EQ. Rødt betyr nær forvrengning.</value>
+  </data>
+  <data name="Mixer_Title" xml:space="preserve">
+    <value>Lyd</value>
+  </data>
+  <data name="Mixer_Active" xml:space="preserve">
+    <value>JUSTERT</value>
+  </data>
+  <data name="Mixer_Equalizer" xml:space="preserve">
+    <value>Equalizer</value>
+  </data>
+  <data name="Mixer_Low" xml:space="preserve">
+    <value>Bass</value>
+  </data>
+  <data name="Mixer_Mid" xml:space="preserve">
+    <value>Mellom</value>
+  </data>
+  <data name="Mixer_High" xml:space="preserve">
+    <value>Diskant</value>
+  </data>
+  <data name="Mixer_Reset" xml:space="preserve">
+    <value>Nullstill</value>
+  </data>
+  <data name="Mixer_Custom" xml:space="preserve">
+    <value>Egendefinert</value>
+  </data>
+  <data name="Mixer_Muted" xml:space="preserve">
+    <value>Stille</value>
+  </data>
+  <data name="Mixer_VolumeHint" xml:space="preserve">
+    <value>Hovedvolum for alt denne PC-en spiller i hallen (ikke hodetelefonene).</value>
+  </data>
+  <data name="Mixer_Hint" xml:space="preserve">
+    <value>Tilpasser musikken til høyttalerne i hallen. Lagres på denne PC-en og høres med en gang.</value>
+  </data>
+  <data name="Eq_Flat" xml:space="preserve">
+    <value>Rett (uendret)</value>
+  </data>
+  <data name="Eq_Boomy" xml:space="preserve">
+    <value>Rungende hall</value>
+  </data>
+  <data name="Eq_SmallSpeakers" xml:space="preserve">
+    <value>Små høyttalere</value>
+  </data>
+  <data name="Eq_Harsh" xml:space="preserve">
+    <value>Skarp lyd</value>
+  </data>
+  <data name="Eq_Punch" xml:space="preserve">
+    <value>Mer trøkk</value>
+  </data>
+  <data name="Favorites_EventEmpty" xml:space="preserve">
+    <value>Ingen favoritter ennå. Legg til pausemusikk eller en fanfare med +, så spilles den med ett klikk.</value>
+  </data>
+  <data name="Favorites_MachineEmpty" xml:space="preserve">
+    <value>Musikk du vil ha på denne PC-en på alle stevner, for eksempel en jingle.</value>
+  </data>
 </root>

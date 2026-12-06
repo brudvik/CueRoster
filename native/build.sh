@@ -3,7 +3,8 @@
 #
 # Compiles native/cueroster_audio.c (which includes miniaudio) and
 # native/cueroster_osdecode.c (AAC through the OS) and
-# native/cueroster_loudness.c (loudness measurement) and places the
+# native/cueroster_loudness.c (loudness measurement), native/cueroster_master.c
+# (equaliser, volume, meters) and native/cueroster_waveform.c, and places the
 # result where the CueRoster.Audio project picks it up:
 #   Linux:  src/CueRoster.Audio/runtimes/linux-<arch>/native/libcueroster_audio.so
 #   macOS:  src/CueRoster.Audio/runtimes/osx/native/libcueroster_audio.dylib
@@ -15,7 +16,7 @@ set -eu
 
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(dirname "$here")"
-src="$here/cueroster_audio.c $here/cueroster_osdecode.c $here/cueroster_loudness.c"
+src="$here/cueroster_audio.c $here/cueroster_osdecode.c $here/cueroster_loudness.c $here/cueroster_master.c $here/cueroster_waveform.c"
 
 case "$(uname -s)" in
   Darwin)

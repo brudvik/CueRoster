@@ -38,6 +38,32 @@ internal sealed class MiniaudioOutput(EngineHandle engine) : IAudioOutput
     /// <inheritdoc />
     public bool IsAvailable => !engine.IsClosed && NativeMethods.EngineIsRunning(engine) != 0;
 
+    /// <inheritdoc />
+    public void SetEqualizer(Equalizer equalizer)
+    {
+        ArgumentNullException.ThrowIfNull(equalizer);
+        NativeMethods.Check(
+            NativeMethods.EngineSetEq(engine, (float)equalizer.Low, (float)equalizer.Mid, (float)equalizer.High), "Setting the equaliser");
+    }
+
+    /// <inheritdoc />
+    public void SetMasterVolume(float volume) =>
+        NativeMethods.Check(NativeMethods.EngineSetMasterVolume(engine, Math.Max(0f, volume)), "Setting the master volume");
+
+    /// <inheritdoc />
+    public unsafe AudioLevels ReadLevels()
+    {
+        if (engine.IsClosed)
+        {
+            return AudioLevels.Silent;
+        }
+
+        var peak = stackalloc float[2];
+        var rms = stackalloc float[2];
+        NativeMethods.Check(NativeMethods.EngineLevels(engine, peak, rms), "Reading the levels");
+        return new AudioLevels(peak[0], peak[1], rms[0], rms[1]);
+    }
+
     /// <summary>Stops everything on this device and releases it.</summary>
     public void Dispose() => engine.Dispose();
 }

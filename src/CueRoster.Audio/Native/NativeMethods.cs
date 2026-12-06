@@ -31,6 +31,18 @@ internal static partial class NativeMethods
     [LibraryImport(Library, EntryPoint = "cra_engine_is_running")]
     public static partial int EngineIsRunning(EngineHandle engine);
 
+    [LibraryImport(Library, EntryPoint = "cra_engine_set_eq")]
+    public static partial int EngineSetEq(EngineHandle engine, float lowDb, float midDb, float highDb);
+
+    [LibraryImport(Library, EntryPoint = "cra_engine_set_master_volume")]
+    public static partial int EngineSetMasterVolume(EngineHandle engine, float volume);
+
+    [LibraryImport(Library, EntryPoint = "cra_engine_levels")]
+    public static unsafe partial int EngineLevels(EngineHandle engine, float* peak, float* rms);
+
+    [LibraryImport(Library, EntryPoint = "cra_waveform", StringMarshalling = StringMarshalling.Utf8)]
+    public static unsafe partial int Waveform(string path, int buckets, float* peaks);
+
     [LibraryImport(Library, EntryPoint = "cra_sound_load", StringMarshalling = StringMarshalling.Utf8)]
     public static partial int SoundLoad(EngineHandle engine, string path, out IntPtr sound);
 

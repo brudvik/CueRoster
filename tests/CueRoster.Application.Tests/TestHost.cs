@@ -23,6 +23,9 @@ internal sealed class FixedClock(DateTimeOffset start) : TimeProvider
 /// <summary>The application layer wired up as in the real app, with a fixed clock.</summary>
 internal sealed class TestHost
 {
+    /// <summary>Draws a fixed waveform and counts how often a file is decoded.</summary>
+    public FakeWaveforms Waveforms { get; } = new();
+
     public static readonly DateTimeOffset Start = new(2027, 3, 13, 9, 58, 0, TimeSpan.Zero);
 
     private static int _hashCounter;
@@ -36,6 +39,7 @@ internal sealed class TestHost
             .AddSingleton<IAudioOutputFactory>(Sound)
             .AddSingleton<IAudioDevices>(Devices)
             .AddSingleton<ILoudnessMeter>(Meter)
+            .AddSingleton<IWaveformReader>(Waveforms)
             .AddSingleton<CueRoster.Application.Settings.IMachineSettingsStore>(Settings)
             .AddSingleton<IRecoveryStore>(Recovery)
             .AddCueRosterApplication()

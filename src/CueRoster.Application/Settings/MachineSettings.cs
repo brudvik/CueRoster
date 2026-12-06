@@ -34,6 +34,12 @@ public sealed record MachineSettings(
     bool PresenterKeys = false,
     bool ShareLiveStatus = false)
 {
+    /// <summary>Gets the equaliser on the show output; flat when never set.</summary>
+    public Playback.Equalizer Equalizer { get; init; } = Playback.Equalizer.Flat;
+
+    /// <summary>Gets the master volume of the show output (1 is unchanged).</summary>
+    public double MasterVolume { get; init; } = 1;
+
     /// <summary>Gets the settings of a computer that has never saved any.</summary>
     public static MachineSettings Default { get; } =
         new(null, null, null, null, [], new Dictionary<EventId, ZoneId>());

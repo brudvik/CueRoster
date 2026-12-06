@@ -16,7 +16,7 @@
 #define MINIAUDIO_IMPLEMENTATION
 #define MA_NO_ENCODING        /* playback only: no recording or encoding needed */
 #include "miniaudio/miniaudio.h"
-#include "cueroster_osdecode.h"   /* AAC (.m4a) through the operating system */
+#include "cueroster_master.h"     /* equaliser, volume and meters; AAC through the OS */
 
 #include <stdlib.h>
 #include <string.h>
@@ -31,7 +31,6 @@
 #define CRA_INVALID_ARGS MA_INVALID_ARGS
 #define CRA_MAX_DEVICES  64
 
-typedef struct cra_engine { ma_engine engine; } cra_engine;
 /* A sound streams from disk, or plays from `buffer` when the OS decoded it. */
 typedef struct cra_sound
 {
@@ -139,8 +138,10 @@ CRA_API int cra_engine_create(int device_index, cra_engine** out_engine)
 
     engine = (cra_engine*)calloc(1, sizeof(cra_engine));
     if (engine == NULL) return MA_OUT_OF_MEMORY;
+    cra_master_prepare(&config, &engine->master);
     result = ma_engine_init(&config, &engine->engine);
     if (result != MA_SUCCESS) { free(engine); return result; }
+    cra_master_start(&engine->master, ma_engine_get_channels(&engine->engine), ma_engine_get_sample_rate(&engine->engine));
 
     *out_engine = engine;
     return MA_SUCCESS;
@@ -151,6 +152,7 @@ CRA_API void cra_engine_destroy(cra_engine* engine)
 {
     if (engine == NULL) return;
     ma_engine_uninit(&engine->engine);
+    cra_master_free(&engine->master);
     free(engine);
 }
 

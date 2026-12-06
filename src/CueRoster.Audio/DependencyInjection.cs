@@ -17,6 +17,7 @@ public static class DependencyInjection
         services.AddSingleton<ILoudnessMeter, MiniaudioLoudnessMeter>();
         services.AddSingleton<IAudioDevices, MiniaudioDevices>();
         services.AddSingleton<IAudioOutputFactory, MiniaudioOutputFactory>();
+        services.AddSingleton<IWaveformReader, MiniaudioWaveformReader>();
         return services;
     }
 }

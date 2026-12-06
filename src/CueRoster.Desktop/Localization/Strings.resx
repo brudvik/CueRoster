@@ -928,4 +928,85 @@ Trim the silence away? A little of it is kept.</value>
   <data name="Report_MusicTitles" xml:space="preserve">
     <value>Music: {0}</value>
   </data>
+  <data name="Playback_StatePlaying" xml:space="preserve">
+    <value>PLAYING</value>
+  </data>
+  <data name="Playback_StatePaused" xml:space="preserve">
+    <value>PAUSED</value>
+  </data>
+  <data name="Playback_StateReady" xml:space="preserve">
+    <value>READY</value>
+  </data>
+  <data name="Playback_NoZoneTitle" xml:space="preserve">
+    <value>Which zone does this computer play?</value>
+  </data>
+  <data name="Playback_NoZoneText" xml:space="preserve">
+    <value>Choose the zone above. GO then plays its program from the top.</value>
+  </data>
+  <data name="Playback_ReadyTitle" xml:space="preserve">
+    <value>Ready for the next team</value>
+  </data>
+  <data name="Playback_ReadyText" xml:space="preserve">
+    <value>Press GO or the space bar when the team is on the floor.</value>
+  </data>
+  <data name="Playback_WaveHint" xml:space="preserve">
+    <value>The music: played, still to come, and the orange line where the maximum time runs out. Click to jump when paused, or for single tracks and favorites.</value>
+  </data>
+  <data name="Playback_MeterHint" xml:space="preserve">
+    <value>The level of what is heard, left over right, after volume and equaliser. Red means close to distorting.</value>
+  </data>
+  <data name="Mixer_Title" xml:space="preserve">
+    <value>Sound</value>
+  </data>
+  <data name="Mixer_Active" xml:space="preserve">
+    <value>ADJUSTED</value>
+  </data>
+  <data name="Mixer_Equalizer" xml:space="preserve">
+    <value>Equaliser</value>
+  </data>
+  <data name="Mixer_Low" xml:space="preserve">
+    <value>Bass</value>
+  </data>
+  <data name="Mixer_Mid" xml:space="preserve">
+    <value>Middle</value>
+  </data>
+  <data name="Mixer_High" xml:space="preserve">
+    <value>Treble</value>
+  </data>
+  <data name="Mixer_Reset" xml:space="preserve">
+    <value>Reset</value>
+  </data>
+  <data name="Mixer_Custom" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="Mixer_Muted" xml:space="preserve">
+    <value>Silent</value>
+  </data>
+  <data name="Mixer_VolumeHint" xml:space="preserve">
+    <value>Master volume of everything this computer plays in the hall (not the headphones).</value>
+  </data>
+  <data name="Mixer_Hint" xml:space="preserve">
+    <value>Adapts the music to the hall's speakers. Saved on this computer and heard at once.</value>
+  </data>
+  <data name="Eq_Flat" xml:space="preserve">
+    <value>Flat (unchanged)</value>
+  </data>
+  <data name="Eq_Boomy" xml:space="preserve">
+    <value>Boomy hall</value>
+  </data>
+  <data name="Eq_SmallSpeakers" xml:space="preserve">
+    <value>Small speakers</value>
+  </data>
+  <data name="Eq_Harsh" xml:space="preserve">
+    <value>Harsh sound</value>
+  </data>
+  <data name="Eq_Punch" xml:space="preserve">
+    <value>More punch</value>
+  </data>
+  <data name="Favorites_EventEmpty" xml:space="preserve">
+    <value>No favorites yet. Add break music or a fanfare with +, to play at a click.</value>
+  </data>
+  <data name="Favorites_MachineEmpty" xml:space="preserve">
+    <value>Music you want on this computer at every event, such as a jingle.</value>
+  </data>
 </root>

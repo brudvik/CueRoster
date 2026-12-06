@@ -1,3 +1,4 @@
+using CueRoster.Application.Playback;
 using System.Text.Json;
 using CueRoster.Application.Settings;
 using CueRoster.Domain;
@@ -92,7 +93,14 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
             file.NormalizeLoudness ?? true,
             file.PreviewDevice,
             file.PresenterKeys ?? false,
-            file.ShareLiveStatus ?? false);
+            file.ShareLiveStatus ?? false)
+        {
+            // Clamped: a hand-edited file must never blast the hall at +40 dB.
+            Equalizer = new Equalizer(file.EqLow ?? 0, file.EqMid ?? 0, file.EqHigh ?? 0).Clamped(),
+            MasterVolume = file.MasterVolume is { } volume && double.IsFinite(volume)
+                ? Math.Clamp(volume, 0, ShowPlayer.MaxMasterVolume)
+                : 1,
+        };
 
     private static SettingsFile ToFile(MachineSettings settings) =>
         new()
@@ -118,6 +126,10 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
             PreviewDevice = settings.PreviewDevice,
             PresenterKeys = settings.PresenterKeys,
             ShareLiveStatus = settings.ShareLiveStatus,
+            EqLow = settings.Equalizer.Low,
+            EqMid = settings.Equalizer.Mid,
+            EqHigh = settings.Equalizer.High,
+            MasterVolume = settings.MasterVolume,
         };
 
     /// <summary>The settings file as stored.</summary>
@@ -144,6 +156,14 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
         public bool? PresenterKeys { get; set; }
 
         public bool? ShareLiveStatus { get; set; }
+
+        public double? EqLow { get; set; }
+
+        public double? EqMid { get; set; }
+
+        public double? EqHigh { get; set; }
+
+        public double? MasterVolume { get; set; }
     }
 
     /// <summary>A machine favorite as stored.</summary>

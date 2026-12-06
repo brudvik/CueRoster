@@ -46,6 +46,7 @@ public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
         StopCommand = Command(() => Context.Send(new StopPlayback(TimeSpan.Zero)), () => !IsIdle);
         StopPreviewCommand = Command(() => Context.Send(new StopPreview()));
         CreateOutputCommands();
+        CreateMeterCommands();
 
         _timer = new DispatcherTimer(PollInterval, DispatcherPriority.Background, async (_, _) => await PollAsync().ConfigureAwait(true));
         _timer.Start();
@@ -69,6 +70,9 @@ public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
             }
 
             GoCommand.RaiseCanExecuteChanged();
+            OnPropertyChanged(nameof(HasZone));
+            OnPropertyChanged(nameof(ShowReady));
+            OnPropertyChanged(nameof(ShowChooseZone));
         }
     }
 
@@ -130,7 +134,11 @@ public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
     }
 
     /// <summary>Stops updating the panel.</summary>
-    public void Dispose() => _timer.Stop();
+    public void Dispose()
+    {
+        _timer.Stop();
+        _meterTimer?.Stop();
+    }
 
     private async Task GoAsync()
     {

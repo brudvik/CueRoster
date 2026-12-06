@@ -63,7 +63,7 @@ public sealed partial class ShowPlayer
             clip.SetVolume(VolumeFor(asset));
             clip.Play();
             _now = new NowPlaying(clip, PlaybackSource.Favorite, title, null, null, null, id,
-                TimeSpan.Zero, asset.Duration, TimeSpan.Zero, null);
+                TimeSpan.Zero, asset.Duration, TimeSpan.Zero, null, asset);
         }
 
         RaiseStateChanged();
@@ -171,7 +171,10 @@ public sealed partial class ShowPlayer
             var state = p.Clip.IsPlaying ? PlaybackState.Playing : PlaybackState.Paused;
             return new PlaybackStatus(state, p.Source, p.Title, p.Detail, p.Entry, p.Track, p.Favorite,
                 _currentItem, elapsed, length, p.EntryOffset + elapsed, p.MaxDuration, nextItem, nextTrack, zone,
-                CurrentOutputState, _deviceName, _currentStartedAt);
+                CurrentOutputState, _deviceName, _currentStartedAt)
+            {
+                Media = new PlayingMedia(p.Asset.ContentHash, p.Start, p.Asset.Duration),
+            };
         }
     }
 
@@ -187,7 +190,7 @@ public sealed partial class ShowPlayer
             .Aggregate(TimeSpan.Zero, (sum, t) => sum + t.EffectiveDuration);
         var detail = entry.Tracks.Count > 1 ? $"{entry.Title} · {track.Title}" : entry.Title;
         _now = new NowPlaying(clip, source, evt.GetTeam(entry.TeamId).Name, detail, entry.Id, track.Id, null,
-            track.Start, track.End ?? track.Asset.Duration, offset, entry.MaxDuration);
+            track.Start, track.End ?? track.Asset.Duration, offset, entry.MaxDuration, track.Asset);
     }
 
     /// <summary>
@@ -254,5 +257,5 @@ public sealed partial class ShowPlayer
     private sealed record NowPlaying(
         IAudioClip Clip, PlaybackSource Source, string Title, string? Detail,
         EntryId? Entry, TrackId? Track, FavoriteId? Favorite,
-        TimeSpan Start, TimeSpan End, TimeSpan EntryOffset, TimeSpan? MaxDuration);
+        TimeSpan Start, TimeSpan End, TimeSpan EntryOffset, TimeSpan? MaxDuration, AudioAsset Asset);
 }

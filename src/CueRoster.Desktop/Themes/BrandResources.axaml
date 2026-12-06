@@ -31,6 +31,14 @@
       <SolidColorBrush x:Key="CueRoster.AccentBrush" Color="#1425D4" />
       <SolidColorBrush x:Key="CueRoster.AccentSoftBrush" Color="#ECEEFE" />
       <SolidColorBrush x:Key="CueRoster.WarningBrush" Color="#A35A00" />
+      <!-- Level meters: safe, loud, near clipping; and the meter's empty track. -->
+      <SolidColorBrush x:Key="CueRoster.MeterGoodBrush" Color="#1E9E5A" />
+      <SolidColorBrush x:Key="CueRoster.MeterHotBrush" Color="#D99A00" />
+      <SolidColorBrush x:Key="CueRoster.MeterClipBrush" Color="#D3343A" />
+      <SolidColorBrush x:Key="CueRoster.MeterTrackBrush" Color="#E9EAF2" />
+      <!-- Waveform: the part not yet played, and the parts cut off by start and end points. -->
+      <SolidColorBrush x:Key="CueRoster.WaveBrush" Color="#B8BCD6" />
+      <SolidColorBrush x:Key="CueRoster.WaveTrimmedBrush" Color="#E3E5EF" />
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
@@ -47,6 +55,12 @@
       <SolidColorBrush x:Key="CueRoster.AccentBrush" Color="#8F9AFF" />
       <SolidColorBrush x:Key="CueRoster.AccentSoftBrush" Color="#2B2F63" />
       <SolidColorBrush x:Key="CueRoster.WarningBrush" Color="#FFB547" />
+      <SolidColorBrush x:Key="CueRoster.MeterGoodBrush" Color="#3DDC84" />
+      <SolidColorBrush x:Key="CueRoster.MeterHotBrush" Color="#FFC845" />
+      <SolidColorBrush x:Key="CueRoster.MeterClipBrush" Color="#FF5A5F" />
+      <SolidColorBrush x:Key="CueRoster.MeterTrackBrush" Color="#1B1D3D" />
+      <SolidColorBrush x:Key="CueRoster.WaveBrush" Color="#4E5389" />
+      <SolidColorBrush x:Key="CueRoster.WaveTrimmedBrush" Color="#2E3160" />
     </ResourceDictionary>
 
   </ResourceDictionary.ThemeDictionaries>

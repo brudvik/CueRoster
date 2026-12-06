@@ -148,6 +148,7 @@ public sealed partial class ShowPlayer
 
             _output = output;
             _outputLost = false;
+            ApplyMixer(output);
             return true;
         }
         catch (AudioException)

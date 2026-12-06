@@ -50,6 +50,21 @@ internal sealed class FakeAudio : IAudioOutputFactory, IAudioOutput
         return this;
     }
 
+    /// <summary>The equaliser last set on the output.</summary>
+    public Equalizer? Equalizer { get; private set; }
+
+    /// <summary>The master volume last set on the output.</summary>
+    public float? MasterVolume { get; private set; }
+
+    /// <summary>The levels the next read returns.</summary>
+    public AudioLevels Levels { get; set; } = AudioLevels.Silent;
+
+    public void SetEqualizer(Equalizer equalizer) => Equalizer = equalizer;
+
+    public void SetMasterVolume(float volume) => MasterVolume = volume;
+
+    public AudioLevels ReadLevels() => Levels;
+
     public IAudioClip Load(string path)
     {
         var clip = new FakeClip(path);

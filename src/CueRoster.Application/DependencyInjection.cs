@@ -44,6 +44,7 @@ public static class DependencyInjection
         services.AddSingleton<ShowPlayer>();
         services.AddSingleton<PlaybackTicker>();
         services.AddSingleton<PreviewPlayer>();
+        services.AddSingleton<WaveformCache>();
         return services.AddHandlersFrom(ApplicationAssembly.Assembly);
     }
 

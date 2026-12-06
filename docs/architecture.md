@@ -237,6 +237,18 @@ thread, `ApplyLoudness` writes on it). `Loudness.Gain` brings a track to
 sets that as the clip's volume; fades use miniaudio's separate fader, so the
 two never interfere.
 
+### Master bus, meters and waveforms
+
+`native/cueroster_master.c` runs on the audio thread after miniaudio has
+mixed every sound (the engine's `onProcess` hook): a three-band equaliser
+(low shelf 100 Hz, peak 1 kHz, high shelf 8 kHz, ±12 dB), the master volume
+and peak/RMS level collection. The UI thread writes settings and reads
+levels through plain volatile fields, never a lock, so it can never make the
+audio thread wait. `ShowPlayer.SetMixer` applies the machine's saved
+settings to every output it opens; the preview output stays untouched.
+`native/cueroster_waveform.c` decodes a file into peaks per slice; the
+`WaveformCache` keeps them by content hash while the application runs.
+
 ## The show
 
 `ShowPlayer` (Application/Playback) runs one zone's music. The program is

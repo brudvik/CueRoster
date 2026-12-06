@@ -84,6 +84,53 @@
     <Setter Property="Foreground" Value="{DynamicResource CueRoster.WarningBrush}" />
   </Style>
 
+  <!-- A soft card inside a pane, such as "now playing". -->
+  <Style Selector="Border.card">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.CanvasBrush}" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="Padding" Value="14,12" />
+  </Style>
+
+  <!-- Empty states: a large icon in a soft circle, a heading and a line of help. -->
+  <Style Selector="Border.emptyIcon">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.AccentSoftBrush}" />
+    <Setter Property="Width" Value="64" />
+    <Setter Property="Height" Value="64" />
+    <Setter Property="CornerRadius" Value="32" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Border.emptyIcon > Path">
+    <Setter Property="Width" Value="28" />
+    <Setter Property="Height" Value="28" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="Fill" Value="{DynamicResource CueRoster.AccentBrush}" />
+  </Style>
+  <Style Selector="Border.emptyIcon.small">
+    <Setter Property="Width" Value="44" />
+    <Setter Property="Height" Value="44" />
+    <Setter Property="CornerRadius" Value="22" />
+  </Style>
+  <Style Selector="Border.emptyIcon.small > Path">
+    <Setter Property="Width" Value="20" />
+    <Setter Property="Height" Value="20" />
+  </Style>
+  <Style Selector="TextBlock.emptyTitle">
+    <Setter Property="FontSize" Value="16" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+  </Style>
+  <Style Selector="TextBlock.emptyText">
+    <Setter Property="FontSize" Value="13" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.MutedBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Center" />
+    <Setter Property="TextAlignment" Value="Center" />
+    <Setter Property="TextWrapping" Value="Wrap" />
+    <Setter Property="MaxWidth" Value="360" />
+  </Style>
+
   <!-- Small icon-only transport buttons under GO. -->
   <Style Selector="Button.transport">
     <Setter Property="Padding" Value="0" />

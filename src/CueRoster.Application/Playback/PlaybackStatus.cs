@@ -83,6 +83,9 @@ public sealed record PlaybackStatus(
     string? OutputName = null,
     DateTimeOffset? CurrentStartedAt = null)
 {
+    /// <summary>Gets the file that plays and where in it, for drawing its waveform; <see langword="null"/> when idle.</summary>
+    public PlayingMedia? Media { get; init; }
+
     /// <summary>Time left of the current track.</summary>
     public TimeSpan Remaining => Length > Elapsed ? Length - Elapsed : TimeSpan.Zero;
 
@@ -99,3 +102,9 @@ public sealed record PlaybackStatus(
         new(PlaybackState.Idle, null, null, null, null, null, null, currentItem,
             TimeSpan.Zero, TimeSpan.Zero, TimeSpan.Zero, null, nextItem, nextTrack, zone);
 }
+
+/// <summary>The music file that plays, and the part of it that is played.</summary>
+/// <param name="ContentHash">The file in the media store.</param>
+/// <param name="Start">Where the track starts in the file (its start point).</param>
+/// <param name="FileLength">The length of the whole file.</param>
+public sealed record PlayingMedia(string ContentHash, TimeSpan Start, TimeSpan FileLength);
