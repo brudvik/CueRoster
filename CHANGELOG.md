@@ -288,6 +288,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   its own. Each receiver chooses which cue kinds it takes, has a Test button,
   and the window lists the latest signals sent. Only a computer that plays a
   zone sends; a computer on standby sends nothing.
+- A text cue point shows its text on the hall screen for eight seconds, such
+  as a welcome for the team on the floor; hall screens on other computers
+  show it too.
+- The player reminds the operator 15 seconds before a sequence stops: "Stop
+  in 0:08 – then GO" before a stop that waits for GO, and "The end in 0:08"
+  before the end of its last track.
 
 ### Changed
 

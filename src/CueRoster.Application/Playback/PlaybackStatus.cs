@@ -95,6 +95,9 @@ public sealed record PlaybackStatus(
     /// <summary>Gets whether the line on the floor is an entry whose tracks run as a sequence.</summary>
     public bool InSequence { get; init; }
 
+    /// <summary>Gets a stop of the sequence coming up soon (one waiting for GO, or the end), or <see langword="null"/>.</summary>
+    public StopAhead? Ahead { get; init; }
+
     /// <summary>Time left of the current track.</summary>
     public TimeSpan Remaining => Length > Elapsed ? Length - Elapsed : TimeSpan.Zero;
 

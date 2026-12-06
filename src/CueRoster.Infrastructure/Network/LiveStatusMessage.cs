@@ -80,6 +80,7 @@ internal sealed record LiveStatusMessage(string App, int Version, Guid Sender, H
             ZoneName = Text(display.ZoneName),
             Machine = Text(display.Machine),
             WarmUp = display.WarmUp is null ? null : Text(display.WarmUp),
+            Caption = display.Caption is null ? null : Text(display.Caption),
             BreakRemaining = display.BreakRemaining is { } left && left.Duration() <= TimeSpan.FromHours(12) ? left : null,
             Now = display.Now is { } now ? Clean(now) : null,
             Upcoming = [.. display.Upcoming.Take(MaxLines).Select(Clean)],

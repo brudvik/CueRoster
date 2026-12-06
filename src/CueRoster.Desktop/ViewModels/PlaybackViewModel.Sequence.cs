@@ -29,9 +29,18 @@ public sealed partial class PlaybackViewModel
     /// <summary>Gets whether the line on the floor runs as a sequence (its tracks follow on their own).</summary>
     public bool InSequence => _status?.InSequence ?? false;
 
+    /// <summary>Gets whether a stop of the sequence (one waiting for GO, or the end) is coming up.</summary>
+    public bool HasStopAhead => _status?.Ahead is not null;
+
+    /// <summary>Gets the reminder, such as "Stop in 0:08 – then GO" or "The end in 0:08".</summary>
+    public string StopAheadText => _status?.Ahead is { } ahead
+        ? Localizer.Format(ahead.IsEnd ? "Playback_EndAhead" : "Playback_StopAhead", TimeText.Format(ahead.In + TimeSpan.FromSeconds(0.999)))
+        : string.Empty;
+
     private void RaiseSequence()
     {
-        foreach (var name in new[] { nameof(IsWaiting), nameof(IsTimedWait), nameof(WaitTitle), nameof(WaitTimeText), nameof(WaitDetail), nameof(InSequence) })
+        foreach (var name in new[] { nameof(IsWaiting), nameof(IsTimedWait), nameof(WaitTitle), nameof(WaitTimeText), nameof(WaitDetail), nameof(InSequence),
+                     nameof(HasStopAhead), nameof(StopAheadText) })
         {
             OnPropertyChanged(name);
         }

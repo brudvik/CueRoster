@@ -1614,4 +1614,10 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   <data name="Outputs_LtcOn" xml:space="preserve">
     <value>Send timecode</value>
   </data>
+  <data name="Playback_StopAhead" xml:space="preserve">
+    <value>Stop in {0} – then GO</value>
+  </data>
+  <data name="Playback_EndAhead" xml:space="preserve">
+    <value>The end in {0}</value>
+  </data>
 </root>

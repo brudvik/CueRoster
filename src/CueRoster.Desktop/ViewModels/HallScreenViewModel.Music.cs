@@ -44,7 +44,13 @@ public sealed partial class HallScreenViewModel
     }
 
     private static readonly string[] MusicProperties =
-        [nameof(IsPlayingMusic), nameof(TrackTitle), nameof(TrackNumberText), nameof(TrackProgress), nameof(ShowsVisual)];
+        [nameof(IsPlayingMusic), nameof(TrackTitle), nameof(TrackNumberText), nameof(TrackProgress), nameof(ShowsVisual), nameof(Caption), nameof(HasCaption)];
+
+    /// <summary>Gets the text of a text cue point just passed, such as "Welcome the team from Bergen".</summary>
+    public string Caption => _display?.Caption ?? string.Empty;
+
+    /// <summary>Gets whether a text cue point is shown.</summary>
+    public bool HasCaption => !string.IsNullOrEmpty(_display?.Caption);
 
     private void StartLevels()
     {

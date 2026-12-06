@@ -114,6 +114,11 @@
           <TextBlock Text="{Binding Title}" Classes="ink" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
           <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="13" TextWrapping="Wrap" />
 
+          <!-- A sequence about to stop: the operator's GO is needed soon -->
+          <Border IsVisible="{Binding HasStopAhead}" Background="{DynamicResource CueRoster.WarningSoftBrush}" CornerRadius="6" Padding="10,6">
+            <TextBlock Text="{Binding StopAheadText}" Classes="warning" FontWeight="SemiBold" TextWrapping="Wrap" FontFeatures="+tnum" />
+          </Border>
+
           <DockPanel Margin="0,2,0,0">
             <TextBlock DockPanel.Dock="Right" Text="{Binding RemainingText}" Classes="muted" FontSize="16"
                        VerticalAlignment="Bottom" Margin="0,0,0,8" FontFeatures="+tnum" />

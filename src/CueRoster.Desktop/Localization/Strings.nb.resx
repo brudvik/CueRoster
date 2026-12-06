@@ -1614,4 +1614,10 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   <data name="Outputs_LtcOn" xml:space="preserve">
     <value>Send tidskode</value>
   </data>
+  <data name="Playback_StopAhead" xml:space="preserve">
+    <value>Stopp om {0} – så GO</value>
+  </data>
+  <data name="Playback_EndAhead" xml:space="preserve">
+    <value>Slutt om {0}</value>
+  </data>
 </root>

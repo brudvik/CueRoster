@@ -45,6 +45,7 @@ public sealed partial class ShowPlayer
                 Media = new PlayingMedia(p.Asset.ContentHash, p.Start, p.Asset.Duration),
                 Waiting = Waiting(evt, zone),
                 InSequence = InSequence(evt, zone),
+                Ahead = Ahead(evt, zone, p, length - elapsed),
             };
         }
     }

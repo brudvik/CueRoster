@@ -162,4 +162,37 @@ public sealed class SequencePlaybackTests
         Assert.Equal((CueKind.Light, "12.5", "Sone 1"), (signal.CueKind, signal.Value, signal.ZoneName));
         Assert.NotNull(signal.Machine);
     }
+
+    [Fact]
+    public async Task The_player_reminds_of_a_stop_and_of_the_end_shortly_before()
+    {
+        await SetUp((_, show) => EntrySequence.Straight with { Transitions = [new TrackTransition(show, TimeSpan.Zero, false, Hold: true)] });
+
+        await _host.Send(new Go());
+        At(TimeSpan.FromSeconds(10));
+        Assert.Null((await _host.Query(new GetPlaybackStatus())).Ahead);       // 20 s left: not yet
+        At(TimeSpan.FromSeconds(22));
+        Assert.Equal(new StopAhead(TimeSpan.FromSeconds(8), IsEnd: false), (await _host.Query(new GetPlaybackStatus())).Ahead);
+
+        At(TimeSpan.FromSeconds(30));                                          // the stop
+        await _host.Send(new Go());
+        At(TimeSpan.FromSeconds(70));                                          // the show ends at 80 s
+        Assert.Equal(new StopAhead(TimeSpan.FromSeconds(10), IsEnd: true), (await _host.Query(new GetPlaybackStatus())).Ahead);
+    }
+
+    [Fact]
+    public async Task A_text_cue_point_shows_on_the_hall_screen_for_a_while()
+    {
+        await SetUp((intro, _) => EntrySequence.Straight with
+        {
+            CuePoints = [new CuePoint(Guid.NewGuid(), intro, TimeSpan.FromSeconds(2), "Welcome", CueKind.Text, "Welcome, Fjordbyen!")],
+        });
+
+        await _host.Send(new Go());
+        At(TimeSpan.FromSeconds(2));
+        Assert.Equal("Welcome, Fjordbyen!", (await _host.Query(new Display.GetHallDisplay()))!.Caption);
+
+        Wait(Display.GetHallDisplayHandler.CaptionTime);
+        Assert.Null((await _host.Query(new Display.GetHallDisplay()))!.Caption);
+    }
 }

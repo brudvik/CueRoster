@@ -51,6 +51,12 @@ public sealed record HallDisplay(
 
     /// <summary>Gets the program track playing on the floor, or <see langword="null"/> (older versions too).</summary>
     public HallTrack? Playing { get; init; }
+
+    /// <summary>
+    /// Gets the text of a text cue point just passed, such as "Welcome the
+    /// team from Bergen", shown for <see cref="GetHallDisplayHandler.CaptionTime"/>; otherwise <see langword="null"/>.
+    /// </summary>
+    public string? Caption { get; init; }
 }
 
 /// <summary>The track playing on the floor, for the hall screen.</summary>
@@ -79,6 +85,9 @@ public sealed record GetHallDisplay(int Upcoming = 5) : IQuery<HallDisplay?>;
 public sealed class GetHallDisplayHandler(IEventSession session, ShowPlayer player, TimeProvider time, WarmUpPlayer warmUp)
     : IQueryHandler<GetHallDisplay, HallDisplay?>
 {
+    /// <summary>How long a text cue point stays on the hall screen.</summary>
+    public static readonly TimeSpan CaptionTime = TimeSpan.FromSeconds(8);
+
     /// <inheritdoc />
     public Task<HallDisplay?> HandleAsync(GetHallDisplay query, CancellationToken cancellationToken)
     {
@@ -107,7 +116,21 @@ public sealed class GetHallDisplayHandler(IEventSession session, ShowPlayer play
             BreakRemaining = BreakCountdown.From(evt, status, time.GetLocalNow())?.Remaining,
             WarmUp = warmUp.GetStatus() is { IsPlaying: true, Title: { } team } ? team : null,
             Playing = Playing(evt, status),
+            Caption = Caption(status, time.GetUtcNow()),
         });
+    }
+
+    /// <summary>The latest text cue point of the entry playing, while it is fresh.</summary>
+    private string? Caption(PlaybackStatus status, DateTimeOffset now)
+    {
+        if (status is not { State: PlaybackState.Playing, Entry: { } entry })
+        {
+            return null;
+        }
+
+        var cue = player.GetRecentSignals().LastOrDefault(s =>
+            s is { Kind: ShowSignalKind.CuePoint, CueKind: Domain.Teams.CueKind.Text } && s.Entry == entry.Value && now - s.At < CaptionTime);
+        return cue is null ? null : cue.Value ?? cue.Label;
     }
 
     /// <summary>The program track playing (not a favorite or a track played by hand), if any.</summary>
