@@ -182,6 +182,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
+- Warm-up area: a separate sound output (File, Settings) plays a team's
+  track while the show goes on ("Warm-up" on the Teams tab). The playback
+  panel shows it with a stop button, and the hall screen shows who warms up.
 - Standby computer: a second computer with the same event follows the one
   that runs a zone (which shares on the network) and shows that it is in
   step. When the other goes quiet for three seconds, the operator takes over

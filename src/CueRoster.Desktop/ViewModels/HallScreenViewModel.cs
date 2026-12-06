@@ -116,6 +116,9 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
         ? minutes > 0 ? Localizer.Format("Schedule_Behind", minutes) : Localizer.Format("Schedule_Ahead", -minutes)
         : string.Empty;
 
+    /// <summary>Gets who warms up to their music, such as "Warm-up: Fjordbyen"; empty when no one.</summary>
+    public string WarmUpText => _display?.WarmUp is { Length: > 0 } team ? Localizer.Format("Hall_WarmUp", team) : string.Empty;
+
     private HallDisplayLine? NextLine => _display is { Upcoming.Count: > 0 } d ? d.Upcoming[0] : null;
 
     /// <summary>Stops updating and stops listening to the network.</summary>
@@ -136,7 +139,7 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
                  {
                      nameof(Heading), nameof(EventName), nameof(ClockText), nameof(HasNow), nameof(IsWaiting), nameof(NowTitle), nameof(NowDetail),
                      nameof(HasNext), nameof(NextTitle), nameof(NextDetail), nameof(NextTime), nameof(GetReady),
-                     nameof(HasGetReady), nameof(DelayText),
+                     nameof(HasGetReady), nameof(DelayText), nameof(WarmUpText),
                  })
         {
             OnPropertyChanged(name);

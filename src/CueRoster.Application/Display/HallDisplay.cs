@@ -38,6 +38,9 @@ public sealed record HallDisplay(
     /// <see langword="null"/> from older versions.
     /// </summary>
     public ShowPosition? Position { get; init; }
+
+    /// <summary>Gets the team whose music plays in the warm-up area, or <see langword="null"/>.</summary>
+    public string? WarmUp { get; init; }
 }
 
 /// <summary>One line on a hall screen.</summary>
@@ -55,7 +58,8 @@ public sealed record GetHallDisplay(int Upcoming = 5) : IQuery<HallDisplay?>;
 /// <param name="session">The open event.</param>
 /// <param name="player">Which zone plays, and where in its program it is.</param>
 /// <param name="time">The clock.</param>
-public sealed class GetHallDisplayHandler(IEventSession session, ShowPlayer player, TimeProvider time)
+/// <param name="warmUp">What plays in the warm-up area.</param>
+public sealed class GetHallDisplayHandler(IEventSession session, ShowPlayer player, TimeProvider time, WarmUpPlayer warmUp)
     : IQueryHandler<GetHallDisplay, HallDisplay?>
 {
     /// <inheritdoc />
@@ -81,6 +85,7 @@ public sealed class GetHallDisplayHandler(IEventSession session, ShowPlayer play
             schedule.Delay, session.CurrentOperator.Machine)
         {
             Position = ShowPosition.From(evt, status),
+            WarmUp = warmUp.GetStatus() is { IsPlaying: true, Title: { } team } ? team : null,
         });
     }
 

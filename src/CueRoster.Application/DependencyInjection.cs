@@ -45,6 +45,8 @@ public static class DependencyInjection
         services.AddSingleton<PlaybackTicker>();
         services.AddSingleton<PreviewPlayer>();
         services.AddSingleton<WaveformCache>();
+        services.AddSingleton(sp => new WarmUpPlayer(new PreviewPlayer(
+            sp.GetRequiredService<IEventSession>(), sp.GetRequiredService<Persistence.IMediaStore>(), sp.GetRequiredService<IAudioOutputFactory>())));
         return services.AddHandlersFrom(ApplicationAssembly.Assembly);
     }
 

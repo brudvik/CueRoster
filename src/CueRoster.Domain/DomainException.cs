@@ -48,6 +48,9 @@ public enum DomainErrorCode
 
     /// <summary>No preview output (headphones) is chosen, or it is the show's own output.</summary>
     PreviewOutputNeeded,
+
+    /// <summary>No warm-up output is chosen, or it is the show's own output.</summary>
+    WarmUpOutputNeeded,
 }
 
 /// <summary>

@@ -79,6 +79,7 @@ internal sealed record LiveStatusMessage(string App, int Version, Guid Sender, H
             HallName = Text(display.HallName),
             ZoneName = Text(display.ZoneName),
             Machine = Text(display.Machine),
+            WarmUp = display.WarmUp is null ? null : Text(display.WarmUp),
             Now = display.Now is { } now ? Clean(now) : null,
             Upcoming = [.. display.Upcoming.Take(MaxLines).Select(Clean)],
             Position = display.Position is { ElapsedMs: >= 0 and <= MaxElapsedMs, NextTrack: >= 0 and <= MaxTrack } position ? position : null,

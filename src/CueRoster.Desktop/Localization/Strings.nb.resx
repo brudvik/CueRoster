@@ -1183,4 +1183,31 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   <data name="Standby_Mismatch" xml:space="preserve">
     <value>Stevnet på denne PC-en stemmer ikke med den andre PC-en. Åpne samme stevnefil (eller sonepakke) og prøv igjen.</value>
   </data>
+  <data name="Settings_WarmUp" xml:space="preserve">
+    <value>Utgang for oppvarming</value>
+  </data>
+  <data name="Settings_NoWarmUp" xml:space="preserve">
+    <value>Ingen</value>
+  </data>
+  <data name="Settings_WarmUpHint" xml:space="preserve">
+    <value>Høyttalere i oppvarmingsområdet, der de neste lagene øver til sin egen musikk. Må være en annen enn stevnets utgang.</value>
+  </data>
+  <data name="Cmd_WarmUp" xml:space="preserve">
+    <value>Oppvarming</value>
+  </data>
+  <data name="Tip_WarmUp" xml:space="preserve">
+    <value>Spiller sporet i oppvarmingsområdet (velg utgang under Fil, Innstillinger). Salskjermen viser hvem som varmer opp.</value>
+  </data>
+  <data name="Cmd_StopWarmUp" xml:space="preserve">
+    <value>Stopp oppvarmingsmusikken</value>
+  </data>
+  <data name="Playback_WarmUp" xml:space="preserve">
+    <value>Oppvarming: {0}   {1} / {2}</value>
+  </data>
+  <data name="Hall_WarmUp" xml:space="preserve">
+    <value>Oppvarming: {0}</value>
+  </data>
+  <data name="Error_WarmUpOutputNeeded" xml:space="preserve">
+    <value>Velg en utgang for oppvarming under Fil, Innstillinger først. Den må være en annen enn stevnets utgang.</value>
+  </data>
 </root>

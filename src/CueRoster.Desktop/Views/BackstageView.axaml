@@ -66,7 +66,7 @@
         <StackPanel Spacing="12" Margin="0,18,0,0" DataContext="{Binding Settings}" x:DataType="vm:SettingsViewModel">
           <TextBlock Classes="heading" Text="{loc:Localize Settings_Title}" />
           <TextBlock Classes="muted" Text="{loc:Localize Settings_Hint}" TextWrapping="Wrap" />
-          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
             <TextBlock Classes="ink" Text="{loc:Localize Settings_Language}" VerticalAlignment="Center" />
             <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
@@ -81,13 +81,17 @@
             <TextBlock Grid.Row="4" Classes="ink" Text="{loc:Localize Settings_Preview}" VerticalAlignment="Center" />
             <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding PreviewDevices}" SelectedItem="{Binding PreviewDevice}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
-            <CheckBox Grid.Row="5" Grid.Column="1" IsChecked="{Binding NormalizeLoudness}">
+            <TextBlock Grid.Row="5" Classes="ink" Text="{loc:Localize Settings_WarmUp}" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="5" Grid.Column="1" ItemsSource="{Binding WarmUpDevices}" SelectedItem="{Binding WarmUpDevice}"
+                      HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}"
+                      ToolTip.Tip="{loc:Localize Settings_WarmUpHint}" />
+            <CheckBox Grid.Row="6" Grid.Column="1" IsChecked="{Binding NormalizeLoudness}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_Normalize}" TextWrapping="Wrap" />
             </CheckBox>
-            <CheckBox Grid.Row="6" Grid.Column="1" IsChecked="{Binding PresenterKeys}">
+            <CheckBox Grid.Row="7" Grid.Column="1" IsChecked="{Binding PresenterKeys}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_PresenterKeys}" TextWrapping="Wrap" />
             </CheckBox>
-            <CheckBox Grid.Row="7" Grid.Column="1" IsChecked="{Binding ShareLiveStatus}">
+            <CheckBox Grid.Row="8" Grid.Column="1" IsChecked="{Binding ShareLiveStatus}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_ShareLiveStatus}" TextWrapping="Wrap" />
             </CheckBox>
           </Grid>

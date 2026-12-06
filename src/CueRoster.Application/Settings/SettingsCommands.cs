@@ -58,7 +58,9 @@ public sealed record RemoveMachineFavorite(FavoriteId Favorite) : ICommand<Unit>
 /// <param name="devices">Finds a sound output's number from its name.</param>
 /// <param name="player">Switched to a new sound output.</param>
 /// <param name="preview">Checked again when the show's output changes.</param>
-public sealed class MachineSettingsHandler(IMachineSettingsStore store, IAudioDevices devices, ShowPlayer player, PreviewPlayer preview) :
+/// <param name="warmUp">Checked again when the show's output changes.</param>
+public sealed class MachineSettingsHandler(
+    IMachineSettingsStore store, IAudioDevices devices, ShowPlayer player, PreviewPlayer preview, WarmUpPlayer warmUp) :
     IQueryHandler<GetMachineSettings, MachineSettings>,
     ICommandHandler<SetLanguage, Unit>,
     ICommandHandler<SetThemePreference, Unit>,
@@ -92,6 +94,7 @@ public sealed class MachineSettingsHandler(IMachineSettingsStore store, IAudioDe
 
         // The preview output must stay different from the show's.
         PreviewHandler.Apply(preview, store.Load(), devices);
+        WarmUpHandler.Apply(warmUp, store.Load(), devices);
         return result;
     }
 

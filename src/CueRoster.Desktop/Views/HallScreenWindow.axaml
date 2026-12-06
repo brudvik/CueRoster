@@ -93,7 +93,9 @@
           </Border>
         </Grid>
 
-        <!-- Behind or ahead of schedule -->
+        <!-- Who warms up (left) and behind or ahead of schedule (right) -->
+        <TextBlock Grid.Row="2" Text="{Binding WarmUpText}" FontSize="32" HorizontalAlignment="Left"
+                   Foreground="{DynamicResource CueRoster.AccentBrush}" />
         <TextBlock Grid.Row="2" Text="{Binding DelayText}" FontSize="32" HorizontalAlignment="Right"
                    Foreground="{DynamicResource CueRoster.WarningBrush}" />
       </Grid>

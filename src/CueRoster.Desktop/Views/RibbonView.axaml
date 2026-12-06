@@ -137,6 +137,8 @@
               <ctl:RibbonButton Icon="{StaticResource Icon.Go}" Label="{loc:Localize Cmd_Listen}" Command="{Binding Teams.PlayTrackCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Headphones}" Label="{loc:Localize Cmd_Preview}" Command="{Binding Teams.PreviewTrackCommand}"
                                 ToolTip.Tip="{loc:Localize Tip_Preview}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Volume}" Label="{loc:Localize Cmd_WarmUp}" Command="{Binding Teams.WarmUpTrackCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_WarmUp}" />
               <StackPanel VerticalAlignment="Center" Spacing="2">
                 <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_EditTrack}" Command="{Binding Teams.EditTrackCommand}" />
                 <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Remove}" Label="{loc:Localize Cmd_Remove}" Command="{Binding Teams.RemoveTrackCommand}" />

@@ -45,6 +45,7 @@ public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
         FadeOutCommand = Command(() => Context.Send(new StopPlayback(FadeOutTime)), () => !IsIdle);
         StopCommand = Command(() => Context.Send(new StopPlayback(TimeSpan.Zero)), () => !IsIdle);
         StopPreviewCommand = Command(() => Context.Send(new StopPreview()));
+        StopWarmUpCommand = Command(() => Context.Send(new StopWarmUp()));
         CreateOutputCommands();
         CreateMeterCommands();
 

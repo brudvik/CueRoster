@@ -58,6 +58,18 @@ public sealed class PreviewPlayer : IDisposable
         };
     }
 
+    /// <summary>Gets whether a usable output is chosen, so <see cref="Play"/> can play.</summary>
+    public bool IsConfigured
+    {
+        get
+        {
+            lock (_gate)
+            {
+                return _configured;
+            }
+        }
+    }
+
     /// <summary>Chooses the preview output.</summary>
     /// <param name="deviceIndex">The device number.</param>
     /// <param name="configured">Whether a usable preview output is chosen at all.</param>

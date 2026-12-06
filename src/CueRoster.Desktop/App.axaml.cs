@@ -60,6 +60,7 @@ public sealed partial class App : Avalonia.Application
             player.NormalizeLoudness = settings.NormalizeLoudness;
             player.SetMixer(settings.Equalizer, settings.MasterVolume);
             PreviewHandler.Apply(_services.GetRequiredService<PreviewPlayer>(), settings, _services.GetRequiredService<IAudioDevices>());
+            WarmUpHandler.Apply(_services.GetRequiredService<WarmUpPlayer>(), settings, _services.GetRequiredService<IAudioDevices>());
             player.SelectDevice(settings.AudioDevice);
 
             // End points are checked on a timer thread, independent of the UI.

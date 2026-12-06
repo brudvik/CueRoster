@@ -22,6 +22,7 @@ public sealed class SettingsViewModel : PageViewModel
     private SettingChoice? _theme;
     private SettingChoice? _device;
     private SettingChoice? _previewDevice;
+    private SettingChoice? _warmUpDevice;
     private bool _loading;
     private bool _restartNeeded;
     private bool _normalize = true;
@@ -67,6 +68,22 @@ public sealed class SettingsViewModel : PageViewModel
             if (SetProperty(ref _previewDevice, value) && !_loading && value is not null)
             {
                 _ = Context.RunAsync(() => Context.Send(new SetPreviewDevice(value.Value)));
+            }
+        }
+    }
+
+    /// <summary>Gets the outputs for the warm-up area, "none" first.</summary>
+    public List<SettingChoice> WarmUpDevices { get; private set; } = [];
+
+    /// <summary>Gets or sets the warm-up area's output; it must differ from the show's output.</summary>
+    public SettingChoice? WarmUpDevice
+    {
+        get => _warmUpDevice;
+        set
+        {
+            if (SetProperty(ref _warmUpDevice, value) && !_loading && value is not null)
+            {
+                _ = Context.RunAsync(() => Context.Send(new SetWarmUpDevice(value.Value)));
             }
         }
     }
@@ -189,6 +206,9 @@ public sealed class SettingsViewModel : PageViewModel
             PreviewDevices = [new(null, Localizer.Get("Settings_NoPreview")), .. Devices.Skip(1)];
             OnPropertyChanged(nameof(PreviewDevices));
             PreviewDevice = PreviewDevices.FirstOrDefault(d => d.Value == settings.PreviewDevice) ?? PreviewDevices[0];
+            WarmUpDevices = [new(null, Localizer.Get("Settings_NoWarmUp")), .. Devices.Skip(1)];
+            OnPropertyChanged(nameof(WarmUpDevices));
+            WarmUpDevice = WarmUpDevices.FirstOrDefault(d => d.Value == settings.WarmUpDevice) ?? WarmUpDevices[0];
             Language = Languages.FirstOrDefault(l => l.Value == settings.Language) ?? Languages[0];
             Theme = Themes.FirstOrDefault(t => t.Value == settings.Theme) ?? Themes[0];
             Device = Devices.FirstOrDefault(d => d.Value == settings.AudioDevice) ?? Devices[0];
