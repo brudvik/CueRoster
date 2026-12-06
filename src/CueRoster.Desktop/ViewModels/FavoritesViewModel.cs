@@ -42,6 +42,12 @@ public sealed class FavoriteItem
 
     /// <summary>Gets the command that plays the favorite.</summary>
     public RelayCommand PlayCommand { get; }
+
+    /// <summary>Gets the key that plays it, such as "Ctrl+1", or empty after the ninth.</summary>
+    public string Shortcut { get; internal set; } = string.Empty;
+
+    /// <summary>Gets whether it has a key.</summary>
+    public bool HasShortcut => Shortcut.Length > 0;
 }
 
 /// <summary>
@@ -97,6 +103,16 @@ public sealed class FavoritesViewModel : PageViewModel
     /// <summary>Gets the command that removes the selected favorite.</summary>
     public RelayCommand RemoveCommand { get; }
 
+    /// <summary>Plays the favorite with a number key (1–9, as listed); nothing when there is no such favorite.</summary>
+    /// <param name="number">The number, 1–9.</param>
+    public void PlayNumber(int number)
+    {
+        if (Items.Concat(MachineItems).ElementAtOrDefault(number - 1) is { } item)
+        {
+            item.PlayCommand.TryExecute();
+        }
+    }
+
     /// <inheritdoc />
     public override async Task RefreshAsync(bool hasEvent)
     {
@@ -121,6 +137,13 @@ public sealed class FavoritesViewModel : PageViewModel
             var id = favorite.Id;
             MachineItems.Add(new FavoriteItem(id, favorite.Title, favorite.Asset.Duration, isMachine: true,
                 () => Context.RunAsync(() => Context.Send(new PlayMachineFavorite(id)))));
+        }
+
+        // Ctrl+1 to Ctrl+9 play the first nine, event favorites first, as listed.
+        var number = 0;
+        foreach (var item in Items.Concat(MachineItems).Take(9))
+        {
+            item.Shortcut = $"Ctrl+{++number}";
         }
 
         Selected = Items.Concat(MachineItems).FirstOrDefault(i => i.Favorite == keep);

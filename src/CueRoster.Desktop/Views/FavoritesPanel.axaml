@@ -20,6 +20,10 @@
           </Button>
           <TextBlock DockPanel.Dock="Right" Text="{Binding DurationText}" Classes="muted" VerticalAlignment="Center"
                      Margin="8,0,0,0" FontFeatures="+tnum" />
+          <Border DockPanel.Dock="Right" IsVisible="{Binding HasShortcut}" BorderBrush="{DynamicResource CueRoster.LineBrush}"
+                  BorderThickness="1" CornerRadius="3" Padding="4,0" Margin="8,0,0,0" VerticalAlignment="Center">
+            <TextBlock Text="{Binding Shortcut}" Classes="muted" FontSize="10" />
+          </Border>
           <TextBlock Text="{Binding Title}" Classes="ink" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
         </DockPanel>
       </DataTemplate>

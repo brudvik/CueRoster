@@ -664,7 +664,7 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
     <value>Settings for this computer</value>
   </data>
   <data name="Status_Keys" xml:space="preserve">
-    <value>Space = GO · Esc = fade out</value>
+    <value>Space = GO · Esc = fade out · F1 = all keys</value>
   </data>
   <data name="Status_Locked" xml:space="preserve">
     <value>Setup locked</value>
@@ -1110,5 +1110,44 @@ Trim the silence away? A little of it is kept.</value>
   </data>
   <data name="Action_TrackPlayed" xml:space="preserve">
     <value>Music played</value>
+  </data>
+  <data name="Keys_Title" xml:space="preserve">
+    <value>Keyboard shortcuts</value>
+  </data>
+  <data name="Keys_Show" xml:space="preserve">
+    <value>During the show</value>
+  </data>
+  <data name="Keys_Document" xml:space="preserve">
+    <value>The event</value>
+  </data>
+  <data name="Keys_Other" xml:space="preserve">
+    <value>Other</value>
+  </data>
+  <data name="Keys_Go" xml:space="preserve">
+    <value>GO: start the next cue of the program</value>
+  </data>
+  <data name="Keys_Fade" xml:space="preserve">
+    <value>Fade out what plays</value>
+  </data>
+  <data name="Keys_Favorites" xml:space="preserve">
+    <value>Play favorite 1 to 9, as numbered in the list</value>
+  </data>
+  <data name="Keys_Presenter" xml:space="preserve">
+    <value>GO and back, from a presenter clicker</value>
+  </data>
+  <data name="Keys_PresenterOff" xml:space="preserve">
+    <value>GO and back from a presenter clicker (turn on under File, Settings)</value>
+  </data>
+  <data name="Keys_Help" xml:space="preserve">
+    <value>This overview</value>
+  </data>
+  <data name="Keys_HallFullScreen" xml:space="preserve">
+    <value>Full screen on the hall screen</value>
+  </data>
+  <data name="Keys_DoubleClick" xml:space="preserve">
+    <value>Double-click</value>
+  </data>
+  <data name="Keys_DoubleClickText" xml:space="preserve">
+    <value>A program line: make it next for GO. A team, entry or track: edit it.</value>
   </data>
 </root>

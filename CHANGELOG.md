@@ -182,6 +182,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
+- Keyboard shortcuts: Ctrl+1 to Ctrl+9 play the favorites (numbered in the
+  list; Ctrl so a stray digit never fades a team's music out), and F1 shows
+  every key (also on the View tab).
 - Time report: how long every entry's music actually played, when it
   started, its maximum time and any overrun, as PDF or CSV (File page and
   View tab). Every played track is written to the change log as "Music

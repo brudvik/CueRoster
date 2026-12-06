@@ -85,6 +85,11 @@ public interface IUserInteraction
     /// <returns><see langword="true"/> when the user pressed OK.</returns>
     Task<bool> EditTrackAsync(TrimEditorViewModel editor);
 
+    /// <summary>Shows the keyboard shortcuts.</summary>
+    /// <param name="lines">The shortcuts and headings.</param>
+    /// <returns>A task that completes when the window is closed.</returns>
+    Task ShowShortcutsAsync(IReadOnlyList<ShortcutLine> lines);
+
     /// <summary>Asks for one or more music files.</summary>
     /// <returns>The paths; empty when cancelled.</returns>
     Task<IReadOnlyList<string>> PickAudioFilesAsync();

@@ -664,7 +664,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Innstillinger for denne maskinen</value>
   </data>
   <data name="Status_Keys" xml:space="preserve">
-    <value>Mellomrom = GO · Esc = fade ut</value>
+    <value>Mellomrom = GO · Esc = fade ut · F1 = alle taster</value>
   </data>
   <data name="Status_Locked" xml:space="preserve">
     <value>Oppsett låst</value>
@@ -1110,5 +1110,44 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   </data>
   <data name="Action_TrackPlayed" xml:space="preserve">
     <value>Musikk spilt</value>
+  </data>
+  <data name="Keys_Title" xml:space="preserve">
+    <value>Hurtigtaster</value>
+  </data>
+  <data name="Keys_Show" xml:space="preserve">
+    <value>Under stevnet</value>
+  </data>
+  <data name="Keys_Document" xml:space="preserve">
+    <value>Stevnet</value>
+  </data>
+  <data name="Keys_Other" xml:space="preserve">
+    <value>Annet</value>
+  </data>
+  <data name="Keys_Go" xml:space="preserve">
+    <value>GO: start neste spor i programmet</value>
+  </data>
+  <data name="Keys_Fade" xml:space="preserve">
+    <value>Fade ut det som spilles</value>
+  </data>
+  <data name="Keys_Favorites" xml:space="preserve">
+    <value>Spill favoritt 1 til 9, slik de er nummerert i listen</value>
+  </data>
+  <data name="Keys_Presenter" xml:space="preserve">
+    <value>GO og tilbake, fra en presenterklikker</value>
+  </data>
+  <data name="Keys_PresenterOff" xml:space="preserve">
+    <value>GO og tilbake fra en presenterklikker (slås på under Fil, Innstillinger)</value>
+  </data>
+  <data name="Keys_Help" xml:space="preserve">
+    <value>Denne oversikten</value>
+  </data>
+  <data name="Keys_HallFullScreen" xml:space="preserve">
+    <value>Fullskjerm på salskjermen</value>
+  </data>
+  <data name="Keys_DoubleClick" xml:space="preserve">
+    <value>Dobbeltklikk</value>
+  </data>
+  <data name="Keys_DoubleClickText" xml:space="preserve">
+    <value>En programlinje: gjør den til neste for GO. Et lag, innslag eller spor: rediger det.</value>
   </data>
 </root>

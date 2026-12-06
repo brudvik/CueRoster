@@ -53,6 +53,12 @@ public sealed partial class MainWindow : Window
 
     private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
     {
+        if (ViewModel is { } main && e.Source is not TextBox && TryHandleOtherKeys(main, e))
+        {
+            e.Handled = true;
+            return;
+        }
+
         // Typing in a text field (or a dialog) must never start the music.
         if (ViewModel is not { } vm || e.KeyModifiers != KeyModifiers.None || e.Source is TextBox)
         {
@@ -81,6 +87,29 @@ public sealed partial class MainWindow : Window
             (e.Key == Key.PageDown ? vm.Playback.GoCommand : vm.Playback.BackCommand).TryExecute();
             e.Handled = true;
         }
+    }
+
+    /// <summary>
+    /// F1 shows the keys; Ctrl+1 to Ctrl+9 play favorites. Favorites need Ctrl:
+    /// a stray digit must never fade a team's music out for break music.
+    /// </summary>
+    private static bool TryHandleOtherKeys(MainViewModel vm, KeyEventArgs e)
+    {
+        if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.None)
+        {
+            vm.ShowShortcutsCommand.TryExecute();
+            return true;
+        }
+
+        var number = e.Key is >= Key.D1 and <= Key.D9 ? e.Key - Key.D0
+            : e.Key is >= Key.NumPad1 and <= Key.NumPad9 ? e.Key - Key.NumPad0 : 0;
+        if (number > 0 && e.KeyModifiers == KeyModifiers.Control && !vm.IsBackstageOpen)
+        {
+            vm.Favorites.PlayNumber(number);
+            return true;
+        }
+
+        return false;
     }
 
     /// <summary>
