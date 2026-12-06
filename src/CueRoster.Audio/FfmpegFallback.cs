@@ -47,6 +47,22 @@ internal static class FfmpegFallback
         }
     }
 
+    /// <summary>
+    /// Finds ffmpeg in the PATH folders that are absolute paths. A bare name
+    /// could also be found in the current folder, where a planted file could
+    /// be run instead of the real ffmpeg.
+    /// </summary>
+    /// <returns>The full path, or <see langword="null"/> if it is not installed.</returns>
+    private static string? FindFfmpeg()
+    {
+        var name = OperatingSystem.IsWindows() ? "ffmpeg.exe" : "ffmpeg";
+        return (Environment.GetEnvironmentVariable("PATH") ?? string.Empty)
+            .Split(Path.PathSeparator, StringSplitOptions.RemoveEmptyEntries)
+            .Where(Path.IsPathFullyQualified)
+            .Select(folder => Path.Combine(folder, name))
+            .FirstOrDefault(File.Exists);
+    }
+
     /// <summary>Converts to a cached FLAC file; <see langword="null"/> if ffmpeg is missing or fails.</summary>
     /// <param name="path">The original file.</param>
     /// <returns>The FLAC file, or <see langword="null"/>.</returns>
@@ -58,14 +74,28 @@ internal static class FfmpegFallback
             return target;
         }
 
+        if (FindFfmpeg() is not { } ffmpeg)
+        {
+            return null;
+        }
+
         Directory.CreateDirectory(CacheRoot);
         var temp = target + ".part";
-        var start = new ProcessStartInfo("ffmpeg")
+
+        // The file may come from someone else's document. Only local files and
+        // a few audio containers are allowed, so a file that is really, say, a
+        // playlist of web addresses cannot make ffmpeg fetch anything.
+        var start = new ProcessStartInfo(ffmpeg)
         {
             UseShellExecute = false,
             RedirectStandardError = true,
             RedirectStandardOutput = true,
-            ArgumentList = { "-nostdin", "-v", "error", "-y", "-i", Path.GetFullPath(path), "-vn", "-c:a", "flac", "-f", "flac", temp },
+            ArgumentList =
+            {
+                "-nostdin", "-v", "error", "-y",
+                "-protocol_whitelist", "file", "-format_whitelist", "mov,aac,mp3,ogg,flac,wav,matroska",
+                "-i", Path.GetFullPath(path), "-vn", "-c:a", "flac", "-f", "flac", temp,
+            },
         };
 
         try

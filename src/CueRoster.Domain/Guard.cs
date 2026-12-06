@@ -52,15 +52,18 @@ public static class Guard
         }
     }
 
-    /// <summary>Validates that a duration is greater than zero.</summary>
+    /// <summary>The longest duration accepted: no track or entry lasts a day, and sums must not overflow.</summary>
+    public static readonly TimeSpan MaxDuration = TimeSpan.FromHours(24);
+
+    /// <summary>Validates that a duration is greater than zero and at most <see cref="MaxDuration"/>.</summary>
     /// <param name="value">The duration.</param>
     /// <param name="what">What the duration measures, for the developer message.</param>
     /// <returns>The same duration.</returns>
-    /// <exception cref="DomainException">The duration is zero or negative.</exception>
+    /// <exception cref="DomainException">The duration is zero, negative or longer than a day.</exception>
     public static TimeSpan PositiveDuration(TimeSpan value, string what) =>
-        value > TimeSpan.Zero
+        value > TimeSpan.Zero && value <= MaxDuration
             ? value
-            : throw new DomainException(DomainErrorCode.InvalidDuration, $"{what} must be longer than zero.");
+            : throw new DomainException(DomainErrorCode.InvalidDuration, $"{what} must be longer than zero and at most a day.");
 
     /// <summary>Validates a position for inserting into or moving within a list.</summary>
     /// <param name="index">The position.</param>

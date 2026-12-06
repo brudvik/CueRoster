@@ -60,6 +60,9 @@ public interface IEventSession
     /// <param name="context">The operator, machine and zone.</param>
     void SetOperator(OperatorContext context);
 
+    /// <summary>Gets a number that grows with every open, change and save, to tell whether anything happened in between.</summary>
+    long Revision { get; }
+
     /// <summary>Records that the open event has changed since it was last saved.</summary>
     void MarkChanged();
 
@@ -82,6 +85,9 @@ public sealed class EventSession : IEventSession
 
     /// <inheritdoc />
     public bool HasUnsavedChanges { get; private set; }
+
+    /// <inheritdoc />
+    public long Revision { get; private set; }
 
     /// <inheritdoc />
     public string? FilePath { get; private set; }
@@ -132,7 +138,11 @@ public sealed class EventSession : IEventSession
         RaiseChanged();
     }
 
-    private void RaiseChanged() => Changed?.Invoke(this, EventArgs.Empty);
+    private void RaiseChanged()
+    {
+        Revision++;
+        Changed?.Invoke(this, EventArgs.Empty);
+    }
 }
 
 /// <summary>Thrown when a command or query needs an open event and none is open.</summary>

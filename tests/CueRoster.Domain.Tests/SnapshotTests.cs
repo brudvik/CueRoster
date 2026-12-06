@@ -76,6 +76,33 @@ public sealed class SnapshotTests
         Assert.Equal(DomainErrorCode.NotFound, error.Code);
     }
 
+    [Fact]
+    public void A_crafted_file_fails_cleanly_instead_of_crashing()
+    {
+        var snapshot = BuildEvent().ToSnapshot();
+        var hall = snapshot.Halls[0];
+        var sameZoneTwice = snapshot with
+        {
+            Halls = [hall with { Zones = [hall.Zones[0], hall.Zones[0] with { Name = "Copy" }] }, .. snapshot.Halls.Skip(1)],
+        };
+        var noTeams = snapshot with { Teams = null! };
+        var team = snapshot.Teams[0];
+        var entry = team.Entries[0];
+        var noMusic = snapshot with
+        {
+            Teams = [team with { Entries = [entry with { Tracks = [entry.Tracks[0] with { Asset = null! }] }] }, .. snapshot.Teams.Skip(1)],
+        };
+        var endless = snapshot with
+        {
+            Teams = [team with { Entries = [entry with { MaxDuration = TimeSpan.FromDays(400) }] }, .. snapshot.Teams.Skip(1)],
+        };
+
+        foreach (var broken in new[] { sameZoneTwice, noTeams, noMusic, endless })
+        {
+            Assert.Throws<DomainException>(() => CompetitionEvent.FromSnapshot(broken));
+        }
+    }
+
     private static CompetitionEvent BuildEvent()
     {
         var evt = CompetitionEvent.Create("Spring Competition 2027", new DateOnly(2027, 3, 13));

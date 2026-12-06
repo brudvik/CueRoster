@@ -135,7 +135,7 @@ public sealed class UndoBehavior<TCommand, TResult>(IEventSession session, UndoH
         var evt = session.Current;
         var before = undoable ? evt?.ToSnapshot() : null;
 
-        var result = await continuation().ConfigureAwait(false);
+        var result = await continuation().ConfigureAwait(true); // back on the UI thread, like the event
 
         if (before is not null && evt is not null && ReferenceEquals(evt, session.Current))
         {

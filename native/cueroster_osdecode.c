@@ -7,19 +7,31 @@
 #include <stdlib.h>
 #include <string.h>
 
-/* Grows `pcm` to hold at least `frames` frames. */
+#if defined(_WIN32) || defined(__APPLE__)   /* Linux decodes nothing here */
+
+/* At most 2 GB of PCM (over three hours of stereo): files come from other
+ * computers, and their headers may claim any length. */
+#define CRA_PCM_MAX_BYTES ((ma_uint64)2 << 30)
+#define CRA_MIN(a, b) ((a) < (b) ? (a) : (b))
+#define CRA_PCM_HEADER_FRAMES(rate) ((ma_uint64)(rate) * 60 * 30)  /* trust a header up to 30 min */
+
+/* Grows `pcm` to hold at least `frames` frames, within CRA_PCM_MAX_BYTES. */
 static ma_result cra_pcm_reserve(cra_pcm* pcm, ma_uint64* capacity, ma_uint64 frames)
 {
     ma_int16* grown;
     ma_uint64 wanted = *capacity;
+    ma_uint64 limit = CRA_PCM_MAX_BYTES / ((ma_uint64)pcm->channels * sizeof(ma_int16));
     if (frames <= *capacity) return MA_SUCCESS;
-    while (wanted < frames) wanted = wanted < 4096 ? 4096 : wanted * 2;
+    if (frames > limit) return MA_OUT_OF_MEMORY;
+    while (wanted < frames) wanted = wanted < 4096 ? 4096 : (wanted > limit / 2 ? limit : wanted * 2);
     grown = (ma_int16*)realloc(pcm->frames, (size_t)(wanted * pcm->channels * sizeof(ma_int16)));
     if (grown == NULL) return MA_OUT_OF_MEMORY;
     pcm->frames = grown;
     *capacity = wanted;
     return MA_SUCCESS;
 }
+
+#endif
 
 void cra_pcm_free(cra_pcm* pcm)
 {
@@ -129,7 +141,8 @@ ma_result cra_os_decode(const char* path_utf8, cra_pcm* out)
     if (result != MA_SUCCESS) return result;
 
     /* Reserve the expected size up front (plus a little) to avoid copying. */
-    result = cra_pcm_reserve(out, &capacity, (ma_uint64)(duration / 10000) * out->sample_rate / 1000 + 4096);
+    result = cra_pcm_reserve(out, &capacity,
+        CRA_MIN((ma_uint64)(duration / 10000) * out->sample_rate / 1000, CRA_PCM_HEADER_FRAMES(out->sample_rate)) + 4096);
     while (result == MA_SUCCESS) {
         IMFSample* sample = NULL;
         IMFMediaBuffer* buffer = NULL;
@@ -195,6 +208,7 @@ static ma_result cra_at_open(const char* path_utf8, ExtAudioFileRef* file, cra_p
 
     format->channels = source.mChannelsPerFrame;
     format->sample_rate = (ma_uint32)source.mSampleRate;
+    if (format->channels == 0 || format->sample_rate == 0) { ExtAudioFileDispose(*file); return MA_INVALID_FILE; }
     return MA_SUCCESS;
 }
 
@@ -224,7 +238,7 @@ ma_result cra_os_decode(const char* path_utf8, cra_pcm* out)
     result = cra_at_open(path_utf8, &file, out, &frames);
     if (result != MA_SUCCESS) return result;
 
-    result = cra_pcm_reserve(out, &capacity, (ma_uint64)frames + 4096);
+    result = cra_pcm_reserve(out, &capacity, CRA_MIN((ma_uint64)frames, CRA_PCM_HEADER_FRAMES(out->sample_rate)) + 4096);
     while (result == MA_SUCCESS) {
         AudioBufferList list;
         UInt32 count = 4096;

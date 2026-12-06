@@ -147,6 +147,26 @@ public sealed class DocumentTests : IDisposable
         Assert.Contains("newer", error.Message, StringComparison.OrdinalIgnoreCase);
     }
 
+    [Fact]
+    public async Task Music_the_event_does_not_use_is_not_extracted()
+    {
+        var pc = CreatePc("media");
+        await SetUpEventAsync(pc, "music");
+        var path = _temp.Combine("Spring.cueroster");
+        await pc.Dispatcher.SendAsync(new SaveEvent(path));
+        var stray = Convert.ToHexStringLower(System.Security.Cryptography.SHA256.HashData(Encoding.UTF8.GetBytes("stray")));
+        using (var zip = ZipFile.Open(path, ZipArchiveMode.Update))
+        {
+            using var writer = new StreamWriter(zip.CreateEntry(DocumentFormat.MediaFolder + stray + ".mp3").Open());
+            writer.Write("stray");
+        }
+
+        var other = CreatePc("other-media");
+        await other.Dispatcher.SendAsync(new OpenEvent(path));
+
+        Assert.False(other.Media.Contains(stray));
+    }
+
     private sealed record Pc(IDispatcher Dispatcher, IEventSession Session, IMediaStore Media);
 
     /// <summary>A separate "computer": its own services and its own media folder.</summary>

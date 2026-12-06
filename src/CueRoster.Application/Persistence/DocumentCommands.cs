@@ -29,7 +29,9 @@ public sealed class OpenEventCommandHandler(IEventSession session, IEventDocumen
     public async Task<EventId> HandleAsync(OpenEvent command, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(command);
-        var evt = await documents.OpenAsync(command.Path, cancellationToken).ConfigureAwait(false);
+        // ConfigureAwait(true): the event and the session are only touched on
+        // the caller's (UI) thread, so come back to it after the await.
+        var evt = await documents.OpenAsync(command.Path, cancellationToken).ConfigureAwait(true);
         session.Open(evt, command.Path);
         return evt.Id;
     }
@@ -51,9 +53,20 @@ public sealed class SaveEventCommandHandler(IEventSession session, IEventDocumen
         var path = command.Path ?? session.FilePath
             ?? throw new InvalidOperationException("The event has not been saved before; a path is required.");
 
-        var result = await documents.SaveAsync(evt, path, cancellationToken).ConfigureAwait(false);
+        // The store takes its snapshot before its first await; edits made while
+        // the music is copied are not in the file, so they must stay unsaved.
+        var revision = session.Revision;
+        var result = await documents.SaveAsync(evt, path, cancellationToken).ConfigureAwait(true);
         session.MarkSaved(path);
-        recovery.Delete(evt.Id);
+        if (session.Revision != revision + 1 || !ReferenceEquals(session.Current, evt))
+        {
+            session.MarkChanged();
+        }
+        else
+        {
+            recovery.Delete(evt.Id);
+        }
+
         return result;
     }
 }

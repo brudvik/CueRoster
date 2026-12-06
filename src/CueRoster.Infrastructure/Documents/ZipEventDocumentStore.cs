@@ -15,11 +15,21 @@ namespace CueRoster.Infrastructure.Documents;
 /// <param name="time">The clock used for the manifest's save time.</param>
 public sealed class ZipEventDocumentStore(IMediaStore media, TimeProvider time) : IEventDocumentStore
 {
+    // Documents come from other computers, so their sizes are capped: the
+    // JSON parts against running out of memory, music against filling the disk.
+    private const long MaxJsonBytes = 32L * 1024 * 1024;
+    private const long MaxMediaFileBytes = 1024L * 1024 * 1024;
+
     /// <inheritdoc />
     public async Task<SaveResult> SaveAsync(CompetitionEvent evt, string path, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(evt);
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
+
+        // Read the event before the first await, on the caller's thread, so a
+        // change made while the music is copied cannot tear the snapshot.
+        var snapshot = evt.ToSnapshot();
+        var hashes = evt.GetReferencedAudio().Order(StringComparer.Ordinal).ToList();
 
         var fullPath = Path.GetFullPath(path);
         var folder = Path.GetDirectoryName(fullPath)!;
@@ -36,9 +46,9 @@ public sealed class ZipEventDocumentStore(IMediaStore media, TimeProvider time) 
             {
                 using var zip = new ZipArchive(file, ZipArchiveMode.Create);
                 await WriteJsonAsync(zip, DocumentFormat.ManifestEntry, CreateManifest(), cancellationToken).ConfigureAwait(false);
-                await WriteJsonAsync(zip, DocumentFormat.EventEntry, evt.ToSnapshot(), cancellationToken).ConfigureAwait(false);
+                await WriteJsonAsync(zip, DocumentFormat.EventEntry, snapshot, cancellationToken).ConfigureAwait(false);
 
-                foreach (var hash in evt.GetReferencedAudio().Order(StringComparer.Ordinal))
+                foreach (var hash in hashes)
                 {
                     if (media.FindPath(hash) is { } source)
                     {
@@ -89,7 +99,7 @@ public sealed class ZipEventDocumentStore(IMediaStore media, TimeProvider time) 
                 var snapshot = await ReadJsonAsync<EventSnapshot>(zip, DocumentFormat.EventEntry, cancellationToken)
                     .ConfigureAwait(false);
                 var evt = CompetitionEvent.FromSnapshot(snapshot);
-                await ExtractMediaAsync(zip, cancellationToken).ConfigureAwait(false);
+                await ExtractMediaAsync(zip, evt.GetReferencedAudio(), cancellationToken).ConfigureAwait(false);
                 return evt;
             }
         }
@@ -102,19 +112,27 @@ public sealed class ZipEventDocumentStore(IMediaStore media, TimeProvider time) 
     /// <summary>
     /// Copies music from the document into the local store. Files already
     /// stored are skipped. The hash is checked against the file name, so a
-    /// damaged or tampered file is detected instead of played.
+    /// damaged or tampered file is detected instead of played. Only music the
+    /// event uses is extracted, so a document cannot fill the store with
+    /// files nothing refers to.
     /// </summary>
-    private async Task ExtractMediaAsync(ZipArchive zip, CancellationToken cancellationToken)
+    private async Task ExtractMediaAsync(ZipArchive zip, IEnumerable<string> referenced, CancellationToken cancellationToken)
     {
+        var wanted = referenced.ToHashSet(StringComparer.Ordinal);
         foreach (var entry in zip.Entries.Where(entry => entry.FullName.StartsWith(DocumentFormat.MediaFolder, StringComparison.Ordinal)))
         {
             var expected = Path.GetFileNameWithoutExtension(entry.Name);
-            if (media.Contains(expected))
+            if (!wanted.Remove(expected) || media.Contains(expected))
             {
                 continue;
             }
 
-            var stream = await entry.OpenAsync(cancellationToken).ConfigureAwait(false);
+            if (entry.Length > MaxMediaFileBytes)
+            {
+                throw new InvalidDataException($"Music file {entry.Name} is too large.");
+            }
+
+            var stream = new LimitedReadStream(await entry.OpenAsync(cancellationToken).ConfigureAwait(false), MaxMediaFileBytes);
             await using (stream.ConfigureAwait(false))
             {
                 var actual = await media.AddAsync(stream, Path.GetExtension(entry.Name), cancellationToken).ConfigureAwait(false);
@@ -146,7 +164,12 @@ public sealed class ZipEventDocumentStore(IMediaStore media, TimeProvider time) 
     private static async Task<T> ReadJsonAsync<T>(ZipArchive zip, string name, CancellationToken cancellationToken)
     {
         var entry = zip.GetEntry(name) ?? throw new EventDocumentException($"The document has no {name}.");
-        var stream = await entry.OpenAsync(cancellationToken).ConfigureAwait(false);
+        if (entry.Length > MaxJsonBytes)
+        {
+            throw new InvalidDataException($"{name} is too large.");
+        }
+
+        var stream = new LimitedReadStream(await entry.OpenAsync(cancellationToken).ConfigureAwait(false), MaxJsonBytes);
         await using (stream.ConfigureAwait(false))
         {
             return await JsonSerializer.DeserializeAsync<T>(stream, DocumentFormat.JsonOptions, cancellationToken)

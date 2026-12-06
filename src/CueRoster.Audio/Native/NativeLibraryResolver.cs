@@ -40,9 +40,12 @@ internal static class NativeLibraryResolver
         }
 
         // Not found next to the app (for example a packaged build that flattens
-        // native files): fall back to the normal search, which looks in the
-        // application folder and system paths.
-        return NativeLibrary.TryLoad(libraryName, assembly, searchPath, out handle) ? handle : IntPtr.Zero;
+        // native files): look in the application's own folder only. The
+        // default search can include the current folder, where a planted
+        // library next to a double-clicked document could be loaded.
+        return NativeLibrary.TryLoad(libraryName, assembly, DllImportSearchPath.AssemblyDirectory, out handle)
+            ? handle
+            : IntPtr.Zero;
     }
 
     private static string RuntimeFolder()

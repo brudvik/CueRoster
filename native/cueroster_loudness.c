@@ -154,7 +154,11 @@ static ma_result cra_measure_decoder(const char* path_utf8, cra_meter* m)
     result = ma_decoder_init_file(path_utf8, &config, &decoder);
 #endif
     if (result != MA_SUCCESS) return result;
-    if (decoder.outputChannels == 0 || decoder.outputChannels > 4096) { ma_decoder_uninit(&decoder); return MA_INVALID_FILE; }
+    /* A rate under 10 Hz would make the 100 ms step zero frames long. */
+    if (decoder.outputChannels == 0 || decoder.outputChannels > 4096 || decoder.outputSampleRate < 10) {
+        ma_decoder_uninit(&decoder);
+        return MA_INVALID_FILE;
+    }
 
     cra_meter_init(m, decoder.outputChannels, decoder.outputSampleRate);
     for (;;) {
@@ -176,6 +180,7 @@ static ma_result cra_measure_os(const char* path_utf8, cra_meter* m)
     ma_uint32 c, channels;
     ma_result result = cra_os_decode(path_utf8, &pcm);
     if (result != MA_SUCCESS) return result;
+    if (pcm.channels == 0 || pcm.sample_rate < 10) { cra_pcm_free(&pcm); return MA_INVALID_FILE; }
 
     cra_meter_init(m, pcm.channels, pcm.sample_rate);
     channels = pcm.channels > CRA_LN_MAX_CHANNELS ? CRA_LN_MAX_CHANNELS : pcm.channels;

@@ -40,7 +40,7 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
                 var file = JsonSerializer.Deserialize<SettingsFile>(File.ReadAllText(path), Json);
                 return file is null ? MachineSettings.Default : ToSettings(file);
             }
-            catch (Exception ex) when (ex is JsonException or DomainException or IOException)
+            catch (Exception ex) when (ex is JsonException or DomainException or IOException or ArgumentException or OverflowException)
             {
                 SetAside();
                 return MachineSettings.Default;

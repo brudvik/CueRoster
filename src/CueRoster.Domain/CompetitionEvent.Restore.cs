@@ -12,8 +12,10 @@ namespace CueRoster.Domain;
 // A file may come from another PC, an older version or a damaged copy, so the
 // same rules are checked as when the event was built by hand: names are
 // validated, duplicates and dangling references are rejected, and an entry is
-// scheduled at most once. A broken file fails with a DomainException instead
-// of producing an inconsistent event. Identifiers are kept as stored.
+// scheduled at most once. Missing lists, duplicate identifiers and absurd
+// durations are rejected too, because the JSON reader does not enforce them.
+// A broken file fails with a DomainException instead of producing an
+// inconsistent event or crashing. Identifiers are kept as stored.
 public sealed partial class CompetitionEvent
 {
     /// <summary>Rebuilds an event from a snapshot, checking every domain rule.</summary>
@@ -30,41 +32,45 @@ public sealed partial class CompetitionEvent
         }
 
         var evt = new CompetitionEvent(new EventId(snapshot.Id), Guard.Name(snapshot.Name, "Event"), snapshot.Date);
-        evt.RestoreHalls(snapshot.Halls);
-        evt.RestoreTeams(snapshot.Teams);
-        evt.RestoreRunOrders(snapshot.RunOrders);
+        var ids = new HashSet<Guid>();
+        evt.RestoreHalls(Stored(snapshot.Halls), ids);
+        evt.RestoreTeams(Stored(snapshot.Teams), ids);
+        evt.RestoreRunOrders(Stored(snapshot.RunOrders), ids);
         evt.IsSetupLocked = snapshot.SetupLocked;
 
-        foreach (var favorite in snapshot.Favorites)
+        foreach (var favorite in Stored(snapshot.Favorites))
         {
+            Unique(ids, favorite.Id);
             evt._favorites.Add(new Favorite(new FavoriteId(favorite.Id), favorite.Title, ToAsset(favorite.Asset)));
         }
 
-        foreach (var entry in snapshot.ChangeLog)
+        foreach (var entry in Stored(snapshot.ChangeLog))
         {
             evt.ChangeLog.Append(new ChangeLogEntry(
                 entry.Timestamp,
-                entry.Operator,
-                entry.Machine,
+                entry.Operator ?? string.Empty,
+                entry.Machine ?? string.Empty,
                 entry.Zone is { } zone ? new ZoneId(zone) : null,
-                entry.Action,
-                entry.Details));
+                entry.Action ?? string.Empty,
+                entry.Details ?? string.Empty));
         }
 
         return evt;
     }
 
-    private void RestoreHalls(IEnumerable<HallSnapshot> halls)
+    private void RestoreHalls(IEnumerable<HallSnapshot> halls, HashSet<Guid> ids)
     {
         foreach (var stored in halls)
         {
+            Unique(ids, stored.Id);
             var name = Guard.Name(stored.Name, "Hall");
             Guard.UniqueName(_halls.Select(hall => hall.Name), name, "Hall");
             var hall = new Hall(new HallId(stored.Id), name);
             _halls.Add(hall);
 
-            foreach (var storedZone in stored.Zones)
+            foreach (var storedZone in Stored(stored.Zones))
             {
+                Unique(ids, storedZone.Id);
                 var zoneName = Guard.Name(storedZone.Name, "Zone");
                 Guard.UniqueName(hall.Zones.Select(zone => zone.Name), zoneName, "Zone");
                 var zone = new Zone(new ZoneId(storedZone.Id), hall.Id, zoneName);
@@ -74,17 +80,19 @@ public sealed partial class CompetitionEvent
         }
     }
 
-    private void RestoreTeams(IEnumerable<TeamSnapshot> teams)
+    private void RestoreTeams(IEnumerable<TeamSnapshot> teams, HashSet<Guid> ids)
     {
         foreach (var stored in teams)
         {
+            Unique(ids, stored.Id);
             var name = Guard.Name(stored.Name, "Team");
             Guard.UniqueName(_teams.Select(team => team.Name), name, "Team");
             var team = new Team(new TeamId(stored.Id), name, Guard.OptionalName(stored.Club, "Club"));
             _teams.Add(team);
 
-            foreach (var storedEntry in stored.Entries)
+            foreach (var storedEntry in Stored(stored.Entries))
             {
+                Unique(ids, storedEntry.Id);
                 var entry = new Entry(
                     new EntryId(storedEntry.Id),
                     team.Id,
@@ -93,8 +101,9 @@ public sealed partial class CompetitionEvent
                     ValidMaxDuration(storedEntry.MaxDuration));
                 team.AddEntry(entry);
 
-                foreach (var storedTrack in storedEntry.Tracks)
+                foreach (var storedTrack in Stored(storedEntry.Tracks))
                 {
+                    Unique(ids, storedTrack.Id);
                     var track = new Track(
                         new TrackId(storedTrack.Id), Guard.Name(storedTrack.Title, "Track"), ToAsset(storedTrack.Asset));
                     if (storedTrack.Start != TimeSpan.Zero || storedTrack.End is not null)
@@ -108,13 +117,14 @@ public sealed partial class CompetitionEvent
         }
     }
 
-    private void RestoreRunOrders(IEnumerable<RunOrderSnapshot> runOrders)
+    private void RestoreRunOrders(IEnumerable<RunOrderSnapshot> runOrders, HashSet<Guid> ids)
     {
         foreach (var stored in runOrders)
         {
             var zoneId = new ZoneId(stored.ZoneId);
-            foreach (var item in stored.Items)
+            foreach (var item in Stored(stored.Items))
             {
+                Unique(ids, item.Id);
                 var itemId = new ProgramItemId(item.Id);
                 if (item.Kind == ProgramItemKind.Entry)
                 {
@@ -137,8 +147,26 @@ public sealed partial class CompetitionEvent
         }
     }
 
-    private static AudioAsset ToAsset(AudioAssetSnapshot stored) =>
-        new(stored.ContentHash, stored.FileName, stored.Duration)
+    // A list the file leaves out or sets to null, or a null element in it.
+    private static IEnumerable<T> Stored<T>(IEnumerable<T>? items)
+        where T : class =>
+        (items ?? throw new DomainException("A stored list is missing."))
+            .Select(item => item ?? throw new DomainException("A stored list holds an empty element."));
+
+    // Identifiers are random GUIDs, so one set covers every kind: two things
+    // sharing one would make lookups and removals ambiguous.
+    private static void Unique(HashSet<Guid> ids, Guid id)
+    {
+        if (!ids.Add(id))
+        {
+            throw new DomainException($"The identifier {id} is stored twice.");
+        }
+    }
+
+    private static AudioAsset ToAsset(AudioAssetSnapshot? stored) =>
+        stored is null
+            ? throw new DomainException("A stored track or favorite has no music.")
+            : new(stored.ContentHash, stored.FileName, stored.Duration)
         {
             Loudness = stored is { Loudness: { } lufs, Peak: { } peak } ? Music.Loudness.Create(lufs, peak) : null,
         };

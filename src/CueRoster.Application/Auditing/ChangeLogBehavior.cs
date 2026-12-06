@@ -43,7 +43,9 @@ public sealed class ChangeLogBehavior<TCommand, TResult>(IEventSession session, 
     {
         ArgumentNullException.ThrowIfNull(continuation);
 
-        var result = await continuation().ConfigureAwait(false);
+        // ConfigureAwait(true): the event and the session are only touched on
+        // the caller's (UI) thread, so come back to it after the await.
+        var result = await continuation().ConfigureAwait(true);
 
         // The event is read after the handler ran, so a command that creates or
         // opens an event is logged in that event.

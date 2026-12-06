@@ -171,4 +171,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The default operator name is the computer's user account instead of
   "Unknown".
 
+### Security
+
+- Documents from other computers are read defensively: missing lists,
+  duplicate identifiers and durations over a day are refused with a clear
+  message instead of crashing; the JSON parts and each music file have size
+  limits enforced on what is actually unpacked; only music the event uses is
+  extracted.
+- Registration lists: cells far to the right and very long texts in .xlsx
+  files are ignored instead of exhausting memory, and row numbers in messages
+  follow Excel's own.
+- Linux: ffmpeg is found only in absolute PATH folders and may read only
+  local files in audio containers, so a crafted file cannot make it fetch
+  from the network.
+- The native library is loaded only from the application's folder, and the
+  native decoders cap memory claimed by a file's header.
+- A damaged settings file with out-of-range numbers falls back to defaults.
+
+### Fixed
+
+- Saving no longer marks the event as saved when it was changed while the
+  music was being copied, and the snapshot is taken before copying starts.
+
 [Unreleased]: https://github.com/brudvik/CueRoster/commits/main

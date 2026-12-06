@@ -45,6 +45,20 @@ public sealed class EntrySheetTests : IDisposable
     }
 
     [Fact]
+    public void An_xlsx_sheet_keeps_row_numbers_and_ignores_far_away_cells()
+    {
+        // Excel leaves out empty rows; a crafted cell far to the right must not
+        // make the reader allocate millions of empty cells.
+        var path = Path.Combine(_temp.Path, "hull.xlsx");
+        WriteXlsx(path, "<row r=\"6\"><c r=\"A6\" t=\"inlineStr\"><is><t>Uten innslag</t></is></c><c r=\"ZZZZZZZZ6\"><v>1</v></c></row>");
+
+        var sheet = new EntrySheetReader().Read(path);
+
+        Assert.Single(sheet.Rows);
+        Assert.Equal(6, Assert.Single(sheet.Skipped).Row);
+    }
+
+    [Fact]
     public void A_sheet_without_team_and_entry_columns_is_refused()
     {
         var path = Path.Combine(_temp.Path, "feil.csv");
@@ -63,7 +77,7 @@ public sealed class EntrySheetTests : IDisposable
         Assert.Equal(seconds, EntrySheetReader.ParseDuration(text)!.Value.TotalSeconds, 0);
 
     /// <summary>A minimal workbook: the parts Excel needs to open it, and no more.</summary>
-    private static void WriteXlsx(string path)
+    private static void WriteXlsx(string path, string extraRows = "")
     {
         const string main = "http://schemas.openxmlformats.org/spreadsheetml/2006/main";
         const string rel = "http://schemas.openxmlformats.org/officeDocument/2006/relationships";
@@ -80,6 +94,6 @@ public sealed class EntrySheetTests : IDisposable
         Part("xl/worksheets/sheet1.xml", $"<worksheet xmlns=\"{main}\"><sheetData>"
             + "<row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c><c r=\"D1\" t=\"s\"><v>2</v></c></row>"
             + "<row r=\"2\"><c r=\"A2\" t=\"s\"><v>3</v></c><c r=\"B2\" t=\"s\"><v>4</v></c><c r=\"D2\"><v>0.001736111</v></c></row>"
-            + "</sheetData></worksheet>");
+            + extraRows + "</sheetData></worksheet>");
     }
 }
