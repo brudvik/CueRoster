@@ -27,6 +27,19 @@ public sealed class LiveStatusTests
         Assert.Equal(Display.Delay, message.Display.Delay);
     }
 
+    [Fact]
+    public void The_position_travels_with_the_display_and_nonsense_is_dropped()
+    {
+        var position = new ShowPosition(Guid.NewGuid(), Guid.NewGuid(), Guid.NewGuid(), 83_000, true, Guid.NewGuid(), 1);
+
+        var read = LiveStatusMessage.Read(LiveStatusMessage.Write(Guid.NewGuid(), Display with { Position = position }))!;
+        var bad = LiveStatusMessage.Read(LiveStatusMessage.Write(Guid.NewGuid(), Display with { Position = position with { ElapsedMs = -5 } }))!;
+
+        Assert.Equal(position, read.Display.Position);
+        Assert.Null(bad.Display.Position);
+        Assert.Equal("Fjordbyen Drill", bad.Display.Now!.Title);
+    }
+
     [Theory]
     [InlineData("")]
     [InlineData("not json")]

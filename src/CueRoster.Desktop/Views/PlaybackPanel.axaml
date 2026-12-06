@@ -28,6 +28,9 @@
         </ComboBox.ItemTemplate>
       </ComboBox>
 
+      <!-- Standby: follow another computer of this event and take over its zone -->
+      <views:StandbyPanel DataContext="{Binding $parent[UserControl].((vm:MainViewModel)DataContext).Standby}" />
+
       <!-- The sound output is missing (unplugged): say so, and offer the system default -->
       <Border IsVisible="{Binding HasOutputAlert}" BorderBrush="{DynamicResource CueRoster.WarningBrush}"
               BorderThickness="2" CornerRadius="6" Padding="10,8" Margin="0,4,0,0">

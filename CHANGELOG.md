@@ -182,6 +182,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
+- Standby computer: a second computer with the same event follows the one
+  that runs a zone (which shares on the network) and shows that it is in
+  step. When the other goes quiet for three seconds, the operator takes over
+  with one click: ready for the next cue, or resuming the track that was
+  playing from where it was. Nothing is taken over by itself.
 - Keyboard shortcuts: Ctrl+1 to Ctrl+9 play the favorites (numbered in the
   list; Ctrl so a stray digit never fades a team's music out), and F1 shows
   every key (also on the View tab).

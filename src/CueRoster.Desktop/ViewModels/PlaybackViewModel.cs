@@ -149,6 +149,18 @@ public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
         }
     }
 
+    /// <summary>
+    /// After this computer took over a zone from another: logs the operator's
+    /// new zone and shows it in the zone list, without moving GO's place.
+    /// </summary>
+    /// <param name="zone">The zone taken over.</param>
+    /// <returns>A task that completes when the panel shows the zone.</returns>
+    public async Task AfterTakeOverAsync(ZoneId zone)
+    {
+        await Context.Send(new SetOperator(_operatorName, zone)).ConfigureAwait(true);
+        await RefreshAsync(true).ConfigureAwait(true);
+    }
+
     private async Task ChooseZoneAsync(ZoneId zone)
     {
         // The operator's zone is part of the log context, so the log shows

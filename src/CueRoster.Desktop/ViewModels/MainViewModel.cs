@@ -204,6 +204,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         _session.Changed -= OnSessionChanged;
         _autosave?.Stop();
         _sharer?.Dispose();
+        Standby.Dispose();
         Playback.Dispose();
     }
 

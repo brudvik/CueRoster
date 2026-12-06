@@ -28,6 +28,10 @@ internal sealed record LiveStatusMessage(string App, int Version, Guid Sender, H
     /// <summary>The most lines kept from a received packet.</summary>
     public const int MaxLines = 20;
 
+    // A position outside these is not a real one: dropped, the display kept.
+    private const long MaxElapsedMs = 24L * 60 * 60 * 1000;
+    private const int MaxTrack = 1000;
+
     private static readonly JsonSerializerOptions Options = new() { MaxDepth = 8 };
 
     /// <summary>Writes the packet for <paramref name="display"/>.</summary>
@@ -77,6 +81,7 @@ internal sealed record LiveStatusMessage(string App, int Version, Guid Sender, H
             Machine = Text(display.Machine),
             Now = display.Now is { } now ? Clean(now) : null,
             Upcoming = [.. display.Upcoming.Take(MaxLines).Select(Clean)],
+            Position = display.Position is { ElapsedMs: >= 0 and <= MaxElapsedMs, NextTrack: >= 0 and <= MaxTrack } position ? position : null,
         };
 
     private static HallDisplayLine Clean(HallDisplayLine line) =>

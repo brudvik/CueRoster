@@ -1150,4 +1150,37 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   <data name="Keys_DoubleClickText" xml:space="preserve">
     <value>En programlinje: gjør den til neste for GO. Et lag, innslag eller spor: rediger det.</value>
   </data>
+  <data name="Standby_Start" xml:space="preserve">
+    <value>Vær reserve for en annen PC …</value>
+  </data>
+  <data name="Standby_Hint" xml:space="preserve">
+    <value>Følger PC-en som kjører en sone i dette stevnet, så denne kan overta hvis den svikter. Den PC-en må dele på nettverket (Fil, Innstillinger), og denne må ha samme stevnefil.</value>
+  </data>
+  <data name="Standby_Title" xml:space="preserve">
+    <value>Reserve</value>
+  </data>
+  <data name="Standby_Stop" xml:space="preserve">
+    <value>Avslutt</value>
+  </data>
+  <data name="Standby_Searching" xml:space="preserve">
+    <value>Ser etter en PC som kjører dette stevnet …</value>
+  </data>
+  <data name="Standby_SearchingHint" xml:space="preserve">
+    <value>Slå på deling på nettverket på PC-en som kjører sonen (Fil, Innstillinger). Begge må være på samme nettverk og ha samme stevnefil.</value>
+  </data>
+  <data name="Standby_Status" xml:space="preserve">
+    <value>Spiller: {0} · {1} · hørt for {2} s siden</value>
+  </data>
+  <data name="Standby_Lost" xml:space="preserve">
+    <value>PC-en har sluttet å svare. Vil du overta?</value>
+  </data>
+  <data name="Standby_Resume" xml:space="preserve">
+    <value>Overta og fortsett {0} fra {1}</value>
+  </data>
+  <data name="Standby_TakeOverNext" xml:space="preserve">
+    <value>Overta: klar for neste</value>
+  </data>
+  <data name="Standby_Mismatch" xml:space="preserve">
+    <value>Stevnet på denne PC-en stemmer ikke med den andre PC-en. Åpne samme stevnefil (eller sonepakke) og prøv igjen.</value>
+  </data>
 </root>

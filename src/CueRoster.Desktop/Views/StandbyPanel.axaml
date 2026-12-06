@@ -1,0 +1,50 @@
+<!--
+  Standby in the playback panel. Off: a small link to stand by for another
+  computer. On: which computer is followed and what it plays; when it goes
+  quiet the card turns to the warning colour and offers to take over, ready
+  for the next cue or resuming the track from where it was. Taking over is
+  possible at any time, and never happens by itself.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             x:Class="CueRoster.Desktop.Views.StandbyPanel"
+             x:DataType="vm:StandbyViewModel">
+  <StackPanel>
+    <Button Classes="link" Content="{loc:Localize Standby_Start}" Command="{Binding StartCommand}" IsVisible="{Binding !IsActive}"
+            HorizontalAlignment="Left" Padding="0,2" Background="Transparent" BorderThickness="0"
+            Foreground="{DynamicResource CueRoster.AccentBrush}" ToolTip.Tip="{loc:Localize Standby_Hint}" />
+
+    <Border IsVisible="{Binding IsActive}" Classes="card" BorderThickness="2" Margin="0,6,0,0"
+            BorderBrush="{DynamicResource CueRoster.AccentBrush}" Classes.lost="{Binding IsLost}">
+      <Border.Styles>
+        <Style Selector="Border.lost">
+          <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.WarningBrush}" />
+        </Style>
+      </Border.Styles>
+      <StackPanel Spacing="8">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Content="{loc:Localize Standby_Stop}" Command="{Binding StopCommand}" Padding="8,2" />
+          <TextBlock Text="{loc:Localize Standby_Title}" Classes="ink" FontWeight="SemiBold" VerticalAlignment="Center" />
+        </DockPanel>
+        <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding Selected}" HorizontalAlignment="Stretch"
+                  IsVisible="{Binding !IsSearching}">
+          <ComboBox.ItemTemplate>
+            <DataTemplate x:DataType="vm:StandbySource">
+              <TextBlock Text="{Binding Name}" />
+            </DataTemplate>
+          </ComboBox.ItemTemplate>
+        </ComboBox>
+        <TextBlock Text="{Binding StatusText}" Classes="muted" TextWrapping="Wrap" FontFeatures="+tnum" />
+        <TextBlock Text="{loc:Localize Standby_SearchingHint}" Classes="muted" TextWrapping="Wrap" IsVisible="{Binding IsSearching}" />
+        <TextBlock Text="{loc:Localize Standby_Lost}" Classes="warning" TextWrapping="Wrap" IsVisible="{Binding IsLost}" />
+        <Button Classes="accent" HorizontalAlignment="Stretch" Command="{Binding TakeOverResumeCommand}" IsVisible="{Binding CanResume}">
+          <TextBlock Text="{Binding ResumeText}" TextWrapping="Wrap" TextAlignment="Center" />
+        </Button>
+        <Button HorizontalAlignment="Stretch" HorizontalContentAlignment="Center" Content="{loc:Localize Standby_TakeOverNext}"
+                Command="{Binding TakeOverNextCommand}" IsVisible="{Binding !IsSearching}" />
+      </StackPanel>
+    </Border>
+  </StackPanel>
+</UserControl>

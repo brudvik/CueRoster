@@ -31,7 +31,14 @@ public sealed record HallDisplay(
     HallDisplayLine? Now,
     IReadOnlyList<HallDisplayLine> Upcoming,
     TimeSpan? Delay,
-    string Machine);
+    string Machine)
+{
+    /// <summary>
+    /// Gets where the player is, for a standby computer that may take over;
+    /// <see langword="null"/> from older versions.
+    /// </summary>
+    public ShowPosition? Position { get; init; }
+}
 
 /// <summary>One line on a hall screen.</summary>
 /// <param name="Title">The team, or the break's text.</param>
@@ -71,7 +78,10 @@ public sealed class GetHallDisplayHandler(IEventSession session, ShowPlayer play
         var zoneInfo = evt.GetZone(zone);
         return Task.FromResult<HallDisplay?>(new HallDisplay(
             zone.Value, evt.Name, evt.GetHall(zoneInfo.HallId).Name, zoneInfo.Name, now, upcoming,
-            schedule.Delay, session.CurrentOperator.Machine));
+            schedule.Delay, session.CurrentOperator.Machine)
+        {
+            Position = ShowPosition.From(evt, status),
+        });
     }
 
     private static HallDisplayLine ToLine(CompetitionEvent evt, ProgramItem item, TimeOnly? expected)

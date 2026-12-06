@@ -58,10 +58,11 @@ public sealed partial class ShowPlayer
     /// <summary>Moves the cursor one cue forward (skips a cue), without changing what plays.</summary>
     public void StepForward() => MoveCursor(+1);
 
-    /// <summary>Makes <paramref name="item"/>'s first track the cue GO starts next.</summary>
+    /// <summary>Makes a track of <paramref name="item"/> (its first, unless told) the cue GO starts next.</summary>
     /// <param name="item">A line of the played zone's program.</param>
+    /// <param name="trackIndex">Which of its tracks; the first when it has no such track.</param>
     /// <returns><see langword="false"/> when the line is not in that program.</returns>
-    public bool CueItem(ProgramItemId item)
+    public bool CueItem(ProgramItemId item, int trackIndex = 0)
     {
         lock (_gate)
         {
@@ -79,6 +80,11 @@ public sealed partial class ShowPlayer
             if (index < 0)
             {
                 return false;
+            }
+
+            for (var i = index; i < cues.Count && cues[i].Item == item; i++)
+            {
+                index = cues[i].TrackIndex == trackIndex ? i : index;
             }
 
             _cursor = CueCursor.At(cues, index);

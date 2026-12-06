@@ -1150,4 +1150,37 @@ Trim the silence away? A little of it is kept.</value>
   <data name="Keys_DoubleClickText" xml:space="preserve">
     <value>A program line: make it next for GO. A team, entry or track: edit it.</value>
   </data>
+  <data name="Standby_Start" xml:space="preserve">
+    <value>Stand by for another computer…</value>
+  </data>
+  <data name="Standby_Hint" xml:space="preserve">
+    <value>Follows the computer that runs a zone of this event, so this one can take over if it fails. That computer must share on the network (File, Settings), and this one needs the same event file.</value>
+  </data>
+  <data name="Standby_Title" xml:space="preserve">
+    <value>Standby</value>
+  </data>
+  <data name="Standby_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Standby_Searching" xml:space="preserve">
+    <value>Looking for a computer that runs this event…</value>
+  </data>
+  <data name="Standby_SearchingHint" xml:space="preserve">
+    <value>Turn on sharing on the network on the computer that runs the zone (File, Settings). Both must be on the same network and have the same event file.</value>
+  </data>
+  <data name="Standby_Status" xml:space="preserve">
+    <value>Plays: {0} · {1} · heard {2} s ago</value>
+  </data>
+  <data name="Standby_Lost" xml:space="preserve">
+    <value>The computer has stopped answering. Take over?</value>
+  </data>
+  <data name="Standby_Resume" xml:space="preserve">
+    <value>Take over and resume {0} from {1}</value>
+  </data>
+  <data name="Standby_TakeOverNext" xml:space="preserve">
+    <value>Take over: ready for the next cue</value>
+  </data>
+  <data name="Standby_Mismatch" xml:space="preserve">
+    <value>This computer's event does not match the other computer's. Open the same event file (or zone package) and try again.</value>
+  </data>
 </root>
