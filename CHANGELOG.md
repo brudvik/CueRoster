@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.1.0] - 2026-12-06
+
 ### Added
 
 - Solution skeleton for .NET 10 with the layers `CueRoster.Domain`,
@@ -313,6 +315,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - MIDI on macOS through CoreMIDI: the outputs window lists the Mac's MIDI
   destinations (interfaces, and the IAC driver between programs), and notes
   and MIDI Show Control go to them as on Windows and Linux.
+- Feature documentation in `docs/features/`, grouped by area (getting
+  started, setting up an event, sequences, running the show, the hall
+  screen, show outputs, sharing and records), with screenshots of every
+  part of the app in `docs/images/`, taken in English and dark mode with a
+  made-up event and synthetic music.
 
 ### Changed
 
@@ -465,4 +472,5 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Saving no longer marks the event as saved when it was changed while the
   music was being copied, and the snapshot is taken before copying starts.
 
-[Unreleased]: https://github.com/brudvik/CueRoster/commits/main
+[Unreleased]: https://github.com/brudvik/CueRoster/compare/v0.1.0...HEAD
+[0.1.0]: https://github.com/brudvik/CueRoster/releases/tag/v0.1.0

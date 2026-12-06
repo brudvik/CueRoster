@@ -1,5 +1,17 @@
 <p align="center">
-  <img src="assets/png/cueroster-logo-light-1200.png" alt="CueRoster" width="480">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/png/cueroster-logo-dark-1200.png">
+    <img src="assets/png/cueroster-logo-light-1200.png" alt="CueRoster" width="480">
+  </picture>
+</p>
+
+<p align="center">
+  <a href="https://github.com/brudvik/CueRoster/actions/workflows/ci.yml"><img src="https://github.com/brudvik/CueRoster/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://github.com/brudvik/CueRoster/releases/latest"><img src="https://img.shields.io/github/v/release/brudvik/CueRoster?sort=semver" alt="Latest release"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/github/license/brudvik/CueRoster" alt="MIT licence"></a>
+  <img src="https://img.shields.io/badge/.NET-10-512BD4" alt=".NET 10">
+  <img src="https://img.shields.io/badge/platforms-Windows%20%7C%20Linux%20%7C%20macOS-informational" alt="Windows, Linux and macOS">
+  <img src="https://img.shields.io/badge/languages-English%20%7C%20Norsk-informational" alt="English and Norwegian">
 </p>
 
 # CueRoster
@@ -10,23 +22,43 @@ CueRoster is a free, open-source desktop application for events where teams
 perform to music. It was born from Norwegian drill, but fits dance,
 cheerleading, rhythmic gymnastics, figure skating and similar sports.
 
+![CueRoster playing a show](docs/images/main-playing.png)
+
 - An **event** has halls, each split into **zones**; one PC runs one zone.
 - **Teams** register **entries**, each with one or more music **tracks** and
-  an optional maximum time.
+  an optional maximum time. Import them from a spreadsheet.
 - The organiser sets up the whole event and shares it with volunteers, as the
   whole event or as a package for one zone.
 - During the show the operator plays the **program** with one key (GO), can
   go back, start any single track, and switch to **favorites** such as break
   music without losing the place.
-- Every change made on the day is logged.
+- **Sequences** play several tracks as one performance, with waits,
+  crossfades, fades and cue points for lighting, sound and video.
+- A **hall screen** shows who is on the floor, who is next and who should
+  get ready, and **show outputs** (OSC, MIDI, timecode) drive lighting
+  desks, QLab and video.
+- Every change made on the day is logged, and can be undone.
 
 The interface feels like Microsoft Word, so first-time volunteers find their
 way. English and Norwegian, light and dark mode, on Windows, Linux and macOS.
 
-> **Status:** early development (0.1 in progress): the show can be set up
-> and run, music is played with GO, and every change is logged. See the
-> [concept](docs/konsept/index.html) (Norwegian) and the
-> [changelog](CHANGELOG.md).
+**[See every feature, with screenshots →](docs/features/README.md)**
+
+<table>
+  <tr>
+    <td><a href="docs/features/sequences.md"><img src="docs/images/sequence.png" alt="Sequence window"></a></td>
+    <td><a href="docs/features/hall-screen.md"><img src="docs/images/hall-active.png" alt="Hall screen"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/features/sequences.md">Sequences with cue points</a></td>
+    <td align="center"><a href="docs/features/hall-screen.md">The hall screen</a></td>
+  </tr>
+</table>
+
+> **Status:** version 0.1, the first release. The show can be set up and
+> run from start to finish; see the [changelog](CHANGELOG.md) and the
+> [concept](docs/konsept/index.html) (Norwegian). Feedback and bug reports
+> are welcome in the [issues](https://github.com/brudvik/CueRoster/issues).
 
 ## Install
 
@@ -60,6 +92,9 @@ Options: `--lang en|nb` and `--theme system|light|dark`.
 
 ## Documentation
 
+- [Features, with screenshots](docs/features/README.md): getting started,
+  setting up an event, sequences, running the show, the hall screen, show
+  outputs, and sharing and records
 - [Architecture](docs/architecture.md)
 - [Connections: lighting, sound, video and hall screens](docs/connections.md)
 - [Show signals: OSC, MIDI and timecode](docs/show-signals.md)

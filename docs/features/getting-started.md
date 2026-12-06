@@ -1,0 +1,125 @@
+# Getting started and the workspace
+
+[All features](README.md)
+
+## The welcome page
+
+![Welcome page](../images/welcome.png)
+
+When no event is open, CueRoster offers to make a **new event** or **open**
+one: your own, or one the organiser sent you. Three things work without an
+event at all:
+
+- the **hall screen**, following another computer on the network
+  ([hall screen](hall-screen.md));
+- the **show outputs** this computer sends to lighting, sound and video
+  ([show outputs](show-outputs.md));
+- the **settings** for sound outputs, headphones, language and look.
+
+## Choosing the zone this computer plays
+
+![Choosing a zone](../images/zone-choice.png)
+
+An event usually has several zones, and each computer plays one of them.
+When you open an event with more than one zone, CueRoster asks which zone
+this computer plays. You can change it later at the top of the right-hand
+panel. The choice belongs to the computer and is not saved in the event, so
+the same file works on every computer in the hall.
+
+## The workspace
+
+![The main window](../images/main.png)
+
+The window is laid out like a word processor, so a first-time volunteer
+finds their way:
+
+- The **ribbon** at the top has tabs: File, Home, Event, Teams, Program and
+  View. Each tab groups its buttons by task.
+- The **navigation pane** on the left lists the halls and their zones. Pick a
+  zone to see its program.
+- The **page** in the middle shows the program, the teams, the change log or
+  the check, depending on what you chose.
+- The **right-hand panel** is for the show: the zone, what plays now, the
+  level meter, the big GO button, the playback buttons, sound, favorites and
+  standby ([running the show](running-the-show.md)).
+- The **status bar** tells you whether everything is saved, whether the
+  setup is locked, the most useful keys and the version.
+
+### The ribbon tabs
+
+**Home**: the show itself (GO, back, skip, pause, fade out, stop),
+favorites, saving, undo and redo, and the show-day tools: check, sound
+check, hall screen, outputs and the setup lock.
+
+![Home tab](../images/ribbon-home.png)
+
+**Event**: rename the event, set the operator's name, save a zone package,
+and add, rename or remove halls and zones.
+
+![Event tab](../images/ribbon-event.png)
+
+**Teams**: register and import teams, add entries, open an entry's
+sequence and speaker's text, add music, and listen to it on the speakers,
+on headphones (preview) or in the warm-up area.
+
+![Teams tab](../images/ribbon-teams.png)
+
+**Program**: add entries and breaks to the zone's program and order them,
+set the start time and break lengths, choose which line GO starts next, and
+print or export.
+
+![Program tab](../images/ribbon-program.png)
+
+**View**: switch between the pages, open the keyboard shortcuts and the hall
+screen, and choose light, dark or the system's look.
+
+![View tab](../images/ribbon-view.png)
+
+## Settings
+
+![The File page with settings](../images/backstage.png)
+
+**File** opens a full page with the usual file commands (new, open, save,
+save as, save zone package, print and export, close), the event's details
+and the operator's name. The **settings for this computer** are kept on the
+computer, not in the event:
+
+- **Language**: English or Norwegian (Bokmål). You can also start with
+  `--lang en` or `--lang nb`.
+- **Light or dark**, or follow the system. You can also start with
+  `--theme light|dark|system`.
+- **Sound output**: where the show plays.
+- **Preview output**: headphones, so you can listen to a track without the
+  hall hearing it.
+- **Warm-up output**: speakers in the warm-up area.
+- **Equal loudness** (EBU R128): plays every track at the same loudness, so
+  a quiet recording and a loud one sound alike. It is on by default.
+- **Presenter clicker**: Page Down is GO and Page Up steps back.
+- **Share on the local network**, so hall screens and standby computers can
+  follow this computer.
+- **Look for new versions by itself**, and **Check for updates** now.
+
+## Keyboard shortcuts
+
+![Keyboard shortcuts](../images/shortcuts.png)
+
+Press **F1** at any time for the overview. The most important keys:
+
+| Key | Does |
+|---|---|
+| Space | GO: start the next cue of the program |
+| Esc | Fade out what plays |
+| Ctrl+1 … 9 | Play favorite 1 to 9 |
+| Page Down / Page Up | GO and back from a presenter clicker (turn on in the settings) |
+| Ctrl+Z / Ctrl+Y | Undo / redo |
+| Ctrl+S | Save |
+| F11 | Full screen on the hall screen |
+| Double-click | A program line: make it next for GO. A team, entry or track: edit it. |
+
+## Updates
+
+When CueRoster is installed with the installer, it checks the project's
+GitHub releases a minute after start and then once a day, and downloads a
+new version in the background. The new version is used from the next start;
+nothing restarts during a show. You can turn this off in the settings and
+check by hand instead.
