@@ -11,7 +11,8 @@ namespace CueRoster.Desktop.ViewModels;
 /// <param name="Zone">The zone the operator ran, or empty.</param>
 /// <param name="Action">The translated name of the change.</param>
 /// <param name="Details">The change's values (JSON), for answering questions afterwards.</param>
-public sealed record ChangeLogLine(string Time, string Who, string Zone, string Action, string Details);
+/// <param name="Summary">The values people can read, such as "Fanfare · fanfare.mp3 · 0:08".</param>
+public sealed record ChangeLogLine(string Time, string Who, string Zone, string Action, string Details, string Summary);
 
 /// <summary>
 /// The change log page: every change to the event, newest first, so the
@@ -34,6 +35,7 @@ public sealed class ChangeLogViewModel(UiContext context) : PageViewModel(contex
 
         var overview = await Context.Query(new GetEventOverview()).ConfigureAwait(true);
         var zones = overview.Halls.SelectMany(h => h.Zones).ToDictionary(z => z.Zone, z => z.Name);
+        var zoneNames = zones.ToDictionary(z => z.Key.Value, z => z.Value);
         var entries = await Context.Query(new GetChangeLog(null)).ConfigureAwait(true);
         foreach (var entry in entries.Reverse())
         {
@@ -42,7 +44,8 @@ public sealed class ChangeLogViewModel(UiContext context) : PageViewModel(contex
                 $"{entry.Operator} ({entry.Machine})",
                 entry.Zone is { } zone && zones.TryGetValue(zone, out var name) ? name : string.Empty,
                 ActionName(entry.Action),
-                entry.Details));
+                entry.Details,
+                ChangeLogDetails.Summarize(entry.Details, zoneNames)));
         }
     }
 

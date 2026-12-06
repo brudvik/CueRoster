@@ -182,6 +182,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
+- The change log shows each change's names, titles and lengths ("Fanfare ·
+  Fanfare.wav · 0:08") instead of the raw values; the tooltip still has them.
+- The check page shows an icon for every kind of problem, so the rows line up.
+- The "next" badge is hidden on the line on the floor; its next track is
+  shown in bold.
+- Fixed: the break countdown did not turn to the warning colour (the clock
+  and the card in the playback panel, and "Over time" on the hall screen),
+  and a break left an empty line on the hall screen.
 - Icons from Microsoft's Fluent UI System Icons (MIT), the set Office and
   Windows 11 use, in place of the hand-drawn ones.
 - Sound check (Home tab):

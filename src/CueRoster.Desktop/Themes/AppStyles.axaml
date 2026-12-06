@@ -34,6 +34,10 @@
     <Setter Property="FontFeatures" Value="+tnum" />
     <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
   </Style>
+  <!-- A clock in the warning colour (a break in its last minute); after .clock so it wins -->
+  <Style Selector="TextBlock.clock.warning">
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.WarningBrush}" />
+  </Style>
 
   <!-- List rows use the full width, so durations line up on the right. -->
   <Style Selector="ListBoxItem">

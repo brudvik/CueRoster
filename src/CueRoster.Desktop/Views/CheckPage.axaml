@@ -29,8 +29,23 @@
             <DockPanel Margin="0,4">
               <Button DockPanel.Dock="Right" Content="{loc:Localize Cmd_TrimSilence}" Command="{Binding TrimCommand}"
                       IsVisible="{Binding CanTrim}" VerticalAlignment="Center" />
-              <Path DockPanel.Dock="Left" Width="16" Height="16" Stretch="Uniform" Margin="0,2,10,0" VerticalAlignment="Top"
-                    Data="{StaticResource Icon.Music}" Fill="{DynamicResource CueRoster.MutedBrush}" IsVisible="{Binding IsMusic}" />
+              <!-- Every row has an icon for its kind, so the texts line up -->
+              <Border DockPanel.Dock="Left" Classes="tile warning" Margin="0,0,12,0" VerticalAlignment="Top">
+                <Panel>
+                  <Panel.Styles>
+                    <Style Selector="Path">
+                      <Setter Property="Width" Value="16" />
+                      <Setter Property="Height" Value="16" />
+                      <Setter Property="Stretch" Value="Uniform" />
+                      <Setter Property="Fill" Value="{DynamicResource CueRoster.WarningBrush}" />
+                    </Style>
+                  </Panel.Styles>
+                  <Path Data="{StaticResource Icon.Music}" IsVisible="{Binding IsMusic}" />
+                  <Path Data="{StaticResource Icon.List}" IsVisible="{Binding IsUnscheduled}" />
+                  <Path Data="{StaticResource Icon.Zone}" IsVisible="{Binding IsEmptyZone}" />
+                  <Path Data="{StaticResource Icon.Warning}" IsVisible="{Binding IsOther}" />
+                </Panel>
+              </Border>
               <StackPanel Spacing="2">
                 <TextBlock Text="{Binding Subject}" Classes="ink" FontWeight="SemiBold" TextWrapping="Wrap" />
                 <TextBlock Text="{Binding Text}" Classes="warning" TextWrapping="Wrap" />

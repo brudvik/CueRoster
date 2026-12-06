@@ -57,10 +57,14 @@
       </Border>
 
       <!-- A break with a planned length: countdown; warning colour in its last minute -->
-      <Border Classes="card" IsVisible="{Binding HasBreak}" Margin="0,6,0,0" BorderThickness="2"
-              BorderBrush="Transparent" Classes.ending="{Binding IsBreakEnding}">
+      <Border Classes="card break" IsVisible="{Binding HasBreak}" Margin="0,6,0,0" BorderThickness="2"
+              Classes.ending="{Binding IsBreakEnding}">
         <Border.Styles>
-          <Style Selector="Border.ending">
+          <!-- Set by style, not on the element, so the ending style can replace it -->
+          <Style Selector="Border.break">
+            <Setter Property="BorderBrush" Value="Transparent" />
+          </Style>
+          <Style Selector="Border.break.ending">
             <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.WarningBrush}" />
           </Style>
         </Border.Styles>

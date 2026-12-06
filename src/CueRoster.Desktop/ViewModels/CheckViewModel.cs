@@ -20,6 +20,8 @@ public sealed class CheckIssueViewModel
         Text = Describe(issue);
         IsMusic = issue.Kind is ValidationIssueKind.TrackWithSilence or ValidationIssueKind.EntryOverMaxDuration
             or ValidationIssueKind.EntryWithoutTracks;
+        IsUnscheduled = issue.Kind == ValidationIssueKind.EntryNotScheduled;
+        IsEmptyZone = issue.Kind == ValidationIssueKind.ZoneWithoutEntries;
         TrimCommand = trim is null ? null : new RelayCommand(trim);
     }
 
@@ -31,6 +33,15 @@ public sealed class CheckIssueViewModel
 
     /// <summary>Gets whether the problem is about music (shown with a music icon).</summary>
     public bool IsMusic { get; }
+
+    /// <summary>Gets whether the issue is an entry in no program.</summary>
+    public bool IsUnscheduled { get; }
+
+    /// <summary>Gets whether the issue is a zone with an empty program.</summary>
+    public bool IsEmptyZone { get; }
+
+    /// <summary>Gets whether the issue is of another kind (shown with a warning sign).</summary>
+    public bool IsOther => !IsMusic && !IsUnscheduled && !IsEmptyZone;
 
     /// <summary>Gets the command that trims the silence, or <see langword="null"/>.</summary>
     public RelayCommand? TrimCommand { get; }

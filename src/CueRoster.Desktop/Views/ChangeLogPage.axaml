@@ -1,7 +1,8 @@
 <!--
   The change log page: every change to the event, newest first, with who,
   where and when, so the organiser can answer questions afterwards.
-  The details line shows the values of the change as recorded.
+  The details line shows the change's names, titles and lengths; the
+  tooltip shows every value as recorded.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -29,7 +30,7 @@
                   <TextBlock Text="{Binding Who}" Classes="muted" />
                   <TextBlock Text="{Binding Zone}" Classes="muted" />
                 </StackPanel>
-                <TextBlock Text="{Binding Details}" Classes="muted" FontSize="11" TextTrimming="CharacterEllipsis"
+                <TextBlock Text="{Binding Summary}" Classes="muted" TextTrimming="CharacterEllipsis"
                            ToolTip.Tip="{Binding Details}" />
               </StackPanel>
             </Grid>

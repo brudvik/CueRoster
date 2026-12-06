@@ -62,13 +62,18 @@
               <TextBlock Text="{loc:Localize Hall_Now}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
               <TextBlock Text="{Binding NowTitle}" FontSize="96" FontWeight="Bold" TextWrapping="Wrap" MaxLines="2"
                          Foreground="{DynamicResource CueRoster.InkBrush}" />
-              <TextBlock Text="{Binding NowDetail}" FontSize="44" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+              <TextBlock Text="{Binding NowDetail}" FontSize="44" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}"
+                         IsVisible="{Binding NowDetail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
               <!-- A break with a planned length counts down; over time it turns to the warning colour -->
               <TextBlock Text="{Binding BreakText}" FontSize="72" FontWeight="SemiBold" FontFeatures="+tnum" Margin="0,12,0,0"
-                         Foreground="{DynamicResource CueRoster.AccentBrush}" Classes.over="{Binding IsBreakOver}"
+                         Classes="countdown" Classes.over="{Binding IsBreakOver}"
                          IsVisible="{Binding BreakText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
                 <TextBlock.Styles>
-                  <Style Selector="TextBlock.over">
+                  <!-- Colours by style, not on the element, so the over-time style can replace them -->
+                  <Style Selector="TextBlock.countdown">
+                    <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
+                  </Style>
+                  <Style Selector="TextBlock.countdown.over">
                     <Setter Property="Foreground" Value="{DynamicResource CueRoster.WarningBrush}" />
                   </Style>
                 </TextBlock.Styles>

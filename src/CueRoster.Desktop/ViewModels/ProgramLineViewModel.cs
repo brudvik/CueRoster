@@ -117,15 +117,33 @@ public sealed class ProgramLineViewModel : ViewModelBase
     public bool IsNext
     {
         get => _isNext;
-        set => SetProperty(ref _isNext, value);
+        set
+        {
+            if (SetProperty(ref _isNext, value))
+            {
+                OnPropertyChanged(nameof(ShowNextBadge));
+            }
+        }
     }
 
     /// <summary>Gets or sets whether this line was last started by GO.</summary>
     public bool IsCurrent
     {
         get => _isCurrent;
-        set => SetProperty(ref _isCurrent, value);
+        set
+        {
+            if (SetProperty(ref _isCurrent, value))
+            {
+                OnPropertyChanged(nameof(ShowNextBadge));
+            }
+        }
     }
+
+    /// <summary>
+    /// Gets whether to show the "next" badge: not while the line itself is on
+    /// the floor (its next track is then shown in bold instead).
+    /// </summary>
+    public bool ShowNextBadge => _isNext && !_isCurrent;
 
     /// <summary>Marks which track GO starts next (-1 for none).</summary>
     /// <param name="index">The track's index in this entry.</param>
