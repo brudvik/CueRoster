@@ -1,7 +1,8 @@
 <!--
   Application root. RequestedThemeVariant="Default" follows the operating
-  system's light or dark setting; the command line can override it
-  (see StartupOptions).
+  system's light or dark setting; the command line and the View tab can
+  override it. Brand colours, icons and the ribbon's look are merged here so
+  every window can use them.
 -->
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -12,11 +13,14 @@
     <ResourceDictionary>
       <ResourceDictionary.MergedDictionaries>
         <ResourceInclude Source="avares://CueRoster/Themes/BrandResources.axaml" />
+        <ResourceInclude Source="avares://CueRoster/Themes/Icons.axaml" />
+        <ResourceInclude Source="avares://CueRoster/Themes/Ribbon.axaml" />
       </ResourceDictionary.MergedDictionaries>
     </ResourceDictionary>
   </Application.Resources>
 
   <Application.Styles>
     <Fluent2Theme />
+    <StyleInclude Source="avares://CueRoster/Themes/AppStyles.axaml" />
   </Application.Styles>
 </Application>

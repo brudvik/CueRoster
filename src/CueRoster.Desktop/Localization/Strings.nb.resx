@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  CueRoster user interface text, Norwegian Bokmål.
+  Keep the keys identical in Strings.resx and Strings.nb.resx (a test checks it).
+-->
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -12,8 +16,485 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Action_AddBreak" xml:space="preserve">
+    <value>Pause lagt til</value>
+  </data>
+  <data name="Action_AddEntry" xml:space="preserve">
+    <value>Innslag lagt til</value>
+  </data>
+  <data name="Action_AddFavorite" xml:space="preserve">
+    <value>Favoritt lagt til</value>
+  </data>
+  <data name="Action_AddHall" xml:space="preserve">
+    <value>Hall lagt til</value>
+  </data>
+  <data name="Action_AddZone" xml:space="preserve">
+    <value>Sone lagt til</value>
+  </data>
+  <data name="Action_AttachTrack" xml:space="preserve">
+    <value>Musikk lagt til</value>
+  </data>
+  <data name="Action_CreateEvent" xml:space="preserve">
+    <value>Event opprettet</value>
+  </data>
+  <data name="Action_MoveFavorite" xml:space="preserve">
+    <value>Favoritt flyttet</value>
+  </data>
+  <data name="Action_MoveProgramItem" xml:space="preserve">
+    <value>Programmet endret rekkefølge</value>
+  </data>
+  <data name="Action_MoveTrack" xml:space="preserve">
+    <value>Spor flyttet</value>
+  </data>
+  <data name="Action_RegisterTeam" xml:space="preserve">
+    <value>Lag påmeldt</value>
+  </data>
+  <data name="Action_RemoveEntry" xml:space="preserve">
+    <value>Innslag fjernet</value>
+  </data>
+  <data name="Action_RemoveFavorite" xml:space="preserve">
+    <value>Favoritt fjernet</value>
+  </data>
+  <data name="Action_RemoveHall" xml:space="preserve">
+    <value>Hall fjernet</value>
+  </data>
+  <data name="Action_RemoveProgramItem" xml:space="preserve">
+    <value>Tatt ut av programmet</value>
+  </data>
+  <data name="Action_RemoveTeam" xml:space="preserve">
+    <value>Lag fjernet</value>
+  </data>
+  <data name="Action_RemoveTrack" xml:space="preserve">
+    <value>Spor fjernet</value>
+  </data>
+  <data name="Action_RemoveZone" xml:space="preserve">
+    <value>Sone fjernet</value>
+  </data>
+  <data name="Action_RenameBreak" xml:space="preserve">
+    <value>Pause endret</value>
+  </data>
+  <data name="Action_RenameEvent" xml:space="preserve">
+    <value>Event fikk nytt navn</value>
+  </data>
+  <data name="Action_RenameFavorite" xml:space="preserve">
+    <value>Favoritt fikk nytt navn</value>
+  </data>
+  <data name="Action_RenameHall" xml:space="preserve">
+    <value>Hall fikk nytt navn</value>
+  </data>
+  <data name="Action_RenameTrack" xml:space="preserve">
+    <value>Spor fikk nytt navn</value>
+  </data>
+  <data name="Action_RenameZone" xml:space="preserve">
+    <value>Sone fikk nytt navn</value>
+  </data>
+  <data name="Action_ScheduleEntry" xml:space="preserve">
+    <value>Lagt i programmet</value>
+  </data>
+  <data name="Action_SetEventDate" xml:space="preserve">
+    <value>Dato endret</value>
+  </data>
+  <data name="Action_SetOperator" xml:space="preserve">
+    <value>Operatør endret</value>
+  </data>
+  <data name="Action_TrimTrack" xml:space="preserve">
+    <value>Spor klippet</value>
+  </data>
+  <data name="Action_UpdateEntry" xml:space="preserve">
+    <value>Innslag endret</value>
+  </data>
+  <data name="Action_UpdateTeam" xml:space="preserve">
+    <value>Lag endret</value>
+  </data>
   <data name="App_Title" xml:space="preserve">
     <value>CueRoster</value>
+  </data>
+  <data name="Backstage_File" xml:space="preserve">
+    <value>Fil</value>
+  </data>
+  <data name="Backstage_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Backstage_OperatorHint" xml:space="preserve">
+    <value>Operatøren skrives i endringsloggen ved hver endring som gjøres på denne maskinen.</value>
+  </data>
+  <data name="ChangeLog_Hint" xml:space="preserve">
+    <value>Alle endringer i eventet, nyeste først: hvem, hvor og når.</value>
+  </data>
+  <data name="Cmd_AddBreak" xml:space="preserve">
+    <value>Ny pause</value>
+  </data>
+  <data name="Cmd_AddEntry" xml:space="preserve">
+    <value>Nytt innslag</value>
+  </data>
+  <data name="Cmd_AddFavorite" xml:space="preserve">
+    <value>Ny favoritt</value>
+  </data>
+  <data name="Cmd_AddHall" xml:space="preserve">
+    <value>Ny hall</value>
+  </data>
+  <data name="Cmd_AddMusic" xml:space="preserve">
+    <value>Legg til musikk</value>
+  </data>
+  <data name="Cmd_AddTeam" xml:space="preserve">
+    <value>Meld på lag</value>
+  </data>
+  <data name="Cmd_AddZone" xml:space="preserve">
+    <value>Ny sone</value>
+  </data>
+  <data name="Cmd_Back" xml:space="preserve">
+    <value>Tilbake</value>
+  </data>
+  <data name="Cmd_BackToEvent" xml:space="preserve">
+    <value>Tilbake</value>
+  </data>
+  <data name="Cmd_Close" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
+  <data name="Cmd_Cue" xml:space="preserve">
+    <value>Neste for GO</value>
+  </data>
+  <data name="Cmd_Dark" xml:space="preserve">
+    <value>Mørk</value>
+  </data>
+  <data name="Cmd_Edit" xml:space="preserve">
+    <value>Rediger</value>
+  </data>
+  <data name="Cmd_EditTrack" xml:space="preserve">
+    <value>Tittel og klipp</value>
+  </data>
+  <data name="Cmd_FadeOut" xml:space="preserve">
+    <value>Fade ut</value>
+  </data>
+  <data name="Cmd_Go" xml:space="preserve">
+    <value>GO</value>
+  </data>
+  <data name="Cmd_Light" xml:space="preserve">
+    <value>Lys</value>
+  </data>
+  <data name="Cmd_Listen" xml:space="preserve">
+    <value>Lytt</value>
+  </data>
+  <data name="Cmd_MoveDown" xml:space="preserve">
+    <value>Flytt ned</value>
+  </data>
+  <data name="Cmd_MoveUp" xml:space="preserve">
+    <value>Flytt opp</value>
+  </data>
+  <data name="Cmd_New" xml:space="preserve">
+    <value>Nytt</value>
+  </data>
+  <data name="Cmd_Open" xml:space="preserve">
+    <value>Åpne</value>
+  </data>
+  <data name="Cmd_Operator" xml:space="preserve">
+    <value>Operatør</value>
+  </data>
+  <data name="Cmd_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Cmd_PlayFavorite" xml:space="preserve">
+    <value>Spill favoritt</value>
+  </data>
+  <data name="Cmd_PlayTrack" xml:space="preserve">
+    <value>Spill dette sporet</value>
+  </data>
+  <data name="Cmd_Remove" xml:space="preserve">
+    <value>Fjern</value>
+  </data>
+  <data name="Cmd_Rename" xml:space="preserve">
+    <value>Gi nytt navn</value>
+  </data>
+  <data name="Cmd_RenameEvent" xml:space="preserve">
+    <value>Gi nytt navn</value>
+  </data>
+  <data name="Cmd_Save" xml:space="preserve">
+    <value>Lagre</value>
+  </data>
+  <data name="Cmd_SaveAs" xml:space="preserve">
+    <value>Lagre som</value>
+  </data>
+  <data name="Cmd_Schedule" xml:space="preserve">
+    <value>Legg i programmet</value>
+  </data>
+  <data name="Cmd_Skip" xml:space="preserve">
+    <value>Hopp over</value>
+  </data>
+  <data name="Cmd_Stop" xml:space="preserve">
+    <value>Stopp</value>
+  </data>
+  <data name="Cmd_SystemTheme" xml:space="preserve">
+    <value>Følg systemet</value>
+  </data>
+  <data name="Cmd_Unschedule" xml:space="preserve">
+    <value>Ta ut av programmet</value>
+  </data>
+  <data name="Confirm_RemoveEntry" xml:space="preserve">
+    <value>Fjerne innslaget «{0}» og musikken?</value>
+  </data>
+  <data name="Confirm_RemoveFavorite" xml:space="preserve">
+    <value>Fjerne favoritten «{0}»?</value>
+  </data>
+  <data name="Confirm_RemoveHall" xml:space="preserve">
+    <value>Fjerne hallen «{0}» med sonene og programmene deres?</value>
+  </data>
+  <data name="Confirm_RemoveTeam" xml:space="preserve">
+    <value>Fjerne laget «{0}» med innslag og musikk?</value>
+  </data>
+  <data name="Confirm_RemoveTrack" xml:space="preserve">
+    <value>Fjerne sporet «{0}»?</value>
+  </data>
+  <data name="Confirm_RemoveZone" xml:space="preserve">
+    <value>Fjerne sonen «{0}» og programmet?</value>
+  </data>
+  <data name="Confirm_SaveChanges" xml:space="preserve">
+    <value>Vil du lagre endringene i «{0}»?</value>
+  </data>
+  <data name="Dialog_Cancel" xml:space="preserve">
+    <value>Avbryt</value>
+  </data>
+  <data name="Dialog_No" xml:space="preserve">
+    <value>Nei</value>
+  </data>
+  <data name="Dialog_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_Yes" xml:space="preserve">
+    <value>Ja</value>
+  </data>
+  <data name="Error_AlreadyScheduled" xml:space="preserve">
+    <value>Innslaget står allerede i et program.</value>
+  </data>
+  <data name="Error_Audio" xml:space="preserve">
+    <value>Musikken kunne ikke spilles: {0}</value>
+  </data>
+  <data name="Error_Document" xml:space="preserve">
+    <value>Filen kunne ikke åpnes: {0}</value>
+  </data>
+  <data name="Error_DuplicateName" xml:space="preserve">
+    <value>Navnet er allerede i bruk her.</value>
+  </data>
+  <data name="Error_File" xml:space="preserve">
+    <value>Filen kunne ikke leses eller skrives: {0}</value>
+  </data>
+  <data name="Error_IndexOutOfRange" xml:space="preserve">
+    <value>Den kan ikke flyttes lenger.</value>
+  </data>
+  <data name="Error_InvalidAudioAsset" xml:space="preserve">
+    <value>Musikkfilen er ikke gyldig.</value>
+  </data>
+  <data name="Error_InvalidDuration" xml:space="preserve">
+    <value>Tiden må være lengre enn null.</value>
+  </data>
+  <data name="Error_InvalidTime" xml:space="preserve">
+    <value>Skriv tider som m:ss, for eksempel 4:30.</value>
+  </data>
+  <data name="Error_InvalidTrim" xml:space="preserve">
+    <value>Start må være før slutt, og begge innenfor musikken.</value>
+  </data>
+  <data name="Error_NameRequired" xml:space="preserve">
+    <value>Navn må fylles ut.</value>
+  </data>
+  <data name="Error_NameTooLong" xml:space="preserve">
+    <value>Navnet er for langt (maks 200 tegn).</value>
+  </data>
+  <data name="Error_NoEvent" xml:space="preserve">
+    <value>Åpne eller opprett et event først.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>Den finnes ikke lenger; kanskje den er fjernet.</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Noe gikk galt</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>En uventet feil oppstod.</value>
+  </data>
+  <data name="Field_Category" xml:space="preserve">
+    <value>Klasse (valgfritt)</value>
+  </data>
+  <data name="Field_Club" xml:space="preserve">
+    <value>Klubb (valgfritt)</value>
+  </data>
+  <data name="Field_End" xml:space="preserve">
+    <value>Slutt ved (m:ss, tom = til slutten)</value>
+  </data>
+  <data name="Field_EventName" xml:space="preserve">
+    <value>Navn på eventet</value>
+  </data>
+  <data name="Field_Label" xml:space="preserve">
+    <value>Tekst</value>
+  </data>
+  <data name="Field_MaxTime" xml:space="preserve">
+    <value>Maks tid (valgfritt, m:ss)</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>Navn</value>
+  </data>
+  <data name="Field_OperatorName" xml:space="preserve">
+    <value>Operatør</value>
+  </data>
+  <data name="Field_Start" xml:space="preserve">
+    <value>Start ved (m:ss)</value>
+  </data>
+  <data name="Field_Title" xml:space="preserve">
+    <value>Tittel</value>
+  </data>
+  <data name="File_MissingAudio" xml:space="preserve">
+    <value>Lagret. {0} musikkfiler mangler på denne maskinen og ble ikke tatt med.</value>
+  </data>
+  <data name="File_NotSaved" xml:space="preserve">
+    <value>Ikke lagret ennå</value>
+  </data>
+  <data name="File_TypeAudio" xml:space="preserve">
+    <value>Musikk (MP3, WAV, FLAC)</value>
+  </data>
+  <data name="File_TypeEvent" xml:space="preserve">
+    <value>CueRoster-event</value>
+  </data>
+  <data name="Group_Document" xml:space="preserve">
+    <value>Dokument</value>
+  </data>
+  <data name="Group_Entries" xml:space="preserve">
+    <value>Innslag</value>
+  </data>
+  <data name="Group_Event" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="Group_Favorites" xml:space="preserve">
+    <value>Favoritter</value>
+  </data>
+  <data name="Group_Mode" xml:space="preserve">
+    <value>Lys og mørk</value>
+  </data>
+  <data name="Group_Music" xml:space="preserve">
+    <value>Musikk</value>
+  </data>
+  <data name="Group_Pages" xml:space="preserve">
+    <value>Sider</value>
+  </data>
+  <data name="Group_Playback" xml:space="preserve">
+    <value>Avspilling</value>
+  </data>
+  <data name="Group_Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Group_Show" xml:space="preserve">
+    <value>Avvikling</value>
+  </data>
+  <data name="Group_Teams" xml:space="preserve">
+    <value>Lag</value>
+  </data>
+  <data name="Group_Venues" xml:space="preserve">
+    <value>Haller og soner</value>
+  </data>
+  <data name="Nav_Empty" xml:space="preserve">
+    <value>Ingen event er åpent.</value>
+  </data>
+  <data name="Nav_Entries_Many" xml:space="preserve">
+    <value>{0} innslag</value>
+  </data>
+  <data name="Nav_Entries_One" xml:space="preserve">
+    <value>{0} innslag</value>
+  </data>
+  <data name="Nav_NoHalls" xml:space="preserve">
+    <value>Ingen haller ennå. Legg til en hall, og så sonene i den.</value>
+  </data>
+  <data name="Nav_Title" xml:space="preserve">
+    <value>Navigasjon</value>
+  </data>
+  <data name="Nav_Zones_Many" xml:space="preserve">
+    <value>{0} soner</value>
+  </data>
+  <data name="Nav_Zones_One" xml:space="preserve">
+    <value>{0} sone</value>
+  </data>
+  <data name="Page_ChangeLog" xml:space="preserve">
+    <value>Endringslogg</value>
+  </data>
+  <data name="Playback_ChooseZone" xml:space="preserve">
+    <value>Velg sone …</value>
+  </data>
+  <data name="Playback_EndOfProgram" xml:space="preserve">
+    <value>Programmet er ferdig. Velg en linje for å starte igjen.</value>
+  </data>
+  <data name="Playback_Favorite" xml:space="preserve">
+    <value>Favoritt</value>
+  </data>
+  <data name="Playback_GoHint" xml:space="preserve">
+    <value>Start neste spor (mellomrom)</value>
+  </data>
+  <data name="Playback_Idle" xml:space="preserve">
+    <value>Ingenting spilles</value>
+  </data>
+  <data name="Playback_NoNext" xml:space="preserve">
+    <value>Slutt på programmet</value>
+  </data>
+  <data name="Playback_Now" xml:space="preserve">
+    <value>Spilles nå</value>
+  </data>
+  <data name="Playback_OverMax" xml:space="preserve">
+    <value>Over maks tid</value>
+  </data>
+  <data name="Playback_Single" xml:space="preserve">
+    <value>spilt for hånd</value>
+  </data>
+  <data name="Playback_TrackOf" xml:space="preserve">
+    <value>spor {0} av {1}</value>
+  </data>
+  <data name="Playback_Zone" xml:space="preserve">
+    <value>Sone på denne maskinen</value>
+  </data>
+  <data name="Program_Break" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Program_BreakDefault" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Program_CueOtherZone" xml:space="preserve">
+    <value>Denne linjen er i en annen sone enn den denne maskinen spiller. Velg sonen i avspillingspanelet først.</value>
+  </data>
+  <data name="Program_Empty" xml:space="preserve">
+    <value>Programmet er tomt. Legg til innslag fra listen til høyre.</value>
+  </data>
+  <data name="Program_Hint" xml:space="preserve">
+    <value>Dobbeltklikk en linje for å gjøre den til neste for GO. Hvert spor kan også spilles for hånd.</value>
+  </data>
+  <data name="Program_Max" xml:space="preserve">
+    <value>maks {0}</value>
+  </data>
+  <data name="Program_Next" xml:space="preserve">
+    <value>NESTE</value>
+  </data>
+  <data name="Program_NoMusic" xml:space="preserve">
+    <value>Mangler musikk</value>
+  </data>
+  <data name="Program_NoZone" xml:space="preserve">
+    <value>Velg en sone i navigasjonsruten for å se programmet.</value>
+  </data>
+  <data name="Program_Over" xml:space="preserve">
+    <value>{0} over maks</value>
+  </data>
+  <data name="Program_Unscheduled" xml:space="preserve">
+    <value>Ikke i noe program</value>
+  </data>
+  <data name="Status_Keys" xml:space="preserve">
+    <value>Mellomrom = GO · Esc = fade ut</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>Klar</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>Alle endringer er lagret</value>
+  </data>
+  <data name="Status_Unsaved" xml:space="preserve">
+    <value>Endringer som ikke er lagret</value>
+  </data>
+  <data name="Status_Version" xml:space="preserve">
+    <value>Versjon {0}</value>
+  </data>
+  <data name="Tab_Event" xml:space="preserve">
+    <value>Event</value>
   </data>
   <data name="Tab_File" xml:space="preserve">
     <value>Fil</value>
@@ -21,43 +502,52 @@
   <data name="Tab_Home" xml:space="preserve">
     <value>Hjem</value>
   </data>
-  <data name="Tab_Event" xml:space="preserve">
-    <value>Event</value>
+  <data name="Tab_Program" xml:space="preserve">
+    <value>Program</value>
   </data>
   <data name="Tab_Teams" xml:space="preserve">
     <value>Lag og påmelding</value>
   </data>
-  <data name="Tab_Program" xml:space="preserve">
-    <value>Program</value>
-  </data>
-  <data name="Tab_Audio" xml:space="preserve">
-    <value>Lyd</value>
-  </data>
   <data name="Tab_View" xml:space="preserve">
     <value>Visning</value>
   </data>
-  <data name="Nav_Title" xml:space="preserve">
-    <value>Navigasjon</value>
+  <data name="Teams_Entries" xml:space="preserve">
+    <value>Innslag</value>
   </data>
-  <data name="Nav_Empty" xml:space="preserve">
-    <value>Ingen event er åpent.</value>
+  <data name="Teams_Entries_Many" xml:space="preserve">
+    <value>{0} innslag</value>
   </data>
-  <data name="Welcome_Heading" xml:space="preserve">
-    <value>Velkommen til CueRoster</value>
+  <data name="Teams_Entries_One" xml:space="preserve">
+    <value>{0} innslag</value>
+  </data>
+  <data name="Teams_NotScheduled" xml:space="preserve">
+    <value>ikke i program</value>
+  </data>
+  <data name="Teams_OverMax" xml:space="preserve">
+    <value>over maks</value>
+  </data>
+  <data name="Teams_PlaysFrom" xml:space="preserve">
+    <value>spiller {0}–{1}</value>
+  </data>
+  <data name="Teams_ScheduledIn" xml:space="preserve">
+    <value>i {0}</value>
+  </data>
+  <data name="Teams_Teams" xml:space="preserve">
+    <value>Lag</value>
+  </data>
+  <data name="Teams_Tracks" xml:space="preserve">
+    <value>Musikk</value>
   </data>
   <data name="Welcome_Body" xml:space="preserve">
     <value>Opprett et event eller åpne et du har fått tilsendt. Et event inneholder haller, soner, lag og musikken deres.</value>
+  </data>
+  <data name="Welcome_Heading" xml:space="preserve">
+    <value>Velkommen til CueRoster</value>
   </data>
   <data name="Welcome_New" xml:space="preserve">
     <value>Nytt event</value>
   </data>
   <data name="Welcome_Open" xml:space="preserve">
     <value>Åpne event …</value>
-  </data>
-  <data name="Status_Ready" xml:space="preserve">
-    <value>Klar</value>
-  </data>
-  <data name="Status_Version" xml:space="preserve">
-    <value>Versjon {0}</value>
   </data>
 </root>

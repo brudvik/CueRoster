@@ -1,0 +1,199 @@
+using CueRoster.Application.Events;
+using CueRoster.Application.Persistence;
+using CueRoster.Desktop.Localization;
+using CueRoster.Desktop.ViewModels.Infrastructure;
+
+namespace CueRoster.Desktop.ViewModels;
+
+// The File page (backstage) and document commands: new, open, save, close.
+public sealed partial class MainViewModel
+{
+    private bool _isBackstageOpen;
+
+    /// <summary>Gets or sets whether the File page (backstage) covers the window.</summary>
+    public bool IsBackstageOpen
+    {
+        get => _isBackstageOpen;
+        set => SetProperty(ref _isBackstageOpen, value);
+    }
+
+    /// <summary>Gets where the event is saved, or that it has not been saved yet.</summary>
+    public string FileText => _document.FilePath ?? Localizer.Get("File_NotSaved");
+
+    /// <summary>Gets the event's name, or empty when none is open.</summary>
+    public string EventName => _document.Name ?? string.Empty;
+
+    /// <summary>Gets who is at the controls (written to the change log).</summary>
+    public string OperatorName => _document.OperatorName;
+
+    /// <summary>Gets the command that opens the File page.</summary>
+    public RelayCommand OpenBackstageCommand { get; private set; } = null!;
+
+    /// <summary>Gets the command that closes the File page.</summary>
+    public RelayCommand CloseBackstageCommand { get; private set; } = null!;
+
+    /// <summary>Gets the command that creates a new event.</summary>
+    public RelayCommand NewCommand { get; private set; } = null!;
+
+    /// <summary>Gets the command that opens a <c>.cueroster</c> file.</summary>
+    public RelayCommand OpenCommand { get; private set; } = null!;
+
+    /// <summary>Gets the command that saves the event.</summary>
+    public RelayCommand SaveCommand { get; private set; } = null!;
+
+    /// <summary>Gets the command that saves the event under a new name.</summary>
+    public RelayCommand SaveAsCommand { get; private set; } = null!;
+
+    /// <summary>Gets the command that closes the event.</summary>
+    public RelayCommand CloseCommand { get; private set; } = null!;
+
+    /// <summary>Gets the command that renames the event.</summary>
+    public RelayCommand RenameEventCommand { get; private set; } = null!;
+
+    /// <summary>Gets the command that sets who is at the controls.</summary>
+    public RelayCommand SetOperatorCommand { get; private set; } = null!;
+
+    /// <summary>
+    /// Asks about unsaved changes before the window closes.
+    /// </summary>
+    /// <returns><see langword="true"/> when the window may close.</returns>
+    public async Task<bool> CanCloseAsync()
+    {
+        var canClose = false;
+        await _context.RunAsync(async () => canClose = await ConfirmDiscardAsync().ConfigureAwait(true)).ConfigureAwait(true);
+        return canClose;
+    }
+
+    private void InitializeDocumentCommands()
+    {
+        OpenBackstageCommand = new RelayCommand(() => SetBackstage(true));
+        CloseBackstageCommand = new RelayCommand(() => SetBackstage(false));
+        NewCommand = DocumentCommand(NewAsync);
+        OpenCommand = DocumentCommand(OpenAsync);
+        SaveCommand = DocumentCommand(() => SaveAsync(_document.FilePath), () => HasEvent);
+        SaveAsCommand = DocumentCommand(() => SaveAsync(null), () => HasEvent);
+        CloseCommand = DocumentCommand(CloseAsync, () => HasEvent);
+        RenameEventCommand = DocumentCommand(RenameEventAsync, () => HasEvent);
+        SetOperatorCommand = DocumentCommand(SetOperatorAsync, () => HasEvent);
+    }
+
+    private RelayCommand DocumentCommand(Func<Task> action, Func<bool>? canExecute = null) =>
+        new(() => _context.RunAsync(action), canExecute);
+
+    private void RaiseDocumentCanExecute()
+    {
+        foreach (var command in new[] { SaveCommand, SaveAsCommand, CloseCommand, RenameEventCommand, SetOperatorCommand })
+        {
+            command.RaiseCanExecuteChanged();
+        }
+    }
+
+    private Task SetBackstage(bool open)
+    {
+        IsBackstageOpen = open;
+        return Task.CompletedTask;
+    }
+
+    private async Task NewAsync()
+    {
+        if (!await ConfirmDiscardAsync().ConfigureAwait(true))
+        {
+            return;
+        }
+
+        var values = await _context.Ui.PromptAsync(
+            Localizer.Get("Cmd_New"), new InputField(Localizer.Get("Field_EventName"))).ConfigureAwait(true);
+        if (values is not null)
+        {
+            await _context.Send(new CreateEvent(values[0], null)).ConfigureAwait(true);
+            IsBackstageOpen = false;
+            RibbonTab = 1; // Event tab: the next step is adding halls and zones.
+        }
+    }
+
+    private async Task OpenAsync()
+    {
+        if (!await ConfirmDiscardAsync().ConfigureAwait(true)
+            || await _context.Ui.PickEventToOpenAsync().ConfigureAwait(true) is not { } path)
+        {
+            return;
+        }
+
+        await _context.Send(new OpenEvent(path)).ConfigureAwait(true);
+        IsBackstageOpen = false;
+    }
+
+    /// <summary>Saves to <paramref name="path"/>, or asks where when it is <see langword="null"/>.</summary>
+    private async Task<bool> SaveAsync(string? path)
+    {
+        path ??= await _context.Ui.PickEventToSaveAsync(_document.Name ?? "event").ConfigureAwait(true);
+        if (path is null)
+        {
+            return false;
+        }
+
+        var result = await _context.Send(new SaveEvent(path)).ConfigureAwait(true);
+        IsBackstageOpen = false;
+        if (result.MissingAudio.Count > 0)
+        {
+            await _context.Ui.ShowMessageAsync(
+                Localizer.Get("Cmd_Save"),
+                Localizer.Format("File_MissingAudio", result.MissingAudio.Count)).ConfigureAwait(true);
+        }
+
+        return true;
+    }
+
+    private async Task CloseAsync()
+    {
+        if (await ConfirmDiscardAsync().ConfigureAwait(true))
+        {
+            await _context.Send(new CloseEvent()).ConfigureAwait(true);
+            IsBackstageOpen = false;
+        }
+    }
+
+    private async Task RenameEventAsync()
+    {
+        var values = await _context.Ui.PromptAsync(
+            Localizer.Get("Cmd_RenameEvent"),
+            new InputField(Localizer.Get("Field_EventName"), _document.Name ?? string.Empty)).ConfigureAwait(true);
+        if (values is not null)
+        {
+            await _context.Send(new RenameEvent(values[0])).ConfigureAwait(true);
+        }
+    }
+
+    private async Task SetOperatorAsync()
+    {
+        var values = await _context.Ui.PromptAsync(
+            Localizer.Get("Cmd_Operator"),
+            new InputField(Localizer.Get("Field_OperatorName"), _document.OperatorName)).ConfigureAwait(true);
+        if (values is not null)
+        {
+            await _context.Send(new SetOperator(values[0], _document.OperatorZone)).ConfigureAwait(true);
+        }
+    }
+
+    /// <summary>
+    /// Asks whether to save unsaved changes. Returns <see langword="false"/>
+    /// when the user cancels (or saving is cancelled), so nothing is lost.
+    /// </summary>
+    private async Task<bool> ConfirmDiscardAsync()
+    {
+        if (!_document.IsOpen || !_document.HasUnsavedChanges)
+        {
+            return true;
+        }
+
+        var choice = await _context.Ui.ConfirmAsync(
+            Localizer.Get("Cmd_Save"), Localizer.Format("Confirm_SaveChanges", _document.Name), allowCancel: true)
+            .ConfigureAwait(true);
+        return choice switch
+        {
+            DialogChoice.Yes => await SaveAsync(_document.FilePath).ConfigureAwait(true),
+            DialogChoice.No => true,
+            _ => false,
+        };
+    }
+}

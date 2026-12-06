@@ -23,7 +23,8 @@ cheerleading, rhythmic gymnastics, figure skating and similar sports.
 The interface feels like Microsoft Word, so first-time volunteers find their
 way. English and Norwegian, light and dark mode, on Windows, Linux and macOS.
 
-> **Status:** early development (0.1 in progress). See the
+> **Status:** early development (0.1 in progress): the show can be set up
+> and run, music is played with GO, and every change is logged. See the
 > [concept](docs/konsept/index.html) (Norwegian) and the
 > [changelog](CHANGELOG.md).
 

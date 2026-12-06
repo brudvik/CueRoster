@@ -1,0 +1,46 @@
+<!--
+  The navigation pane on the left: the event's halls with their zones
+  indented underneath, like Word's navigation pane lists headings. Choosing a
+  zone shows its program. Right-click offers the same commands as the
+  Event tab.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             xmlns:ctl="using:CueRoster.Desktop.Controls"
+             x:Class="CueRoster.Desktop.Views.NavigationPane"
+             x:DataType="vm:NavigationViewModel">
+  <DockPanel Margin="10,12">
+    <TextBlock DockPanel.Dock="Top" Classes="section" Text="{loc:Localize Nav_Title}" Margin="4,0,0,8" />
+    <Button DockPanel.Dock="Bottom" Content="{loc:Localize Cmd_AddHall}" Command="{Binding AddHallCommand}"
+            HorizontalAlignment="Stretch" Margin="0,8,0,0" IsVisible="{Binding HasEvent}" />
+    <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{loc:Localize Nav_NoHalls}" TextWrapping="Wrap"
+               Margin="4,0" IsVisible="{Binding ShowNoHalls}" />
+
+    <ListBox ItemsSource="{Binding Nodes}" SelectedItem="{Binding Selected}" Background="Transparent">
+      <ListBox.ContextMenu>
+        <ContextMenu>
+          <MenuItem Header="{loc:Localize Cmd_AddZone}" Command="{Binding AddZoneCommand}" />
+          <MenuItem Header="{loc:Localize Cmd_Rename}" Command="{Binding RenameCommand}" />
+          <MenuItem Header="{loc:Localize Cmd_Remove}" Command="{Binding RemoveCommand}" />
+        </ContextMenu>
+      </ListBox.ContextMenu>
+      <ListBox.ItemTemplate>
+        <DataTemplate x:DataType="vm:NavigationNode">
+          <Grid ColumnDefinitions="Auto,*" Margin="0,1">
+            <Path Data="{StaticResource Icon.Hall}" IsVisible="{Binding IsHall}" Width="14" Height="14"
+                  Stretch="Uniform" Fill="{DynamicResource CueRoster.MutedBrush}" Margin="0,0,8,0" />
+            <Path Data="{StaticResource Icon.Zone}" IsVisible="{Binding IsZone}" Width="12" Height="12"
+                  Stretch="Uniform" Fill="{DynamicResource CueRoster.AccentBrush}" Margin="14,0,8,0" />
+            <StackPanel Grid.Column="1">
+              <TextBlock Text="{Binding Name}" Classes="ink" TextTrimming="CharacterEllipsis"
+                         FontWeight="{Binding IsHall, Converter={x:Static ctl:UiConverters.BoldWhenTrue}}" />
+              <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="11" />
+            </StackPanel>
+          </Grid>
+        </DataTemplate>
+      </ListBox.ItemTemplate>
+    </ListBox>
+  </DockPanel>
+</UserControl>

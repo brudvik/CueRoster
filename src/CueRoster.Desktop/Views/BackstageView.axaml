@@ -1,0 +1,61 @@
+<!--
+  The File page ("backstage"), as in Word: covers the window, with document
+  commands in a coloured column on the left and information about the open
+  event (file, operator) on the right. Escape or the arrow closes it.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:ctl="using:CueRoster.Desktop.Controls"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             x:Class="CueRoster.Desktop.Views.BackstageView"
+             x:DataType="vm:MainViewModel">
+  <UserControl.Styles>
+    <!-- Commands in the coloured column use the frame colours. -->
+    <Style Selector="ctl|RibbonButton.small">
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="Padding" Value="10,8" />
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+  </UserControl.Styles>
+
+  <DockPanel Background="{DynamicResource CueRoster.CanvasBrush}">
+    <Border DockPanel.Dock="Left" Width="220" Background="{DynamicResource CueRoster.FrameBrush}" Padding="10,16">
+      <StackPanel Spacing="6">
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Return}" Label="{loc:Localize Cmd_BackToEvent}"
+                          Command="{Binding CloseBackstageCommand}" Margin="0,0,0,14" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.New}" Label="{loc:Localize Cmd_New}" Command="{Binding NewCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Open}" Label="{loc:Localize Cmd_Open}" Command="{Binding OpenCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_Save}" Command="{Binding SaveCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_SaveAs}" Command="{Binding SaveAsCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Close}" Label="{loc:Localize Cmd_Close}" Command="{Binding CloseCommand}" />
+      </StackPanel>
+    </Border>
+
+    <ScrollViewer Padding="40,32">
+      <StackPanel Spacing="18" MaxWidth="640" HorizontalAlignment="Left">
+        <TextBlock Classes="heading" Text="{loc:Localize Backstage_Info}" />
+
+        <StackPanel Spacing="18" IsVisible="{Binding HasEvent}">
+          <StackPanel Spacing="2">
+            <TextBlock Classes="section" Text="{loc:Localize Field_EventName}" />
+            <TextBlock Classes="ink" FontSize="18" Text="{Binding EventName}" />
+          </StackPanel>
+          <StackPanel Spacing="2">
+            <TextBlock Classes="section" Text="{loc:Localize Backstage_File}" />
+            <TextBlock Classes="ink" Text="{Binding FileText}" TextWrapping="Wrap" />
+          </StackPanel>
+          <StackPanel Spacing="6">
+            <TextBlock Classes="section" Text="{loc:Localize Field_OperatorName}" />
+            <TextBlock Classes="ink" Text="{Binding OperatorName}" />
+            <TextBlock Classes="muted" Text="{loc:Localize Backstage_OperatorHint}" TextWrapping="Wrap" />
+            <Button Content="{loc:Localize Cmd_Operator}" Command="{Binding SetOperatorCommand}" />
+          </StackPanel>
+        </StackPanel>
+
+        <TextBlock Classes="muted" Text="{loc:Localize Nav_Empty}" IsVisible="{Binding HasNoEvent}" />
+      </StackPanel>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

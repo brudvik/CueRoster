@@ -1,0 +1,22 @@
+<!--
+  A message or question with OK, or Yes / No (/ Cancel). Used for errors,
+  confirmations before removing things, and "save changes?".
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization"
+        x:Class="CueRoster.Desktop.Dialogs.MessageDialog"
+        Width="440" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource CueRoster.PageBrush}">
+  <StackPanel Margin="24" Spacing="20">
+    <TextBlock x:Name="MessageText" TextWrapping="Wrap" Classes="ink" FontSize="14" />
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button x:Name="YesButton" Content="{loc:Localize Dialog_Yes}" IsDefault="True" MinWidth="88"
+              Classes="accent" Click="OnYes" />
+      <Button x:Name="NoButton" Content="{loc:Localize Dialog_No}" MinWidth="88" Click="OnNo" />
+      <Button x:Name="CancelButton" Content="{loc:Localize Dialog_Cancel}" IsCancel="True" MinWidth="88"
+              Click="OnCancel" />
+    </StackPanel>
+  </StackPanel>
+</Window>

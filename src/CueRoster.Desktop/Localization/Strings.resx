@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!--
+  CueRoster user interface text, English (neutral).
+  Keep the keys identical in Strings.resx and Strings.nb.resx (a test checks it).
+-->
 <root>
   <resheader name="resmimetype">
     <value>text/microsoft-resx</value>
@@ -12,8 +16,485 @@
   <resheader name="writer">
     <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
   </resheader>
+  <data name="Action_AddBreak" xml:space="preserve">
+    <value>Break added</value>
+  </data>
+  <data name="Action_AddEntry" xml:space="preserve">
+    <value>Entry added</value>
+  </data>
+  <data name="Action_AddFavorite" xml:space="preserve">
+    <value>Favorite added</value>
+  </data>
+  <data name="Action_AddHall" xml:space="preserve">
+    <value>Hall added</value>
+  </data>
+  <data name="Action_AddZone" xml:space="preserve">
+    <value>Zone added</value>
+  </data>
+  <data name="Action_AttachTrack" xml:space="preserve">
+    <value>Music added</value>
+  </data>
+  <data name="Action_CreateEvent" xml:space="preserve">
+    <value>Event created</value>
+  </data>
+  <data name="Action_MoveFavorite" xml:space="preserve">
+    <value>Favorite moved</value>
+  </data>
+  <data name="Action_MoveProgramItem" xml:space="preserve">
+    <value>Program reordered</value>
+  </data>
+  <data name="Action_MoveTrack" xml:space="preserve">
+    <value>Track moved</value>
+  </data>
+  <data name="Action_RegisterTeam" xml:space="preserve">
+    <value>Team registered</value>
+  </data>
+  <data name="Action_RemoveEntry" xml:space="preserve">
+    <value>Entry removed</value>
+  </data>
+  <data name="Action_RemoveFavorite" xml:space="preserve">
+    <value>Favorite removed</value>
+  </data>
+  <data name="Action_RemoveHall" xml:space="preserve">
+    <value>Hall removed</value>
+  </data>
+  <data name="Action_RemoveProgramItem" xml:space="preserve">
+    <value>Removed from program</value>
+  </data>
+  <data name="Action_RemoveTeam" xml:space="preserve">
+    <value>Team removed</value>
+  </data>
+  <data name="Action_RemoveTrack" xml:space="preserve">
+    <value>Track removed</value>
+  </data>
+  <data name="Action_RemoveZone" xml:space="preserve">
+    <value>Zone removed</value>
+  </data>
+  <data name="Action_RenameBreak" xml:space="preserve">
+    <value>Break renamed</value>
+  </data>
+  <data name="Action_RenameEvent" xml:space="preserve">
+    <value>Event renamed</value>
+  </data>
+  <data name="Action_RenameFavorite" xml:space="preserve">
+    <value>Favorite renamed</value>
+  </data>
+  <data name="Action_RenameHall" xml:space="preserve">
+    <value>Hall renamed</value>
+  </data>
+  <data name="Action_RenameTrack" xml:space="preserve">
+    <value>Track renamed</value>
+  </data>
+  <data name="Action_RenameZone" xml:space="preserve">
+    <value>Zone renamed</value>
+  </data>
+  <data name="Action_ScheduleEntry" xml:space="preserve">
+    <value>Added to program</value>
+  </data>
+  <data name="Action_SetEventDate" xml:space="preserve">
+    <value>Date changed</value>
+  </data>
+  <data name="Action_SetOperator" xml:space="preserve">
+    <value>Operator changed</value>
+  </data>
+  <data name="Action_TrimTrack" xml:space="preserve">
+    <value>Track trimmed</value>
+  </data>
+  <data name="Action_UpdateEntry" xml:space="preserve">
+    <value>Entry changed</value>
+  </data>
+  <data name="Action_UpdateTeam" xml:space="preserve">
+    <value>Team changed</value>
+  </data>
   <data name="App_Title" xml:space="preserve">
     <value>CueRoster</value>
+  </data>
+  <data name="Backstage_File" xml:space="preserve">
+    <value>File</value>
+  </data>
+  <data name="Backstage_Info" xml:space="preserve">
+    <value>Info</value>
+  </data>
+  <data name="Backstage_OperatorHint" xml:space="preserve">
+    <value>The operator is written to the change log with every change made on this computer.</value>
+  </data>
+  <data name="ChangeLog_Hint" xml:space="preserve">
+    <value>Every change to the event, newest first: who, where and when.</value>
+  </data>
+  <data name="Cmd_AddBreak" xml:space="preserve">
+    <value>Add break</value>
+  </data>
+  <data name="Cmd_AddEntry" xml:space="preserve">
+    <value>Add entry</value>
+  </data>
+  <data name="Cmd_AddFavorite" xml:space="preserve">
+    <value>Add favorite</value>
+  </data>
+  <data name="Cmd_AddHall" xml:space="preserve">
+    <value>Add hall</value>
+  </data>
+  <data name="Cmd_AddMusic" xml:space="preserve">
+    <value>Add music</value>
+  </data>
+  <data name="Cmd_AddTeam" xml:space="preserve">
+    <value>Register team</value>
+  </data>
+  <data name="Cmd_AddZone" xml:space="preserve">
+    <value>Add zone</value>
+  </data>
+  <data name="Cmd_Back" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Cmd_BackToEvent" xml:space="preserve">
+    <value>Back</value>
+  </data>
+  <data name="Cmd_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Cmd_Cue" xml:space="preserve">
+    <value>Next for GO</value>
+  </data>
+  <data name="Cmd_Dark" xml:space="preserve">
+    <value>Dark</value>
+  </data>
+  <data name="Cmd_Edit" xml:space="preserve">
+    <value>Edit</value>
+  </data>
+  <data name="Cmd_EditTrack" xml:space="preserve">
+    <value>Title and trim</value>
+  </data>
+  <data name="Cmd_FadeOut" xml:space="preserve">
+    <value>Fade out</value>
+  </data>
+  <data name="Cmd_Go" xml:space="preserve">
+    <value>GO</value>
+  </data>
+  <data name="Cmd_Light" xml:space="preserve">
+    <value>Light</value>
+  </data>
+  <data name="Cmd_Listen" xml:space="preserve">
+    <value>Listen</value>
+  </data>
+  <data name="Cmd_MoveDown" xml:space="preserve">
+    <value>Move down</value>
+  </data>
+  <data name="Cmd_MoveUp" xml:space="preserve">
+    <value>Move up</value>
+  </data>
+  <data name="Cmd_New" xml:space="preserve">
+    <value>New</value>
+  </data>
+  <data name="Cmd_Open" xml:space="preserve">
+    <value>Open</value>
+  </data>
+  <data name="Cmd_Operator" xml:space="preserve">
+    <value>Operator</value>
+  </data>
+  <data name="Cmd_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Cmd_PlayFavorite" xml:space="preserve">
+    <value>Play favorite</value>
+  </data>
+  <data name="Cmd_PlayTrack" xml:space="preserve">
+    <value>Play this track</value>
+  </data>
+  <data name="Cmd_Remove" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="Cmd_Rename" xml:space="preserve">
+    <value>Rename</value>
+  </data>
+  <data name="Cmd_RenameEvent" xml:space="preserve">
+    <value>Rename event</value>
+  </data>
+  <data name="Cmd_Save" xml:space="preserve">
+    <value>Save</value>
+  </data>
+  <data name="Cmd_SaveAs" xml:space="preserve">
+    <value>Save as</value>
+  </data>
+  <data name="Cmd_Schedule" xml:space="preserve">
+    <value>Add to program</value>
+  </data>
+  <data name="Cmd_Skip" xml:space="preserve">
+    <value>Skip</value>
+  </data>
+  <data name="Cmd_Stop" xml:space="preserve">
+    <value>Stop</value>
+  </data>
+  <data name="Cmd_SystemTheme" xml:space="preserve">
+    <value>Follow system</value>
+  </data>
+  <data name="Cmd_Unschedule" xml:space="preserve">
+    <value>Remove from program</value>
+  </data>
+  <data name="Confirm_RemoveEntry" xml:space="preserve">
+    <value>Remove the entry "{0}" and its music?</value>
+  </data>
+  <data name="Confirm_RemoveFavorite" xml:space="preserve">
+    <value>Remove the favorite "{0}"?</value>
+  </data>
+  <data name="Confirm_RemoveHall" xml:space="preserve">
+    <value>Remove the hall "{0}" with its zones and their programs?</value>
+  </data>
+  <data name="Confirm_RemoveTeam" xml:space="preserve">
+    <value>Remove the team "{0}" with its entries and music?</value>
+  </data>
+  <data name="Confirm_RemoveTrack" xml:space="preserve">
+    <value>Remove the track "{0}"?</value>
+  </data>
+  <data name="Confirm_RemoveZone" xml:space="preserve">
+    <value>Remove the zone "{0}" and its program?</value>
+  </data>
+  <data name="Confirm_SaveChanges" xml:space="preserve">
+    <value>Save the changes to "{0}"?</value>
+  </data>
+  <data name="Dialog_Cancel" xml:space="preserve">
+    <value>Cancel</value>
+  </data>
+  <data name="Dialog_No" xml:space="preserve">
+    <value>No</value>
+  </data>
+  <data name="Dialog_OK" xml:space="preserve">
+    <value>OK</value>
+  </data>
+  <data name="Dialog_Yes" xml:space="preserve">
+    <value>Yes</value>
+  </data>
+  <data name="Error_AlreadyScheduled" xml:space="preserve">
+    <value>The entry is already in a program.</value>
+  </data>
+  <data name="Error_Audio" xml:space="preserve">
+    <value>The music could not be played: {0}</value>
+  </data>
+  <data name="Error_Document" xml:space="preserve">
+    <value>The file could not be opened: {0}</value>
+  </data>
+  <data name="Error_DuplicateName" xml:space="preserve">
+    <value>The name is already in use here.</value>
+  </data>
+  <data name="Error_File" xml:space="preserve">
+    <value>The file could not be read or written: {0}</value>
+  </data>
+  <data name="Error_IndexOutOfRange" xml:space="preserve">
+    <value>It cannot be moved further.</value>
+  </data>
+  <data name="Error_InvalidAudioAsset" xml:space="preserve">
+    <value>The music file is not valid.</value>
+  </data>
+  <data name="Error_InvalidDuration" xml:space="preserve">
+    <value>The time must be longer than zero.</value>
+  </data>
+  <data name="Error_InvalidTime" xml:space="preserve">
+    <value>Write times as m:ss, for example 4:30.</value>
+  </data>
+  <data name="Error_InvalidTrim" xml:space="preserve">
+    <value>Start must be before end, and both inside the music.</value>
+  </data>
+  <data name="Error_NameRequired" xml:space="preserve">
+    <value>A name is required.</value>
+  </data>
+  <data name="Error_NameTooLong" xml:space="preserve">
+    <value>The name is too long (at most 200 characters).</value>
+  </data>
+  <data name="Error_NoEvent" xml:space="preserve">
+    <value>Open or create an event first.</value>
+  </data>
+  <data name="Error_NotFound" xml:space="preserve">
+    <value>It no longer exists; it may have been removed.</value>
+  </data>
+  <data name="Error_Title" xml:space="preserve">
+    <value>Something went wrong</value>
+  </data>
+  <data name="Error_Unknown" xml:space="preserve">
+    <value>An unexpected error occurred.</value>
+  </data>
+  <data name="Field_Category" xml:space="preserve">
+    <value>Category (optional)</value>
+  </data>
+  <data name="Field_Club" xml:space="preserve">
+    <value>Club (optional)</value>
+  </data>
+  <data name="Field_End" xml:space="preserve">
+    <value>End at (m:ss, empty = to the end)</value>
+  </data>
+  <data name="Field_EventName" xml:space="preserve">
+    <value>Event name</value>
+  </data>
+  <data name="Field_Label" xml:space="preserve">
+    <value>Label</value>
+  </data>
+  <data name="Field_MaxTime" xml:space="preserve">
+    <value>Maximum time (optional, m:ss)</value>
+  </data>
+  <data name="Field_Name" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="Field_OperatorName" xml:space="preserve">
+    <value>Operator</value>
+  </data>
+  <data name="Field_Start" xml:space="preserve">
+    <value>Start at (m:ss)</value>
+  </data>
+  <data name="Field_Title" xml:space="preserve">
+    <value>Title</value>
+  </data>
+  <data name="File_MissingAudio" xml:space="preserve">
+    <value>Saved. {0} music files are missing on this computer and were not included.</value>
+  </data>
+  <data name="File_NotSaved" xml:space="preserve">
+    <value>Not saved yet</value>
+  </data>
+  <data name="File_TypeAudio" xml:space="preserve">
+    <value>Music (MP3, WAV, FLAC)</value>
+  </data>
+  <data name="File_TypeEvent" xml:space="preserve">
+    <value>CueRoster event</value>
+  </data>
+  <data name="Group_Document" xml:space="preserve">
+    <value>Document</value>
+  </data>
+  <data name="Group_Entries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Group_Event" xml:space="preserve">
+    <value>Event</value>
+  </data>
+  <data name="Group_Favorites" xml:space="preserve">
+    <value>Favorites</value>
+  </data>
+  <data name="Group_Mode" xml:space="preserve">
+    <value>Light and dark</value>
+  </data>
+  <data name="Group_Music" xml:space="preserve">
+    <value>Music</value>
+  </data>
+  <data name="Group_Pages" xml:space="preserve">
+    <value>Pages</value>
+  </data>
+  <data name="Group_Playback" xml:space="preserve">
+    <value>Playback</value>
+  </data>
+  <data name="Group_Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Group_Show" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="Group_Teams" xml:space="preserve">
+    <value>Teams</value>
+  </data>
+  <data name="Group_Venues" xml:space="preserve">
+    <value>Halls and zones</value>
+  </data>
+  <data name="Nav_Empty" xml:space="preserve">
+    <value>No event is open.</value>
+  </data>
+  <data name="Nav_Entries_Many" xml:space="preserve">
+    <value>{0} entries</value>
+  </data>
+  <data name="Nav_Entries_One" xml:space="preserve">
+    <value>{0} entry</value>
+  </data>
+  <data name="Nav_NoHalls" xml:space="preserve">
+    <value>No halls yet. Add a hall, then its zones.</value>
+  </data>
+  <data name="Nav_Title" xml:space="preserve">
+    <value>Navigation</value>
+  </data>
+  <data name="Nav_Zones_Many" xml:space="preserve">
+    <value>{0} zones</value>
+  </data>
+  <data name="Nav_Zones_One" xml:space="preserve">
+    <value>{0} zone</value>
+  </data>
+  <data name="Page_ChangeLog" xml:space="preserve">
+    <value>Change log</value>
+  </data>
+  <data name="Playback_ChooseZone" xml:space="preserve">
+    <value>Choose zone …</value>
+  </data>
+  <data name="Playback_EndOfProgram" xml:space="preserve">
+    <value>The program has ended. Choose a line to start again.</value>
+  </data>
+  <data name="Playback_Favorite" xml:space="preserve">
+    <value>Favorite</value>
+  </data>
+  <data name="Playback_GoHint" xml:space="preserve">
+    <value>Start the next track (Space)</value>
+  </data>
+  <data name="Playback_Idle" xml:space="preserve">
+    <value>Nothing is playing</value>
+  </data>
+  <data name="Playback_NoNext" xml:space="preserve">
+    <value>End of program</value>
+  </data>
+  <data name="Playback_Now" xml:space="preserve">
+    <value>Now playing</value>
+  </data>
+  <data name="Playback_OverMax" xml:space="preserve">
+    <value>Over max time</value>
+  </data>
+  <data name="Playback_Single" xml:space="preserve">
+    <value>played by hand</value>
+  </data>
+  <data name="Playback_TrackOf" xml:space="preserve">
+    <value>track {0} of {1}</value>
+  </data>
+  <data name="Playback_Zone" xml:space="preserve">
+    <value>Zone on this computer</value>
+  </data>
+  <data name="Program_Break" xml:space="preserve">
+    <value>Break</value>
+  </data>
+  <data name="Program_BreakDefault" xml:space="preserve">
+    <value>Break</value>
+  </data>
+  <data name="Program_CueOtherZone" xml:space="preserve">
+    <value>This line is in another zone than the one this computer plays. Choose the zone in the playback panel first.</value>
+  </data>
+  <data name="Program_Empty" xml:space="preserve">
+    <value>The program is empty. Add entries from the list on the right.</value>
+  </data>
+  <data name="Program_Hint" xml:space="preserve">
+    <value>Double-click a line to make it the next for GO. Each track can also be played by hand.</value>
+  </data>
+  <data name="Program_Max" xml:space="preserve">
+    <value>max {0}</value>
+  </data>
+  <data name="Program_Next" xml:space="preserve">
+    <value>NEXT</value>
+  </data>
+  <data name="Program_NoMusic" xml:space="preserve">
+    <value>No music yet</value>
+  </data>
+  <data name="Program_NoZone" xml:space="preserve">
+    <value>Choose a zone in the navigation pane to see its program.</value>
+  </data>
+  <data name="Program_Over" xml:space="preserve">
+    <value>{0} over max</value>
+  </data>
+  <data name="Program_Unscheduled" xml:space="preserve">
+    <value>Not in any program</value>
+  </data>
+  <data name="Status_Keys" xml:space="preserve">
+    <value>Space = GO · Esc = fade out</value>
+  </data>
+  <data name="Status_Ready" xml:space="preserve">
+    <value>Ready</value>
+  </data>
+  <data name="Status_Saved" xml:space="preserve">
+    <value>All changes saved</value>
+  </data>
+  <data name="Status_Unsaved" xml:space="preserve">
+    <value>Unsaved changes</value>
+  </data>
+  <data name="Status_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="Tab_Event" xml:space="preserve">
+    <value>Event</value>
   </data>
   <data name="Tab_File" xml:space="preserve">
     <value>File</value>
@@ -21,43 +502,52 @@
   <data name="Tab_Home" xml:space="preserve">
     <value>Home</value>
   </data>
-  <data name="Tab_Event" xml:space="preserve">
-    <value>Event</value>
-  </data>
-  <data name="Tab_Teams" xml:space="preserve">
-    <value>Teams and entries</value>
-  </data>
   <data name="Tab_Program" xml:space="preserve">
     <value>Program</value>
   </data>
-  <data name="Tab_Audio" xml:space="preserve">
-    <value>Audio</value>
+  <data name="Tab_Teams" xml:space="preserve">
+    <value>Teams</value>
   </data>
   <data name="Tab_View" xml:space="preserve">
     <value>View</value>
   </data>
-  <data name="Nav_Title" xml:space="preserve">
-    <value>Navigation</value>
+  <data name="Teams_Entries" xml:space="preserve">
+    <value>Entries</value>
   </data>
-  <data name="Nav_Empty" xml:space="preserve">
-    <value>No event is open.</value>
+  <data name="Teams_Entries_Many" xml:space="preserve">
+    <value>{0} entries</value>
   </data>
-  <data name="Welcome_Heading" xml:space="preserve">
-    <value>Welcome to CueRoster</value>
+  <data name="Teams_Entries_One" xml:space="preserve">
+    <value>{0} entry</value>
+  </data>
+  <data name="Teams_NotScheduled" xml:space="preserve">
+    <value>not in a program</value>
+  </data>
+  <data name="Teams_OverMax" xml:space="preserve">
+    <value>over max</value>
+  </data>
+  <data name="Teams_PlaysFrom" xml:space="preserve">
+    <value>plays {0}–{1}</value>
+  </data>
+  <data name="Teams_ScheduledIn" xml:space="preserve">
+    <value>in {0}</value>
+  </data>
+  <data name="Teams_Teams" xml:space="preserve">
+    <value>Teams</value>
+  </data>
+  <data name="Teams_Tracks" xml:space="preserve">
+    <value>Music</value>
   </data>
   <data name="Welcome_Body" xml:space="preserve">
     <value>Create an event or open one you have received. An event holds halls, zones, teams and their music.</value>
+  </data>
+  <data name="Welcome_Heading" xml:space="preserve">
+    <value>Welcome to CueRoster</value>
   </data>
   <data name="Welcome_New" xml:space="preserve">
     <value>New event</value>
   </data>
   <data name="Welcome_Open" xml:space="preserve">
-    <value>Open event…</value>
-  </data>
-  <data name="Status_Ready" xml:space="preserve">
-    <value>Ready</value>
-  </data>
-  <data name="Status_Version" xml:space="preserve">
-    <value>Version {0}</value>
+    <value>Open event …</value>
   </data>
 </root>

@@ -56,6 +56,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   whole entry against its maximum time.
 - Playback commands and `GetPlaybackStatus`; playback is not logged as a
   change to the event.
+- Main window with our own ribbon (Home, Event, Teams, Program, View) and a
+  File page (backstage) for new, open, save, save as and close.
+- Navigation pane with halls and zones; program page showing a zone's run
+  order with the next line marked, a play button per track and the entries
+  not yet scheduled; Teams page with teams, entries and music side by side;
+  change log page.
+- Playback panel: the zone this computer runs, now playing with large clocks,
+  a max-time meter that turns to the warning colour when over, GO with what
+  comes next, back, pause, fade out, stop, skip, and the favorites.
+- Keys: Space is GO and Escape fades out anywhere in the window (never while
+  typing); Ctrl+N, Ctrl+O, Ctrl+S and Ctrl+Shift+S.
+- Asks to save unsaved changes before closing, opening or creating an event.
+- Errors from rules, music and files are shown as translated messages.
+- Opens a `.cueroster` file given on the command line ("open with").
+- Queries for teams, favorites and the document state; `CloseEvent` command.
+- Light, dark or system mode from the View tab.
+
+### Changed
+
+- The default operator name is the computer's user account instead of
+  "Unknown".
 
 - Solution skeleton for .NET 10 with the layers `CueRoster.Domain`,
   `CueRoster.Application`, `CueRoster.Infrastructure`, `CueRoster.Audio` and

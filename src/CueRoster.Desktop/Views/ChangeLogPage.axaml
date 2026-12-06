@@ -1,0 +1,38 @@
+<!--
+  The change log page: every change to the event, newest first, with who,
+  where and when, so the organiser can answer questions afterwards.
+  The details line shows the values of the change as recorded.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             x:Class="CueRoster.Desktop.Views.ChangeLogPage"
+             x:DataType="vm:ChangeLogViewModel">
+  <Border Classes="page" Margin="24">
+    <DockPanel>
+      <StackPanel DockPanel.Dock="Top" Spacing="2" Margin="0,0,0,14">
+        <TextBlock Classes="heading" Text="{loc:Localize Page_ChangeLog}" />
+        <TextBlock Classes="muted" Text="{loc:Localize ChangeLog_Hint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <ListBox ItemsSource="{Binding Lines}" Background="Transparent">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:ChangeLogLine">
+            <Grid ColumnDefinitions="140,*" Margin="0,2">
+              <TextBlock Text="{Binding Time}" Classes="muted" FontFeatures="+tnum" />
+              <StackPanel Grid.Column="1" Spacing="1">
+                <StackPanel Orientation="Horizontal" Spacing="10">
+                  <TextBlock Text="{Binding Action}" Classes="ink" FontWeight="SemiBold" />
+                  <TextBlock Text="{Binding Who}" Classes="muted" />
+                  <TextBlock Text="{Binding Zone}" Classes="muted" />
+                </StackPanel>
+                <TextBlock Text="{Binding Details}" Classes="muted" FontSize="11" TextTrimming="CharacterEllipsis"
+                           ToolTip.Tip="{Binding Details}" />
+              </StackPanel>
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </DockPanel>
+  </Border>
+</UserControl>

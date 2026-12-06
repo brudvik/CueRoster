@@ -1,0 +1,59 @@
+namespace CueRoster.Desktop.ViewModels.Infrastructure;
+
+/// <summary>The answer to a question with Yes, No and Cancel.</summary>
+public enum DialogChoice
+{
+    /// <summary>The user chose Yes (or OK).</summary>
+    Yes,
+
+    /// <summary>The user chose No.</summary>
+    No,
+
+    /// <summary>The user cancelled or closed the dialog.</summary>
+    Cancel,
+}
+
+/// <summary>One text field in an input dialog.</summary>
+/// <param name="Label">The translated label shown above the field.</param>
+/// <param name="Value">The starting value.</param>
+/// <param name="Hint">Optional translated hint shown inside the empty field, such as "m:ss".</param>
+public sealed record InputField(string Label, string Value = "", string? Hint = null);
+
+/// <summary>
+/// Dialogs and file pickers. View models ask through this interface, so they
+/// never touch windows and can be tested without a screen.
+/// </summary>
+public interface IUserInteraction
+{
+    /// <summary>Asks for one or more values.</summary>
+    /// <param name="title">The dialog title.</param>
+    /// <param name="fields">The fields, in order.</param>
+    /// <returns>The values in field order, or <see langword="null"/> when cancelled.</returns>
+    Task<IReadOnlyList<string>?> PromptAsync(string title, params InputField[] fields);
+
+    /// <summary>Shows a message with an OK button.</summary>
+    /// <param name="title">The dialog title.</param>
+    /// <param name="message">The message.</param>
+    /// <returns>A task that completes when the dialog closes.</returns>
+    Task ShowMessageAsync(string title, string message);
+
+    /// <summary>Asks a question.</summary>
+    /// <param name="title">The dialog title.</param>
+    /// <param name="message">The question.</param>
+    /// <param name="allowCancel">Whether to offer Cancel as well as Yes and No.</param>
+    /// <returns>The choice.</returns>
+    Task<DialogChoice> ConfirmAsync(string title, string message, bool allowCancel);
+
+    /// <summary>Asks for a <c>.cueroster</c> file to open.</summary>
+    /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
+    Task<string?> PickEventToOpenAsync();
+
+    /// <summary>Asks where to save a <c>.cueroster</c> file.</summary>
+    /// <param name="suggestedName">The suggested file name without extension.</param>
+    /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
+    Task<string?> PickEventToSaveAsync(string suggestedName);
+
+    /// <summary>Asks for one or more music files.</summary>
+    /// <returns>The paths; empty when cancelled.</returns>
+    Task<IReadOnlyList<string>> PickAudioFilesAsync();
+}

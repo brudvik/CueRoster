@@ -184,6 +184,34 @@ not an index, so it stays put when volunteers reorder the program.
 
 ## Desktop
 
+**MVVM without a library.** View models derive from our own `ViewModelBase`
+and use `RelayCommand` (disabled while running, so GO cannot be double
+fired). They talk only to `IDispatcher`, through `UiContext`, which also turns
+expected errors (`DomainException`, `AudioException`, document and file
+errors) into translated messages. Dialogs and file pickers are behind
+`IUserInteraction`, so view models never touch windows.
+
+**Refreshing.** After every command the session raises `Changed`; the main
+view model then re-reads everything through queries (`GetDocumentState`,
+`GetEventOverview`, `GetRunOrder`, `GetTeams`, ...). The playback panel polls
+`GetPlaybackStatus` ten times a second for the clocks.
+
+**Layout** (`MainWindow.axaml`): ribbon (`Views/RibbonView`) on top, navigation
+pane left, the current page (program, Teams or change log) on the desk, the
+playback panel right, status bar below, and the File page
+(`Views/BackstageView`) covering everything when open.
+
+**Our own ribbon.** `RibbonButton` and `RibbonGroup` (`Controls/`) are styled in
+`Themes/Ribbon.axaml`; the tabs are a `ListBox` with its own item theme. Icons
+are vector paths in `Themes/Icons.axaml`.
+
+**Safety during the show.**
+- Choosing a zone in the navigation pane only shows its program; the zone
+  this computer plays is chosen in the playback panel (and logged), so
+  browsing can never redirect GO.
+- Space (GO) and Escape (fade out) are caught before any control sees them,
+  but never while typing in a text field.
+
 - **Theme:** `Fluent2Theme` plus `Themes/BrandResources.axaml`, which defines
   every brand colour for both `Light` and `Dark`. The app follows the OS
   setting by default.

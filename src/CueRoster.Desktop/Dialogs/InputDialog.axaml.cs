@@ -1,0 +1,63 @@
+using Avalonia.Controls;
+using Avalonia.Interactivity;
+using Avalonia.Threading;
+using Avalonia.VisualTree;
+using CueRoster.Desktop.ViewModels.Infrastructure;
+
+namespace CueRoster.Desktop.Dialogs;
+
+/// <summary>One editable field in <see cref="InputDialog"/>.</summary>
+/// <param name="field">The field as the caller described it.</param>
+public sealed class InputFieldEditor(InputField field)
+{
+    /// <summary>Gets the label.</summary>
+    public string Label { get; } = field.Label;
+
+    /// <summary>Gets the hint shown in the empty field.</summary>
+    public string? Hint { get; } = field.Hint;
+
+    /// <summary>Gets or sets the text typed.</summary>
+    public string Value { get; set; } = field.Value;
+}
+
+/// <summary>
+/// Asks for one or more text values. Closes with the values in field order,
+/// or with <see langword="null"/> when cancelled.
+/// </summary>
+public sealed partial class InputDialog : Window
+{
+    private readonly IReadOnlyList<InputFieldEditor> _fields;
+
+    /// <summary>Creates an empty dialog (needed by the XAML designer).</summary>
+    public InputDialog()
+        : this(string.Empty, [])
+    {
+    }
+
+    /// <summary>Creates the dialog.</summary>
+    /// <param name="title">The window title.</param>
+    /// <param name="fields">The fields to show.</param>
+    public InputDialog(string title, IReadOnlyList<InputField> fields)
+    {
+        InitializeComponent();
+        Title = title;
+        _fields = fields.Select(f => new InputFieldEditor(f)).ToList();
+        FieldList.ItemsSource = _fields;
+
+        // Put the cursor in the first field, with its text selected, so the
+        // user can type straight away.
+        Opened += (_, _) => Dispatcher.UIThread.Post(() =>
+        {
+            if (FieldList.GetVisualDescendants().OfType<TextBox>().FirstOrDefault() is { } first)
+            {
+                first.Focus();
+                first.SelectAll();
+            }
+        });
+    }
+
+    private void OnOk(object? sender, RoutedEventArgs e) =>
+        Close(_fields.Select(f => f.Value?.Trim() ?? string.Empty).ToList());
+
+    private void OnCancel(object? sender, RoutedEventArgs e) => Close(null);
+}

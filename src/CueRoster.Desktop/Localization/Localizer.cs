@@ -57,4 +57,22 @@ public static class Localizer
     /// </returns>
     public static string Get(string key) =>
         Resources.GetString(key, Culture) ?? $"[{key}]";
+
+    /// <summary>
+    /// Gets a count with the right word form, such as "1 entry" or "3 entries",
+    /// from the keys <c>{key}_One</c> and <c>{key}_Many</c>. Both English and
+    /// Norwegian use the singular for exactly one.
+    /// </summary>
+    /// <param name="key">The key without suffix.</param>
+    /// <param name="count">The number.</param>
+    /// <returns>The formatted text.</returns>
+    public static string Count(string key, int count) =>
+        Format(count == 1 ? $"{key}_One" : $"{key}_Many", count);
+
+    /// <summary>Gets translated text with placeholders such as <c>{0}</c> filled in.</summary>
+    /// <param name="key">The resource key.</param>
+    /// <param name="args">The values for the placeholders.</param>
+    /// <returns>The formatted text, using the UI culture for numbers and dates.</returns>
+    public static string Format(string key, params object?[] args) =>
+        string.Format(Culture, Get(key), args);
 }

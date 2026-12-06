@@ -1,0 +1,72 @@
+<!--
+  The Teams page: teams, the selected team's entries, and the selected
+  entry's tracks, side by side. The Teams ribbon tab holds the commands;
+  double-clicking a row edits it.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             x:Class="CueRoster.Desktop.Views.TeamsPage"
+             x:DataType="vm:TeamsViewModel">
+  <Border Classes="page" Margin="24">
+    <Grid ColumnDefinitions="*,16,*,16,*" RowDefinitions="Auto,*,Auto">
+      <TextBlock Classes="section" Text="{loc:Localize Teams_Teams}" />
+      <TextBlock Grid.Column="2" Classes="section" Text="{loc:Localize Teams_Entries}" />
+      <TextBlock Grid.Column="4" Classes="section" Text="{loc:Localize Teams_Tracks}" />
+
+      <ListBox Grid.Row="1" ItemsSource="{Binding Teams}" SelectedItem="{Binding SelectedTeam}"
+               DoubleTapped="OnTeamDoubleTapped">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:TeamItem">
+            <StackPanel>
+              <TextBlock Text="{Binding Name}" Classes="ink" FontWeight="SemiBold" />
+              <TextBlock Text="{Binding Detail}" Classes="muted" />
+            </StackPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <ListBox Grid.Row="1" Grid.Column="2" ItemsSource="{Binding Entries}" SelectedItem="{Binding SelectedEntry}"
+               DoubleTapped="OnEntryDoubleTapped">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:EntryItem">
+            <DockPanel>
+              <StackPanel DockPanel.Dock="Right" Margin="8,0,0,0">
+                <TextBlock Text="{Binding DurationText}" Classes="ink" HorizontalAlignment="Right" />
+                <TextBlock Text="{loc:Localize Teams_OverMax}" Classes="warning" FontSize="11"
+                           IsVisible="{Binding IsOver}" HorizontalAlignment="Right" />
+              </StackPanel>
+              <StackPanel>
+                <TextBlock Text="{Binding Title}" Classes="ink" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Detail}" Classes="muted" TextWrapping="Wrap" />
+              </StackPanel>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <ListBox Grid.Row="1" Grid.Column="4" ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack}"
+               DoubleTapped="OnTrackDoubleTapped">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:TrackItem">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding DurationText}" Classes="ink" Margin="8,0,0,0" />
+              <StackPanel>
+                <TextBlock Text="{Binding Title}" Classes="ink" />
+                <TextBlock Text="{Binding Detail}" Classes="muted" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+
+      <Button Grid.Row="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+              Content="{loc:Localize Cmd_AddTeam}" Command="{Binding AddTeamCommand}" />
+      <Button Grid.Row="2" Grid.Column="2" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+              Content="{loc:Localize Cmd_AddEntry}" Command="{Binding AddEntryCommand}" />
+      <Button Grid.Row="2" Grid.Column="4" Margin="0,8,0,0" HorizontalAlignment="Stretch"
+              Content="{loc:Localize Cmd_AddMusic}" Command="{Binding AddTracksCommand}" />
+    </Grid>
+  </Border>
+</UserControl>

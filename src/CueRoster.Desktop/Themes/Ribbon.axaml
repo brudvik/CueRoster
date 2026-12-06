@@ -1,0 +1,98 @@
+<!--
+  The look of CueRoster's own ribbon: ribbon buttons (large and small),
+  ribbon groups and the tabs in the coloured frame. Colours come from
+  BrandResources.axaml, so light and dark mode both work.
+-->
+<ResourceDictionary xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:ctl="using:CueRoster.Desktop.Controls">
+
+  <!-- Large ribbon button: 24 px icon above a label. Class "small": 16 px icon beside the label. -->
+  <ControlTheme x:Key="{x:Type ctl:RibbonButton}" TargetType="ctl:RibbonButton">
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Border" Background="{TemplateBinding Background}" CornerRadius="4"
+                Padding="8,4" MinWidth="58">
+          <StackPanel Spacing="4" HorizontalAlignment="Center">
+            <Path Data="{TemplateBinding Icon}" Fill="{TemplateBinding Foreground}"
+                  Stretch="Uniform" Width="24" Height="24" HorizontalAlignment="Center" />
+            <TextBlock Text="{TemplateBinding Label}" FontSize="12" TextAlignment="Center"
+                       TextWrapping="Wrap" MaxWidth="80" HorizontalAlignment="Center" />
+          </StackPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+
+    <Style Selector="^.small">
+      <Setter Property="Template">
+        <ControlTemplate>
+          <Border Name="PART_Border" Background="{TemplateBinding Background}" CornerRadius="4" Padding="6,3">
+            <StackPanel Orientation="Horizontal" Spacing="6">
+              <Path Data="{TemplateBinding Icon}" Fill="{TemplateBinding Foreground}"
+                    Stretch="Uniform" Width="16" Height="16" VerticalAlignment="Center" />
+              <TextBlock Text="{TemplateBinding Label}" FontSize="12" VerticalAlignment="Center" />
+            </StackPanel>
+          </Border>
+        </ControlTemplate>
+      </Setter>
+    </Style>
+
+    <Style Selector="^:pointerover /template/ Border#PART_Border">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.AccentSoftBrush}" />
+    </Style>
+    <Style Selector="^:pressed /template/ Border#PART_Border">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.LineBrush}" />
+    </Style>
+    <Style Selector="^:disabled">
+      <Setter Property="Opacity" Value="0.4" />
+    </Style>
+    <Style Selector="^:focus-visible /template/ Border#PART_Border">
+      <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.AccentBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+    </Style>
+  </ControlTheme>
+
+  <!-- Ribbon group: buttons on top, the group name underneath, a divider on the right. -->
+  <ControlTheme x:Key="{x:Type ctl:RibbonGroup}" TargetType="ctl:RibbonGroup">
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border BorderBrush="{DynamicResource CueRoster.LineBrush}" BorderThickness="0,0,1,0"
+                Padding="6,0" Margin="0,6">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Bottom" Text="{TemplateBinding Header}" FontSize="11"
+                       HorizontalAlignment="Center" Margin="0,2,0,0"
+                       Foreground="{DynamicResource CueRoster.MutedBrush}" />
+            <ContentPresenter Content="{TemplateBinding Content}" VerticalAlignment="Center" />
+          </DockPanel>
+        </Border>
+      </ControlTemplate>
+    </Setter>
+  </ControlTheme>
+
+  <!-- A ribbon tab in the frame: muted text; the selected tab joins the ribbon below it. -->
+  <ControlTheme x:Key="RibbonTabItem" TargetType="ListBoxItem">
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameMutedBrush}" />
+    <Setter Property="Background" Value="Transparent" />
+    <Setter Property="Padding" Value="14,7" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Border" Background="{TemplateBinding Background}" CornerRadius="6,6,0,0"
+                Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
+    </Style>
+    <Style Selector="^:selected">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.RibbonBrush}" />
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </ControlTheme>
+</ResourceDictionary>

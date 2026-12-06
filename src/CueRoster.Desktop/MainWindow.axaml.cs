@@ -1,25 +1,77 @@
-using System.Globalization;
 using System.Reflection;
-using System.Text;
 using Avalonia.Controls;
+using Avalonia.Input;
+using Avalonia.Interactivity;
 using CueRoster.Desktop.Localization;
+using CueRoster.Desktop.ViewModels;
 
 namespace CueRoster.Desktop;
 
 /// <summary>
-/// The main window: the Word-like shell around the ribbon, navigation pane,
-/// run-order page and status bar. Layout lives in <c>MainWindow.axaml</c>.
+/// The main window. Layout lives in <c>MainWindow.axaml</c>; this file adds
+/// the show keys (Space = GO, Escape = fade out) and asks about unsaved
+/// changes before closing.
 /// </summary>
 public sealed partial class MainWindow : Window
 {
-    /// <summary>Creates the window and fills in values that are not static text.</summary>
+    private bool _closeConfirmed;
+
+    /// <summary>Creates the window.</summary>
     public MainWindow()
     {
         InitializeComponent();
-        VersionText.Text = string.Format(
-            CultureInfo.CurrentCulture,
-            CompositeFormat.Parse(Localizer.Get("Status_Version")),
-            GetDisplayVersion());
+        VersionText.Text = Localizer.Format("Status_Version", GetDisplayVersion());
+
+        // Tunnel: see the key before buttons and lists do, so Space is always
+        // GO, even when a button has keyboard focus.
+        AddHandler(KeyDownEvent, OnPreviewKeyDown, RoutingStrategies.Tunnel);
+    }
+
+    private MainViewModel? ViewModel => DataContext as MainViewModel;
+
+    /// <inheritdoc />
+    protected override async void OnClosing(WindowClosingEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnClosing(e);
+        if (_closeConfirmed || ViewModel is null)
+        {
+            return;
+        }
+
+        // Closing cannot wait for a dialog, so cancel it, ask, and close
+        // again if the user agrees.
+        e.Cancel = true;
+        if (await ViewModel.CanCloseAsync().ConfigureAwait(true))
+        {
+            _closeConfirmed = true;
+            Close();
+        }
+    }
+
+    private void OnPreviewKeyDown(object? sender, KeyEventArgs e)
+    {
+        // Typing in a text field (or a dialog) must never start the music.
+        if (ViewModel is not { } vm || e.KeyModifiers != KeyModifiers.None || e.Source is TextBox)
+        {
+            return;
+        }
+
+        if (e.Key == Key.Escape && vm.IsBackstageOpen)
+        {
+            vm.IsBackstageOpen = false;
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Space && !vm.IsBackstageOpen)
+        {
+            vm.Playback.GoCommand.TryExecute();
+            e.Handled = true;
+        }
+        else if (e.Key == Key.Escape)
+        {
+            vm.Playback.FadeOutCommand.TryExecute();
+            e.Handled = true;
+        }
     }
 
     /// <summary>

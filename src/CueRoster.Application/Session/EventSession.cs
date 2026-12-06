@@ -11,8 +11,11 @@ namespace CueRoster.Application.Session;
 /// <param name="Zone">The zone being run, or <see langword="null"/> while setting up the event.</param>
 public sealed record OperatorContext(string Name, string Machine, ZoneId? Zone)
 {
-    /// <summary>Gets the context used before an operator has given a name.</summary>
-    public static OperatorContext Unknown => new("Unknown", Environment.MachineName, null);
+    /// <summary>
+    /// Gets the context used before an operator has given a name: the
+    /// computer's user account, which is better than nothing in the log.
+    /// </summary>
+    public static OperatorContext Unknown => new(Environment.UserName, Environment.MachineName, null);
 }
 
 /// <summary>

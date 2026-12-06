@@ -1,0 +1,164 @@
+<!--
+  CueRoster's ribbon: the File button and tabs in the coloured frame, and
+  below them the groups of the selected tab. Built from our own RibbonButton
+  and RibbonGroup controls (Controls/RibbonControls.cs, Themes/Ribbon.axaml).
+  Each tab's panel is shown when RibbonTab matches its index.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:ctl="using:CueRoster.Desktop.Controls"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             x:Class="CueRoster.Desktop.Views.RibbonView"
+             x:DataType="vm:MainViewModel">
+  <DockPanel>
+    <!-- Frame with the File button and the tabs -->
+    <Border DockPanel.Dock="Top" Background="{DynamicResource CueRoster.FrameBrush}" Padding="8,6,8,0">
+      <StackPanel Orientation="Horizontal" Spacing="2">
+        <Button Content="{loc:Localize Tab_File}" Command="{Binding OpenBackstageCommand}"
+                Background="Transparent" Foreground="{DynamicResource CueRoster.FrameForegroundBrush}"
+                Padding="14,7" FontWeight="SemiBold" Margin="0,0,6,0" />
+        <ListBox SelectedIndex="{Binding RibbonTab}" ItemContainerTheme="{StaticResource RibbonTabItem}"
+                 Background="Transparent" IsEnabled="{Binding HasEvent}">
+          <ListBox.ItemsPanel>
+            <ItemsPanelTemplate>
+              <StackPanel Orientation="Horizontal" Spacing="2" />
+            </ItemsPanelTemplate>
+          </ListBox.ItemsPanel>
+          <ListBoxItem Content="{loc:Localize Tab_Home}" />
+          <ListBoxItem Content="{loc:Localize Tab_Event}" />
+          <ListBoxItem Content="{loc:Localize Tab_Teams}" />
+          <ListBoxItem Content="{loc:Localize Tab_Program}" />
+          <ListBoxItem Content="{loc:Localize Tab_View}" />
+        </ListBox>
+      </StackPanel>
+    </Border>
+
+    <!-- Ribbon body -->
+    <Border Height="96" Background="{DynamicResource CueRoster.RibbonBrush}" Padding="6,0"
+            BorderBrush="{DynamicResource CueRoster.LineBrush}" BorderThickness="0,0,0,1">
+      <Panel IsVisible="{Binding HasEvent}">
+        <!-- Home: the show -->
+        <StackPanel Orientation="Horizontal"
+                    IsVisible="{Binding RibbonTab, Converter={x:Static ctl:UiConverters.IndexEquals}, ConverterParameter=0}">
+          <ctl:RibbonGroup Header="{loc:Localize Group_Show}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Go}" Label="{loc:Localize Cmd_Go}" Command="{Binding Playback.GoCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Back}" Label="{loc:Localize Cmd_Back}" Command="{Binding Playback.BackCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Skip}" Label="{loc:Localize Cmd_Skip}" Command="{Binding Playback.SkipCommand}" />
+            </StackPanel>
+          </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Playback}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Pause}" Label="{loc:Localize Cmd_Pause}" Command="{Binding Playback.PauseCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Fade}" Label="{loc:Localize Cmd_FadeOut}" Command="{Binding Playback.FadeOutCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Stop}" Label="{loc:Localize Cmd_Stop}" Command="{Binding Playback.StopCommand}" />
+            </StackPanel>
+          </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Favorites}">
+            <ctl:RibbonButton Icon="{StaticResource Icon.Star}" Label="{loc:Localize Cmd_AddFavorite}" Command="{Binding Favorites.AddCommand}" />
+          </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Document}">
+            <ctl:RibbonButton Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_Save}" Command="{Binding SaveCommand}" />
+          </ctl:RibbonGroup>
+        </StackPanel>
+
+        <!-- Event: halls, zones, operator -->
+        <StackPanel Orientation="Horizontal"
+                    IsVisible="{Binding RibbonTab, Converter={x:Static ctl:UiConverters.IndexEquals}, ConverterParameter=1}">
+          <ctl:RibbonGroup Header="{loc:Localize Group_Event}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_RenameEvent}" Command="{Binding RenameEventCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Operator}" Label="{loc:Localize Cmd_Operator}" Command="{Binding SetOperatorCommand}" />
+            </StackPanel>
+          </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Venues}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Hall}" Label="{loc:Localize Cmd_AddHall}" Command="{Binding Navigation.AddHallCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Zone}" Label="{loc:Localize Cmd_AddZone}" Command="{Binding Navigation.AddZoneCommand}" />
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_Rename}" Command="{Binding Navigation.RenameCommand}" />
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Remove}" Label="{loc:Localize Cmd_Remove}" Command="{Binding Navigation.RemoveCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </ctl:RibbonGroup>
+        </StackPanel>
+
+        <!-- Teams: teams, entries, music -->
+        <StackPanel Orientation="Horizontal"
+                    IsVisible="{Binding RibbonTab, Converter={x:Static ctl:UiConverters.IndexEquals}, ConverterParameter=2}">
+          <ctl:RibbonGroup Header="{loc:Localize Group_Teams}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Team}" Label="{loc:Localize Cmd_AddTeam}" Command="{Binding Teams.AddTeamCommand}" />
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_Edit}" Command="{Binding Teams.EditTeamCommand}" />
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Remove}" Label="{loc:Localize Cmd_Remove}" Command="{Binding Teams.RemoveTeamCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Entries}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Entry}" Label="{loc:Localize Cmd_AddEntry}" Command="{Binding Teams.AddEntryCommand}" />
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_Edit}" Command="{Binding Teams.EditEntryCommand}" />
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Remove}" Label="{loc:Localize Cmd_Remove}" Command="{Binding Teams.RemoveEntryCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Music}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Music}" Label="{loc:Localize Cmd_AddMusic}" Command="{Binding Teams.AddTracksCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Go}" Label="{loc:Localize Cmd_Listen}" Command="{Binding Teams.PlayTrackCommand}" />
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_EditTrack}" Command="{Binding Teams.EditTrackCommand}" />
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Remove}" Label="{loc:Localize Cmd_Remove}" Command="{Binding Teams.RemoveTrackCommand}" />
+              </StackPanel>
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Up}" Label="{loc:Localize Cmd_MoveUp}" Command="{Binding Teams.MoveTrackUpCommand}" />
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Down}" Label="{loc:Localize Cmd_MoveDown}" Command="{Binding Teams.MoveTrackDownCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </ctl:RibbonGroup>
+        </StackPanel>
+
+        <!-- Program: run order of the zone shown -->
+        <StackPanel Orientation="Horizontal"
+                    IsVisible="{Binding RibbonTab, Converter={x:Static ctl:UiConverters.IndexEquals}, ConverterParameter=3}">
+          <ctl:RibbonGroup Header="{loc:Localize Group_Program}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Add}" Label="{loc:Localize Cmd_Schedule}" Command="{Binding Program.ScheduleCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Break}" Label="{loc:Localize Cmd_AddBreak}" Command="{Binding Program.AddBreakCommand}" />
+              <StackPanel VerticalAlignment="Center" Spacing="2">
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Up}" Label="{loc:Localize Cmd_MoveUp}" Command="{Binding Program.MoveUpCommand}" />
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Down}" Label="{loc:Localize Cmd_MoveDown}" Command="{Binding Program.MoveDownCommand}" />
+                <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Remove}" Label="{loc:Localize Cmd_Unschedule}" Command="{Binding Program.RemoveCommand}" />
+              </StackPanel>
+            </StackPanel>
+          </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Show}">
+            <ctl:RibbonButton Icon="{StaticResource Icon.Cue}" Label="{loc:Localize Cmd_Cue}" Command="{Binding Program.CueCommand}" />
+          </ctl:RibbonGroup>
+        </StackPanel>
+
+        <!-- View: pages and light/dark -->
+        <StackPanel Orientation="Horizontal"
+                    IsVisible="{Binding RibbonTab, Converter={x:Static ctl:UiConverters.IndexEquals}, ConverterParameter=4}">
+          <ctl:RibbonGroup Header="{loc:Localize Group_Pages}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.List}" Label="{loc:Localize Tab_Program}" Command="{Binding ShowProgramCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Team}" Label="{loc:Localize Tab_Teams}" Command="{Binding ShowTeamsCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Log}" Label="{loc:Localize Page_ChangeLog}" Command="{Binding ShowChangeLogCommand}" />
+            </StackPanel>
+          </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Mode}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Sun}" Label="{loc:Localize Cmd_Light}" Command="{Binding LightCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Moon}" Label="{loc:Localize Cmd_Dark}" Command="{Binding DarkCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.System}" Label="{loc:Localize Cmd_SystemTheme}" Command="{Binding SystemThemeCommand}" />
+            </StackPanel>
+          </ctl:RibbonGroup>
+        </StackPanel>
+      </Panel>
+    </Border>
+  </DockPanel>
+</UserControl>

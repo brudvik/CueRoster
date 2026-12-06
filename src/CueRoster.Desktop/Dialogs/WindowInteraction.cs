@@ -1,0 +1,70 @@
+using Avalonia.Controls;
+using Avalonia.Platform.Storage;
+using CueRoster.Desktop.Localization;
+using CueRoster.Desktop.ViewModels.Infrastructure;
+
+namespace CueRoster.Desktop.Dialogs;
+
+/// <summary>
+/// <see cref="IUserInteraction"/> with real dialogs and the operating
+/// system's file pickers, owned by the main window.
+/// </summary>
+/// <param name="owner">The window dialogs belong to.</param>
+public sealed class WindowInteraction(Window owner) : IUserInteraction
+{
+    // Formats miniaudio decodes without extra libraries.
+    private static readonly string[] AudioPatterns = ["*.mp3", "*.wav", "*.flac", "*.MP3", "*.WAV", "*.FLAC"];
+
+    /// <inheritdoc />
+    public Task<IReadOnlyList<string>?> PromptAsync(string title, params InputField[] fields) =>
+        new InputDialog(title, fields).ShowDialog<IReadOnlyList<string>?>(owner);
+
+    /// <inheritdoc />
+    public Task ShowMessageAsync(string title, string message) =>
+        new MessageDialog(title, message, MessageButtons.Ok).ShowDialog<DialogChoice>(owner);
+
+    /// <inheritdoc />
+    public Task<DialogChoice> ConfirmAsync(string title, string message, bool allowCancel) =>
+        new MessageDialog(title, message, allowCancel ? MessageButtons.YesNoCancel : MessageButtons.YesNo)
+            .ShowDialog<DialogChoice>(owner);
+
+    /// <inheritdoc />
+    public async Task<string?> PickEventToOpenAsync()
+    {
+        var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = Localizer.Get("Cmd_Open"),
+            AllowMultiple = false,
+            FileTypeFilter = [EventFileType()],
+        }).ConfigureAwait(true);
+        return files.Count > 0 ? files[0].TryGetLocalPath() : null;
+    }
+
+    /// <inheritdoc />
+    public async Task<string?> PickEventToSaveAsync(string suggestedName)
+    {
+        var file = await owner.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = Localizer.Get("Cmd_SaveAs"),
+            SuggestedFileName = suggestedName,
+            DefaultExtension = "cueroster",
+            FileTypeChoices = [EventFileType()],
+        }).ConfigureAwait(true);
+        return file?.TryGetLocalPath();
+    }
+
+    /// <inheritdoc />
+    public async Task<IReadOnlyList<string>> PickAudioFilesAsync()
+    {
+        var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = Localizer.Get("Cmd_AddMusic"),
+            AllowMultiple = true,
+            FileTypeFilter = [new FilePickerFileType(Localizer.Get("File_TypeAudio")) { Patterns = AudioPatterns }],
+        }).ConfigureAwait(true);
+        return files.Select(f => f.TryGetLocalPath()).OfType<string>().ToList();
+    }
+
+    private static FilePickerFileType EventFileType() =>
+        new(Localizer.Get("File_TypeEvent")) { Patterns = ["*.cueroster"] };
+}

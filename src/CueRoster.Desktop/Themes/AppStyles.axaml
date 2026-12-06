@@ -1,0 +1,100 @@
+<!--
+  Shared styles for CueRoster's views: headings, muted text, the "page" on
+  the desk, the GO button and the warning colour for over-max times.
+  Views use these classes instead of repeating colours and sizes.
+-->
+<Styles xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+
+  <Style Selector="TextBlock.heading">
+    <Setter Property="FontSize" Value="22" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
+  </Style>
+  <Style Selector="TextBlock.section">
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.MutedBrush}" />
+    <Setter Property="Margin" Value="0,0,0,6" />
+  </Style>
+  <Style Selector="TextBlock.ink">
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
+  </Style>
+  <Style Selector="TextBlock.muted">
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.MutedBrush}" />
+    <Setter Property="FontSize" Value="12" />
+  </Style>
+  <Style Selector="TextBlock.warning">
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.WarningBrush}" />
+    <Setter Property="FontWeight" Value="SemiBold" />
+  </Style>
+  <Style Selector="TextBlock.clock">
+    <Setter Property="FontSize" Value="44" />
+    <Setter Property="FontWeight" Value="Light" />
+    <Setter Property="FontFeatures" Value="+tnum" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
+  </Style>
+
+  <!-- List rows use the full width, so durations line up on the right. -->
+  <Style Selector="ListBoxItem">
+    <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+  </Style>
+
+  <!-- The white (or dark) sheet on the grey desk, like a page in Word. -->
+  <Style Selector="Border.page">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.PageBrush}" />
+    <Setter Property="BoxShadow" Value="0 1 3 0 #30000000" />
+    <Setter Property="Padding" Value="28,24" />
+  </Style>
+  <Style Selector="Border.pane">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.PaneBrush}" />
+    <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.LineBrush}" />
+  </Style>
+
+  <!-- Badge such as NEXT on the program line GO starts next. -->
+  <Style Selector="Border.badge">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.AccentBrush}" />
+    <Setter Property="CornerRadius" Value="3" />
+    <Setter Property="Padding" Value="5,1" />
+  </Style>
+  <Style Selector="Border.badge > TextBlock">
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.PageBrush}" />
+    <Setter Property="FontSize" Value="10" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+
+  <!-- GO: the one button that must never be missed. Same blue in both modes. -->
+  <Style Selector="Button.go">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.GoBrush}" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+    <Setter Property="Height" Value="76" />
+    <Setter Property="CornerRadius" Value="8" />
+    <Setter Property="FontSize" Value="30" />
+    <Setter Property="FontWeight" Value="Bold" />
+  </Style>
+  <Style Selector="Button.go:pointerover /template/ ContentPresenter">
+    <Setter Property="Background" Value="{DynamicResource CueRoster.GoBrush}" />
+    <Setter Property="Opacity" Value="0.9" />
+  </Style>
+
+  <!-- Max-time meter turns to the warning colour when over. -->
+  <Style Selector="ProgressBar.over">
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.WarningBrush}" />
+  </Style>
+
+  <!-- Small icon-only transport buttons under GO. -->
+  <Style Selector="Button.transport">
+    <Setter Property="Padding" Value="0" />
+    <Setter Property="Height" Value="40" />
+    <Setter Property="HorizontalAlignment" Value="Stretch" />
+    <Setter Property="HorizontalContentAlignment" Value="Center" />
+  </Style>
+  <Style Selector="Button.transport > Path">
+    <Setter Property="Width" Value="18" />
+    <Setter Property="Height" Value="18" />
+    <Setter Property="Stretch" Value="Uniform" />
+    <Setter Property="Fill" Value="{DynamicResource CueRoster.InkBrush}" />
+  </Style>
+</Styles>

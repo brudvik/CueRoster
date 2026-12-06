@@ -1,0 +1,38 @@
+<!--
+  A small dialog that asks for one or more text values (a name, a title, a
+  maximum time). Enter confirms, Escape cancels. Fields and their labels are
+  supplied by the caller, already translated.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization"
+        xmlns:dlg="using:CueRoster.Desktop.Dialogs"
+        x:Class="CueRoster.Desktop.Dialogs.InputDialog"
+        x:DataType="dlg:InputDialog"
+        Width="420" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource CueRoster.PageBrush}">
+  <StackPanel Margin="24" Spacing="14">
+    <ItemsControl x:Name="FieldList">
+      <ItemsControl.ItemsPanel>
+        <ItemsPanelTemplate>
+          <StackPanel Spacing="12" />
+        </ItemsPanelTemplate>
+      </ItemsControl.ItemsPanel>
+      <ItemsControl.ItemTemplate>
+        <DataTemplate x:DataType="dlg:InputFieldEditor">
+          <StackPanel Spacing="4">
+            <TextBlock Text="{Binding Label}" Classes="ink" />
+            <TextBox Text="{Binding Value}" Watermark="{Binding Hint}" />
+          </StackPanel>
+        </DataTemplate>
+      </ItemsControl.ItemTemplate>
+    </ItemsControl>
+
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button Content="{loc:Localize Dialog_OK}" IsDefault="True" Click="OnOk" MinWidth="88"
+              Classes="accent" />
+      <Button Content="{loc:Localize Dialog_Cancel}" IsCancel="True" Click="OnCancel" MinWidth="88" />
+    </StackPanel>
+  </StackPanel>
+</Window>
