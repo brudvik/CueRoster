@@ -173,6 +173,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   behind or ahead of the plan the zone is, and the program shows the times
   now expected. Planned times can be changed while the setup is locked.
 - Silence at the start and end of a music file is measured with its loudness.
+- Presenter clicker: with the setting on, Page Down is GO and Page Up steps
+  back, so the operator can stand by the floor with a wireless clicker.
+  Arrow keys are left alone, so moving through a list never starts music.
 
 ### Changed
 

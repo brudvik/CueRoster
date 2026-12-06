@@ -20,6 +20,8 @@ namespace CueRoster.Application.Settings;
 /// <param name="ZoneByEvent">The zone this computer ran, per event, so reopening an event picks it again.</param>
 /// <param name="NormalizeLoudness">Whether music plays at a common loudness.</param>
 /// <param name="PreviewDevice">The sound output for listening ahead (headphones), or <see langword="null"/> for none.</param>
+/// <param name="PresenterKeys">Whether Page Down is GO and Page Up steps back, for a wireless presenter clicker.</param>
+/// <param name="ShareLiveStatus">Whether what plays is announced on the local network, for hall screens on other computers.</param>
 public sealed record MachineSettings(
     string? Language,
     string? Theme,
@@ -28,7 +30,9 @@ public sealed record MachineSettings(
     IReadOnlyList<MachineFavorite> Favorites,
     IReadOnlyDictionary<EventId, ZoneId> ZoneByEvent,
     bool NormalizeLoudness = true,
-    string? PreviewDevice = null)
+    string? PreviewDevice = null,
+    bool PresenterKeys = false,
+    bool ShareLiveStatus = false)
 {
     /// <summary>Gets the settings of a computer that has never saved any.</summary>
     public static MachineSettings Default { get; } =

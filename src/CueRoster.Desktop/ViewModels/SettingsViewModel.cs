@@ -25,6 +25,7 @@ public sealed class SettingsViewModel : PageViewModel
     private bool _loading;
     private bool _restartNeeded;
     private bool _normalize = true;
+    private bool _presenterKeys;
 
     /// <summary>Creates the settings.</summary>
     /// <param name="context">Dispatcher and dialogs.</param>
@@ -130,6 +131,19 @@ public sealed class SettingsViewModel : PageViewModel
         }
     }
 
+    /// <summary>Gets or sets whether Page Down is GO and Page Up steps back (a presenter clicker sends these keys).</summary>
+    public bool PresenterKeys
+    {
+        get => _presenterKeys;
+        set
+        {
+            if (SetProperty(ref _presenterKeys, value) && !_loading)
+            {
+                _ = Context.RunAsync(() => Context.Send(new SetPresenterKeys(value)));
+            }
+        }
+    }
+
     /// <summary>Converts a stored mode to a <see cref="ThemeChoice"/>.</summary>
     /// <param name="value">"light", "dark" or <see langword="null"/>.</param>
     /// <returns>The choice.</returns>
@@ -165,6 +179,7 @@ public sealed class SettingsViewModel : PageViewModel
             Theme = Themes.FirstOrDefault(t => t.Value == settings.Theme) ?? Themes[0];
             Device = Devices.FirstOrDefault(d => d.Value == settings.AudioDevice) ?? Devices[0];
             NormalizeLoudness = settings.NormalizeLoudness;
+            PresenterKeys = settings.PresenterKeys;
         }
         finally
         {

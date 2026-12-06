@@ -807,4 +807,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   <data name="Schedule_Ahead" xml:space="preserve">
     <value>{0} min foran skjema</value>
   </data>
+  <data name="Settings_PresenterKeys" xml:space="preserve">
+    <value>Presenter-klikker: Page Down er GO og Page Up går ett steg tilbake (de fleste trådløse klikkere sender disse tastene)</value>
+  </data>
 </root>

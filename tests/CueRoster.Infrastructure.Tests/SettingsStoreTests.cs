@@ -20,7 +20,9 @@ public sealed class SettingsStoreTests : IDisposable
         var settings = new MachineSettings(
             "nb", "dark", "USB Audio", "Kari",
             [new MachineFavorite(FavoriteId.New(), "Pause", asset)],
-            new Dictionary<EventId, ZoneId> { [EventId.New()] = ZoneId.New() });
+            new Dictionary<EventId, ZoneId> { [EventId.New()] = ZoneId.New() },
+            PresenterKeys: true,
+            ShareLiveStatus: true);
 
         new JsonMachineSettingsStore(path).Save(settings);
         var loaded = new JsonMachineSettingsStore(path).Load();
@@ -29,6 +31,7 @@ public sealed class SettingsStoreTests : IDisposable
             (loaded.Language, loaded.Theme, loaded.AudioDevice, loaded.OperatorName));
         Assert.Equal(settings.Favorites, loaded.Favorites);
         Assert.Equal(settings.ZoneByEvent, loaded.ZoneByEvent);
+        Assert.Equal((true, true), (loaded.PresenterKeys, loaded.ShareLiveStatus));
     }
 
     [Fact]

@@ -9,8 +9,9 @@ namespace CueRoster.Desktop;
 
 /// <summary>
 /// The main window. Layout lives in <c>MainWindow.axaml</c>; this file adds
-/// the show keys (Space = GO, Escape = fade out) and asks about unsaved
-/// changes before closing.
+/// the show keys (Space = GO, Escape = fade out, and with the setting on,
+/// Page Down = GO and Page Up = back for a presenter clicker) and asks about
+/// unsaved changes before closing.
 /// </summary>
 public sealed partial class MainWindow : Window
 {
@@ -71,6 +72,13 @@ public sealed partial class MainWindow : Window
         else if (e.Key == Key.Escape)
         {
             vm.Playback.FadeOutCommand.TryExecute();
+            e.Handled = true;
+        }
+        else if (vm.Settings.PresenterKeys && !vm.IsBackstageOpen && e.Key is Key.PageDown or Key.PageUp)
+        {
+            // A presenter clicker's two buttons. Arrow keys are left alone:
+            // they move through lists, and GO must never happen by accident.
+            (e.Key == Key.PageDown ? vm.Playback.GoCommand : vm.Playback.BackCommand).TryExecute();
             e.Handled = true;
         }
     }

@@ -807,4 +807,7 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   <data name="Schedule_Ahead" xml:space="preserve">
     <value>{0} min ahead of schedule</value>
   </data>
+  <data name="Settings_PresenterKeys" xml:space="preserve">
+    <value>Presenter clicker: Page Down is GO and Page Up steps back (most wireless clickers send these keys)</value>
+  </data>
 </root>
