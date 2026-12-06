@@ -86,6 +86,15 @@ public sealed record PlaybackStatus(
     /// <summary>Gets the file that plays and where in it, for drawing its waveform; <see langword="null"/> when idle.</summary>
     public PlayingMedia? Media { get; init; }
 
+    /// <summary>
+    /// Gets the track of a sequence that is waiting to start (after GO's start
+    /// delay, or in a pause between tracks), or <see langword="null"/>.
+    /// </summary>
+    public PendingStart? Waiting { get; init; }
+
+    /// <summary>Gets whether the line on the floor is an entry whose tracks run as a sequence.</summary>
+    public bool InSequence { get; init; }
+
     /// <summary>Time left of the current track.</summary>
     public TimeSpan Remaining => Length > Elapsed ? Length - Elapsed : TimeSpan.Zero;
 
@@ -108,3 +117,10 @@ public sealed record PlaybackStatus(
 /// <param name="Start">Where the track starts in the file (its start point).</param>
 /// <param name="FileLength">The length of the whole file.</param>
 public sealed record PlayingMedia(string ContentHash, TimeSpan Start, TimeSpan FileLength);
+
+/// <summary>A sequence's track waiting to start.</summary>
+/// <param name="Left">The time until it starts.</param>
+/// <param name="Team">The team.</param>
+/// <param name="Track">The track's title.</param>
+/// <param name="IsFirst">Whether it is the entry's first track (the wait after GO) rather than a pause between tracks.</param>
+public sealed record PendingStart(TimeSpan Left, string Team, string Track, bool IsFirst);

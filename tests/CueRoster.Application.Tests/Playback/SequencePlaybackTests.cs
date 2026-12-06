@@ -1,0 +1,108 @@
+using CueRoster.Application.Events;
+using CueRoster.Application.Playback;
+using CueRoster.Application.Queries;
+using CueRoster.Application.Scheduling;
+using CueRoster.Application.Teams;
+using CueRoster.Application.Venues;
+using CueRoster.Domain;
+using CueRoster.Domain.Teams;
+
+namespace CueRoster.Application.Tests.Playback;
+
+/// <summary>An entry's sequence played: wait, pause or crossfade, end fade, cue points and signals.</summary>
+public sealed class SequencePlaybackTests
+{
+    private readonly TestHost _host = new();
+    private EntryId _entry;
+    private TrackId _intro;     // 30 s
+    private TrackId _show;      // 90 s, trimmed 5–80 s
+
+    private async Task SetUp(Func<TrackId, TrackId, EntrySequence> build)
+    {
+        await _host.Send(new CreateEvent("Vårstevnet", null));
+        var zone = await _host.Send(new AddZone(await _host.Send(new AddHall("Hall A")), "Sone 1"));
+        _entry = await _host.Send(new AddEntry(await _host.Send(new RegisterTeam("Fjordbyen", null)), "Show", null, null));
+        _intro = await _host.Send(new AttachTrack(_entry, "Intro", TestHost.Audio(30), null));
+        _show = await _host.Send(new AttachTrack(_entry, "Show", TestHost.Audio(90), null));
+        await _host.Send(new TrimTrack(_entry, _show, TimeSpan.FromSeconds(5), TimeSpan.FromSeconds(80)));
+        await _host.Send(new ScheduleEntry(zone, _entry, null));
+        await _host.Send(new SetSequence(_entry, build(_intro, _show)));
+    }
+
+    private void At(TimeSpan position)
+    {
+        _host.Sound.Playing.Position = position;
+        _host.Player.Tick();
+    }
+
+    private void Wait(TimeSpan time)
+    {
+        _host.Clock.Advance(time);
+        _host.Player.Tick();
+    }
+
+    [Fact]
+    public async Task One_go_runs_the_whole_entry_with_its_waits_cue_points_and_end_fade()
+    {
+        await SetUp((intro, show) => new EntrySequence(
+            TimeSpan.FromSeconds(5),
+            [new TrackTransition(show, TimeSpan.FromSeconds(3), false)],
+            TimeSpan.FromSeconds(4),
+            [new CuePoint(Guid.NewGuid(), intro, TimeSpan.FromSeconds(10), "Lights blue")]));
+
+        await _host.Send(new Go());
+        Assert.DoesNotContain(_host.Sound.Live, c => c.IsPlaying);
+        var waiting = (await _host.Query(new GetPlaybackStatus())).Waiting!;
+        Assert.Equal((TimeSpan.FromSeconds(5), "Intro", true), (waiting.Left, waiting.Track, waiting.IsFirst));
+
+        Wait(TimeSpan.FromSeconds(5));                     // the start delay
+        Assert.EndsWith("Intro", (await _host.Query(new GetPlaybackStatus())).Detail);
+        At(TimeSpan.FromSeconds(10));                      // the cue point
+        At(TimeSpan.FromSeconds(30));                      // the intro ends: a 3 s pause
+        Assert.Equal(TimeSpan.FromSeconds(3), (await _host.Query(new GetPlaybackStatus())).Waiting!.Left);
+
+        Wait(TimeSpan.FromSeconds(3));
+        Assert.Equal(TimeSpan.FromSeconds(5), _host.Sound.Playing.Position);   // the show, from its trim point
+        At(TimeSpan.FromSeconds(76));                      // 4 s before the end: the fade
+        Assert.Equal(0f, _host.Sound.Playing.FadeTarget);
+        At(TimeSpan.FromSeconds(80));
+
+        Assert.Equal(
+            [ShowSignalKind.EntryStarted, ShowSignalKind.WaitStarted, ShowSignalKind.TrackStarted, ShowSignalKind.CuePoint,
+             ShowSignalKind.TrackEnded, ShowSignalKind.WaitStarted, ShowSignalKind.TrackStarted, ShowSignalKind.FadeStarted,
+             ShowSignalKind.TrackEnded, ShowSignalKind.EntryEnded],
+            (await _host.Query(new GetRecentSignals())).Select(s => s.Kind));
+        Assert.Equal("Lights blue", (await _host.Query(new GetRecentSignals())).Single(s => s.Kind == ShowSignalKind.CuePoint).Label);
+    }
+
+    [Fact]
+    public async Task A_crossfade_starts_the_next_track_while_the_first_fades_out()
+    {
+        await SetUp((_, show) => EntrySequence.Straight with { Transitions = [new TrackTransition(show, TimeSpan.FromSeconds(2), true)] });
+
+        await _host.Send(new Go());
+        var intro = _host.Sound.Playing;
+        At(TimeSpan.FromSeconds(28));
+
+        Assert.Equal(0f, intro.FadeTarget);
+        Assert.False(intro.Disposed);                      // still fading
+        Assert.Contains(_host.Sound.Live, c => c != intro && c.IsPlaying && c.Position == TimeSpan.FromSeconds(5));
+    }
+
+    [Fact]
+    public async Task Go_during_the_wait_starts_at_once_and_stop_cancels_a_pause()
+    {
+        await SetUp((_, show) => new EntrySequence(TimeSpan.FromSeconds(30), [new TrackTransition(show, TimeSpan.FromSeconds(10), false)], null, []));
+
+        await _host.Send(new Go());
+        await _host.Send(new Go());                        // the team is ready early
+        Assert.Equal(TimeSpan.Zero, _host.Sound.Playing.Position);
+
+        At(TimeSpan.FromSeconds(30));                      // a 10 s pause before the show
+        await _host.Send(new StopPlayback(TimeSpan.Zero));
+        Wait(TimeSpan.FromSeconds(10));
+
+        Assert.DoesNotContain(_host.Sound.Live, c => c.IsPlaying);
+        Assert.Null((await _host.Query(new GetPlaybackStatus())).Waiting);
+    }
+}

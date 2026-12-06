@@ -65,6 +65,7 @@ public sealed partial class App : Avalonia.Application
 
             // End points are checked on a timer thread, independent of the UI.
             _services.GetRequiredService<PlaybackTicker>().Start();
+            _services.GetRequiredService<ShowSignalRelay>();
             desktop.Exit += (_, _) =>
             {
                 viewModel.Dispose();

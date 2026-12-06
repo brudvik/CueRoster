@@ -146,8 +146,13 @@ public sealed partial class ShowPlayer : IDisposable
         _cursor = CueCursor.Start;
         _currentItem = null;
         _currentStartedAt = null;
+        _pending = null;
         DropPreload();
     }
 
-    private void RaiseStateChanged() => StateChanged?.Invoke(this, EventArgs.Empty);
+    private void RaiseStateChanged()
+    {
+        FlushSignals();
+        StateChanged?.Invoke(this, EventArgs.Empty);
+    }
 }

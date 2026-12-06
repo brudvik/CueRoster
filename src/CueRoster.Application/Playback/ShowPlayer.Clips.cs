@@ -64,6 +64,7 @@ public sealed partial class ShowPlayer
             clip.Play();
             _now = new NowPlaying(clip, PlaybackSource.Favorite, title, null, null, null, id,
                 TimeSpan.Zero, asset.Duration, TimeSpan.Zero, null, asset, _clock.GetLocalNow());
+            Emit(ShowSignalKind.FavoriteStarted, null, null, null, title);
         }
 
         RaiseStateChanged();
@@ -98,7 +99,13 @@ public sealed partial class ShowPlayer
     {
         lock (_gate)
         {
+            var wasRunning = _now is not null || _pending is not null;
+            _pending = null;
             StopCurrent(fade);
+            if (wasRunning)
+            {
+                Emit(ShowSignalKind.Stopped, _currentItem, null, null, duration: fade > TimeSpan.Zero ? fade : null);
+            }
         }
 
         RaiseStateChanged();
@@ -106,8 +113,8 @@ public sealed partial class ShowPlayer
 
     /// <summary>
     /// Housekeeping, called a few times a second by <see cref="PlaybackTicker"/>:
-    /// stops a track at its end point, releases finished fades and watches
-    /// the sound device.
+    /// stops a track at its end point, runs sequences (waits, transitions,
+    /// fades, cue points), releases finished fades and watches the sound device.
     /// </summary>
     public void Tick()
     {
@@ -127,11 +134,8 @@ public sealed partial class ShowPlayer
                 _fading.Remove(done);
             }
 
-            if (_now is { } playing && (playing.Clip.HasEnded || playing.Clip.Position >= playing.End))
-            {
-                StopCurrent(TimeSpan.Zero);
-                changed = true;
-            }
+            changed |= TickSequence(now);
+            changed |= _signals.Count > 0;
         }
 
         if (changed)
@@ -140,47 +144,11 @@ public sealed partial class ShowPlayer
         }
     }
 
-    /// <summary>Gets what plays and what GO starts next.</summary>
-    /// <returns>The current status.</returns>
-    public PlaybackStatus GetStatus()
-    {
-        lock (_gate)
-        {
-            var evt = _session.Current;
-            var zone = evt is null ? null : EffectiveZone(evt);
-            ProgramItemId? nextItem = null;
-            var nextTrack = 0;
-            if (evt is not null && zone is { } z)
-            {
-                var cues = Cue.Build(evt, z);
-                var index = _cursor.Resolve(cues);
-                if (index < cues.Count)
-                {
-                    (nextItem, nextTrack) = (cues[index].Item, cues[index].TrackIndex);
-                }
-            }
-
-            if (_now is not { } p)
-            {
-                return PlaybackStatus.Idle(zone, _currentItem, nextItem, nextTrack)
-                    with { Output = CurrentOutputState, OutputName = _deviceName, CurrentStartedAt = _currentStartedAt };
-            }
-
-            var length = p.End - p.Start;
-            var elapsed = TimeSpan.FromTicks(Math.Clamp((p.Clip.Position - p.Start).Ticks, 0, length.Ticks));
-            var state = p.Clip.IsPlaying ? PlaybackState.Playing : PlaybackState.Paused;
-            return new PlaybackStatus(state, p.Source, p.Title, p.Detail, p.Entry, p.Track, p.Favorite,
-                _currentItem, elapsed, length, p.EntryOffset + elapsed, p.MaxDuration, nextItem, nextTrack, zone,
-                CurrentOutputState, _deviceName, _currentStartedAt)
-            {
-                Media = new PlayingMedia(p.Asset.ContentHash, p.Start, p.Asset.Duration),
-            };
-        }
-    }
-
     private void StartTrack(CompetitionEvent evt, Entry entry, Track track, PlaybackSource source)
     {
         var clip = TakePreload(track.Id) ?? Load(track.Asset);
+        _firedCuePoints.Clear();
+        _endFadeStarted = false;
         clip.SetVolume(VolumeFor(track.Asset));
         clip.Seek(track.Start);
         clip.Play();
@@ -233,6 +201,7 @@ public sealed partial class ShowPlayer
         StopCurrent(TimeSpan.Zero);
         _fading.ForEach(f => f.Clip.Dispose());
         _fading.Clear();
+        _pending = null;
         DropPreload();
     }
 

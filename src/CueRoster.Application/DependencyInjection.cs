@@ -43,6 +43,10 @@ public static class DependencyInjection
         // It needs IMediaStore and IAudioOutputFactory from the outer layers.
         services.AddSingleton<ShowPlayer>();
         services.AddSingleton<PlaybackTicker>();
+
+        // Show signals go to every registered IShowSignalOutput (none yet: a
+        // lighting desk output over OSC, MIDI or DMX registers itself here).
+        services.AddSingleton<ShowSignalRelay>();
         services.AddSingleton<PreviewPlayer>();
         services.AddSingleton<WaveformCache>();
         services.AddSingleton(sp => new WarmUpPlayer(new PreviewPlayer(

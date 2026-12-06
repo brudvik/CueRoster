@@ -8,7 +8,8 @@ public sealed partial class ShowPlayer
     /// <summary>
     /// Starts the next cue of the program and moves the cursor past it. What
     /// was playing stops. A break or an entry without music is passed with
-    /// no sound, so the operator can play a favorite.
+    /// no sound, so the operator can play a favorite. An entry with a sequence
+    /// may wait before its first track; GO during the wait starts it at once.
     /// </summary>
     /// <returns><see langword="false"/> when the program has ended or the event has no zones.</returns>
     /// <exception cref="AudioException">The music cannot be played; the cursor stays on the cue.</exception>
@@ -27,25 +28,7 @@ public sealed partial class ShowPlayer
                 return false;
             }
 
-            var cue = cues[index];
-            StopCurrent(TimeSpan.Zero);
-            if (cue is { Entry: { } entry, Track: { } track })
-            {
-                // Start before moving the cursor: if the file is missing, GO
-                // can be pressed again after the problem is fixed.
-                StartTrack(evt, entry, track, PlaybackSource.Program);
-            }
-
-            // The line started when its first track did: the second track of
-            // the same entry does not restart its clock (the schedule uses it).
-            if (cue.Item != _currentItem)
-            {
-                _currentStartedAt = _clock.GetLocalNow();
-            }
-
-            _currentItem = cue.Item;
-            _cursor = CueCursor.AfterPlayed(cues, index);
-            PreloadCue(cues, index + 1);
+            GoLocked(evt, cues, index);
         }
 
         RaiseStateChanged();
@@ -88,6 +71,7 @@ public sealed partial class ShowPlayer
             }
 
             _cursor = CueCursor.At(cues, index);
+            _pending = null;
             PreloadCue(cues, index);
         }
 
@@ -106,6 +90,7 @@ public sealed partial class ShowPlayer
 
             var index = Math.Clamp(_cursor.Resolve(cues) + delta, 0, cues.Count);
             _cursor = CueCursor.At(cues, index);
+            _pending = null;
             PreloadCue(cues, index);
         }
 
