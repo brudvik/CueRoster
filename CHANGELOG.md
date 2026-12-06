@@ -15,6 +15,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - A **Test sound** button next to each sound output in the settings plays a
   short chime on it, and a warning shows when the preview or warm-up output
   is the show's own output.
+- **New event** asks for the name, date, hall and number of floors, and makes
+  the hall and its floors at once. **Name and date** on the Event tab sets
+  the date of an existing event.
+- An empty program shows the first steps (teams, music, program, sound
+  check), each ticked off when done and with a button for doing it.
+- **Add all to program** adds every entry not yet in a program, in the order
+  the teams were entered.
+- Import reads optional **start number** and **floor** columns, puts the
+  entries straight into the programs in running order, and lists the
+  entries that still have no music. A music file may be named without its
+  extension.
+- Music files can be dragged onto an entry on the Teams page or in the
+  program, and an entry without music has an **Add music** button wherever
+  it is shown.
+- Every line on the Check page has a button that fixes it or goes where it
+  can be fixed, and a double-click opens the entry or zone.
 
 ### Changed
 
@@ -25,6 +41,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Escape must be pressed twice, within two seconds, to fade out. The first
   press shows "Press Esc again to fade out", so a stray Escape never fades a
   team's music.
+- A new hall, team, entry or track is selected at once, so the button for
+  the next step works without another click.
+- A new break asks for its length and goes after the selected line; a
+  zone's first plan offers a changeover of 2:00.
+- The category of an entry offers the categories already used, and still
+  takes a new one.
 
 - The pause button shows play, and is called Resume on the ribbon, while
   the music is paused, so the operator sees how to go on.
@@ -33,6 +55,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Ctrl+1 to Ctrl+9 still play at once, and the menu shows the key.
 
 ### Fixed
+
+- The schedule no longer says the show is hundreds of minutes ahead or
+  behind on another day than the event's: the delay is shown only on the
+  event's date, or within three hours for an event with no date.
+- An empty program no longer points to a list that is not there, and empty
+  states no longer repeat their heading in the text.
 
 - The README and the release notes name the Linux download as it is
   published: `CueRosterApp.AppImage`.

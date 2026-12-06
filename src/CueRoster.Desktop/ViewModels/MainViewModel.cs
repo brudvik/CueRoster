@@ -59,6 +59,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         Playback.CueChanged += (_, status) => Program.ShowStatus(status);
         Playback.ScheduleRefreshed += async (_, _) => await Program.RefreshScheduleAsync().ConfigureAwait(true);
         _session.Changed += OnSessionChanged;
+        WirePages();
 
         InitializeDocumentCommands();
         InitializeScreens(liveStatus);

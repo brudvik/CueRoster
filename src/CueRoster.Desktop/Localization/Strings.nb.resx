@@ -242,7 +242,7 @@
     <value>Gi nytt navn</value>
   </data>
   <data name="Cmd_RenameEvent" xml:space="preserve">
-    <value>Gi nytt navn</value>
+    <value>Navn og dato</value>
   </data>
   <data name="Cmd_Save" xml:space="preserve">
     <value>Lagre</value>
@@ -497,7 +497,7 @@
     <value>{0} innslag</value>
   </data>
   <data name="Nav_NoHalls" xml:space="preserve">
-    <value>Ingen haller ennå. Legg til en hall, og så sonene i den.</value>
+    <value>Legg til en hall, og så gulvene i den.</value>
   </data>
   <data name="Nav_Title" xml:space="preserve">
     <value>Navigasjon</value>
@@ -555,9 +555,6 @@
   </data>
   <data name="Program_CueOtherZone" xml:space="preserve">
     <value>Denne linjen er i en annen sone enn den denne maskinen spiller. Velg sonen i avspillingspanelet først.</value>
-  </data>
-  <data name="Program_Empty" xml:space="preserve">
-    <value>Programmet er tomt. Legg til innslag fra listen til høyre.</value>
   </data>
   <data name="Program_Hint" xml:space="preserve">
     <value>Dobbeltklikk en linje for å sette den som neste. Hvert spor kan også spilles manuelt.</value>
@@ -775,7 +772,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Programmet starter (tt:mm)</value>
   </data>
   <data name="Field_Changeover" xml:space="preserve">
-    <value>Skifte mellom innslag (m:ss)</value>
+    <value>Skifte: tiden fra ett lag er ferdig til neste starter (m:ss)</value>
   </data>
   <data name="Field_BreakMinutes" xml:space="preserve">
     <value>Lengde på pausen i minutter (tomt for ingen)</value>
@@ -1009,9 +1006,6 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   <data name="Program_NoZoneTitle" xml:space="preserve">
     <value>Ingen sone valgt</value>
   </data>
-  <data name="Program_EmptyTitle" xml:space="preserve">
-    <value>Programmet er tomt</value>
-  </data>
   <data name="ChangeLog_EmptyTitle" xml:space="preserve">
     <value>Ingen endringer ennå</value>
   </data>
@@ -1046,7 +1040,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Mangler musikk</value>
   </data>
   <data name="Teams_NoTracks" xml:space="preserve">
-    <value>Legg til musikkfilene. Et innslag kan ha flere, for eksempel innmarsj og program.</value>
+    <value>Legg til musikkfilene, eller dra dem hit fra filutforskeren. En øvelse kan ha flere låter, for eksempel innmarsj og program.</value>
   </data>
   <data name="Hall_WaitingTitle" xml:space="preserve">
     <value>Velkommen!</value>
@@ -1850,5 +1844,117 @@ Nei: hver låt venter på sitt eget GO.</value>
   </data>
   <data name="Settings_WarmUpIsShow" xml:space="preserve">
     <value>Dette er samme utgang som showet: oppvarmingsmusikk ville spilt i hallen. Velg en annen utgang.</value>
+  </data>
+  <data name="NewEvent_Heading" xml:space="preserve">
+    <value>Nytt stevne</value>
+  </data>
+  <data name="NewEvent_NameHint" xml:space="preserve">
+    <value>For eksempel Vårstevnet 2027</value>
+  </data>
+  <data name="NewEvent_Date" xml:space="preserve">
+    <value>Dato</value>
+  </data>
+  <data name="NewEvent_DateHint" xml:space="preserve">
+    <value>På denne dagen viser CueRoster om programmet er i rute. La den stå tom hvis du ikke vet den ennå.</value>
+  </data>
+  <data name="NewEvent_Hall" xml:space="preserve">
+    <value>Hall</value>
+  </data>
+  <data name="NewEvent_DefaultHall" xml:space="preserve">
+    <value>Hallen</value>
+  </data>
+  <data name="NewEvent_Floors" xml:space="preserve">
+    <value>Antall gulv</value>
+  </data>
+  <data name="NewEvent_FloorsHint" xml:space="preserve">
+    <value>Hvert gulv har sitt eget program og kjøres fra sin egen PC. Du kan legge til eller gi gulv nytt navn senere.</value>
+  </data>
+  <data name="NewEvent_Create" xml:space="preserve">
+    <value>Opprett</value>
+  </data>
+  <data name="NewEvent_FloorName" xml:space="preserve">
+    <value>Gulv {0}</value>
+  </data>
+  <data name="Error_InvalidDate" xml:space="preserve">
+    <value>Datoen kunne ikke leses. Skriv den slik denne PC-en viser datoer, for eksempel dagens dato.</value>
+  </data>
+  <data name="Start_Title" xml:space="preserve">
+    <value>Gjør stevnet klart</value>
+  </data>
+  <data name="Start_Intro" xml:space="preserve">
+    <value>Fire steg fra et tomt stevne til et show du kan kjøre med GO. Hvert steg hukes av når det er gjort.</value>
+  </data>
+  <data name="Start_Teams" xml:space="preserve">
+    <value>1. Legg inn lagene</value>
+  </data>
+  <data name="Start_TeamsText" xml:space="preserve">
+    <value>Importer påmeldingslisten fra Excel eller CSV (musikken kan bli med), eller legg til lagene ett og ett.</value>
+  </data>
+  <data name="Start_TeamsDone_One" xml:space="preserve">
+    <value>{0} lag lagt inn.</value>
+  </data>
+  <data name="Start_TeamsDone_Many" xml:space="preserve">
+    <value>{0} lag lagt inn.</value>
+  </data>
+  <data name="Start_GoToTeams" xml:space="preserve">
+    <value>Gå til Lag og påmelding</value>
+  </data>
+  <data name="Start_Music" xml:space="preserve">
+    <value>2. Legg til musikken</value>
+  </data>
+  <data name="Start_MusicText" xml:space="preserve">
+    <value>Hver øvelse trenger musikkfilen sin. Du kan også dra filer fra filutforskeren over på en øvelse.</value>
+  </data>
+  <data name="Start_MusicMissing_One" xml:space="preserve">
+    <value>{0} øvelse mangler musikk.</value>
+  </data>
+  <data name="Start_MusicMissing_Many" xml:space="preserve">
+    <value>{0} øvelser mangler musikk.</value>
+  </data>
+  <data name="Start_MusicDone" xml:space="preserve">
+    <value>Alle øvelsene har musikk.</value>
+  </data>
+  <data name="Start_Program" xml:space="preserve">
+    <value>3. Sett opp programmet</value>
+  </data>
+  <data name="Start_ProgramText_One" xml:space="preserve">
+    <value>{0} øvelse venter i listen til høyre. Dobbeltklikk den, eller legg alle inn på én gang.</value>
+  </data>
+  <data name="Start_ProgramText_Many" xml:space="preserve">
+    <value>{0} øvelser venter i listen til høyre. Dobbeltklikk dem én og én, eller legg alle inn på én gang i rekkefølgen de ble lagt inn.</value>
+  </data>
+  <data name="Start_ProgramNoEntries" xml:space="preserve">
+    <value>Når lagene har øvelser, dukker de opp i en liste til høyre, klare til å legges inn.</value>
+  </data>
+  <data name="Start_SoundCheck" xml:space="preserve">
+    <value>4. Lydsjekk</value>
+  </data>
+  <data name="Start_SoundCheckText" xml:space="preserve">
+    <value>Når programmet er satt opp, trykk Lydsjekk på Hjem-fanen: den spiller starten av hver låt på hodetelefonene, så en feil eller ødelagt fil oppdages før stevnet.</value>
+  </data>
+  <data name="Cmd_ScheduleAll" xml:space="preserve">
+    <value>Legg alle i programmet</value>
+  </data>
+  <data name="Tip_ScheduleAll" xml:space="preserve">
+    <value>Legger alle øvelser som ikke er i noe program til slutt i dette programmet, i rekkefølgen lagene ble lagt inn</value>
+  </data>
+  <data name="Import_Scheduled_One" xml:space="preserve">
+    <value>{0} øvelse ble lagt i programmet.</value>
+  </data>
+  <data name="Import_Scheduled_Many" xml:space="preserve">
+    <value>{0} øvelser ble lagt i programmet, i startrekkefølge.</value>
+  </data>
+  <data name="Import_Missing" xml:space="preserve">
+    <value>Disse mangler fortsatt musikk:
+{0}</value>
+  </data>
+  <data name="Import_MissingMore" xml:space="preserve">
+    <value>… og {0} til (se Kontroll-siden)</value>
+  </data>
+  <data name="Check_ShowEntry" xml:space="preserve">
+    <value>Vis øvelsen</value>
+  </data>
+  <data name="Check_OpenProgram" xml:space="preserve">
+    <value>Åpne programmet</value>
   </data>
 </root>

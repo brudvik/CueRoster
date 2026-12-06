@@ -32,6 +32,9 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
         new InputDialog(title, fields).ShowDialog<IReadOnlyList<string>?>(Owner);
 
     /// <inheritdoc />
+    public Task<NewEventChoice?> AskNewEventAsync() => new NewEventDialog().ShowDialog<NewEventChoice?>(Owner);
+
+    /// <inheritdoc />
     public Task ShowSoundCheckAsync(SoundCheckViewModel check) => new SoundCheckDialog(check).ShowDialog(Owner);
 
     /// <inheritdoc />

@@ -1,0 +1,105 @@
+<!--
+  The first steps, shown on an empty program: enter the teams, add their
+  music, fill the program and check the sound. A step that is done shows a
+  check mark; each has a button for doing it, so a first-time operator
+  always knows the next thing to do.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             x:Class="CueRoster.Desktop.Views.GettingStartedPanel"
+             x:DataType="vm:ProgramViewModel">
+  <UserControl.Styles>
+    <!-- The step's circle: a number until it is done, then a check mark on the accent colour -->
+    <Style Selector="Border.step">
+      <Setter Property="Width" Value="30" />
+      <Setter Property="Height" Value="30" />
+      <Setter Property="CornerRadius" Value="15" />
+      <Setter Property="VerticalAlignment" Value="Top" />
+      <Setter Property="Background" Value="{DynamicResource CueRoster.AccentSoftBrush}" />
+    </Style>
+    <Style Selector="Border.step.done">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.AccentBrush}" />
+    </Style>
+    <Style Selector="Border.step TextBlock">
+      <Setter Property="HorizontalAlignment" Value="Center" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
+    </Style>
+    <Style Selector="Border.step Path">
+      <Setter Property="Width" Value="14" />
+      <Setter Property="Height" Value="14" />
+      <Setter Property="Stretch" Value="Uniform" />
+      <Setter Property="Data" Value="{StaticResource Icon.Check}" />
+      <Setter Property="Fill" Value="{DynamicResource CueRoster.PageBrush}" />
+    </Style>
+    <Style Selector="TextBlock.stepTitle">
+      <Setter Property="FontSize" Value="15" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+  </UserControl.Styles>
+
+  <StackPanel Spacing="18" MaxWidth="560" HorizontalAlignment="Left">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="heading" Text="{loc:Localize Start_Title}" />
+      <TextBlock Classes="muted" Text="{loc:Localize Start_Intro}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <!-- 1. Teams -->
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+      <Border Classes="step" Classes.done="{Binding IsTeamsStepDone}">
+        <Panel>
+          <TextBlock Text="1" IsVisible="{Binding !IsTeamsStepDone}" />
+          <Path IsVisible="{Binding IsTeamsStepDone}" />
+        </Panel>
+      </Border>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Classes="ink stepTitle" Text="{loc:Localize Start_Teams}" />
+        <TextBlock Classes="muted" Text="{Binding TeamsStepText}" TextWrapping="Wrap" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Classes="accent" Content="{loc:Localize Cmd_ImportEntries}"
+                  Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).Teams.ImportEntriesCommand}" />
+          <Button Content="{loc:Localize Start_GoToTeams}"
+                  Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ShowTeamsCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+
+    <!-- 2. Music -->
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+      <Border Classes="step" Classes.done="{Binding IsMusicStepDone}">
+        <Panel>
+          <TextBlock Text="2" IsVisible="{Binding !IsMusicStepDone}" />
+          <Path IsVisible="{Binding IsMusicStepDone}" />
+        </Panel>
+      </Border>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Classes="ink stepTitle" Text="{loc:Localize Start_Music}" />
+        <TextBlock Classes="muted" Text="{Binding MusicStepText}" TextWrapping="Wrap" />
+        <Button Content="{loc:Localize Start_GoToTeams}" HorizontalAlignment="Left"
+                Command="{Binding $parent[Window].((vm:MainViewModel)DataContext).ShowTeamsCommand}" />
+      </StackPanel>
+    </Grid>
+
+    <!-- 3. The program -->
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+      <Border Classes="step"><TextBlock Text="3" /></Border>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Classes="ink stepTitle" Text="{loc:Localize Start_Program}" />
+        <TextBlock Classes="muted" Text="{Binding ProgramStepText}" TextWrapping="Wrap" />
+        <Button Content="{loc:Localize Cmd_ScheduleAll}" Command="{Binding ScheduleAllCommand}" HorizontalAlignment="Left" />
+      </StackPanel>
+    </Grid>
+
+    <!-- 4. Sound check -->
+    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="14">
+      <Border Classes="step"><TextBlock Text="4" /></Border>
+      <StackPanel Grid.Column="1" Spacing="6">
+        <TextBlock Classes="ink stepTitle" Text="{loc:Localize Start_SoundCheck}" />
+        <TextBlock Classes="muted" Text="{loc:Localize Start_SoundCheckText}" TextWrapping="Wrap" />
+      </StackPanel>
+    </Grid>
+  </StackPanel>
+</UserControl>

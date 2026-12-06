@@ -19,6 +19,12 @@ public sealed class InputFieldEditor(InputField field)
     /// <summary>Gets whether the field takes several lines.</summary>
     public bool Multiline { get; } = field.Multiline;
 
+    /// <summary>Gets the values offered in a drop-down; any other text may still be typed.</summary>
+    public IReadOnlyList<string> Suggestions { get; } = field.Suggestions ?? [];
+
+    /// <summary>Gets whether the field is a drop-down with suggestions rather than a plain text box.</summary>
+    public bool HasSuggestions => Suggestions.Count > 0;
+
     /// <summary>Gets or sets the text typed.</summary>
     public string Value { get; set; } = field.Value;
 }
@@ -51,7 +57,9 @@ public sealed partial class InputDialog : Window
         // user can type straight away.
         Opened += (_, _) => Dispatcher.UIThread.Post(() =>
         {
-            if (FieldList.GetVisualDescendants().OfType<TextBox>().FirstOrDefault() is { } first)
+            // A field shows either a text box or an editable drop-down (which
+            // has a text box inside), so skip the hidden one.
+            if (FieldList.GetVisualDescendants().OfType<TextBox>().FirstOrDefault(t => t.IsEffectivelyVisible) is { } first)
             {
                 first.Focus();
                 first.SelectAll();

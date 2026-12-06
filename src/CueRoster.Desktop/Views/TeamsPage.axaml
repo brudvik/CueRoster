@@ -2,8 +2,8 @@
   The Teams page: teams, the selected team's entries, and the selected
   entry's tracks, side by side, each row with an icon tile (a warning tile
   for an entry without music), each column with an empty state that says what to
-  do next. The Teams ribbon tab holds the commands;
-  double-clicking a row edits it.
+  do next. The Teams ribbon tab holds the commands; double-clicking a row
+  edits it, and music files dropped on an entry are added to it.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -13,7 +13,9 @@
              x:Class="CueRoster.Desktop.Views.TeamsPage"
              x:DataType="vm:TeamsViewModel">
   <Border Classes="page" Margin="24">
-    <Grid ColumnDefinitions="*,16,1.1*,16,*" RowDefinitions="Auto,*,Auto">
+    <!-- Music files can be dropped on an entry, or on the music column for the selected entry -->
+    <Grid ColumnDefinitions="*,16,1.1*,16,*" RowDefinitions="Auto,*,Auto"
+          DragDrop.AllowDrop="True" DragDrop.DragOver="OnDragOver" DragDrop.Drop="OnDrop">
       <TextBlock Classes="section" Text="{loc:Localize Teams_Teams}" />
       <TextBlock Grid.Column="2" Classes="section" Text="{loc:Localize Teams_Entries}" />
       <TextBlock Grid.Column="4" Classes="section" Text="{loc:Localize Teams_Tracks}" />
@@ -63,8 +65,8 @@
         </ListBox.ItemTemplate>
       </ListBox>
 
-      <ListBox Grid.Row="1" Grid.Column="4" ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack}"
-               DoubleTapped="OnTrackDoubleTapped">
+      <ListBox x:Name="TrackList" Grid.Row="1" Grid.Column="4" ItemsSource="{Binding Tracks}" SelectedItem="{Binding SelectedTrack}"
+               DoubleTapped="OnTrackDoubleTapped" Background="Transparent">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="vm:TrackItem">
             <DockPanel>
@@ -93,8 +95,9 @@
                       Title="{loc:Localize Teams_NoEntriesTitle}" Text="{loc:Localize Teams_NoEntries}" />
       <ctl:EmptyState Grid.Row="1" Grid.Column="4" IsCompact="True" IsVisible="{Binding ShowChooseEntry}" Icon="{StaticResource Icon.Entry}"
                       Title="{loc:Localize Teams_ChooseEntry}" />
-      <ctl:EmptyState Grid.Row="1" Grid.Column="4" IsCompact="True" IsVisible="{Binding ShowNoTracks}" Icon="{StaticResource Icon.Music}"
-                      Title="{loc:Localize Teams_NoTracksTitle}" Text="{loc:Localize Teams_NoTracks}" />
+      <ctl:EmptyState x:Name="NoTracksState" Grid.Row="1" Grid.Column="4" IsCompact="True" IsVisible="{Binding ShowNoTracks}"
+                      Icon="{StaticResource Icon.Music}" Title="{loc:Localize Teams_NoTracksTitle}" Text="{loc:Localize Teams_NoTracks}"
+                      ActionText="{loc:Localize Cmd_AddMusic}" ActionCommand="{Binding AddTracksCommand}" />
 
       <Button Grid.Row="2" Classes="add" Margin="0,8,0,0" Command="{Binding AddTeamCommand}">
         <StackPanel Orientation="Horizontal" Spacing="8">

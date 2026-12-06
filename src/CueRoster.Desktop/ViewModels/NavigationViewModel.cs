@@ -123,7 +123,10 @@ public sealed class NavigationViewModel : PageViewModel
             .ConfigureAwait(true);
         if (values is not null)
         {
-            await Context.Send(new AddHall(values[0])).ConfigureAwait(true);
+            // Selected at once, so "New zone" works for the hall just made.
+            var hall = await Context.Send(new AddHall(values[0])).ConfigureAwait(true);
+            await RefreshAsync(true).ConfigureAwait(true);
+            Selected = Nodes.FirstOrDefault(n => n.Hall == hall && n.Zone is null);
         }
     }
 

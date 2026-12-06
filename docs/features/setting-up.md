@@ -30,20 +30,39 @@ club, then add entries with:
 - the music: one track, or several tracks played as a
   [sequence](sequences.md).
 
-Double-click a team, an entry or a track to edit it.
+Something just made is selected at once, so the next button (such as **New
+entry** after **Register team**) works straight away. The category offers
+the categories already used, so the same one is spelt the same way every
+time; a new one can still be typed. Double-click a team, an entry or a track
+to edit it.
 
 ### Importing a list
 
 **Import entries** reads a `.csv` or `.xlsx` list, such as the sign-up sheet,
 whose first row names the columns: Team, Club, Entry, Category, Max time and
-Music file (the names may be in English or Norwegian). CueRoster then asks
-for the folder with the music files and matches them by name. It tells you
+Music file (the names may be in English or Norwegian). Two more columns are
+optional:
+
+- **Start number** (or Order): the place in the running order;
+- **Floor** (or Zone): the floor the entry performs on, by name ("Floor 2")
+  or number ("2").
+
+CueRoster then asks for the folder with the music files and matches them by
+name; a music file may be given with or without its extension. It tells you
 what it found before anything is added, and an entry that is already in the
 event is not added twice.
 
+The imported entries go straight into the programs: on the floor the list
+names, or else the floor this computer plays, by start number or else in the
+list's order. Afterwards CueRoster lists the entries that still have no
+music.
+
 ## Music
 
-**Add music** takes `.mp3`, `.wav`, `.flac`, `.m4a` and `.aac` files. The
+**Add music** takes `.mp3`, `.wav`, `.flac`, `.m4a` and `.aac` files. You can
+also **drag music files** from the file manager onto an entry, on the Teams
+page or in the program, and an entry without music has an **Add music**
+button wherever it is shown. The
 music is copied into the event file, so the event can be moved to another
 computer or sent to a volunteer without losing a track. A file used by
 several entries is stored once.
@@ -82,16 +101,20 @@ between them. On the **Program** tab:
 - **Add to program** adds the selected entry. The panel "Not in any program"
   lists the entries that have no place yet. An entry can be in only one
   program in the whole event.
-- **Add break** adds a break, such as lunch or the prize giving, with a
-  length.
+- **Add all to program** adds every entry in that list, in the order the
+  teams were entered.
+- **Add break** adds a break, such as lunch or the prize giving. It asks for
+  the length (15 minutes unless you change it) and goes after the selected
+  line.
 - **Move up** and **Move down** change the order.
 - **Start time** sets when the zone starts and the **changeover**: the time
-  between two teams.
+  from one team finishing to the next starting. A first plan offers 2:00.
 
 From these, CueRoster works out a **planned time** for every line (on the
 left). While the show runs, the **estimated time** under it follows what
 really happens, and the panel on the right says how far ahead of or behind
-schedule the zone is. The program also shows each entry's playing time and
+schedule the zone is. That is shown only on the event's date (or, for an
+event with no date, when the difference is under three hours). The program also shows each entry's playing time and
 maximum time, and marks music that is longer than allowed ("0:09 over
 max").
 
@@ -115,6 +138,10 @@ open:
 - zones with an empty program;
 - music with silence at the start or end. **Trim all silence** fixes every
   track of this kind in one go.
+
+Each line has a button that fixes it, or goes where it can be fixed: **Add
+music**, **Add to program**, **Show entry** or **Open program**.
+Double-click a line to open the entry or zone it is about.
 
 The [sound check](running-the-show.md#sound-check) is the listening part of
 the same job.

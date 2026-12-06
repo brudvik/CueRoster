@@ -131,6 +131,25 @@ public sealed partial class TeamsViewModel : PageViewModel
         }
     }
 
+    /// <summary>
+    /// Shows something just made, selected, so the buttons for the next step
+    /// (add an entry, add music) work at once instead of waiting for a click.
+    /// </summary>
+    private async Task RevealAsync(Domain.TeamId team, Domain.EntryId? entry = null, Domain.TrackId? track = null)
+    {
+        await RefreshAsync(_hasEvent).ConfigureAwait(true);
+        SelectedTeam = Teams.FirstOrDefault(t => t.View.Team == team);
+        if (entry is { } e)
+        {
+            SelectedEntry = Entries.FirstOrDefault(x => x.View.Entry.Entry == e);
+        }
+
+        if (track is { } t)
+        {
+            SelectedTrack = Tracks.FirstOrDefault(x => x.View.Track == t);
+        }
+    }
+
     private void FillEntries(Domain.EntryId? keep)
     {
         Entries.Clear();

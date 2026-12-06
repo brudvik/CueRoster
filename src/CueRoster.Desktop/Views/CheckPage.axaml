@@ -1,7 +1,9 @@
 <!--
-  The check page: what to fix before the show, one line per problem.
-  Music with silence at the start or end has a Trim button, and "Trim all"
-  does every track at once. When nothing is found, it says so.
+  The check page: what to fix before the show, one line per problem. Each
+  line has a button that fixes it or goes where it can be fixed (add music,
+  add to the program, open the program), and a double-click opens what it
+  concerns. Music with silence at the start or end has a Trim button, and
+  "Trim all" does every track at once. When nothing is found, it says so.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -23,12 +25,14 @@
       <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding IsClean}" Icon="{StaticResource Icon.Check}"
                       Title="{loc:Localize Check_CleanTitle}" Text="{loc:Localize Check_Clean}" Margin="0,40,0,0" />
 
-      <ListBox ItemsSource="{Binding Issues}" Background="Transparent">
+      <ListBox ItemsSource="{Binding Issues}" Background="Transparent" DoubleTapped="OnIssueDoubleTapped">
         <ListBox.ItemTemplate>
           <DataTemplate x:DataType="vm:CheckIssueViewModel">
             <DockPanel Margin="0,4">
               <Button DockPanel.Dock="Right" Content="{loc:Localize Cmd_TrimSilence}" Command="{Binding TrimCommand}"
                       IsVisible="{Binding CanTrim}" VerticalAlignment="Center" />
+              <Button DockPanel.Dock="Right" Content="{Binding FixText}" Command="{Binding FixCommand}"
+                      IsVisible="{Binding CanFix}" VerticalAlignment="Center" Margin="8,0,0,0" />
               <!-- Every row has an icon for its kind, so the texts line up -->
               <Border DockPanel.Dock="Left" Classes="tile warning" Margin="0,0,12,0" VerticalAlignment="Top">
                 <Panel>

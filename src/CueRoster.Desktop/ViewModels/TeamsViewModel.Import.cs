@@ -1,5 +1,7 @@
 using CueRoster.Application.Import;
 using CueRoster.Application.Music;
+using CueRoster.Application.Playback;
+using CueRoster.Application.Queries;
 using CueRoster.Desktop.Localization;
 using CueRoster.Desktop.ViewModels.Infrastructure;
 
@@ -8,6 +10,9 @@ namespace CueRoster.Desktop.ViewModels;
 // Importing a registration list (.csv or .xlsx) with its music.
 public sealed partial class TeamsViewModel
 {
+    // The entries without music named after an import; the rest are counted.
+    private const int MaxMissingShown = 12;
+
     // Formats CueRoster plays; others in the music folder are ignored.
     private static readonly string[] MusicExtensions = [".mp3", ".wav", ".flac", ".m4a", ".aac"];
 
@@ -51,10 +56,12 @@ public sealed partial class TeamsViewModel
             return;
         }
 
-        // Import each file once, even when two entries share it.
+        // Import each file once, even when two entries share it. The entries
+        // go into the programs at once, in start-number or list order.
+        var (zones, fallback) = await ImportZonesAsync().ConfigureAwait(true);
         var imported = new Dictionary<string, Domain.Music.AudioAsset>(StringComparer.OrdinalIgnoreCase);
         var entries = new List<EntryToImport>();
-        for (var i = 0; i < sheet.Rows.Count; i++)
+        foreach (var (i, zone) in ImportPlanner.Plan(sheet.Rows, zones, fallback))
         {
             Domain.Music.AudioAsset? music = null;
             if (matches[i] is { } file)
@@ -66,13 +73,42 @@ public sealed partial class TeamsViewModel
                 }
             }
 
-            entries.Add(new EntryToImport(sheet.Rows[i], music));
+            entries.Add(new EntryToImport(sheet.Rows[i], music, zone));
         }
 
         var summary = await Context.Send(new ImportEntries(entries)).ConfigureAwait(true);
-        await Context.Ui.ShowMessageAsync(
-            Localizer.Get("Cmd_ImportEntries"),
-            Localizer.Format("Import_Done", summary.TeamsAdded, summary.EntriesAdded, summary.TracksAdded, summary.EntriesSkipped))
+        await Context.Ui.ShowMessageAsync(Localizer.Get("Cmd_ImportEntries"), await ImportReportAsync(summary).ConfigureAwait(true))
             .ConfigureAwait(true);
+    }
+
+    /// <summary>The zones entries can go to, and the one for rows that name none: the zone this computer plays, or the first.</summary>
+    private async Task<(List<ImportZone> Zones, Domain.ZoneId? Fallback)> ImportZonesAsync()
+    {
+        var overview = await Context.Query(new GetEventOverview()).ConfigureAwait(true);
+        var zones = overview.Halls.SelectMany(h => h.Zones).Select(z => new ImportZone(z.Zone, z.Name)).ToList();
+        var playing = (await Context.Query(new GetPlaybackStatus()).ConfigureAwait(true)).Zone;
+        return (zones, zones.Exists(z => z.Zone == playing) ? playing : zones.FirstOrDefault()?.Zone);
+    }
+
+    /// <summary>What the import did, and which entries still need music, so nothing is forgotten before the show.</summary>
+    private async Task<string> ImportReportAsync(ImportSummary summary)
+    {
+        var report = Localizer.Format("Import_Done", summary.TeamsAdded, summary.EntriesAdded, summary.TracksAdded, summary.EntriesSkipped);
+        if (summary.EntriesScheduled > 0)
+        {
+            report += Environment.NewLine + Localizer.Count("Import_Scheduled", summary.EntriesScheduled);
+        }
+
+        var missing = (await Context.Query(new GetValidationIssues()).ConfigureAwait(true))
+            .Where(i => i.Kind == ValidationIssueKind.EntryWithoutTracks).Select(i => i.Subject).ToList();
+        if (missing.Count > 0)
+        {
+            // A long list would push the OK button off the screen.
+            var shown = string.Join(Environment.NewLine, missing.Take(MaxMissingShown).Select(s => $"• {s}"));
+            var more = missing.Count > MaxMissingShown ? Environment.NewLine + Localizer.Format("Import_MissingMore", missing.Count - MaxMissingShown) : string.Empty;
+            report += Environment.NewLine + Environment.NewLine + Localizer.Format("Import_Missing", shown + more);
+        }
+
+        return report;
     }
 }

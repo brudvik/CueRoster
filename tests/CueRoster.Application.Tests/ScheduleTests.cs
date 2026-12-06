@@ -94,4 +94,39 @@ public sealed class ScheduleTests
         Assert.False(schedule.IsPlanned);
         Assert.All(schedule.Lines, l => Assert.Null(l.Planned));
     }
+
+    [Fact]
+    public async Task On_another_day_than_the_event_no_delay_is_shown()
+    {
+        // A rehearsal the day before must not say the show is hours late.
+        await SetUp(Now);
+        await _host.Send(new SetEventDate(DateOnly.FromDateTime(_host.Clock.GetLocalNow().DateTime).AddDays(1)));
+        await _host.Send(new SelectPlaybackZone(_zone));
+        _host.Clock.Advance(TimeSpan.FromMinutes(5));
+
+        var schedule = await Schedule();
+
+        Assert.Null(schedule.Delay);
+        Assert.Equal(Now.AddMinutes(-5), schedule.Lines[0].Planned);
+    }
+
+    [Fact]
+    public async Task On_the_event_day_the_delay_is_shown()
+    {
+        await SetUp(Now);
+        await _host.Send(new SetEventDate(DateOnly.FromDateTime(_host.Clock.GetLocalNow().DateTime)));
+        await _host.Send(new SelectPlaybackZone(_zone));
+        _host.Clock.Advance(TimeSpan.FromMinutes(5));
+
+        Assert.Equal(TimeSpan.FromMinutes(5), (await Schedule()).Delay);
+    }
+
+    [Fact]
+    public async Task Without_a_date_a_start_many_hours_off_shows_no_delay()
+    {
+        await SetUp(Now.AddHours(5));
+        await _host.Send(new SelectPlaybackZone(_zone));
+
+        Assert.Null((await Schedule()).Delay);
+    }
 }

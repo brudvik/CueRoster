@@ -168,6 +168,8 @@
           <ctl:RibbonGroup Header="{loc:Localize Group_Program}">
             <StackPanel Orientation="Horizontal">
               <ctl:RibbonButton Icon="{StaticResource Icon.Add}" Label="{loc:Localize Cmd_Schedule}" Command="{Binding Program.ScheduleCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.List}" Label="{loc:Localize Cmd_ScheduleAll}" Command="{Binding Program.ScheduleAllCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_ScheduleAll}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Break}" Label="{loc:Localize Cmd_AddBreak}" Command="{Binding Program.AddBreakCommand}" />
               <StackPanel VerticalAlignment="Center" Spacing="2">
                 <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Up}" Label="{loc:Localize Cmd_MoveUp}" Command="{Binding Program.MoveUpCommand}" />

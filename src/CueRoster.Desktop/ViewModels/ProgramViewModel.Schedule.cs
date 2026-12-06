@@ -53,7 +53,7 @@ public sealed partial class ProgramViewModel
             Localizer.Get("Cmd_SetSchedule"),
             new InputField(Localizer.Get("Field_StartTime"),
                 _schedule?.StartTime is { } start ? TimeText.FormatClock(start) : string.Empty, "10:00"),
-            new InputField(Localizer.Get("Field_Changeover"), TimeText.Format(_schedule?.Changeover ?? TimeSpan.Zero), "m:ss"))
+            new InputField(Localizer.Get("Field_Changeover"), TimeText.Format(ProposedChangeover), "m:ss"))
             .ConfigureAwait(true);
         if (values is null)
         {
@@ -70,6 +70,14 @@ public sealed partial class ProgramViewModel
         await Context.Send(new SetSchedule(_zone!.Value, startTime, changeover ?? TimeSpan.Zero)).ConfigureAwait(true);
     }
 
+    /// <summary>
+    /// The changeover offered when times are planned. A first plan offers two
+    /// minutes rather than none: teams need time to leave and enter the floor,
+    /// and planning without it makes every time after the first too early.
+    /// </summary>
+    private TimeSpan ProposedChangeover =>
+        _schedule is { StartTime: null, Changeover: var c } && c == TimeSpan.Zero ? DefaultChangeover : _schedule?.Changeover ?? DefaultChangeover;
+
     private async Task SetBreakLengthAsync()
     {
         var line = _selectedLine!;
@@ -84,19 +92,9 @@ public sealed partial class ProgramViewModel
             return;
         }
 
-        TimeSpan? duration = null;
-        if (values[0].Length > 0)
+        if (await ParseMinutesAsync(values[0], "Cmd_BreakLength").ConfigureAwait(true) is { } duration)
         {
-            if (!int.TryParse(values[0], System.Globalization.NumberStyles.None, System.Globalization.CultureInfo.CurrentCulture, out var minutes))
-            {
-                await Context.Ui.ShowMessageAsync(Localizer.Get("Cmd_BreakLength"), Localizer.Get("Error_InvalidMinutes"))
-                    .ConfigureAwait(true);
-                return;
-            }
-
-            duration = minutes == 0 ? null : TimeSpan.FromMinutes(minutes);
+            await Context.Send(new SetBreakDuration(_zone!.Value, line.Item, duration.Length)).ConfigureAwait(true);
         }
-
-        await Context.Send(new SetBreakDuration(_zone!.Value, line.Item, duration)).ConfigureAwait(true);
     }
 }

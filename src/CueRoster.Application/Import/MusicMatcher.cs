@@ -5,7 +5,8 @@ namespace CueRoster.Application.Import;
 
 /// <summary>
 /// Finds the music file for each row of a registration list among the files
-/// of a folder: by the file name the list gives, or else by a file whose
+/// of a folder: by the file name the list gives (with or without its
+/// extension), or else by a file whose
 /// name contains both the team and the entry (such as "Fjordbyen Drill -
 /// Åpning.mp3").
 /// </summary>
@@ -30,7 +31,16 @@ public static class MusicMatcher
             // reach outside the chosen folder.
             if (row.MusicFile is { } named)
             {
-                return byName.GetValueOrDefault(Path.GetFileName(named));
+                // Lists often give the name without ".mp3": then any one file
+                // with that name and a music extension fits.
+                var name = Path.GetFileName(named);
+                if (byName.TryGetValue(name, out var exact))
+                {
+                    return exact;
+                }
+
+                var stems = files.Where(f => string.Equals(Path.GetFileNameWithoutExtension(f), name, StringComparison.OrdinalIgnoreCase)).ToList();
+                return stems.Count == 1 ? stems[0] : null;
             }
 
             var team = Normalise(row.Team);

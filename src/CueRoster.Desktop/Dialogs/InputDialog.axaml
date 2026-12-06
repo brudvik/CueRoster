@@ -1,7 +1,8 @@
 <!--
   A small dialog that asks for one or more text values (a name, a title, a
-  maximum time). Enter confirms, Escape cancels. Fields and their labels are
-  supplied by the caller, already translated.
+  maximum time). A field with suggestions is an editable drop-down. Enter
+  confirms, Escape cancels. Fields and their labels are supplied by the
+  caller, already translated.
 -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -25,7 +26,11 @@
           <StackPanel Spacing="4">
             <TextBlock Text="{Binding Label}" Classes="ink" />
             <TextBox Text="{Binding Value}" PlaceholderText="{Binding Hint}" AcceptsReturn="{Binding Multiline}"
-                     TextWrapping="Wrap" MinHeight="{Binding Multiline, Converter={x:Static ctl:UiConverters.TallWhenTrue}}" />
+                     TextWrapping="Wrap" MinHeight="{Binding Multiline, Converter={x:Static ctl:UiConverters.TallWhenTrue}}"
+                     IsVisible="{Binding !HasSuggestions}" />
+            <!-- With suggestions (such as the classes already used): pick one, or type a new one -->
+            <ComboBox IsEditable="True" Text="{Binding Value}" ItemsSource="{Binding Suggestions}" PlaceholderText="{Binding Hint}"
+                      HorizontalAlignment="Stretch" IsVisible="{Binding HasSuggestions}" />
           </StackPanel>
         </DataTemplate>
       </ItemsControl.ItemTemplate>

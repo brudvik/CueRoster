@@ -118,13 +118,9 @@ public sealed partial class MainViewModel
             return;
         }
 
-        var values = await _context.Ui.PromptAsync(
-            Localizer.Get("Cmd_New"), new InputField(Localizer.Get("Field_EventName"))).ConfigureAwait(true);
-        if (values is not null)
+        if (await _context.Ui.AskNewEventAsync().ConfigureAwait(true) is { } choice)
         {
-            await _context.Send(new CreateEvent(values[0], null)).ConfigureAwait(true);
-            IsBackstageOpen = false;
-            RibbonTab = 1; // Event tab: the next step is adding halls and zones.
+            await CreateEventAsync(choice).ConfigureAwait(true);
         }
     }
 
@@ -172,12 +168,39 @@ public sealed partial class MainViewModel
 
     private async Task RenameEventAsync()
     {
+        // The date is asked here too: without it the schedule cannot tell the
+        // event day from a rehearsal the evening before.
+        var culture = System.Globalization.CultureInfo.CurrentCulture;
         var values = await _context.Ui.PromptAsync(
             Localizer.Get("Cmd_RenameEvent"),
-            new InputField(Localizer.Get("Field_EventName"), _document.Name ?? string.Empty)).ConfigureAwait(true);
-        if (values is not null)
+            new InputField(Localizer.Get("Field_EventName"), _document.Name ?? string.Empty),
+            new InputField(Localizer.Get("NewEvent_Date"), _document.Date?.ToString("d", culture) ?? string.Empty,
+                culture.DateTimeFormat.ShortDatePattern)).ConfigureAwait(true);
+        if (values is null)
+        {
+            return;
+        }
+
+        DateOnly? date = null;
+        if (values[1].Length > 0)
+        {
+            if (!DateOnly.TryParse(values[1], culture, out var parsed))
+            {
+                await _context.Ui.ShowMessageAsync(Localizer.Get("Error_Title"), Localizer.Get("Error_InvalidDate")).ConfigureAwait(true);
+                return;
+            }
+
+            date = parsed;
+        }
+
+        if (values[0] != _document.Name)
         {
             await _context.Send(new RenameEvent(values[0])).ConfigureAwait(true);
+        }
+
+        if (date != _document.Date)
+        {
+            await _context.Send(new SetEventDate(date)).ConfigureAwait(true);
         }
     }
 

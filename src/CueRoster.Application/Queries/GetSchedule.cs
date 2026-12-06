@@ -42,6 +42,13 @@ public sealed record ScheduledLine(ProgramItemId Item, TimeOnly? Planned, TimeOn
 public sealed class GetScheduleHandler(IEventSession session, ShowPlayer player, TimeProvider time)
     : EventQueryHandler<GetSchedule, ScheduleView>(session)
 {
+    /// <summary>
+    /// The largest delay shown for an event with no date. Beyond it the plan
+    /// is almost surely for another day, such as tomorrow morning while the
+    /// operator sets up the evening before.
+    /// </summary>
+    public static readonly TimeSpan MaxUndatedDelay = TimeSpan.FromHours(3);
+
     /// <inheritdoc />
     protected override ScheduleView Read(CompetitionEvent evt, GetSchedule query) =>
         Build(evt, query.Zone, player.GetStatus(), time.GetLocalNow());
@@ -65,6 +72,13 @@ public sealed class GetScheduleHandler(IEventSession session, ShowPlayer player,
 
         TimeOnly? PlannedOf(ProgramItemId? item) => plan.FirstOrDefault(p => p.Item == item).Start;
         var delay = ProgramTimes.Delay(PlannedOf(status.CurrentItem), status.CurrentStartedAt, PlannedOf(status.NextItem), now);
+
+        // Planned times are times of day: compared on another day they give
+        // nonsense such as "670 min ahead of schedule" during a rehearsal.
+        if (evt.Date is { } day ? day != DateOnly.FromDateTime(now.DateTime) : delay?.Duration() > MaxUndatedDelay)
+        {
+            delay = null;
+        }
         var nextIndex = status.NextItem is { } next ? plan.ToList().FindIndex(p => p.Item == next) : plan.Count;
         var lines = plan.Select((p, i) => new ScheduledLine(
                 p.Item, p.Start, i >= nextIndex || nextIndex < 0 ? p.Start?.Add(delay ?? TimeSpan.Zero) : null))

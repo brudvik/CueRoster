@@ -65,7 +65,9 @@ within two seconds fades out.
 Under the GO button, CueRoster says whether the zone is **on schedule** or
 how many minutes it is **ahead or behind**. The estimated times in the
 program follow what really happens, so the operator and the speaker can see
-when each team will go on.
+when each team will go on. It is shown only on the event's date, so a
+rehearsal on another day does not say the show is hours ahead or behind; an
+event without a date shows it when the difference is under three hours.
 
 ## Favorites
 

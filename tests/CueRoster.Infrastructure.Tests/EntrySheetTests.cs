@@ -32,6 +32,18 @@ public sealed class EntrySheetTests : IDisposable
     }
 
     [Fact]
+    public void Start_number_and_floor_columns_are_read_when_present()
+    {
+        var path = Path.Combine(_temp.Path, "startliste.csv");
+        File.WriteAllText(path, "Startnr;Lag;Innslag;Gulv\n2;Bølgen;Solo;Gulv 2\nx;Fjordbyen;Åpning;\n", Encoding.UTF8);
+
+        var sheet = new EntrySheetReader().Read(path);
+
+        Assert.Equal((2, "Gulv 2"), (sheet.Rows[0].Order!.Value, sheet.Rows[0].Zone));
+        Assert.Equal(((int?)null, (string?)null), (sheet.Rows[1].Order, sheet.Rows[1].Zone));   // "x" is not a number: kept, without a place
+    }
+
+    [Fact]
     public void An_xlsx_sheet_with_shared_strings_and_a_time_cell_is_read()
     {
         var path = Path.Combine(_temp.Path, "påmelding.xlsx");

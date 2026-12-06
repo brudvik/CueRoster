@@ -23,6 +23,8 @@ public sealed class EntrySheetReader : IEntrySheetReader
         ["category"] = ["category", "class", "kategori", "klasse", "divisjon"],
         ["max"] = ["maxtime", "max", "maxduration", "timelimit", "makstid", "maks", "tid", "maksimaltid"],
         ["music"] = ["music", "musicfile", "file", "musikk", "musikkfil", "fil", "lydfil"],
+        ["order"] = ["order", "runorder", "startorder", "startnumber", "startno", "startnr", "startnummer", "rekkefolge", "rekkefølge", "nr", "no"],
+        ["zone"] = ["zone", "floor", "gulv", "sone", "bane", "arena"],
     };
 
     /// <inheritdoc />
@@ -89,7 +91,10 @@ public sealed class EntrySheetReader : IEntrySheetReader
                 }
             }
 
-            rows.Add(new EntryRow(team, Cell("club"), entry, Cell("category"), max, Cell("music")));
+            // A start number that is not a whole number is left out rather
+            // than refusing the row: the entry matters more than its place.
+            int? order = int.TryParse(Cell("order"), NumberStyles.Integer, CultureInfo.InvariantCulture, out var number) ? number : null;
+            rows.Add(new EntryRow(team, Cell("club"), entry, Cell("category"), max, Cell("music"), order, Cell("zone")));
         }
 
         return new EntrySheet(rows, skipped);

@@ -242,7 +242,7 @@
     <value>Rename</value>
   </data>
   <data name="Cmd_RenameEvent" xml:space="preserve">
-    <value>Rename event</value>
+    <value>Name and date</value>
   </data>
   <data name="Cmd_Save" xml:space="preserve">
     <value>Save</value>
@@ -497,7 +497,7 @@
     <value>{0} entry</value>
   </data>
   <data name="Nav_NoHalls" xml:space="preserve">
-    <value>No halls yet. Add a hall, then its zones.</value>
+    <value>Add a hall, then the floors in it.</value>
   </data>
   <data name="Nav_Title" xml:space="preserve">
     <value>Navigation</value>
@@ -555,9 +555,6 @@
   </data>
   <data name="Program_CueOtherZone" xml:space="preserve">
     <value>This line is in another zone than the one this computer plays. Choose the zone in the playback panel first.</value>
-  </data>
-  <data name="Program_Empty" xml:space="preserve">
-    <value>The program is empty. Add entries from the list on the right.</value>
   </data>
   <data name="Program_Hint" xml:space="preserve">
     <value>Double-click a line to set it as next. Each track can also be played manually.</value>
@@ -775,7 +772,7 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
     <value>The program starts at (hh:mm)</value>
   </data>
   <data name="Field_Changeover" xml:space="preserve">
-    <value>Changeover between entries (m:ss)</value>
+    <value>Changeover: time from one team finishing to the next starting (m:ss)</value>
   </data>
   <data name="Field_BreakMinutes" xml:space="preserve">
     <value>Length of the break in minutes (empty for none)</value>
@@ -1009,9 +1006,6 @@ Trim the silence away? A little of it is kept.</value>
   <data name="Program_NoZoneTitle" xml:space="preserve">
     <value>No zone chosen</value>
   </data>
-  <data name="Program_EmptyTitle" xml:space="preserve">
-    <value>The program is empty</value>
-  </data>
   <data name="ChangeLog_EmptyTitle" xml:space="preserve">
     <value>No changes yet</value>
   </data>
@@ -1046,7 +1040,7 @@ Trim the silence away? A little of it is kept.</value>
     <value>No music yet</value>
   </data>
   <data name="Teams_NoTracks" xml:space="preserve">
-    <value>Add the music files. An entry can have several, such as march-in and program.</value>
+    <value>Add the music files, or drag them here from the file manager. An entry can have several, such as march-in and program.</value>
   </data>
   <data name="Hall_WaitingTitle" xml:space="preserve">
     <value>Welcome!</value>
@@ -1850,5 +1844,117 @@ No: each track waits for its own GO.</value>
   </data>
   <data name="Settings_WarmUpIsShow" xml:space="preserve">
     <value>This is the same output as the show: warm-up music would play in the hall. Choose another output.</value>
+  </data>
+  <data name="NewEvent_Heading" xml:space="preserve">
+    <value>A new event</value>
+  </data>
+  <data name="NewEvent_NameHint" xml:space="preserve">
+    <value>Such as Spring Championship 2027</value>
+  </data>
+  <data name="NewEvent_Date" xml:space="preserve">
+    <value>Date</value>
+  </data>
+  <data name="NewEvent_DateHint" xml:space="preserve">
+    <value>On this day, CueRoster shows whether the program runs on time. Leave it empty if you do not know it yet.</value>
+  </data>
+  <data name="NewEvent_Hall" xml:space="preserve">
+    <value>Hall</value>
+  </data>
+  <data name="NewEvent_DefaultHall" xml:space="preserve">
+    <value>Main hall</value>
+  </data>
+  <data name="NewEvent_Floors" xml:space="preserve">
+    <value>Number of floors</value>
+  </data>
+  <data name="NewEvent_FloorsHint" xml:space="preserve">
+    <value>A floor has its own program and is run from its own computer. You can add or rename floors later.</value>
+  </data>
+  <data name="NewEvent_Create" xml:space="preserve">
+    <value>Create</value>
+  </data>
+  <data name="NewEvent_FloorName" xml:space="preserve">
+    <value>Floor {0}</value>
+  </data>
+  <data name="Error_InvalidDate" xml:space="preserve">
+    <value>The date could not be read. Write it as on this computer, such as today's date.</value>
+  </data>
+  <data name="Start_Title" xml:space="preserve">
+    <value>Get the event ready</value>
+  </data>
+  <data name="Start_Intro" xml:space="preserve">
+    <value>Four steps from an empty event to a show you can run with GO. Each step is ticked off when it is done.</value>
+  </data>
+  <data name="Start_Teams" xml:space="preserve">
+    <value>1. Enter the teams</value>
+  </data>
+  <data name="Start_TeamsText" xml:space="preserve">
+    <value>Import the registration list from Excel or CSV (the music can come along), or add the teams one by one.</value>
+  </data>
+  <data name="Start_TeamsDone_One" xml:space="preserve">
+    <value>{0} team entered.</value>
+  </data>
+  <data name="Start_TeamsDone_Many" xml:space="preserve">
+    <value>{0} teams entered.</value>
+  </data>
+  <data name="Start_GoToTeams" xml:space="preserve">
+    <value>Go to Teams</value>
+  </data>
+  <data name="Start_Music" xml:space="preserve">
+    <value>2. Add the music</value>
+  </data>
+  <data name="Start_MusicText" xml:space="preserve">
+    <value>Each entry needs its music file. You can also drag files from the file manager onto an entry.</value>
+  </data>
+  <data name="Start_MusicMissing_One" xml:space="preserve">
+    <value>{0} entry has no music yet.</value>
+  </data>
+  <data name="Start_MusicMissing_Many" xml:space="preserve">
+    <value>{0} entries have no music yet.</value>
+  </data>
+  <data name="Start_MusicDone" xml:space="preserve">
+    <value>Every entry has its music.</value>
+  </data>
+  <data name="Start_Program" xml:space="preserve">
+    <value>3. Set up the program</value>
+  </data>
+  <data name="Start_ProgramText_One" xml:space="preserve">
+    <value>{0} entry is waiting in the list on the right. Double-click it, or add all at once.</value>
+  </data>
+  <data name="Start_ProgramText_Many" xml:space="preserve">
+    <value>{0} entries are waiting in the list on the right. Double-click them one by one, or add all at once in the order they were entered.</value>
+  </data>
+  <data name="Start_ProgramNoEntries" xml:space="preserve">
+    <value>When the teams have entries, they appear in a list on the right, ready to add.</value>
+  </data>
+  <data name="Start_SoundCheck" xml:space="preserve">
+    <value>4. Check the sound</value>
+  </data>
+  <data name="Start_SoundCheckText" xml:space="preserve">
+    <value>When the program is set up, press Sound check on the Home tab: it plays the start of every track on your headphones, so a wrong or broken file is found before the event.</value>
+  </data>
+  <data name="Cmd_ScheduleAll" xml:space="preserve">
+    <value>Add all to program</value>
+  </data>
+  <data name="Tip_ScheduleAll" xml:space="preserve">
+    <value>Adds every entry not yet in a program to the end of this program, in the order the teams were entered</value>
+  </data>
+  <data name="Import_Scheduled_One" xml:space="preserve">
+    <value>{0} entry was added to the program.</value>
+  </data>
+  <data name="Import_Scheduled_Many" xml:space="preserve">
+    <value>{0} entries were added to the program, in running order.</value>
+  </data>
+  <data name="Import_Missing" xml:space="preserve">
+    <value>These still need music:
+{0}</value>
+  </data>
+  <data name="Import_MissingMore" xml:space="preserve">
+    <value>… and {0} more (see the Check page)</value>
+  </data>
+  <data name="Check_ShowEntry" xml:space="preserve">
+    <value>Show entry</value>
+  </data>
+  <data name="Check_OpenProgram" xml:space="preserve">
+    <value>Open program</value>
   </data>
 </root>

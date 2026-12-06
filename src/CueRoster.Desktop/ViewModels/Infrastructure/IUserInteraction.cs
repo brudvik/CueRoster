@@ -18,7 +18,18 @@ public enum DialogChoice
 /// <param name="Value">The starting value.</param>
 /// <param name="Hint">Optional translated hint shown inside the empty field, such as "m:ss".</param>
 /// <param name="Multiline">Whether the field takes several lines of text (Enter starts a new line).</param>
-public sealed record InputField(string Label, string Value = "", string? Hint = null, bool Multiline = false);
+public sealed record InputField(string Label, string Value = "", string? Hint = null, bool Multiline = false)
+{
+    /// <summary>Gets values to suggest as the user types, such as the classes already used; free text is still allowed.</summary>
+    public IReadOnlyList<string>? Suggestions { get; init; }
+}
+
+/// <summary>What a new event starts with, from the new-event dialog.</summary>
+/// <param name="Name">The event's name.</param>
+/// <param name="Date">The day of the event, if known.</param>
+/// <param name="Hall">The name of the hall.</param>
+/// <param name="Floors">How many floors (zones) the hall has, each with its own program.</param>
+public sealed record NewEventChoice(string Name, DateOnly? Date, string Hall, int Floors);
 
 /// <summary>
 /// Dialogs and file pickers. View models ask through this interface, so they
@@ -31,6 +42,10 @@ public interface IUserInteraction
     /// <param name="fields">The fields, in order.</param>
     /// <returns>The values in field order, or <see langword="null"/> when cancelled.</returns>
     Task<IReadOnlyList<string>?> PromptAsync(string title, params InputField[] fields);
+
+    /// <summary>Asks for a new event's name, date, hall and number of floors.</summary>
+    /// <returns>The choices, or <see langword="null"/> when cancelled.</returns>
+    Task<NewEventChoice?> AskNewEventAsync();
 
     /// <summary>Shows a message with an OK button.</summary>
     /// <param name="title">The dialog title.</param>

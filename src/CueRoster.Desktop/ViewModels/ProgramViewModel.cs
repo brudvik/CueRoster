@@ -23,7 +23,8 @@ public sealed record UnscheduledEntry(EntryId Entry, string Text, string Duratio
 /// <summary>
 /// The program page: the run order of one zone, like a page in a document,
 /// with the entries not yet scheduled beside it. Planned times are in
-/// <c>ProgramViewModel.Schedule.cs</c>.
+/// <c>ProgramViewModel.Schedule.cs</c>, breaks in <c>ProgramViewModel.Breaks.cs</c>
+/// and the first-steps list of an empty program in <c>ProgramViewModel.GettingStarted.cs</c>.
 /// </summary>
 public sealed partial class ProgramViewModel : PageViewModel
 {
@@ -44,6 +45,7 @@ public sealed partial class ProgramViewModel : PageViewModel
         MoveDownCommand = Command(() => MoveAsync(+1), () => _selectedLine is not null && IndexOfSelected < Lines.Count - 1);
         RemoveCommand = Command(RemoveAsync, () => _selectedLine is not null);
         CueCommand = Command(CueAsync, () => _selectedLine is not null);
+        ScheduleAllCommand = Command(ScheduleAllAsync, () => _zone is not null && Unscheduled.Count > 0);
         CreateScheduleCommands();
     }
 
@@ -141,6 +143,7 @@ public sealed partial class ProgramViewModel : PageViewModel
         {
             await LoadAsync().ConfigureAwait(true);
             await RefreshScheduleAsync().ConfigureAwait(true);
+            await LoadProgressAsync().ConfigureAwait(true);
         }
 
         OnPropertyChanged(nameof(HasZone));
@@ -203,19 +206,6 @@ public sealed partial class ProgramViewModel : PageViewModel
     private async Task ScheduleAsync() =>
         await Context.Send(new ScheduleEntry(_zone!.Value, _selectedUnscheduled!.Entry, null)).ConfigureAwait(true);
 
-    private async Task AddBreakAsync()
-    {
-        var values = await Context.Ui.PromptAsync(
-            Localizer.Get("Cmd_AddBreak"),
-            new InputField(Localizer.Get("Field_Label"), Localizer.Get("Program_BreakDefault"))).ConfigureAwait(true);
-        if (values is not null)
-        {
-            // A break goes after the selected line, or at the end.
-            int? index = _selectedLine is null ? null : IndexOfSelected + 1;
-            await Context.Send(new AddBreak(_zone!.Value, values[0], index)).ConfigureAwait(true);
-        }
-    }
-
     private async Task MoveAsync(int delta) =>
         await Context.Send(new MoveProgramItem(_zone!.Value, _selectedLine!.Item, IndexOfSelected + delta))
             .ConfigureAwait(true);
@@ -239,7 +229,7 @@ public sealed partial class ProgramViewModel : PageViewModel
         foreach (var command in new[]
                  {
                      ScheduleCommand, AddBreakCommand, MoveUpCommand, MoveDownCommand, RemoveCommand, CueCommand,
-                     SetScheduleCommand, SetBreakLengthCommand,
+                     SetScheduleCommand, SetBreakLengthCommand, ScheduleAllCommand,
                  })
         {
             command.RaiseCanExecuteChanged();

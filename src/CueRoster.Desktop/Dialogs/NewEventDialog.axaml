@@ -1,0 +1,46 @@
+<!--
+  Starts a new event in one step: its name, the day (so the schedule is only
+  compared with the clock on that day), the hall and how many floors it has.
+  The hall and "Floor 1..n" are made at once, so a first-time operator never
+  meets an empty navigation pane. Enter confirms, Escape cancels.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization"
+        x:Class="CueRoster.Desktop.Dialogs.NewEventDialog"
+        Width="460" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource CueRoster.PageBrush}">
+  <StackPanel Margin="24" Spacing="14">
+    <TextBlock Classes="heading" Text="{loc:Localize NewEvent_Heading}" />
+
+    <StackPanel Spacing="4">
+      <TextBlock Classes="ink" Text="{loc:Localize Field_EventName}" />
+      <TextBox x:Name="NameBox" PlaceholderText="{loc:Localize NewEvent_NameHint}" TextChanged="OnNameChanged" />
+    </StackPanel>
+
+    <StackPanel Spacing="4">
+      <TextBlock Classes="ink" Text="{loc:Localize NewEvent_Date}" />
+      <CalendarDatePicker x:Name="DatePicker" HorizontalAlignment="Stretch" />
+      <TextBlock Classes="muted" Text="{loc:Localize NewEvent_DateHint}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <StackPanel Spacing="4">
+      <TextBlock Classes="ink" Text="{loc:Localize NewEvent_Hall}" />
+      <TextBox x:Name="HallBox" />
+    </StackPanel>
+
+    <StackPanel Spacing="4">
+      <TextBlock Classes="ink" Text="{loc:Localize NewEvent_Floors}" />
+      <NumericUpDown x:Name="FloorsBox" Minimum="1" Maximum="12" Increment="1" Value="1" FormatString="0"
+                     HorizontalAlignment="Left" MinWidth="120" />
+      <TextBlock Classes="muted" Text="{loc:Localize NewEvent_FloorsHint}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <StackPanel Orientation="Horizontal" Spacing="8" HorizontalAlignment="Right">
+      <Button x:Name="OkButton" Content="{loc:Localize NewEvent_Create}" IsDefault="True" Click="OnOk" MinWidth="88"
+              Classes="accent" IsEnabled="False" />
+      <Button Content="{loc:Localize Dialog_Cancel}" IsCancel="True" Click="OnCancel" MinWidth="88" />
+    </StackPanel>
+  </StackPanel>
+</Window>

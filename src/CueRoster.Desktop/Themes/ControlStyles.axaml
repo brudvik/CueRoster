@@ -25,6 +25,14 @@
     <Setter Property="Opacity" Value="0.55" />
   </Style>
 
+  <!-- A small button inside a row that fixes the row, such as "Add music …" on an entry without any. -->
+  <Style Selector="Button.fix">
+    <Setter Property="Padding" Value="8,2" />
+    <Setter Property="FontSize" Value="12" />
+    <Setter Property="HorizontalAlignment" Value="Left" />
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
+  </Style>
+
   <!-- "+ New team" and friends under lists. -->
   <Style Selector="Button.add">
     <Setter Property="HorizontalAlignment" Value="Stretch" />

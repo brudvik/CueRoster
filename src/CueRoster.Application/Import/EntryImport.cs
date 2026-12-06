@@ -13,8 +13,11 @@ namespace CueRoster.Application.Import;
 /// <param name="Category">The category, if given.</param>
 /// <param name="MaxDuration">The maximum time, if given.</param>
 /// <param name="MusicFile">The music file's name as written in the list, if given.</param>
+/// <param name="Order">The start number or place in the running order, if the list gives one.</param>
+/// <param name="Zone">The floor (zone) the entry performs on, by name or number, if the list gives one.</param>
 public sealed record EntryRow(
-    string Team, string? Club, string Entry, string? Category, TimeSpan? MaxDuration, string? MusicFile);
+    string Team, string? Club, string Entry, string? Category, TimeSpan? MaxDuration, string? MusicFile,
+    int? Order = null, string? Zone = null);
 
 /// <summary>A row that could not be read, with its row number (1 is the header).</summary>
 /// <param name="Row">The row number in the sheet.</param>
@@ -67,13 +70,18 @@ public sealed record ReadEntrySheet(string Path) : IQuery<EntrySheet>;
 /// <summary>An entry to import, with its music when it was found and imported.</summary>
 /// <param name="Row">The row.</param>
 /// <param name="Music">The imported music, or <see langword="null"/>.</param>
-public sealed record EntryToImport(EntryRow Row, AudioAsset? Music);
+/// <param name="Zone">
+/// The program to add the entry to (at the end), or <see langword="null"/> to
+/// leave it out. An entry already in a program stays where it is.
+/// </param>
+public sealed record EntryToImport(EntryRow Row, AudioAsset? Music, ZoneId? Zone = null);
 
 /// <summary>
 /// Adds the teams and entries of a registration list, as one change (one log
 /// line, one undo step). A team already in the event is reused by name; an
 /// entry the team already has (same title) is left alone, so importing the
-/// same list twice adds nothing.
+/// same list twice adds nothing. Entries are added to the programs given, in
+/// the order of <paramref name="Entries"/>.
 /// </summary>
 /// <param name="Entries">The entries.</param>
 public sealed record ImportEntries(IReadOnlyList<EntryToImport> Entries) : ICommand<ImportSummary>, ISetupChange;
@@ -83,7 +91,8 @@ public sealed record ImportEntries(IReadOnlyList<EntryToImport> Entries) : IComm
 /// <param name="EntriesAdded">New entries.</param>
 /// <param name="TracksAdded">Music attached.</param>
 /// <param name="EntriesSkipped">Entries already there.</param>
-public sealed record ImportSummary(int TeamsAdded, int EntriesAdded, int TracksAdded, int EntriesSkipped);
+/// <param name="EntriesScheduled">Entries added to a program.</param>
+public sealed record ImportSummary(int TeamsAdded, int EntriesAdded, int TracksAdded, int EntriesSkipped, int EntriesScheduled = 0);
 
 /// <summary>Handles <see cref="ReadEntrySheet"/>.</summary>
 /// <param name="reader">Reads the file.</param>
@@ -104,51 +113,74 @@ public sealed class ImportEntriesHandler(IEventSession session) : EventCommandHa
     /// <inheritdoc />
     protected override ImportSummary Execute(CompetitionEvent evt, ImportEntries command)
     {
-        int teams = 0, entries = 0, tracks = 0, skipped = 0;
-
         // Check every row against the rules before changing anything, by
         // trying it on a copy: a bad row must not leave half an import behind.
         var trial = CompetitionEvent.FromSnapshot(evt.ToSnapshot());
+        var counts = new Counts();
         foreach (var item in command.Entries)
         {
-            Add(trial, item, ref teams, ref entries, ref tracks, ref skipped);
+            Add(trial, item, counts);
         }
 
-        teams = entries = tracks = skipped = 0;
+        counts = new Counts();
         foreach (var item in command.Entries)
         {
-            Add(evt, item, ref teams, ref entries, ref tracks, ref skipped);
+            Add(evt, item, counts);
         }
 
-        return new ImportSummary(teams, entries, tracks, skipped);
+        return new ImportSummary(counts.Teams, counts.Entries, counts.Tracks, counts.Skipped, counts.Scheduled);
     }
 
-    private static void Add(CompetitionEvent evt, EntryToImport item, ref int teams, ref int entries, ref int tracks, ref int skipped)
+    private static void Add(CompetitionEvent evt, EntryToImport item, Counts counts)
     {
         var row = item.Row;
         var team = evt.Teams.FirstOrDefault(t => string.Equals(t.Name, row.Team.Trim(), StringComparison.OrdinalIgnoreCase));
         TeamId teamId;
+        EntryId entry;
         if (team is null)
         {
             teamId = evt.RegisterTeam(row.Team, row.Club);
-            teams++;
+            counts.Teams++;
         }
         else
         {
             teamId = team.Id;
-            if (team.Entries.Any(e => string.Equals(e.Title, row.Entry.Trim(), StringComparison.OrdinalIgnoreCase)))
+        }
+
+        if (team?.Entries.FirstOrDefault(e => string.Equals(e.Title, row.Entry.Trim(), StringComparison.OrdinalIgnoreCase)) is { } existing)
+        {
+            entry = existing.Id;
+            counts.Skipped++;
+        }
+        else
+        {
+            entry = evt.AddEntry(teamId, row.Entry, row.Category, row.MaxDuration);
+            counts.Entries++;
+            if (item.Music is { } music)
             {
-                skipped++;
-                return;
+                evt.AttachTrack(entry, Path.GetFileNameWithoutExtension(music.FileName), music);
+                counts.Tracks++;
             }
         }
 
-        var entry = evt.AddEntry(teamId, row.Entry, row.Category, row.MaxDuration);
-        entries++;
-        if (item.Music is { } music)
+        // An entry already in a program was placed by hand: leave it there.
+        if (item.Zone is { } zone && evt.FindScheduledZone(entry) is null)
         {
-            evt.AttachTrack(entry, Path.GetFileNameWithoutExtension(music.FileName), music);
-            tracks++;
+            evt.ScheduleEntry(zone, entry, null);
+            counts.Scheduled++;
         }
+    }
+
+    private sealed class Counts
+    {
+        public int Teams { get; set; }
+
+        public int Entries { get; set; }
+
+        public int Tracks { get; set; }
+
+        public int Skipped { get; set; }
+
+        public int Scheduled { get; set; }
     }
 }

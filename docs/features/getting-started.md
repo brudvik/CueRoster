@@ -7,8 +7,20 @@
 ![Welcome page](../images/welcome.png)
 
 When no event is open, CueRoster offers to make a **new event** or **open**
-one: your own, or one the organiser sent you. Three things work without an
-event at all:
+one: your own, or one the organiser sent you.
+
+**New event** asks for the event's name, its **date**, the **hall** and how
+many **floors** it has. The hall and "Floor 1", "Floor 2" and so on are made
+at once, and this computer plays the first floor. The date matters on the
+day: only then does CueRoster compare the program with the clock (a
+rehearsal the evening before does not say the show is hours late). The date
+can be set or changed later with **Name and date** on the Event tab.
+
+An empty program shows the four first steps: enter the teams, add their
+music, set up the program and check the sound. Each step is ticked off when
+it is done, and has a button for doing it.
+
+Three things work without an event at all:
 
 - the **hall screen**, following another computer on the network
   ([hall screen](hall-screen.md));
@@ -53,7 +65,7 @@ check, hall screen, outputs and the setup lock.
 
 ![Home tab](../images/ribbon-home.png)
 
-**Event**: rename the event, set the operator's name, save a zone package,
+**Event**: change the event's name and date, set the operator's name, save a zone package,
 and add, rename or remove halls and zones.
 
 ![Event tab](../images/ribbon-event.png)

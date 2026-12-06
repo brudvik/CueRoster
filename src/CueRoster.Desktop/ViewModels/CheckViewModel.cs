@@ -7,13 +7,22 @@ using CueRoster.Domain;
 
 namespace CueRoster.Desktop.ViewModels;
 
+/// <summary>What the check page can do about a problem; set by the main window, which owns the pages.</summary>
+/// <param name="AddMusic">Adds music to an entry.</param>
+/// <param name="ShowEntry">Shows an entry on the Teams page.</param>
+/// <param name="ShowZone">Shows a zone's program.</param>
+/// <param name="Schedule">Adds an entry to the program shown or played.</param>
+public sealed record CheckActions(
+    Func<EntryId, Task> AddMusic, Func<EntryId, Task> ShowEntry, Func<ZoneId, Task> ShowZone, Func<EntryId, Task> Schedule);
+
 /// <summary>One problem on the check page.</summary>
 public sealed class CheckIssueViewModel
 {
     /// <summary>Creates the line.</summary>
     /// <param name="issue">The problem found.</param>
     /// <param name="trim">Trims the silence of the issue's track; <see langword="null"/> when the issue is not about silence.</param>
-    public CheckIssueViewModel(ValidationIssue issue, Func<Task>? trim)
+    /// <param name="actions">What can be done about problems, or <see langword="null"/> for none.</param>
+    public CheckIssueViewModel(ValidationIssue issue, Func<Task>? trim, CheckActions? actions = null)
     {
         ArgumentNullException.ThrowIfNull(issue);
         Subject = issue.Subject;
@@ -23,6 +32,7 @@ public sealed class CheckIssueViewModel
         IsUnscheduled = issue.Kind == ValidationIssueKind.EntryNotScheduled;
         IsEmptyZone = issue.Kind == ValidationIssueKind.ZoneWithoutEntries;
         TrimCommand = trim is null ? null : new RelayCommand(trim);
+        (FixText, FixCommand, OpenCommand) = Fixes(issue, actions);
     }
 
     /// <summary>Gets what the problem concerns, such as "Fjordbyen Drill – Åpning".</summary>
@@ -48,6 +58,42 @@ public sealed class CheckIssueViewModel
 
     /// <summary>Gets whether the silence can be trimmed from here.</summary>
     public bool CanTrim => TrimCommand is not null;
+
+    /// <summary>Gets the label of the button that fixes the problem, such as "Add music …".</summary>
+    public string FixText { get; }
+
+    /// <summary>Gets the command that fixes the problem (or goes where it can be fixed), or <see langword="null"/>.</summary>
+    public RelayCommand? FixCommand { get; }
+
+    /// <summary>Gets whether the line has a fix button.</summary>
+    public bool CanFix => FixCommand is not null;
+
+    /// <summary>Gets the command that opens what the problem concerns (on double-click), or <see langword="null"/>.</summary>
+    public RelayCommand? OpenCommand { get; }
+
+    /// <summary>The button for each kind of problem, and where a double-click goes.</summary>
+    private static (string Text, RelayCommand? Fix, RelayCommand? Open) Fixes(ValidationIssue issue, CheckActions? actions)
+    {
+        if (actions is null)
+        {
+            return (string.Empty, null, null);
+        }
+
+        RelayCommand? open = issue switch
+        {
+            { Entry: { } entry } => new RelayCommand(() => actions.ShowEntry(entry)),
+            { Zone: { } zone } => new RelayCommand(() => actions.ShowZone(zone)),
+            _ => null,
+        };
+        return (issue.Kind, issue.Entry, issue.Zone) switch
+        {
+            (ValidationIssueKind.EntryWithoutTracks, { } e, _) => (Localizer.Get("Cmd_AddMusic"), new RelayCommand(() => actions.AddMusic(e)), open),
+            (ValidationIssueKind.EntryOverMaxDuration, { } e, _) => (Localizer.Get("Check_ShowEntry"), new RelayCommand(() => actions.ShowEntry(e)), open),
+            (ValidationIssueKind.EntryNotScheduled, { } e, _) => (Localizer.Get("Cmd_Schedule"), new RelayCommand(() => actions.Schedule(e)), open),
+            (ValidationIssueKind.ZoneWithoutEntries, _, { } z) => (Localizer.Get("Check_OpenProgram"), new RelayCommand(() => actions.ShowZone(z)), open),
+            _ => (string.Empty, null, open),
+        };
+    }
 
     /// <summary>Describes a problem; also used when music has just been added.</summary>
     /// <param name="issue">The problem.</param>
@@ -81,6 +127,9 @@ public sealed class CheckViewModel(UiContext context) : PageViewModel(context)
     private RelayCommand? _trimAll;
     private List<(EntryId Entry, TrackId Track)> _silent = [];
 
+    /// <summary>Gets or sets what can be done about problems; the main window sets it.</summary>
+    public CheckActions? Actions { get; set; }
+
     /// <summary>Gets the problems found.</summary>
     public ObservableCollection<CheckIssueViewModel> Issues { get; } = [];
 
@@ -107,7 +156,7 @@ public sealed class CheckViewModel(UiContext context) : PageViewModel(context)
                     _silent.Add((issue.Entry!.Value, issue.Track!.Value));
                 }
 
-                Issues.Add(new CheckIssueViewModel(issue, trim));
+                Issues.Add(new CheckIssueViewModel(issue, trim, Actions));
             }
         }
 

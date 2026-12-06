@@ -56,7 +56,8 @@ public sealed partial class TeamsViewModel
         var values = await PromptTeamAsync("Cmd_AddTeam", string.Empty, string.Empty).ConfigureAwait(true);
         if (values is not null)
         {
-            await Context.Send(new RegisterTeam(values[0], Optional(values[1]))).ConfigureAwait(true);
+            var team = await Context.Send(new RegisterTeam(values[0], Optional(values[1]))).ConfigureAwait(true);
+            await RevealAsync(team).ConfigureAwait(true);
         }
     }
 
@@ -82,8 +83,9 @@ public sealed partial class TeamsViewModel
     {
         if (await PromptEntryAsync("Cmd_AddEntry", string.Empty, string.Empty, null).ConfigureAwait(true) is { } entry)
         {
-            await Context.Send(new AddEntry(_selectedTeam!.View.Team, entry.Title, entry.Category, entry.Max))
-                .ConfigureAwait(true);
+            var team = _selectedTeam!.View.Team;
+            var added = await Context.Send(new AddEntry(team, entry.Title, entry.Category, entry.Max)).ConfigureAwait(true);
+            await RevealAsync(team, added).ConfigureAwait(true);
         }
     }
 
@@ -105,11 +107,22 @@ public sealed partial class TeamsViewModel
         }
     }
 
-    private async Task AddTracksAsync()
+    private Task AddTracksAsync() => AddMusicCoreAsync(_selectedEntry!.View.Entry.Entry, null);
+
+    /// <summary>
+    /// Adds music to an entry from anywhere (the program, the check page, a
+    /// file dropped on a line), errors shown to the operator.
+    /// </summary>
+    /// <param name="entry">The entry.</param>
+    /// <param name="paths">The files, or <see langword="null"/> to ask for them.</param>
+    /// <returns>Whether it went without an error.</returns>
+    public Task<bool> AddMusicAsync(Domain.EntryId entry, IReadOnlyList<string>? paths = null) =>
+        Context.RunAsync(() => AddMusicCoreAsync(entry, paths));
+
+    private async Task AddMusicCoreAsync(Domain.EntryId entry, IReadOnlyList<string>? paths)
     {
-        var entry = _selectedEntry!.View.Entry.Entry;
         var added = new List<Domain.TrackId>();
-        foreach (var path in await Context.Ui.PickAudioFilesAsync().ConfigureAwait(true))
+        foreach (var path in paths ?? await Context.Ui.PickAudioFilesAsync().ConfigureAwait(true))
         {
             // Import copies the file into this computer's media store and
             // reads its length; the track is then attached by content hash.
@@ -118,7 +131,24 @@ public sealed partial class TeamsViewModel
                 .ConfigureAwait(true));
         }
 
+        if (added.Count > 0 && _teams.FirstOrDefault(t => t.Entries.Any(e => e.Entry.Entry == entry)) is { } team)
+        {
+            await RevealAsync(team.Team, entry, added[0]).ConfigureAwait(true);
+        }
+
         await CheckAddedMusicAsync(entry, added).ConfigureAwait(true);
+    }
+
+    /// <summary>Selects an entry, with its team, for the Teams page.</summary>
+    /// <param name="entry">The entry.</param>
+    /// <returns>A task that completes when it is shown.</returns>
+    public async Task ShowEntryAsync(Domain.EntryId entry)
+    {
+        await RefreshAsync(_hasEvent).ConfigureAwait(true);
+        if (_teams.FirstOrDefault(t => t.Entries.Any(e => e.Entry.Entry == entry)) is { } team)
+        {
+            await RevealAsync(team.Team, entry).ConfigureAwait(true);
+        }
     }
 
     private async Task EditTrackAsync()
@@ -173,7 +203,7 @@ public sealed partial class TeamsViewModel
         var values = await Context.Ui.PromptAsync(
             Localizer.Get(titleKey),
             new InputField(Localizer.Get("Field_Title"), title),
-            new InputField(Localizer.Get("Field_Category"), category),
+            new InputField(Localizer.Get("Field_Category"), category) { Suggestions = UsedCategories() },
             new InputField(Localizer.Get("Field_MaxTime"), TimeText.Format(max), "m:ss")).ConfigureAwait(true);
         if (values is null)
         {
@@ -188,6 +218,11 @@ public sealed partial class TeamsViewModel
 
         return (values[0], Optional(values[1]), parsed);
     }
+
+    /// <summary>The classes already given to entries, so the same class is spelt the same way every time.</summary>
+    private List<string> UsedCategories() =>
+        [.. _teams.SelectMany(t => t.Entries).Select(e => e.Entry.Category).OfType<string>()
+            .Distinct(StringComparer.CurrentCultureIgnoreCase).Order(StringComparer.CurrentCultureIgnoreCase)];
 
     private async Task<bool> ConfirmAsync(string key, string name) =>
         await Context.Ui.ConfirmAsync(Localizer.Get("Cmd_Remove"), Localizer.Format(key, name), allowCancel: false)

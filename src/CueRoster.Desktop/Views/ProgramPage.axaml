@@ -2,16 +2,19 @@
   The program page: one zone's run order as a "page" on the desk, with the
   line GO starts next marked NEXT and the line playing marked with a play
   icon. Each track has its own play button for playing it by hand. To the
-  right, entries not yet in any program, ready to add.
+  right, entries not yet in any program, ready to add. An entry without
+  music has a button for adding it, and music files can be dropped on it.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:loc="using:CueRoster.Desktop.Localization"
              xmlns:vm="using:CueRoster.Desktop.ViewModels"
              xmlns:ctl="using:CueRoster.Desktop.Controls"
+             xmlns:views="using:CueRoster.Desktop.Views"
              x:Class="CueRoster.Desktop.Views.ProgramPage"
              x:DataType="vm:ProgramViewModel">
-  <Grid ColumnDefinitions="*,Auto" Margin="24">
+  <!-- Music files can be dropped on an entry line, in the program or in the list beside it -->
+  <Grid ColumnDefinitions="*,Auto" Margin="24" DragDrop.AllowDrop="True" DragDrop.DragOver="OnDragOver" DragDrop.Drop="OnDrop">
     <!-- The page with the run order -->
     <Border Classes="page" VerticalAlignment="Stretch">
       <DockPanel>
@@ -22,8 +25,8 @@
         </StackPanel>
         <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding !HasZone}" Icon="{StaticResource Icon.Zone}"
                         Title="{loc:Localize Program_NoZoneTitle}" Text="{loc:Localize Program_NoZone}" Margin="0,40,0,0" />
-        <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding IsEmpty}" Icon="{StaticResource Icon.List}"
-                        Title="{loc:Localize Program_EmptyTitle}" Text="{loc:Localize Program_Empty}" Margin="0,40,0,0" />
+        <!-- An empty program shows the first steps rather than a bare "empty" -->
+        <views:GettingStartedPanel DockPanel.Dock="Top" IsVisible="{Binding IsEmpty}" Margin="0,8,0,0" />
 
         <ListBox ItemsSource="{Binding Lines}" SelectedItem="{Binding SelectedLine}" Background="Transparent"
                  DoubleTapped="OnLineDoubleTapped">
@@ -58,8 +61,11 @@
                     </Border>
                   </StackPanel>
                   <TextBlock Text="{Binding Subtitle}" Classes="muted" />
-                  <TextBlock Text="{loc:Localize Program_NoMusic}" Classes="warning" FontSize="12"
-                             IsVisible="{Binding HasNoMusic}" />
+                  <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasNoMusic}">
+                    <TextBlock Text="{loc:Localize Program_NoMusic}" Classes="warning" FontSize="12" VerticalAlignment="Center" />
+                    <Button Classes="fix" Content="{loc:Localize Cmd_AddMusic}" CommandParameter="{Binding Entry}"
+                            Command="{Binding $parent[UserControl].((vm:ProgramViewModel)DataContext).AddMusicCommand}" />
+                  </StackPanel>
                   <ItemsControl ItemsSource="{Binding Tracks}" Margin="0,2,0,0">
                     <ItemsControl.ItemTemplate>
                       <DataTemplate x:DataType="vm:TrackLineViewModel">
@@ -94,6 +100,14 @@
     <!-- Entries not in any program: only while there are some (nothing to tidy away otherwise) -->
     <DockPanel Grid.Column="1" Margin="16,0,0,0" Width="260" IsVisible="{Binding !!Unscheduled.Count}">
       <TextBlock DockPanel.Dock="Top" Classes="section" Text="{loc:Localize Program_Unscheduled}" />
+      <!-- Docked from the bottom up: "add all" sits under "add" -->
+      <Button DockPanel.Dock="Bottom" Classes="add" Command="{Binding ScheduleAllCommand}" Margin="0,4,0,0"
+              ToolTip.Tip="{loc:Localize Tip_ScheduleAll}">
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Path Data="{StaticResource Icon.List}" />
+          <TextBlock Text="{loc:Localize Cmd_ScheduleAll}" />
+        </StackPanel>
+      </Button>
       <Button DockPanel.Dock="Bottom" Classes="add" Command="{Binding ScheduleCommand}" Margin="0,8,0,0">
         <StackPanel Orientation="Horizontal" Spacing="8">
           <Path Data="{StaticResource Icon.Add}" />
@@ -118,6 +132,9 @@
               <StackPanel VerticalAlignment="Center">
                 <TextBlock Text="{Binding Text}" Classes="ink" TextWrapping="Wrap" />
                 <TextBlock Text="{loc:Localize Program_NoMusic}" Classes="warning" FontSize="11" IsVisible="{Binding HasNoMusic}" />
+                <Button Classes="fix" Content="{loc:Localize Cmd_AddMusic}" CommandParameter="{Binding Entry}" Margin="0,2,0,0"
+                        Command="{Binding $parent[UserControl].((vm:ProgramViewModel)DataContext).AddMusicCommand}"
+                        IsVisible="{Binding HasNoMusic}" />
               </StackPanel>
             </DockPanel>
           </DataTemplate>
