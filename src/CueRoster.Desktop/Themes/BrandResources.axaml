@@ -55,6 +55,8 @@
       <!-- Icon tiles in lists: teams, entries, tracks; and a warning tile. -->
       <SolidColorBrush x:Key="CueRoster.TileBrush" Color="#F1F2F8" />
       <SolidColorBrush x:Key="CueRoster.WarningSoftBrush" Color="#FFF3E0" />
+      <!-- The end fade's ramp on the sequence timeline: see-through, so the waveform shows -->
+      <SolidColorBrush x:Key="CueRoster.FadeBrush" Color="#552B35F0" />
     </ResourceDictionary>
 
     <ResourceDictionary x:Key="Dark">
@@ -89,6 +91,7 @@
       <SolidColorBrush x:Key="CueRoster.ButtonHoverBrush" Color="#3B4074" />
       <SolidColorBrush x:Key="CueRoster.TileBrush" Color="#2E3260" />
       <SolidColorBrush x:Key="CueRoster.WarningSoftBrush" Color="#3D3020" />
+      <SolidColorBrush x:Key="CueRoster.FadeBrush" Color="#558C93FF" />
     </ResourceDictionary>
 
   </ResourceDictionary.ThemeDictionaries>

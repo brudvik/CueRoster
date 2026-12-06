@@ -254,6 +254,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   network), and a hall screen on any other computer can follow that zone,
   also without the event open. Received packets are size-limited, checked
   and shown only as text; nothing received changes an event.
+- Sequences: an entry's tracks can run on their own after one GO. A wait
+  after GO, a pause or a crossfade between each pair of tracks, a fade at the
+  end of the last track and named cue points are set up in the Sequence
+  window (Teams tab), on a timeline with the tracks' waveforms: click to set
+  the position and listen from it on the headphones, double-click to add a
+  cue point, drag a flag to move it. Changes are stored on their own and are
+  refused while the setup is locked.
+- While a sequence waits, the player shows "Starts in 0:04" or "Next track
+  in 0:03"; GO during the wait starts at once. A SEQUENCE badge marks such
+  entries in the program and while they play.
+- Show signals: GO, waits, track starts and ends, cue points, fades, stops
+  and favorites raise a signal with the line, entry and track, for later
+  outputs such as a lighting desk (see `docs/show-signals.md`).
 
 ### Changed
 

@@ -52,6 +52,10 @@
                     <Border Classes="badge" IsVisible="{Binding ShowNextBadge}" VerticalAlignment="Center">
                       <TextBlock Text="{loc:Localize Program_Next}" />
                     </Border>
+                    <Border Classes="badge" IsVisible="{Binding HasSequence}" VerticalAlignment="Center"
+                            Background="{DynamicResource CueRoster.AccentSoftBrush}" ToolTip.Tip="{loc:Localize Playback_SequenceTip}">
+                      <TextBlock Text="{loc:Localize Playback_Sequence}" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+                    </Border>
                   </StackPanel>
                   <TextBlock Text="{Binding Subtitle}" Classes="muted" />
                   <TextBlock Text="{loc:Localize Program_NoMusic}" Classes="warning" FontSize="12"

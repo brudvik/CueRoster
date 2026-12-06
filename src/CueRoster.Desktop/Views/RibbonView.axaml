@@ -126,6 +126,8 @@
           <ctl:RibbonGroup Header="{loc:Localize Group_Entries}">
             <StackPanel Orientation="Horizontal">
               <ctl:RibbonButton Icon="{StaticResource Icon.Entry}" Label="{loc:Localize Cmd_AddEntry}" Command="{Binding Teams.AddEntryCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Sequence}" Label="{loc:Localize Cmd_Sequence}" Command="{Binding OpenSequenceCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_Sequence}" />
               <StackPanel VerticalAlignment="Center" Spacing="2">
                 <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_Edit}" Command="{Binding Teams.EditEntryCommand}" />
                 <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Mic}" Label="{loc:Localize Cmd_Announcement}" Command="{Binding Teams.SetAnnouncementCommand}" />

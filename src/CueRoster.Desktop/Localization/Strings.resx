@@ -1317,4 +1317,85 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   <data name="Dialog_Close" xml:space="preserve">
     <value>Close</value>
   </data>
+  <data name="Cmd_Sequence" xml:space="preserve">
+    <value>Sequence</value>
+  </data>
+  <data name="Tip_Sequence" xml:space="preserve">
+    <value>Set up the selected entry's tracks on a timeline: a wait after GO, pauses or crossfades between tracks, a fade at the end and cue points that send signals. The operator then starts the whole entry with one GO.</value>
+  </data>
+  <data name="Action_SetSequence" xml:space="preserve">
+    <value>Sequence changed</value>
+  </data>
+  <data name="Sequence_Summary" xml:space="preserve">
+    <value>{0} tracks · {1} from GO to the end</value>
+  </data>
+  <data name="Sequence_CueName" xml:space="preserve">
+    <value>Cue {0}</value>
+  </data>
+  <data name="Sequence_EmptyTitle" xml:space="preserve">
+    <value>No entry chosen</value>
+  </data>
+  <data name="Sequence_Empty" xml:space="preserve">
+    <value>Choose an entry on the Teams page and press Sequence.</value>
+  </data>
+  <data name="Sequence_On" xml:space="preserve">
+    <value>Runs as a sequence</value>
+  </data>
+  <data name="Sequence_Off" xml:space="preserve">
+    <value>Each track needs GO</value>
+  </data>
+  <data name="Sequence_Hint" xml:space="preserve">
+    <value>Click the timeline to set the position, double-click to add a cue point, drag a flag to move it. Changes are stored on their own.</value>
+  </data>
+  <data name="Sequence_Preview" xml:space="preserve">
+    <value>Listen from the position on the headphones</value>
+  </data>
+  <data name="Sequence_AddCue" xml:space="preserve">
+    <value>Cue point here</value>
+  </data>
+  <data name="Sequence_StartEnd" xml:space="preserve">
+    <value>Start and end</value>
+  </data>
+  <data name="Sequence_StartDelay" xml:space="preserve">
+    <value>Wait after GO before the first track</value>
+  </data>
+  <data name="Sequence_FadeOut" xml:space="preserve">
+    <value>Fade out at the end of the last track (0 = none)</value>
+  </data>
+  <data name="Sequence_Transitions" xml:space="preserve">
+    <value>Transitions</value>
+  </data>
+  <data name="Sequence_NoTransitions" xml:space="preserve">
+    <value>The entry has one track: no transitions.</value>
+  </data>
+  <data name="Sequence_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Sequence_Crossfade" xml:space="preserve">
+    <value>Crossfade</value>
+  </data>
+  <data name="Sequence_CuePoints" xml:space="preserve">
+    <value>Cue points</value>
+  </data>
+  <data name="Sequence_NoCues" xml:space="preserve">
+    <value>No cue points yet. Double-click the timeline where something should happen, such as a light change.</value>
+  </data>
+  <data name="Sequence_RemoveCue" xml:space="preserve">
+    <value>Remove the cue point</value>
+  </data>
+  <data name="Playback_StartsIn" xml:space="preserve">
+    <value>Starts in</value>
+  </data>
+  <data name="Playback_NextTrackIn" xml:space="preserve">
+    <value>Next track in</value>
+  </data>
+  <data name="Playback_GoNow" xml:space="preserve">
+    <value>Press GO to start now.</value>
+  </data>
+  <data name="Playback_Sequence" xml:space="preserve">
+    <value>SEQUENCE</value>
+  </data>
+  <data name="Playback_SequenceTip" xml:space="preserve">
+    <value>The entry runs as a sequence: its tracks, pauses, crossfades and fade follow on their own.</value>
+  </data>
 </root>

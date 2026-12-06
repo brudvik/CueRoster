@@ -27,6 +27,9 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     public Task ShowSoundCheckAsync(SoundCheckViewModel check) => new SoundCheckDialog(check).ShowDialog(owner);
 
     /// <inheritdoc />
+    public void ShowSequence(SequenceViewModel sequence) => SequenceWindow.Show(owner, sequence);
+
+    /// <inheritdoc />
     public Task ShowShortcutsAsync(IReadOnlyList<ShortcutLine> lines) => new ShortcutsDialog(lines).ShowDialog(owner);
 
     /// <inheritdoc />

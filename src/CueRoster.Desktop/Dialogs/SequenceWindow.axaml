@@ -1,0 +1,14 @@
+<!--
+  The Sequence window: the Sequence page with the whole width of a large
+  window, beside the main window (it does not block it, so GO still works).
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:CueRoster.Desktop.ViewModels"
+        xmlns:views="using:CueRoster.Desktop.Views"
+        x:Class="CueRoster.Desktop.Dialogs.SequenceWindow"
+        x:DataType="vm:SequenceViewModel"
+        Title="{Binding WindowTitle}" Width="1320" Height="860" MinWidth="960" MinHeight="640"
+        WindowStartupLocation="CenterOwner" Background="{DynamicResource CueRoster.CanvasBrush}">
+  <views:SequencePage />
+</Window>

@@ -1317,4 +1317,85 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   <data name="Dialog_Close" xml:space="preserve">
     <value>Lukk</value>
   </data>
+  <data name="Cmd_Sequence" xml:space="preserve">
+    <value>Sekvens</value>
+  </data>
+  <data name="Tip_Sequence" xml:space="preserve">
+    <value>Sett opp sporene til innslaget som er valgt, på en tidslinje: ventetid etter GO, pause eller kryssfade mellom sporene, fade på slutten og cue points som sender signaler. Operatøren starter da hele innslaget med ett GO.</value>
+  </data>
+  <data name="Action_SetSequence" xml:space="preserve">
+    <value>Sekvens endret</value>
+  </data>
+  <data name="Sequence_Summary" xml:space="preserve">
+    <value>{0} spor · {1} fra GO til slutt</value>
+  </data>
+  <data name="Sequence_CueName" xml:space="preserve">
+    <value>Cue {0}</value>
+  </data>
+  <data name="Sequence_EmptyTitle" xml:space="preserve">
+    <value>Ingen innslag valgt</value>
+  </data>
+  <data name="Sequence_Empty" xml:space="preserve">
+    <value>Velg et innslag på Lag-siden og trykk Sekvens.</value>
+  </data>
+  <data name="Sequence_On" xml:space="preserve">
+    <value>Kjøres som sekvens</value>
+  </data>
+  <data name="Sequence_Off" xml:space="preserve">
+    <value>Hvert spor trenger GO</value>
+  </data>
+  <data name="Sequence_Hint" xml:space="preserve">
+    <value>Klikk på tidslinjen for å sette posisjonen, dobbeltklikk for å legge til et cue point, dra et flagg for å flytte det. Endringer lagres av seg selv.</value>
+  </data>
+  <data name="Sequence_Preview" xml:space="preserve">
+    <value>Lytt fra posisjonen på hodetelefonene</value>
+  </data>
+  <data name="Sequence_AddCue" xml:space="preserve">
+    <value>Cue point her</value>
+  </data>
+  <data name="Sequence_StartEnd" xml:space="preserve">
+    <value>Start og slutt</value>
+  </data>
+  <data name="Sequence_StartDelay" xml:space="preserve">
+    <value>Ventetid etter GO før første spor</value>
+  </data>
+  <data name="Sequence_FadeOut" xml:space="preserve">
+    <value>Fade ut på slutten av siste spor (0 = ingen)</value>
+  </data>
+  <data name="Sequence_Transitions" xml:space="preserve">
+    <value>Overganger</value>
+  </data>
+  <data name="Sequence_NoTransitions" xml:space="preserve">
+    <value>Innslaget har ett spor: ingen overganger.</value>
+  </data>
+  <data name="Sequence_Pause" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Sequence_Crossfade" xml:space="preserve">
+    <value>Kryssfade</value>
+  </data>
+  <data name="Sequence_CuePoints" xml:space="preserve">
+    <value>Cue points</value>
+  </data>
+  <data name="Sequence_NoCues" xml:space="preserve">
+    <value>Ingen cue points ennå. Dobbeltklikk på tidslinjen der noe skal skje, for eksempel et lysskifte.</value>
+  </data>
+  <data name="Sequence_RemoveCue" xml:space="preserve">
+    <value>Fjern cue pointet</value>
+  </data>
+  <data name="Playback_StartsIn" xml:space="preserve">
+    <value>Starter om</value>
+  </data>
+  <data name="Playback_NextTrackIn" xml:space="preserve">
+    <value>Neste spor om</value>
+  </data>
+  <data name="Playback_GoNow" xml:space="preserve">
+    <value>Trykk GO for å starte nå.</value>
+  </data>
+  <data name="Playback_Sequence" xml:space="preserve">
+    <value>SEKVENS</value>
+  </data>
+  <data name="Playback_SequenceTip" xml:space="preserve">
+    <value>Innslaget kjøres som sekvens: spor, pauser, kryssfader og fade følger av seg selv.</value>
+  </data>
 </root>

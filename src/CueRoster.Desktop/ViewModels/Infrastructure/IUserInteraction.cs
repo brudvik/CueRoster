@@ -90,6 +90,13 @@ public interface IUserInteraction
     /// <returns>A task that completes when the window is closed.</returns>
     Task ShowSoundCheckAsync(SoundCheckViewModel check);
 
+    /// <summary>
+    /// Shows the Sequence window, or brings it to the front when it is open.
+    /// It does not block the main window, so the show can go on.
+    /// </summary>
+    /// <param name="sequence">The Sequence page.</param>
+    void ShowSequence(SequenceViewModel sequence);
+
     /// <summary>Shows the keyboard shortcuts.</summary>
     /// <param name="lines">The shortcuts and headings.</param>
     /// <returns>A task that completes when the window is closed.</returns>

@@ -36,6 +36,7 @@ public sealed class ProgramLineViewModel : ViewModelBase
                 .Select((t, i) => new TrackLineViewModel(i, t.Title, TimeText.Format(t.Duration), () => playTrack(entry.Entry, t.Track)))
                 .ToList();
             HasNoMusic = entry.Tracks.Count == 0;
+            HasSequence = entry.Sequence is not null;
         }
         else
         {
@@ -58,6 +59,9 @@ public sealed class ProgramLineViewModel : ViewModelBase
 
     /// <summary>Gets the number shown in front of the line.</summary>
     public string Number { get; }
+
+    /// <summary>Gets whether the entry runs as a sequence (its tracks follow on their own after one GO).</summary>
+    public bool HasSequence { get; }
 
     /// <summary>Gets whether this is a break.</summary>
     public bool IsBreak { get; }

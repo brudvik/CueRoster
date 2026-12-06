@@ -28,7 +28,7 @@ public sealed partial class PlaybackViewModel
     public bool HasZone => _selectedZone is not null;
 
     /// <summary>Gets whether to show the "ready" card: a zone is chosen, nothing plays and no break counts down.</summary>
-    public bool ShowReady => IsIdle && HasZone && !HasBreak;
+    public bool ShowReady => IsIdle && HasZone && !HasBreak && !IsWaiting;
 
     /// <summary>Gets whether to show the "choose a zone" card.</summary>
     public bool ShowChooseZone => !HasZone;
@@ -113,6 +113,7 @@ public sealed partial class PlaybackViewModel
         var wasIdle = IsIdle;
         _status = status;
         ApplyOutput(status);
+        RaiseSequence();
         foreach (var name in new[]
                  {
                      nameof(IsPlaying), nameof(IsPaused), nameof(IsIdle), nameof(Title), nameof(Detail),

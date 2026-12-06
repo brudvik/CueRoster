@@ -80,6 +80,21 @@
         </StackPanel>
       </Border>
 
+      <!-- A sequence waiting: after GO's start delay, or in a pause between tracks -->
+      <Border Classes="card" IsVisible="{Binding IsWaiting}" Margin="0,6,0,0" BorderThickness="2"
+              BorderBrush="{DynamicResource CueRoster.AccentBrush}">
+        <StackPanel Spacing="4">
+          <DockPanel>
+            <Path DockPanel.Dock="Left" Data="{StaticResource Icon.Sequence}" Width="16" Height="16" Stretch="Uniform"
+                  Fill="{DynamicResource CueRoster.AccentBrush}" Margin="0,0,8,0" />
+            <TextBlock Text="{Binding WaitTitle}" Classes="ink" FontWeight="SemiBold" VerticalAlignment="Center" />
+          </DockPanel>
+          <TextBlock Text="{Binding WaitTimeText}" Classes="clock" />
+          <TextBlock Text="{Binding WaitDetail}" Classes="muted" TextWrapping="Wrap" />
+          <TextBlock Text="{loc:Localize Playback_GoNow}" Classes="muted" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
       <!-- Now playing -->
       <Border Classes="card" IsVisible="{Binding !IsIdle}" Margin="0,6,0,0">
         <StackPanel Spacing="6">
@@ -87,6 +102,11 @@
             <Border DockPanel.Dock="Right" Classes="badge" VerticalAlignment="Center">
               <TextBlock Text="{Binding StateText}" FontSize="10" FontWeight="Bold"
                          Foreground="{DynamicResource CueRoster.FrameForegroundBrush}" />
+            </Border>
+            <!-- The tracks follow on their own -->
+            <Border DockPanel.Dock="Right" Classes="badge" VerticalAlignment="Center" Margin="0,0,6,0" IsVisible="{Binding InSequence}"
+                    Background="{DynamicResource CueRoster.AccentSoftBrush}" ToolTip.Tip="{loc:Localize Playback_SequenceTip}">
+              <TextBlock Text="{loc:Localize Playback_Sequence}" FontSize="10" FontWeight="Bold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
             </Border>
             <TextBlock Classes="section" Text="{loc:Localize Playback_Now}" Margin="0" VerticalAlignment="Center" />
           </DockPanel>

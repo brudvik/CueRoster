@@ -46,6 +46,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         Favorites = new FavoritesViewModel(context);
         ChangeLog = new ChangeLogViewModel(context);
         Check = new CheckViewModel(context);
+        Sequence = new SequenceViewModel(context);
         Playback = new PlaybackViewModel(context);
         Settings = new SettingsViewModel(context, devices, applyTheme);
 
@@ -241,7 +242,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         }
 
         var open = _document.IsOpen;
-        foreach (PageViewModel page in new PageViewModel[] { Navigation, Program, Teams, Favorites, ChangeLog, Check, Playback })
+        foreach (PageViewModel page in new PageViewModel[] { Navigation, Program, Teams, Favorites, ChangeLog, Check, Sequence, Playback })
         {
             await page.RefreshAsync(open).ConfigureAwait(true);
         }
