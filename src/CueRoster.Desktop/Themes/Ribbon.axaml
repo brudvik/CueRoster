@@ -96,28 +96,34 @@
     </Style>
   </ControlTheme>
 
-  <!-- The Prepare / Run the show switch in the frame: two halves, the chosen one lit like a selected tab -->
-  <!-- The background is set on the template's own border: the app-wide Button style sets Background and would win -->
+  <!--
+    The Prepare / Run the show switch in the frame: segments in a recessed
+    track, the chosen one lit like a selected tab (ribbon surface, accent
+    text), the others muted like unselected tabs. Background and text are
+    set on the template's own parts, because the app-wide Button style sets
+    Background and Foreground and would otherwise win.
+  -->
   <ControlTheme x:Key="ModeSwitchButton" TargetType="Button">
-    <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameMutedBrush}" />
-    <Setter Property="Padding" Value="14,5" />
+    <Setter Property="Padding" Value="12,5" />
     <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Focusable" Value="False" />
     <Setter Property="Template">
       <ControlTemplate>
-        <Border Name="PART_Back" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
-          <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" />
+        <Border Name="PART_Back" Background="Transparent" CornerRadius="5" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Name="PART_Content" Content="{TemplateBinding Content}"
+                            Foreground="{DynamicResource CueRoster.FrameMutedBrush}" />
         </Border>
       </ControlTemplate>
     </Setter>
-    <Style Selector="^:pointerover">
+    <Style Selector="^:pointerover /template/ ContentPresenter#PART_Content">
       <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
-    </Style>
-    <Style Selector="^.selected">
-      <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
-      <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
     <Style Selector="^.selected /template/ Border#PART_Back">
       <Setter Property="Background" Value="{DynamicResource CueRoster.RibbonBrush}" />
+    </Style>
+    <Style Selector="^.selected /template/ ContentPresenter#PART_Content">
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
   </ControlTheme>
 </ResourceDictionary>

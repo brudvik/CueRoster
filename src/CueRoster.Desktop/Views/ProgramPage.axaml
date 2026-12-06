@@ -15,10 +15,30 @@
              xmlns:views="using:CueRoster.Desktop.Views"
              x:Class="CueRoster.Desktop.Views.ProgramPage"
              x:DataType="vm:ProgramViewModel">
+  <!--
+    Preparing: the program is a sheet on the desk, with margin around it.
+    Running the show: the sheet fills the desk, so there is one surface with
+    one padding instead of a sheet inside a frame. The margin is set by
+    style (not locally) so the show style can replace it.
+  -->
+  <UserControl.Styles>
+    <Style Selector="Grid.desk">
+      <Setter Property="Margin" Value="24" />
+    </Style>
+    <Style Selector="Grid.desk.show">
+      <Setter Property="Margin" Value="0" />
+    </Style>
+    <Style Selector="Border.page.show">
+      <Setter Property="BoxShadow" Value="none" />
+      <Setter Property="Padding" Value="28,20" />
+    </Style>
+  </UserControl.Styles>
+
   <!-- Music files can be dropped on an entry line, in the program or in the list beside it -->
-  <Grid ColumnDefinitions="*,Auto" Margin="24" DragDrop.AllowDrop="True" DragDrop.DragOver="OnDragOver" DragDrop.Drop="OnDrop">
+  <Grid Classes="desk" Classes.show="{Binding Mode.IsShowMode}" ColumnDefinitions="*,Auto"
+        DragDrop.AllowDrop="True" DragDrop.DragOver="OnDragOver" DragDrop.Drop="OnDrop">
     <!-- The page with the run order -->
-    <Border Classes="page" VerticalAlignment="Stretch">
+    <Border Classes="page" Classes.show="{Binding Mode.IsShowMode}" VerticalAlignment="Stretch">
       <DockPanel>
         <StackPanel DockPanel.Dock="Top" Spacing="2" Margin="0,0,0,14" IsVisible="{Binding HasZone}">
           <TextBlock Classes="heading" Text="{Binding Heading}" />

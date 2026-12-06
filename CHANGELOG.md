@@ -62,6 +62,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Running the show hides the ribbon, the navigation and everything that
   edits, shows the program of the zone this computer plays with the next
   team in large type, and keeps GO, the playback buttons and the favorites.
+  The program then fills the whole desk instead of sitting on a sheet with
+  margins. The switch sits in a recessed track like the tabs beside it, with
+  an icon per mode and a dot while the show runs.
 
 - The pause button shows play, and is called Resume on the ribbon, while
   the music is paused, so the operator sees how to go on.

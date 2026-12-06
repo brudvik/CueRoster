@@ -9,6 +9,7 @@
              xmlns:loc="using:CueRoster.Desktop.Localization"
              xmlns:ctl="using:CueRoster.Desktop.Controls"
              xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             xmlns:views="using:CueRoster.Desktop.Views"
              x:Class="CueRoster.Desktop.Views.RibbonView"
              x:DataType="vm:MainViewModel">
   <DockPanel>
@@ -16,15 +17,7 @@
     <Border DockPanel.Dock="Top" Background="{DynamicResource CueRoster.FrameBrush}" Padding="8,6,8,0">
       <DockPanel>
       <!-- Preparing or running the show; running hides the tabs and the ribbon -->
-      <Border DockPanel.Dock="Right" IsVisible="{Binding HasEvent}" VerticalAlignment="Center" Margin="0,0,0,6" Padding="2"
-              CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource CueRoster.FrameMutedBrush}">
-        <StackPanel Orientation="Horizontal" Spacing="2">
-          <Button Theme="{StaticResource ModeSwitchButton}" Focusable="False" Classes.selected="{Binding Mode.IsPrepareMode}"
-                  Content="{loc:Localize Mode_Prepare}" Command="{Binding PrepareModeCommand}" ToolTip.Tip="{loc:Localize Tip_ModePrepare}" />
-          <Button Theme="{StaticResource ModeSwitchButton}" Focusable="False" Classes.selected="{Binding Mode.IsShowMode}"
-                  Content="{loc:Localize Mode_Show}" Command="{Binding ShowModeCommand}" ToolTip.Tip="{loc:Localize Tip_ModeShow}" />
-        </StackPanel>
-      </Border>
+      <views:ModeSwitch DockPanel.Dock="Right" IsVisible="{Binding HasEvent}" VerticalAlignment="Center" Margin="0,0,0,5" />
       <StackPanel Orientation="Horizontal" Spacing="2">
         <Button Content="{loc:Localize Tab_File}" Command="{Binding OpenBackstageCommand}"
                 Background="Transparent" Foreground="{DynamicResource CueRoster.FrameForegroundBrush}"

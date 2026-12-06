@@ -1,0 +1,46 @@
+<!--
+  The Prepare / Run the show switch at the right of the window frame. Two
+  segments in a recessed track, no outline, so it reads as part of the frame
+  like the tabs beside it: the chosen segment is lit like a selected tab.
+  Each segment has an icon (a pencil for preparing, play for the show), and
+  a small dot in the warning colour marks that the show is running.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             x:Class="CueRoster.Desktop.Views.ModeSwitch"
+             x:DataType="vm:MainViewModel">
+  <UserControl.Styles>
+    <!-- Each icon is bound to its label's colour (below), so it dims and lights with the text -->
+    <Style Selector="Path.segmentIcon">
+      <Setter Property="Width" Value="12" />
+      <Setter Property="Height" Value="12" />
+      <Setter Property="Stretch" Value="Uniform" />
+      <Setter Property="VerticalAlignment" Value="Center" />
+    </Style>
+  </UserControl.Styles>
+
+  <Panel>
+    <!-- The track: the frame's light colour, faint, so it is recessed in both light and dark -->
+    <Border Background="{DynamicResource CueRoster.FrameMutedBrush}" Opacity="0.14" CornerRadius="7" />
+    <StackPanel Orientation="Horizontal" Spacing="2" Margin="3">
+      <Button Theme="{StaticResource ModeSwitchButton}" Classes.selected="{Binding Mode.IsPrepareMode}"
+              Command="{Binding PrepareModeCommand}" ToolTip.Tip="{loc:Localize Tip_ModePrepare}">
+        <StackPanel Orientation="Horizontal" Spacing="7">
+          <Path Classes="segmentIcon" Data="{StaticResource Icon.Edit}" Fill="{Binding #PrepareLabel.Foreground}" />
+          <TextBlock x:Name="PrepareLabel" Text="{loc:Localize Mode_Prepare}" VerticalAlignment="Center" />
+        </StackPanel>
+      </Button>
+      <Button Theme="{StaticResource ModeSwitchButton}" Classes.selected="{Binding Mode.IsShowMode}"
+              Command="{Binding ShowModeCommand}" ToolTip.Tip="{loc:Localize Tip_ModeShow}">
+        <StackPanel Orientation="Horizontal" Spacing="7">
+          <Path Classes="segmentIcon" Data="{StaticResource Icon.Go}" Width="10" Height="10" Fill="{Binding #ShowLabel.Foreground}" />
+          <TextBlock x:Name="ShowLabel" Text="{loc:Localize Mode_Show}" VerticalAlignment="Center" />
+          <Ellipse Width="7" Height="7" VerticalAlignment="Center" Fill="{DynamicResource CueRoster.WarningBrush}"
+                   IsVisible="{Binding Mode.IsShowMode}" />
+        </StackPanel>
+      </Button>
+    </StackPanel>
+  </Panel>
+</UserControl>
