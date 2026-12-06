@@ -10,6 +10,14 @@ namespace CueRoster.Application.Auditing;
 /// </summary>
 #pragma warning disable CA1040 // Marker interface on purpose: being logged is a property of the command type.
 public interface IEventChange;
+
+/// <summary>
+/// Marks a logged command that does not by itself make the event unsaved,
+/// such as recording who operates: just opening an event and giving one's
+/// name must not make closing it ask about saving. The log line is saved with
+/// the next real change.
+/// </summary>
+public interface IQuietChange : IEventChange;
 #pragma warning restore CA1040
 
 /// <summary>
@@ -51,7 +59,8 @@ public sealed class ChangeLogBehavior<TCommand, TResult>(IEventSession session, 
         // opens an event is logged in that event.
         if (command is IEventChange)
         {
-            ChangeLogWriter.Append(session, time, typeof(TCommand).Name, JsonSerializer.Serialize(command, JsonOptions));
+            ChangeLogWriter.Append(session, time, typeof(TCommand).Name, JsonSerializer.Serialize(command, JsonOptions),
+                markChanged: command is not IQuietChange);
         }
 
         return result;

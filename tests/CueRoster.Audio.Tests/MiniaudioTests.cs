@@ -56,6 +56,7 @@ public sealed class MiniaudioTests : IDisposable
         var path = _temp.Combine("tone.wav");
         TestSound.WriteWav(path, TimeSpan.FromSeconds(3));
         using var output = new MiniaudioOutputFactory().Open(deviceIndex: null);
+        Assert.True(output.IsAvailable); // a running device; false once unplugged
         using var clip = output.Load(path);
 
         Assert.InRange(clip.Length, TimeSpan.FromSeconds(3) - Tolerance, TimeSpan.FromSeconds(3) + Tolerance);

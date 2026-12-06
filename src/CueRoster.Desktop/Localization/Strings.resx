@@ -753,4 +753,16 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   <data name="ZonePackage_Saved" xml:space="preserve">
     <value>The zone package for {0} is saved.</value>
   </data>
+  <data name="Output_Lost" xml:space="preserve">
+    <value>The sound output “{0}” is not connected. The music has stopped. Plug it in again and CueRoster takes it back by itself.</value>
+  </data>
+  <data name="Output_LostDefault" xml:space="preserve">
+    <value>No sound output was found. Connect one and CueRoster finds it by itself.</value>
+  </data>
+  <data name="Output_Fallback" xml:space="preserve">
+    <value>Playing on the system's default output, because “{0}” is not connected. CueRoster switches back when it is plugged in and nothing is playing.</value>
+  </data>
+  <data name="Cmd_UseFallbackOutput" xml:space="preserve">
+    <value>Play on the default output</value>
+  </data>
 </root>

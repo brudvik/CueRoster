@@ -77,7 +77,7 @@ public sealed class MachineSettingsHandler(IMachineSettingsStore store, IAudioDe
     public Task<Unit> HandleAsync(SetAudioDevice command, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(command);
-        player.SelectDevice(ResolveDevice(devices, command.DeviceName));
+        player.SelectDevice(command.DeviceName);
         var result = Update(s => s with { AudioDevice = command.DeviceName });
 
         // The preview output must stay different from the show's.

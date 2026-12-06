@@ -21,7 +21,7 @@ namespace CueRoster.Application.Playback;
 /// </para>
 /// The class is split by area: this file holds state and life cycle,
 /// <c>ShowPlayer.Program.cs</c> the cursor and GO, <c>ShowPlayer.Clips.cs</c>
-/// the playing, fading and status.
+/// the playing, fading and status, <c>ShowPlayer.Output.cs</c> the sound device.
 /// </remarks>
 public sealed partial class ShowPlayer : IDisposable
 {
@@ -29,27 +29,29 @@ public sealed partial class ShowPlayer : IDisposable
     private readonly IEventSession _session;
     private readonly IMediaStore _media;
     private readonly IAudioOutputFactory _outputs;
+    private readonly IAudioDevices _devices;
     private readonly TimeProvider _clock;
 
     private IAudioOutput? _output;
-    private int? _deviceIndex;
     private CompetitionEvent? _event;
     private ZoneId? _selectedZone;
     private CueCursor _cursor = CueCursor.Start;
     private ProgramItemId? _currentItem;
     private bool _disposed;
 
-    /// <summary>Creates the player. It opens the sound device only when something is first played.</summary>
+    /// <summary>Creates the player. It opens the sound device when one is chosen or something is first played.</summary>
     /// <param name="session">The open event.</param>
     /// <param name="media">Where music files are stored.</param>
     /// <param name="outputs">Opens the sound device.</param>
+    /// <param name="devices">Finds the chosen device by name.</param>
     /// <param name="clock">Times fades.</param>
-    public ShowPlayer(IEventSession session, IMediaStore media, IAudioOutputFactory outputs, TimeProvider clock)
+    public ShowPlayer(IEventSession session, IMediaStore media, IAudioOutputFactory outputs, IAudioDevices devices, TimeProvider clock)
     {
         ArgumentNullException.ThrowIfNull(session);
         _session = session;
         _media = media;
         _outputs = outputs;
+        _devices = devices;
         _clock = clock;
         _session.Changed += OnSessionChanged;
     }
@@ -86,21 +88,6 @@ public sealed partial class ShowPlayer : IDisposable
         RaiseStateChanged();
     }
 
-    /// <summary>Chooses the sound device; everything playing stops.</summary>
-    /// <param name="deviceIndex">The device's index, or <see langword="null"/> for the system default.</param>
-    public void SelectDevice(int? deviceIndex)
-    {
-        lock (_gate)
-        {
-            StopAll();
-            _output?.Dispose();
-            _output = null;
-            _deviceIndex = deviceIndex;
-        }
-
-        RaiseStateChanged();
-    }
-
     /// <summary>Stops all sound and releases the sound device.</summary>
     public void Dispose()
     {
@@ -113,9 +100,7 @@ public sealed partial class ShowPlayer : IDisposable
 
             _disposed = true;
             _session.Changed -= OnSessionChanged;
-            StopAll();
-            _output?.Dispose();
-            _output = null;
+            ReleaseOutput();
         }
     }
 
@@ -131,13 +116,6 @@ public sealed partial class ShowPlayer : IDisposable
         }
 
         return evt.Zones.FirstOrDefault()?.Id;
-    }
-
-    /// <summary>Opens the sound device the first time it is needed.</summary>
-    private IAudioOutput Output()
-    {
-        ObjectDisposedException.ThrowIf(_disposed, this);
-        return _output ??= _outputs.Open(_deviceIndex);
     }
 
     /// <summary>Another event was opened or closed: stop and start over.</summary>

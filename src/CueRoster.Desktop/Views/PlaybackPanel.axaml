@@ -27,6 +27,17 @@
     <!-- Now playing, GO and transport -->
     <StackPanel DockPanel.Dock="Top" Spacing="10" Margin="0,18,0,0"
                 DataContext="{Binding Playback}" x:DataType="vm:PlaybackViewModel">
+      <!-- The sound output is missing (unplugged): say so, and offer the system default -->
+      <Border IsVisible="{Binding HasOutputAlert}" BorderBrush="{DynamicResource CueRoster.WarningBrush}"
+              BorderThickness="2" CornerRadius="6" Padding="10,8">
+        <StackPanel Spacing="8">
+          <TextBlock Text="{Binding OutputAlertText}" Classes="warning" FontSize="13" FontWeight="SemiBold"
+                     TextWrapping="Wrap" />
+          <Button Content="{loc:Localize Cmd_UseFallbackOutput}" Command="{Binding UseFallbackCommand}"
+                  IsVisible="{Binding CanUseFallback}" HorizontalAlignment="Left" />
+        </StackPanel>
+      </Border>
+
       <TextBlock Classes="section" Text="{loc:Localize Playback_Now}" Margin="0" />
       <TextBlock Text="{Binding Title}" Classes="ink" FontSize="20" FontWeight="SemiBold" TextWrapping="Wrap" />
       <TextBlock Text="{Binding Detail}" Classes="muted" FontSize="13" TextWrapping="Wrap" />

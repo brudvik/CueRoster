@@ -46,9 +46,8 @@ public sealed record StopPlayback(TimeSpan Fade) : ICommand<Unit>;
 /// <param name="Zone">The zone, or <see langword="null"/> for the operator's zone.</param>
 public sealed record SelectPlaybackZone(ZoneId? Zone) : ICommand<Unit>;
 
-/// <summary>Chooses the sound device.</summary>
-/// <param name="DeviceIndex">Index from <see cref="IAudioDevices"/>, or <see langword="null"/> for the default.</param>
-public sealed record SelectAudioDevice(int? DeviceIndex) : ICommand<Unit>;
+/// <summary>Plays on the system default device while the chosen one is missing.</summary>
+public sealed record UseFallbackOutput : ICommand<Unit>;
 
 /// <summary>Base for handlers that forward a playback command to the player.</summary>
 /// <typeparam name="TCommand">The command.</typeparam>
@@ -200,14 +199,14 @@ public sealed class PlayMachineFavoriteHandler(ShowPlayer player, IMachineSettin
     }
 }
 
-/// <summary>Handles <see cref="SelectAudioDevice"/>.</summary>
+/// <summary>Handles <see cref="UseFallbackOutput"/>.</summary>
 /// <param name="player">The player.</param>
-public sealed class SelectAudioDeviceHandler(ShowPlayer player) : PlaybackHandler<SelectAudioDevice, Unit>(player)
+public sealed class UseFallbackOutputHandler(ShowPlayer player) : PlaybackHandler<UseFallbackOutput, Unit>(player)
 {
     /// <inheritdoc />
-    protected override Unit Execute(ShowPlayer player, SelectAudioDevice command)
+    protected override Unit Execute(ShowPlayer player, UseFallbackOutput command)
     {
-        player.SelectDevice(command.DeviceIndex);
+        player.UseFallbackOutput();
         return Unit.Value;
     }
 }

@@ -106,7 +106,8 @@ public sealed partial class ShowPlayer
 
     /// <summary>
     /// Housekeeping, called a few times a second by <see cref="PlaybackTicker"/>:
-    /// stops a track at its end point and releases finished fades.
+    /// stops a track at its end point, releases finished fades and watches
+    /// the sound device.
     /// </summary>
     public void Tick()
     {
@@ -114,6 +115,12 @@ public sealed partial class ShowPlayer
         lock (_gate)
         {
             var now = _clock.GetUtcNow();
+            if (_disposed)
+            {
+                return;
+            }
+
+            changed = CheckOutput(now);
             foreach (var done in _fading.Where(f => f.Until <= now).ToList())
             {
                 done.Clip.Dispose();
@@ -155,14 +162,16 @@ public sealed partial class ShowPlayer
 
             if (_now is not { } p)
             {
-                return PlaybackStatus.Idle(zone, _currentItem, nextItem, nextTrack);
+                return PlaybackStatus.Idle(zone, _currentItem, nextItem, nextTrack)
+                    with { Output = CurrentOutputState, OutputName = _deviceName };
             }
 
             var length = p.End - p.Start;
             var elapsed = TimeSpan.FromTicks(Math.Clamp((p.Clip.Position - p.Start).Ticks, 0, length.Ticks));
             var state = p.Clip.IsPlaying ? PlaybackState.Playing : PlaybackState.Paused;
             return new PlaybackStatus(state, p.Source, p.Title, p.Detail, p.Entry, p.Track, p.Favorite,
-                _currentItem, elapsed, length, p.EntryOffset + elapsed, p.MaxDuration, nextItem, nextTrack, zone);
+                _currentItem, elapsed, length, p.EntryOffset + elapsed, p.MaxDuration, nextItem, nextTrack, zone,
+                CurrentOutputState, _deviceName);
         }
     }
 

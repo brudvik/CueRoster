@@ -35,6 +35,9 @@ internal sealed class MiniaudioOutput(EngineHandle engine) : IAudioOutput
         });
     }
 
+    /// <inheritdoc />
+    public bool IsAvailable => !engine.IsClosed && NativeMethods.EngineIsRunning(engine) != 0;
+
     /// <summary>Stops everything on this device and releases it.</summary>
     public void Dispose() => engine.Dispose();
 }

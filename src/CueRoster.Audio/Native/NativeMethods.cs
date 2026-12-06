@@ -28,6 +28,9 @@ internal static partial class NativeMethods
     [LibraryImport(Library, EntryPoint = "cra_engine_destroy")]
     public static partial void EngineDestroy(IntPtr engine);
 
+    [LibraryImport(Library, EntryPoint = "cra_engine_is_running")]
+    public static partial int EngineIsRunning(EngineHandle engine);
+
     [LibraryImport(Library, EntryPoint = "cra_sound_load", StringMarshalling = StringMarshalling.Utf8)]
     public static partial int SoundLoad(EngineHandle engine, string path, out IntPtr sound);
 

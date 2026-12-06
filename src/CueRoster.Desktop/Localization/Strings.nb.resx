@@ -753,4 +753,16 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   <data name="ZonePackage_Saved" xml:space="preserve">
     <value>Sonepakken for {0} er lagret.</value>
   </data>
+  <data name="Output_Lost" xml:space="preserve">
+    <value>Lydutgangen «{0}» er ikke tilkoblet. Musikken er stoppet. Koble den til igjen, så tar CueRoster den i bruk av seg selv.</value>
+  </data>
+  <data name="Output_LostDefault" xml:space="preserve">
+    <value>Fant ingen lydutgang. Koble til en, så finner CueRoster den av seg selv.</value>
+  </data>
+  <data name="Output_Fallback" xml:space="preserve">
+    <value>Spiller på standardutgangen fordi «{0}» ikke er tilkoblet. CueRoster bytter tilbake når den er koblet til og ingenting spiller.</value>
+  </data>
+  <data name="Cmd_UseFallbackOutput" xml:space="preserve">
+    <value>Spill på standardutgangen</value>
+  </data>
 </root>

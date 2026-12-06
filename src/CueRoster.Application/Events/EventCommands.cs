@@ -21,11 +21,12 @@ public sealed record SetEventDate(DateOnly? Date) : ICommand<Unit>, ISetupChange
 
 /// <summary>
 /// Records who is operating and which zone this PC runs. Logged, so the change
-/// log shows who was at the controls when.
+/// log shows who was at the controls when. Quiet: it does not by itself make
+/// the event unsaved.
 /// </summary>
 /// <param name="Name">The operator's name.</param>
 /// <param name="Zone">The zone this PC runs, or <see langword="null"/> while setting up.</param>
-public sealed record SetOperator(string Name, ZoneId? Zone) : ICommand<Unit>, IEventChange;
+public sealed record SetOperator(string Name, ZoneId? Zone) : ICommand<Unit>, IQuietChange;
 
 /// <summary>Handles <see cref="CreateEvent"/>.</summary>
 /// <param name="session">The session the new event is opened in.</param>

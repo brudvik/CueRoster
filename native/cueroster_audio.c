@@ -154,6 +154,12 @@ CRA_API void cra_engine_destroy(cra_engine* engine)
     free(engine);
 }
 
+/* 1 while the device runs; 0 once it stopped by itself, e.g. when unplugged. */
+CRA_API int cra_engine_is_running(cra_engine* engine)
+{
+    return engine ? ma_device_get_state(ma_engine_get_device(&engine->engine)) == ma_device_state_started : 0;
+}
+
 /* ---- sounds ------------------------------------------------------------- */
 
 /*

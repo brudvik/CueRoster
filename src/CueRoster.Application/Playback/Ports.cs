@@ -51,6 +51,13 @@ public interface IAudioOutputFactory
 /// <summary>An open sound output (one device). Dispose to release it.</summary>
 public interface IAudioOutput : IDisposable
 {
+    /// <summary>
+    /// Gets whether the device still plays. It turns <see langword="false"/>
+    /// when the device stops by itself, for example when a USB sound card is
+    /// unplugged; the output must then be disposed and opened again.
+    /// </summary>
+    bool IsAvailable { get; }
+
     /// <summary>Prepares a music file for playback; it starts stopped at the beginning.</summary>
     /// <param name="path">The file, normally from the media store.</param>
     /// <returns>The prepared clip.</returns>

@@ -25,6 +25,12 @@ internal sealed class FakeAudio : IAudioOutputFactory, IAudioOutput
 
     public int? LastDevice { get; private set; }
 
+    /// <summary>Whether the open device still plays; set to false to "unplug" it.</summary>
+    public bool IsAvailable { get; set; } = true;
+
+    /// <summary>Whether opening fails, as with no sound card at all.</summary>
+    public bool OpenFails { get; set; }
+
     /// <summary>The clips not yet disposed.</summary>
     public IEnumerable<FakeClip> Live => Clips.Where(c => !c.Disposed);
 
@@ -33,8 +39,14 @@ internal sealed class FakeAudio : IAudioOutputFactory, IAudioOutput
 
     public IAudioOutput Open(int? deviceIndex)
     {
+        if (OpenFails)
+        {
+            throw new AudioException("No device.");
+        }
+
         OpenCount++;
         LastDevice = deviceIndex;
+        IsAvailable = true;
         return this;
     }
 

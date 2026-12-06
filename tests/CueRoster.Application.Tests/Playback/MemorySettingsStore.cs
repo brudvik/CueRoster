@@ -18,7 +18,10 @@ internal sealed class MemorySettingsStore : IMachineSettingsStore
 /// <summary>A fixed list of sound outputs for tests.</summary>
 internal sealed class FakeDevices : IAudioDevices
 {
-    public IReadOnlyList<string> GetPlaybackDevices() => ["Speakers", "USB Audio"];
+    /// <summary>The connected devices; tests remove one to "unplug" it.</summary>
+    public List<string> Devices { get; } = ["Speakers", "USB Audio"];
+
+    public IReadOnlyList<string> GetPlaybackDevices() => Devices;
 
     public int? GetDefaultPlaybackDevice() => 0; // "Speakers"
 }

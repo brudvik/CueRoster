@@ -160,6 +160,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a track (trimmed as in the show) so only the operator hears it. It never
   touches the show, must be chosen deliberately, and cannot be the hall's
   output. A line under the transport buttons shows what is previewing.
+- A sound card that is unplugged during the show is noticed at once: the
+  music stops cleanly, a warning in the playback panel names the output, and
+  CueRoster takes it back by itself when it is plugged in again. A team that
+  was cut off is GO's next cue again. Until then the operator can choose to
+  play on the system's default output; CueRoster switches back once the
+  chosen output returns and nothing is playing.
 
 ### Changed
 
@@ -167,6 +173,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Clearer Norwegian wording in several places ("Sett som neste", "spilt manuelt",
   "Ulagrede endringer"); the file filter for music lists AAC.
 - The 300-line limit is now enforced for the native C files as well.
+- Just opening an event no longer counts as a change: recording who operates
+  is still logged, but closing an event that was only opened does not ask
+  about saving.
+- A saved sound output that is not connected is no longer replaced by the
+  system default without a word (the music would come out of the laptop's
+  own speakers); it is reported, and the default is used only when the
+  operator chooses it.
 
 - The default operator name is the computer's user account instead of
   "Unknown".

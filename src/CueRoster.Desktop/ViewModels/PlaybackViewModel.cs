@@ -16,7 +16,8 @@ public sealed record ZoneChoice(ZoneId Zone, string Name);
 /// <summary>
 /// The playback panel: the zone this computer runs, GO and the transport
 /// buttons, and what plays now with elapsed time against the maximum time.
-/// The display parts are in <c>PlaybackViewModel.Display.cs</c>.
+/// The display parts are in <c>PlaybackViewModel.Display.cs</c>, the
+/// missing-output warning in <c>PlaybackViewModel.Output.cs</c>.
 /// </summary>
 public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
 {
@@ -44,6 +45,7 @@ public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
         FadeOutCommand = Command(() => Context.Send(new StopPlayback(FadeOutTime)), () => !IsIdle);
         StopCommand = Command(() => Context.Send(new StopPlayback(TimeSpan.Zero)), () => !IsIdle);
         StopPreviewCommand = Command(() => Context.Send(new StopPreview()));
+        CreateOutputCommands();
 
         _timer = new DispatcherTimer(PollInterval, DispatcherPriority.Background, async (_, _) => await PollAsync().ConfigureAwait(true));
         _timer.Start();

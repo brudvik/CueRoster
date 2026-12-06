@@ -53,11 +53,11 @@ public sealed partial class App : Avalonia.Application
             window.Opened += async (_, _) => await viewModel.InitializeAsync(options.FilePath).ConfigureAwait(true);
             desktop.MainWindow = window;
 
-            // The saved sound output (by name; the default if it is unplugged).
+            // The saved sound output, by name; a missing one is shown as a warning.
             var player = _services.GetRequiredService<ShowPlayer>();
             player.NormalizeLoudness = settings.NormalizeLoudness;
             PreviewHandler.Apply(_services.GetRequiredService<PreviewPlayer>(), settings, _services.GetRequiredService<IAudioDevices>());
-            player.SelectDevice(MachineSettingsHandler.ResolveDevice(_services.GetRequiredService<IAudioDevices>(), settings.AudioDevice));
+            player.SelectDevice(settings.AudioDevice);
 
             // End points are checked on a timer thread, independent of the UI.
             _services.GetRequiredService<PlaybackTicker>().Start();

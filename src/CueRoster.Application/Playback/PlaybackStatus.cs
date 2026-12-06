@@ -15,6 +15,19 @@ public enum PlaybackState
     Paused,
 }
 
+/// <summary>Whether the chosen sound device can be heard.</summary>
+public enum OutputState
+{
+    /// <summary>The chosen device is connected (or will be opened when needed).</summary>
+    Ready,
+
+    /// <summary>The chosen device is missing, for example unplugged; nothing can play.</summary>
+    Lost,
+
+    /// <summary>The chosen device is missing and the system default plays instead, at the operator's choice.</summary>
+    Fallback,
+}
+
 /// <summary>Why the current track is playing.</summary>
 public enum PlaybackSource
 {
@@ -47,6 +60,8 @@ public enum PlaybackSource
 /// <param name="NextItem">The program line GO starts next, or <see langword="null"/> at the end.</param>
 /// <param name="NextTrackIndex">The track of <paramref name="NextItem"/> GO starts next.</param>
 /// <param name="Zone">The zone whose program GO plays.</param>
+/// <param name="Output">Whether the chosen sound device can be heard.</param>
+/// <param name="OutputName">The chosen device's name, or <see langword="null"/> for the system default.</param>
 public sealed record PlaybackStatus(
     PlaybackState State,
     PlaybackSource? Source,
@@ -62,7 +77,9 @@ public sealed record PlaybackStatus(
     TimeSpan? MaxDuration,
     ProgramItemId? NextItem,
     int NextTrackIndex,
-    ZoneId? Zone)
+    ZoneId? Zone,
+    OutputState Output = OutputState.Ready,
+    string? OutputName = null)
 {
     /// <summary>Time left of the current track.</summary>
     public TimeSpan Remaining => Length > Elapsed ? Length - Elapsed : TimeSpan.Zero;

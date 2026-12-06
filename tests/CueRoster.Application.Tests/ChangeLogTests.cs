@@ -108,6 +108,18 @@ public sealed class ChangeLogTests
         Assert.True(_host.Session.HasUnsavedChanges);
     }
 
+    [Fact]
+    public async Task Giving_the_operator_is_logged_but_leaves_a_saved_event_unchanged()
+    {
+        var zone = await CreateEventWithZoneAsync();
+        _host.Session.MarkSaved("spring.cueroster");
+
+        await _host.Send(new SetOperator("Ingrid Hansen", zone));
+
+        Assert.False(_host.Session.HasUnsavedChanges);
+        Assert.Equal(nameof(SetOperator), (await _host.Query(new GetChangeLog(null)))[^1].Action);
+    }
+
     private async Task<ZoneId> CreateEventWithZoneAsync()
     {
         await _host.Send(new CreateEvent("Spring Competition 2027", null));

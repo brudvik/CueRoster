@@ -93,6 +93,7 @@ public sealed partial class PlaybackViewModel
     {
         var wasIdle = IsIdle;
         _status = status;
+        ApplyOutput(status);
         foreach (var name in new[]
                  {
                      nameof(IsPlaying), nameof(IsPaused), nameof(IsIdle), nameof(Title), nameof(Detail),
