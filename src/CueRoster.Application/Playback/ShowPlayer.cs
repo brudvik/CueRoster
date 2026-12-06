@@ -54,6 +54,12 @@ public sealed partial class ShowPlayer : IDisposable
         _session.Changed += OnSessionChanged;
     }
 
+    /// <summary>
+    /// Gets or sets whether tracks play at a common loudness (EBU R128) rather
+    /// than as loud as they were mastered. Applies from the next track.
+    /// </summary>
+    public bool NormalizeLoudness { get; set; } = true;
+
     /// <summary>Raised after the player changed state (outside the lock, on the thread that changed it).</summary>
     public event EventHandler? StateChanged;
 

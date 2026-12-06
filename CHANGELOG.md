@@ -111,6 +111,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   recover the event, unsaved, with the player standing on the same program
   line. Saving, closing or a normal exit removes the recovery point.
 
+- Same loudness for all music: each file's integrated loudness (ITU-R
+  BS.1770 / EBU R128) and sample peak are measured when it is imported, and
+  tracks and favorites play at -14 LUFS. A quiet track is raised only as far as
+  its peak allows, so nothing clips. Music from older files is measured in the
+  background when the event is opened. Can be turned off in the settings.
+
 ### Changed
 
 - Choosing the zone that is already chosen keeps the place in its program.

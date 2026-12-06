@@ -23,7 +23,11 @@ public sealed class Track
     public string Title { get; internal set; }
 
     /// <summary>Gets the music file.</summary>
-    public AudioAsset Asset { get; }
+    public AudioAsset Asset { get; private set; }
+
+    /// <summary>Records the music's measured loudness (the file itself is unchanged).</summary>
+    /// <param name="loudness">The measurement.</param>
+    internal void SetLoudness(Loudness loudness) => Asset = Asset with { Loudness = loudness };
 
     /// <summary>Gets where playback starts within the file; zero plays from the beginning.</summary>
     public TimeSpan Start { get; private set; }

@@ -552,6 +552,9 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   <data name="Settings_Language" xml:space="preserve">
     <value>Language</value>
   </data>
+  <data name="Settings_Normalize" xml:space="preserve">
+    <value>Play all music at the same loudness (EBU R128)</value>
+  </data>
   <data name="Settings_Restart" xml:space="preserve">
     <value>The new language is used from the next start.</value>
   </data>

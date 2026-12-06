@@ -76,7 +76,10 @@ public sealed record TrackSnapshot(Guid Id, string Title, AudioAssetSnapshot Ass
 /// <param name="ContentHash">SHA-256 of the file, 64 hexadecimal characters.</param>
 /// <param name="FileName">The original file name.</param>
 /// <param name="Duration">The playing time of the whole file.</param>
-public sealed record AudioAssetSnapshot(string ContentHash, string FileName, TimeSpan Duration);
+/// <param name="Loudness">Integrated loudness in LUFS, if measured (missing in older files).</param>
+/// <param name="Peak">Sample peak (1.0 = full scale), if measured.</param>
+public sealed record AudioAssetSnapshot(
+    string ContentHash, string FileName, TimeSpan Duration, double? Loudness = null, double? Peak = null);
 
 /// <summary>A zone's run order as plain data.</summary>
 /// <param name="ZoneId">The zone.</param>

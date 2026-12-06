@@ -18,13 +18,15 @@ namespace CueRoster.Application.Settings;
 /// <param name="OperatorName">The name last used at the controls, offered again next time.</param>
 /// <param name="Favorites">Music always at hand on this computer, whatever event is open.</param>
 /// <param name="ZoneByEvent">The zone this computer ran, per event, so reopening an event picks it again.</param>
+/// <param name="NormalizeLoudness">Whether music plays at a common loudness.</param>
 public sealed record MachineSettings(
     string? Language,
     string? Theme,
     string? AudioDevice,
     string? OperatorName,
     IReadOnlyList<MachineFavorite> Favorites,
-    IReadOnlyDictionary<EventId, ZoneId> ZoneByEvent)
+    IReadOnlyDictionary<EventId, ZoneId> ZoneByEvent,
+    bool NormalizeLoudness = true)
 {
     /// <summary>Gets the settings of a computer that has never saved any.</summary>
     public static MachineSettings Default { get; } =

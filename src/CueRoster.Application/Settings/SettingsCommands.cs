@@ -27,6 +27,10 @@ public sealed record SetAudioDevice(string? DeviceName) : ICommand<Unit>;
 /// <param name="Name">The name.</param>
 public sealed record SetOperatorNamePreference(string Name) : ICommand<Unit>;
 
+/// <summary>Turns playing at a common loudness on or off; the player follows at once.</summary>
+/// <param name="Enabled">Whether to normalise.</param>
+public sealed record SetNormalizeLoudness(bool Enabled) : ICommand<Unit>;
+
 /// <summary>Adds a favorite to this computer.</summary>
 /// <param name="Title">The title.</param>
 /// <param name="Asset">The music, already imported.</param>
@@ -51,6 +55,7 @@ public sealed class MachineSettingsHandler(IMachineSettingsStore store, IAudioDe
     ICommandHandler<SetThemePreference, Unit>,
     ICommandHandler<SetAudioDevice, Unit>,
     ICommandHandler<SetOperatorNamePreference, Unit>,
+    ICommandHandler<SetNormalizeLoudness, Unit>,
     ICommandHandler<AddMachineFavorite, FavoriteId>,
     ICommandHandler<RenameMachineFavorite, Unit>,
     ICommandHandler<RemoveMachineFavorite, Unit>
@@ -78,6 +83,14 @@ public sealed class MachineSettingsHandler(IMachineSettingsStore store, IAudioDe
     /// <inheritdoc />
     public Task<Unit> HandleAsync(SetOperatorNamePreference command, CancellationToken cancellationToken) =>
         Update(s => s with { OperatorName = command?.Name });
+
+    /// <inheritdoc />
+    public Task<Unit> HandleAsync(SetNormalizeLoudness command, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        player.NormalizeLoudness = command.Enabled;
+        return Update(s => s with { NormalizeLoudness = command.Enabled });
+    }
 
     /// <inheritdoc />
     public async Task<FavoriteId> HandleAsync(AddMachineFavorite command, CancellationToken cancellationToken)

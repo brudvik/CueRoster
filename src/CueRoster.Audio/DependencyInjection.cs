@@ -14,6 +14,7 @@ public static class DependencyInjection
         ArgumentNullException.ThrowIfNull(services);
 
         services.AddSingleton<IAudioProbe, MiniaudioProbe>();
+        services.AddSingleton<ILoudnessMeter, MiniaudioLoudnessMeter>();
         services.AddSingleton<IAudioDevices, MiniaudioDevices>();
         services.AddSingleton<IAudioOutputFactory, MiniaudioOutputFactory>();
         return services;

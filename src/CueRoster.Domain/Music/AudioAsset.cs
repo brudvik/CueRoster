@@ -46,4 +46,10 @@ public sealed record AudioAsset
 
     /// <summary>Gets the playing time of the whole file.</summary>
     public TimeSpan Duration { get; }
+
+    /// <summary>
+    /// Gets how loud the file is, or <see langword="null"/> when not measured
+    /// yet (files from older versions are measured when the event is opened).
+    /// </summary>
+    public Loudness? Loudness { get; init; }
 }

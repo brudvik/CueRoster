@@ -206,6 +206,17 @@ file; `cra_probe_length` likewise). Linux has no AAC decoder, so
 `FfmpegFallback` converts the file to a cached FLAC copy with ffmpeg, when
 installed, and retries. Event files always keep the original.
 
+### Loudness
+
+`native/cueroster_loudness.c` measures integrated loudness (BS.1770-4: K-
+weighting, 400 ms blocks, absolute and relative gates) and the sample peak.
+`ImportAudio` stores the result on the `AudioAsset` as `Loudness`; older
+files are measured after opening (`MeasureMissingLoudness` reads off the UI
+thread, `ApplyLoudness` writes on it). `Loudness.Gain` brings a track to
+-14 LUFS, raising quiet tracks only within their peak headroom. The player
+sets that as the clip's volume; fades use miniaudio's separate fader, so the
+two never interfere.
+
 ## The show
 
 `ShowPlayer` (Application/Playback) runs one zone's music. The program is

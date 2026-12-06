@@ -85,3 +85,17 @@ internal sealed class FakeClip(string path) : IAudioClip
         IsPlaying = false;
     }
 }
+
+/// <summary>A loudness meter that returns a fixed measurement for every file.</summary>
+internal sealed class FakeLoudnessMeter : ILoudnessMeter
+{
+    public CueRoster.Domain.Music.Loudness? Result { get; set; } = new(-8.0, 0.99);
+
+    public int Calls { get; private set; }
+
+    public CueRoster.Domain.Music.Loudness? Measure(string path)
+    {
+        Calls++;
+        return Result;
+    }
+}

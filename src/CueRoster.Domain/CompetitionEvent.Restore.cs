@@ -138,5 +138,8 @@ public sealed partial class CompetitionEvent
     }
 
     private static AudioAsset ToAsset(AudioAssetSnapshot stored) =>
-        new(stored.ContentHash, stored.FileName, stored.Duration);
+        new(stored.ContentHash, stored.FileName, stored.Duration)
+        {
+            Loudness = stored is { Loudness: { } lufs, Peak: { } peak } ? Music.Loudness.Create(lufs, peak) : null,
+        };
 }

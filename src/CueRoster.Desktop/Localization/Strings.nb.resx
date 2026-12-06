@@ -552,6 +552,9 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   <data name="Settings_Language" xml:space="preserve">
     <value>Språk</value>
   </data>
+  <data name="Settings_Normalize" xml:space="preserve">
+    <value>Spill all musikk med lik lydstyrke (EBU R128)</value>
+  </data>
   <data name="Settings_Restart" xml:space="preserve">
     <value>Det nye språket brukes fra neste oppstart.</value>
   </data>

@@ -1,4 +1,5 @@
 using CueRoster.Application.Events;
+using CueRoster.Application.Music;
 using CueRoster.Application.Playback;
 using CueRoster.Application.Queries;
 using CueRoster.Application.Settings;
@@ -56,5 +57,16 @@ public sealed partial class MainViewModel
         {
             Navigation.SelectZone(shown);
         }
+
+        // Music from files made before loudness was measured is measured now,
+        // in the background; the show does not wait for it.
+        _ = _context.RunAsync(async () =>
+        {
+            var results = await _context.Query(new MeasureMissingLoudness()).ConfigureAwait(true);
+            if (results.Count > 0)
+            {
+                await _context.Send(new ApplyLoudness(results)).ConfigureAwait(true);
+            }
+        });
     }
 }

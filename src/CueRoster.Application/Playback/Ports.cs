@@ -14,6 +14,15 @@ public interface IAudioProbe
     TimeSpan GetDuration(string path);
 }
 
+/// <summary>Measures how loud music files are (EBU R128).</summary>
+public interface ILoudnessMeter
+{
+    /// <summary>Measures a file. Slow (it decodes the whole file): call it off the UI thread.</summary>
+    /// <param name="path">The file.</param>
+    /// <returns>The measurement, or <see langword="null"/> when the file is silent or cannot be read.</returns>
+    Domain.Music.Loudness? Measure(string path);
+}
+
 /// <summary>Lists the sound outputs of this computer.</summary>
 public interface IAudioDevices
 {

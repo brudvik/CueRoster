@@ -32,7 +32,11 @@ public sealed class Favorite
     public string Title { get; private set; }
 
     /// <summary>Gets the music to play.</summary>
-    public AudioAsset Asset { get; }
+    public AudioAsset Asset { get; private set; }
+
+    /// <summary>Records the music's measured loudness (the file itself is unchanged).</summary>
+    /// <param name="loudness">The measurement.</param>
+    internal void SetLoudness(Loudness loudness) => Asset = Asset with { Loudness = loudness };
 
     /// <summary>Renames the favorite.</summary>
     /// <param name="title">The new name.</param>

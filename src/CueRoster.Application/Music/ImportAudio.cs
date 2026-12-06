@@ -20,7 +20,8 @@ public sealed record ImportAudio(string FilePath) : ICommand<AudioAsset>;
 /// <summary>Handles <see cref="ImportAudio"/>.</summary>
 /// <param name="media">Stores the file by content.</param>
 /// <param name="probe">Reads the length of the stored file.</param>
-public sealed class ImportAudioHandler(IMediaStore media, IAudioProbe probe) : ICommandHandler<ImportAudio, AudioAsset>
+/// <param name="meter">Measures how loud the music is.</param>
+public sealed class ImportAudioHandler(IMediaStore media, IAudioProbe probe, ILoudnessMeter meter) : ICommandHandler<ImportAudio, AudioAsset>
 {
     /// <inheritdoc />
     /// <exception cref="AudioException">The file is not audio CueRoster can play.</exception>
@@ -39,6 +40,9 @@ public sealed class ImportAudioHandler(IMediaStore media, IAudioProbe probe) : I
         // Probe the stored copy: it is what will be played, and it is local.
         var stored = media.FindPath(hash) ?? throw new AudioException("The imported file could not be found in the media store.");
         var duration = probe.GetDuration(stored);
-        return new AudioAsset(hash, Path.GetFileName(command.FilePath), duration);
+
+        // Measuring decodes the whole file, which takes a moment: keep it off the UI thread.
+        var loudness = await Task.Run(() => meter.Measure(stored), cancellationToken).ConfigureAwait(false);
+        return new AudioAsset(hash, Path.GetFileName(command.FilePath), duration) { Loudness = loudness };
     }
 }

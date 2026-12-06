@@ -23,6 +23,7 @@ public sealed class SettingsViewModel : PageViewModel
     private SettingChoice? _device;
     private bool _loading;
     private bool _restartNeeded;
+    private bool _normalize = true;
 
     /// <summary>Creates the settings.</summary>
     /// <param name="context">Dispatcher and dialogs.</param>
@@ -99,6 +100,19 @@ public sealed class SettingsViewModel : PageViewModel
         }
     }
 
+    /// <summary>Gets or sets whether music plays at a common loudness; the player follows at once.</summary>
+    public bool NormalizeLoudness
+    {
+        get => _normalize;
+        set
+        {
+            if (SetProperty(ref _normalize, value) && !_loading)
+            {
+                _ = Context.RunAsync(() => Context.Send(new SetNormalizeLoudness(value)));
+            }
+        }
+    }
+
     /// <summary>Converts a stored mode to a <see cref="ThemeChoice"/>.</summary>
     /// <param name="value">"light", "dark" or <see langword="null"/>.</param>
     /// <returns>The choice.</returns>
@@ -130,6 +144,7 @@ public sealed class SettingsViewModel : PageViewModel
             Language = Languages.FirstOrDefault(l => l.Value == settings.Language) ?? Languages[0];
             Theme = Themes.FirstOrDefault(t => t.Value == settings.Theme) ?? Themes[0];
             Device = Devices.FirstOrDefault(d => d.Value == settings.AudioDevice) ?? Devices[0];
+            NormalizeLoudness = settings.NormalizeLoudness;
         }
         finally
         {

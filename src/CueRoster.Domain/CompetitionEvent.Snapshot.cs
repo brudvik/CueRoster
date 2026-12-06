@@ -58,5 +58,5 @@ public sealed partial class CompetitionEvent
             .ToHashSet(StringComparer.Ordinal);
 
     private static AudioAssetSnapshot ToSnapshot(AudioAsset asset) =>
-        new(asset.ContentHash, asset.FileName, asset.Duration);
+        new(asset.ContentHash, asset.FileName, asset.Duration, asset.Loudness?.Integrated, asset.Loudness?.Peak);
 }

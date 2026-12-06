@@ -60,6 +60,7 @@ public sealed partial class ShowPlayer
         {
             var clip = Load(asset);
             StopCurrent(FavoriteCrossFade);
+            clip.SetVolume(VolumeFor(asset));
             clip.Play();
             _now = new NowPlaying(clip, PlaybackSource.Favorite, title, null, null, null, id,
                 TimeSpan.Zero, asset.Duration, TimeSpan.Zero, null);
@@ -168,7 +169,7 @@ public sealed partial class ShowPlayer
     private void StartTrack(CompetitionEvent evt, Entry entry, Track track, PlaybackSource source)
     {
         var clip = TakePreload(track.Id) ?? Load(track.Asset);
-        clip.SetVolume(1f);
+        clip.SetVolume(VolumeFor(track.Asset));
         clip.Seek(track.Start);
         clip.Play();
 
@@ -179,6 +180,14 @@ public sealed partial class ShowPlayer
         _now = new NowPlaying(clip, source, evt.GetTeam(entry.TeamId).Name, detail, entry.Id, track.Id, null,
             track.Start, track.End ?? track.Asset.Duration, offset, entry.MaxDuration);
     }
+
+    /// <summary>
+    /// The volume that plays <paramref name="asset"/> at the common loudness,
+    /// or unchanged when it is not measured or normalising is turned off.
+    /// Fades work on top of this (miniaudio keeps volume and fade apart).
+    /// </summary>
+    private float VolumeFor(AudioAsset asset) =>
+        NormalizeLoudness && asset.Loudness is { } loudness ? (float)loudness.Gain() : 1f;
 
     private IAudioClip Load(AudioAsset asset)
     {

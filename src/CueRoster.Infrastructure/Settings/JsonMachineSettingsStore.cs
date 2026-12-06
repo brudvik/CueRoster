@@ -81,9 +81,15 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
             file.OperatorName,
             (file.Favorites ?? [])
                 .Select(f => new MachineFavorite(
-                    new FavoriteId(f.Id), f.Title, new AudioAsset(f.ContentHash, f.FileName, TimeSpan.FromMilliseconds(f.DurationMs))))
+                    new FavoriteId(f.Id),
+                    f.Title,
+                    new AudioAsset(f.ContentHash, f.FileName, TimeSpan.FromMilliseconds(f.DurationMs))
+                    {
+                        Loudness = f is { Loudness: { } lufs, Peak: { } peak } ? Loudness.Create(lufs, peak) : null,
+                    }))
                 .ToList(),
-            (file.ZoneByEvent ?? []).ToDictionary(z => new EventId(z.Key), z => new ZoneId(z.Value)));
+            (file.ZoneByEvent ?? []).ToDictionary(z => new EventId(z.Key), z => new ZoneId(z.Value)),
+            file.NormalizeLoudness ?? true);
 
     private static SettingsFile ToFile(MachineSettings settings) =>
         new()
@@ -100,9 +106,12 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
                     ContentHash = f.Asset.ContentHash,
                     FileName = f.Asset.FileName,
                     DurationMs = (long)f.Asset.Duration.TotalMilliseconds,
+                    Loudness = f.Asset.Loudness?.Integrated,
+                    Peak = f.Asset.Loudness?.Peak,
                 })
                 .ToList(),
             ZoneByEvent = settings.ZoneByEvent.ToDictionary(z => z.Key.Value, z => z.Value.Value),
+            NormalizeLoudness = settings.NormalizeLoudness,
         };
 
     /// <summary>The settings file as stored.</summary>
@@ -121,6 +130,8 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
         public List<FavoriteRecord>? Favorites { get; set; }
 
         public Dictionary<Guid, Guid>? ZoneByEvent { get; set; }
+
+        public bool? NormalizeLoudness { get; set; }
     }
 
     /// <summary>A machine favorite as stored.</summary>
@@ -135,5 +146,9 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
         public string FileName { get; set; } = string.Empty;
 
         public long DurationMs { get; set; }
+
+        public double? Loudness { get; set; }
+
+        public double? Peak { get; set; }
     }
 }
