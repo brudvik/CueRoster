@@ -15,7 +15,7 @@ namespace CueRoster.Audio.Midi;
 /// </summary>
 public static class MidiMessages
 {
-    /// <summary>How far above the base note the cue point kinds start (moments use the twelve notes below).</summary>
+    /// <summary>How far above the base note the cue point kinds start (the moments use the notes below it).</summary>
     public const int CueNoteOffset = 16;
 
     /// <summary>The moments of the show in note order from the base note.</summary>
@@ -24,6 +24,7 @@ public static class MidiMessages
         ShowSignalKind.EntryStarted, ShowSignalKind.TrackStarted, ShowSignalKind.FadeStarted, ShowSignalKind.TrackEnded,
         ShowSignalKind.EntryEnded, ShowSignalKind.Stopped, ShowSignalKind.HoldStarted, ShowSignalKind.WaitStarted,
         ShowSignalKind.BreakStarted, ShowSignalKind.FavoriteStarted, ShowSignalKind.Test, ShowSignalKind.Paused, ShowSignalKind.Resumed,
+        ShowSignalKind.Seeked,
     ];
 
     /// <summary>Gets the messages to send to <paramref name="target"/> for <paramref name="signal"/>.</summary>

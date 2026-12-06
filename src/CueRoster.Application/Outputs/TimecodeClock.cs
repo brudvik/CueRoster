@@ -60,6 +60,13 @@ public sealed class TimecodeClock
                 _since = null;
                 return new TimecodeState(false, _before, _hour);
 
+            // A jump in the music moves the time by as much, never below zero.
+            case ShowSignalKind.Seeked when _active && signal.Duration is { } jump:
+                var at = _before + (_since is { } started ? signal.At - started : TimeSpan.Zero);
+                _before = at + jump < TimeSpan.Zero ? TimeSpan.Zero : at + jump;
+                _since = _since is null ? null : signal.At;
+                return new TimecodeState(_since is not null, _before, _hour);
+
             case ShowSignalKind.HoldStarted or ShowSignalKind.TrackEnded when _active && _since is { } since:
                 _before += signal.At - since;
                 _since = null;

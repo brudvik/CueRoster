@@ -209,4 +209,25 @@ public sealed class SequencePlaybackTests
         Wait(Display.GetHallDisplayHandler.CaptionTime);
         Assert.Null((await _host.Query(new Display.GetHallDisplay()))!.Caption);
     }
+
+    [Fact]
+    public async Task A_jump_skips_the_cue_points_passed_and_a_jump_back_fires_them_again()
+    {
+        await SetUp((intro, _) => EntrySequence.Straight with
+        {
+            CuePoints = [new CuePoint(Guid.NewGuid(), intro, TimeSpan.FromSeconds(10), "Blue", CueKind.Light, "1")],
+        });
+        async Task<IReadOnlyList<ShowSignal>> Signals() => await _host.Query(new GetRecentSignals());
+
+        await _host.Send(new Go());
+        At(TimeSpan.FromSeconds(2));
+        await _host.Send(new SeekPlayback(TimeSpan.FromSeconds(20)));
+        _host.Player.Tick();
+        Assert.DoesNotContain(await Signals(), s => s.Kind == ShowSignalKind.CuePoint);
+        Assert.Equal(TimeSpan.FromSeconds(18), (await Signals()).Single(s => s.Kind == ShowSignalKind.Seeked).Duration);
+
+        await _host.Send(new SeekPlayback(TimeSpan.FromSeconds(5)));
+        At(TimeSpan.FromSeconds(10));
+        Assert.Single(await Signals(), s => s.Kind == ShowSignalKind.CuePoint);
+    }
 }

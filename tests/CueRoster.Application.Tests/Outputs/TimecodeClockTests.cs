@@ -37,6 +37,20 @@ public sealed class TimecodeClockTests
     }
 
     [Fact]
+    public void Time_jumps_with_the_music_and_never_below_zero()
+    {
+        var clock = new TimecodeClock();
+        clock.Apply(At(ShowSignalKind.EntryStarted, 0), true);
+
+        Assert.Equal(new TimecodeState(true, TimeSpan.FromSeconds(40), 3),
+            clock.Apply(At(ShowSignalKind.Seeked, 10) with { Duration = TimeSpan.FromSeconds(30) }, true));
+        Assert.Equal(new TimecodeState(false, TimeSpan.FromSeconds(45), 3), clock.Apply(At(ShowSignalKind.Paused, 15), true));
+        Assert.Equal(new TimecodeState(false, TimeSpan.Zero, 3),
+            clock.Apply(At(ShowSignalKind.Seeked, 20) with { Duration = TimeSpan.FromSeconds(-60) }, true));
+        Assert.Equal(new TimecodeState(true, TimeSpan.Zero, 3), clock.Apply(At(ShowSignalKind.Resumed, 25), true));
+    }
+
+    [Fact]
     public void The_frame_counts_the_hour_and_whole_frames()
     {
         Assert.Equal((ulong)((3 * 3600 * 25) + 1638), new TimecodeState(true, TimeSpan.FromSeconds(65.52), 3).Frame(25));

@@ -95,7 +95,13 @@ public sealed partial class ShowPlayer
 
             var length = playing.End - playing.Start;
             var clamped = TimeSpan.FromTicks(Math.Clamp(elapsed.Ticks, 0, Math.Max(0, length.Ticks - 1)));
-            playing.Clip.Seek(playing.Start + clamped);
+            var target = playing.Start + clamped;
+            var jump = target - playing.Clip.Position;
+            playing.Clip.Seek(target);
+            AfterSeek(playing, target);
+
+            // Timecode jumps with the music, so a desk following it stays in step.
+            Emit(ShowSignalKind.Seeked, _currentItem, null, null, playing.Title, jump);
         }
 
         RaiseStateChanged();

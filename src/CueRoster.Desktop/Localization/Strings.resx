@@ -1794,4 +1794,7 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   <data name="Hall_NextUp" xml:space="preserve">
     <value>NEXT UP</value>
   </data>
+  <data name="Signal_Seeked" xml:space="preserve">
+    <value>Jumped</value>
+  </data>
 </root>

@@ -21,6 +21,7 @@ on without knowing the event.
 | `Test` | The Test button in the outputs window; it goes to one receiver only (`OnlyTarget`). |
 | `Paused` | The operator paused what plays. |
 | `Resumed` | The operator resumed it. |
+| `Seeked` | The operator moved the play position. `Duration` is how far it jumped, negative when backwards. |
 
 Every signal carries the zone, program line, entry and track (as GUIDs), the
 team's name and the track's title, so an output can choose by any of them.
@@ -55,12 +56,14 @@ followed by:
 | `Test` | `/test` |
 | `Paused` | `/pause` |
 | `Resumed` | `/resume` |
+| `Seeked` | `/seek` |
 
 A rehearsal's signals have `/rehearsal` in front, such as
 `/cueroster/rehearsal/cue/light`. Every message has seven arguments, always
 in this order: zone (string), computer (string), team (string), track title
 (string), label: the cue point's or break's name (string), value (string) and
-duration in seconds (float, 0 when none).
+duration in seconds (float, 0 when none; for `Seeked` the jump, negative
+when backwards).
 
 A receiver can also have its own **cue address**, sent as well when a cue
 point has a value: `{value}`, `{name}`, `{kind}` and `{zone}` are filled in.
@@ -93,6 +96,7 @@ counted from the receiver's base note (default 60):
 | base + 10 | `Test` |
 | base + 11 | `Paused` |
 | base + 12 | `Resumed` |
+| base + 13 | `Seeked` |
 | base + 16 + kind | `CuePoint` of a kind (general 0, light 1, sound 2, effect 3, video 4, text 5) |
 
 A cue point whose value is a number 0–127 plays that note instead.
@@ -112,7 +116,8 @@ SMPTE linear timecode at 24, 25 or 30 frames per second, as sound on an
 output of its own (it is a loud buzz on speakers). It starts at 00:00:00:00 at
 GO (or at the entry's number as the hour, such as 03:00:00:00 for entry 3),
 runs through waits and pauses as the Sequence window counts them, holds at a
-stop until GO, holds while the operator pauses, and stops at the end of the
+stop until GO, holds while the operator pauses, jumps when the operator
+moves the play position, and stops at the end of the
 entry, at a break, when a favorite takes over or when the operator stops.
 Rehearsals never move it. Changing other outputs leaves it running; changing
 timecode's own settings restarts it where the show is.

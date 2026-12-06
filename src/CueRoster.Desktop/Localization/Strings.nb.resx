@@ -1794,4 +1794,7 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   <data name="Hall_NextUp" xml:space="preserve">
     <value>NESTE PÅ GULVET</value>
   </data>
+  <data name="Signal_Seeked" xml:space="preserve">
+    <value>Hoppet</value>
+  </data>
 </root>

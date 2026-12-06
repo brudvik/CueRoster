@@ -393,6 +393,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Timecode follows a jump in the music: moving the play position sends a new
+  `Seeked` signal (OSC `/seek`, MIDI base note + 13), and timecode jumps as
+  far. In a sequence, cue points jumped past are not fired all at once, a jump
+  back fires them again, and an end fade jumped back from starts over.
 - Closing the main window ends CueRoster also when a hall screen is still
   open (it kept running with no main window).
 - Timecode stopped whenever the outputs were saved (any edit, or Test), and

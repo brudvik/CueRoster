@@ -237,6 +237,32 @@ public sealed partial class ShowPlayer
         }
     }
 
+    /// <summary>
+    /// After a jump in a sequence's track: cue points before the new position
+    /// count as fired (a jump forward must not fire them all at once), those
+    /// after it fire again, and an end fade jumped back from starts over.
+    /// </summary>
+    private void AfterSeek(NowPlaying playing, TimeSpan position)
+    {
+        if (FindPlayingCue(playing) is not { } found || found.Cues[found.Index] is not { Entry.Sequence: { } sequence, Track: { } track })
+        {
+            return;
+        }
+
+        foreach (var point in sequence.CuePointsOf(track.Id))
+        {
+            _ = point.At <= position ? _firedCuePoints.Add(point.Id) : _firedCuePoints.Remove(point.Id);
+        }
+
+        if (_endFadeStarted)
+        {
+            // Back to full level; the next tick fades again if the new position is inside the fade.
+            _endFadeStarted = false;
+            DropCurves(playing.Clip);
+            playing.Clip.FadeFrom(1f, 1f, TimeSpan.FromMilliseconds(1));
+        }
+    }
+
     private (CompetitionEvent Evt, IReadOnlyList<Cue> Cues, int Index)? FindPlayingCue(NowPlaying playing)
     {
         if (_session.Current is null || !TryGetCues(out var evt, out var cues))

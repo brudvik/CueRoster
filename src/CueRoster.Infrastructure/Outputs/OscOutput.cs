@@ -52,6 +52,7 @@ public sealed class OscOutput : IShowSignalOutput, IDisposable
             ShowSignalKind.Test => "/test",
             ShowSignalKind.Paused => "/pause",
             ShowSignalKind.Resumed => "/resume",
+            ShowSignalKind.Seeked => "/seek",
             _ => "/signal",
         };
         return signal.IsRehearsal ? "/rehearsal" + path : path;

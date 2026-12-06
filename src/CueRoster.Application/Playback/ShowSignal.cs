@@ -44,6 +44,12 @@ public enum ShowSignalKind
 
     /// <summary>The operator resumed what was paused.</summary>
     Resumed,
+
+    /// <summary>
+    /// The operator moved the play position; <see cref="ShowSignal.Duration"/> is
+    /// how far it jumped, negative when backwards.
+    /// </summary>
+    Seeked,
 }
 
 /// <summary>

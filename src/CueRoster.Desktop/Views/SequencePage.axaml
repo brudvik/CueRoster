@@ -217,7 +217,7 @@
                           <ComboBoxItem Content="{loc:Localize CueKind_Video}" />
                           <ComboBoxItem Content="{loc:Localize CueKind_Text}" />
                         </ComboBox>
-                        <TextBox Grid.Column="2" Text="{Binding Value}" Watermark="{Binding ValueHint}" />
+                        <TextBox Grid.Column="2" Text="{Binding Value}" PlaceholderText="{Binding ValueHint}" />
                       </Grid>
                       <TextBlock Text="{Binding Detail}" Classes="muted" TextTrimming="CharacterEllipsis" />
                     </StackPanel>

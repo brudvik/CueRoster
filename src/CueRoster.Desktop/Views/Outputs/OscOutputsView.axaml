@@ -57,13 +57,13 @@
                   <TextBlock Classes="label" Text="{loc:Localize Outputs_HostLabel}" />
                   <TextBlock Grid.Column="2" Classes="label" Text="{loc:Localize Outputs_Port}" />
                   <TextBlock Grid.Column="4" Classes="label" Text="{loc:Localize Outputs_Prefix}" />
-                  <TextBox Grid.Row="1" Text="{Binding Host}" Watermark="{loc:Localize Outputs_Host}" />
+                  <TextBox Grid.Row="1" Text="{Binding Host}" PlaceholderText="{loc:Localize Outputs_Host}" />
                   <NumericUpDown Grid.Row="1" Grid.Column="2" Value="{Binding Port}" Minimum="1" Maximum="65535" Increment="1" FormatString="0" />
-                  <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding Prefix}" Watermark="/cueroster" ToolTip.Tip="{loc:Localize Outputs_PrefixTip}" />
+                  <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding Prefix}" PlaceholderText="/cueroster" ToolTip.Tip="{loc:Localize Outputs_PrefixTip}" />
                 </Grid>
                 <StackPanel>
                   <TextBlock Classes="label" Text="{loc:Localize Outputs_CueAddressLabel}" />
-                  <TextBox Text="{Binding CueAddress}" Watermark="/cue/{value}/start" ToolTip.Tip="{loc:Localize Outputs_CueAddressTip}" />
+                  <TextBox Text="{Binding CueAddress}" PlaceholderText="/cue/{value}/start" ToolTip.Tip="{loc:Localize Outputs_CueAddressTip}" />
                 </StackPanel>
                 <StackPanel>
                   <TextBlock Classes="label" Text="{loc:Localize Outputs_Takes}" />
