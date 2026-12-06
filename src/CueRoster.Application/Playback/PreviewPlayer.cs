@@ -1,0 +1,146 @@
+using CueRoster.Application.Persistence;
+using CueRoster.Application.Session;
+using CueRoster.Domain;
+using CueRoster.Domain.Music;
+
+namespace CueRoster.Application.Playback;
+
+/// <summary>What the preview output is playing.</summary>
+/// <param name="IsPlaying">Whether something plays.</param>
+/// <param name="Title">What plays.</param>
+/// <param name="Position">How far it has come, from its start point.</param>
+/// <param name="Length">Its length, from its start to its end point.</param>
+public sealed record PreviewStatus(bool IsPlaying, string? Title, TimeSpan Position, TimeSpan Length)
+{
+    /// <summary>Gets the status when nothing plays.</summary>
+    public static PreviewStatus Idle { get; } = new(false, null, TimeSpan.Zero, TimeSpan.Zero);
+}
+
+/// <summary>
+/// Plays music on a second sound output, such as headphones, so the person at
+/// the controls can check a track without the hall hearing it. Independent
+/// of the <see cref="ShowPlayer"/>: previewing never touches the show.
+/// </summary>
+/// <remarks>
+/// The preview output must be chosen deliberately and differ from the show's
+/// output; falling back to the default device could play into the hall.
+/// </remarks>
+public sealed class PreviewPlayer : IDisposable
+{
+    private readonly IMediaStore _media;
+    private readonly IAudioOutputFactory _outputs;
+    private readonly object _gate = new();
+    private int? _device;
+    private bool _configured;
+    private IAudioOutput? _output;
+    private IAudioClip? _clip;
+    private string? _title;
+    private TimeSpan _start;
+    private TimeSpan _end;
+
+    /// <summary>Creates the player; it stops whenever another event is opened or the event closes.</summary>
+    /// <param name="session">The open event.</param>
+    /// <param name="media">Finds music files.</param>
+    /// <param name="outputs">Opens the preview output.</param>
+    public PreviewPlayer(IEventSession session, IMediaStore media, IAudioOutputFactory outputs)
+    {
+        ArgumentNullException.ThrowIfNull(session);
+        _media = media;
+        _outputs = outputs;
+        CompetitionEvent? current = null;
+        session.Changed += (_, _) =>
+        {
+            if (!ReferenceEquals(current, session.Current))
+            {
+                current = session.Current;
+                Stop();
+            }
+        };
+    }
+
+    /// <summary>Chooses the preview output.</summary>
+    /// <param name="deviceIndex">The device number.</param>
+    /// <param name="configured">Whether a usable preview output is chosen at all.</param>
+    public void Configure(int? deviceIndex, bool configured)
+    {
+        lock (_gate)
+        {
+            StopLocked();
+            _output?.Dispose();
+            _output = null;
+            _device = deviceIndex;
+            _configured = configured;
+        }
+    }
+
+    /// <summary>Plays music from <paramref name="start"/> to <paramref name="end"/>; what played before stops.</summary>
+    /// <param name="asset">The music.</param>
+    /// <param name="title">What to show.</param>
+    /// <param name="start">Where to start.</param>
+    /// <param name="end">Where to stop, or <see langword="null"/> for the end of the file.</param>
+    /// <exception cref="DomainException">No preview output is chosen.</exception>
+    /// <exception cref="AudioException">The file or the output cannot be opened.</exception>
+    public void Play(AudioAsset asset, string title, TimeSpan start, TimeSpan? end)
+    {
+        ArgumentNullException.ThrowIfNull(asset);
+        lock (_gate)
+        {
+            if (!_configured)
+            {
+                throw new DomainException(DomainErrorCode.PreviewOutputNeeded, "No preview output is chosen.");
+            }
+
+            var path = _media.FindPath(asset.ContentHash)
+                ?? throw new AudioException($"The music file '{asset.FileName}' is missing on this computer.");
+            StopLocked();
+            _output ??= _outputs.Open(_device);
+            _clip = _output.Load(path);
+            _clip.Seek(start);
+            _clip.Play();
+            (_title, _start, _end) = (title, start, end ?? asset.Duration);
+        }
+    }
+
+    /// <summary>Stops the preview.</summary>
+    public void Stop()
+    {
+        lock (_gate)
+        {
+            StopLocked();
+        }
+    }
+
+    /// <summary>Gets what plays; stops the preview once it passes its end point.</summary>
+    /// <returns>The status.</returns>
+    public PreviewStatus GetStatus()
+    {
+        lock (_gate)
+        {
+            if (_clip is not { } clip || clip.HasEnded || clip.Position >= _end)
+            {
+                StopLocked();
+                return PreviewStatus.Idle;
+            }
+
+            return new PreviewStatus(clip.IsPlaying, _title, clip.Position - _start, _end - _start);
+        }
+    }
+
+    /// <summary>Stops and releases the preview output.</summary>
+    public void Dispose()
+    {
+        lock (_gate)
+        {
+            StopLocked();
+            _output?.Dispose();
+            _output = null;
+        }
+    }
+
+    private void StopLocked()
+    {
+        _clip?.Dispose();
+        _clip = null;
+        _title = null;
+    }
+}

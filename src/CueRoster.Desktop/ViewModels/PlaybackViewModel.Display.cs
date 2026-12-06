@@ -69,6 +69,7 @@ public sealed partial class PlaybackViewModel
 
     private async Task PollAsync()
     {
+        await PollPreviewAsync().ConfigureAwait(true);
         if (!_hasEvent)
         {
             Apply(null);

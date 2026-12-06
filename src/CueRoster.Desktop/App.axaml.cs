@@ -56,6 +56,7 @@ public sealed partial class App : Avalonia.Application
             // The saved sound output (by name; the default if it is unplugged).
             var player = _services.GetRequiredService<ShowPlayer>();
             player.NormalizeLoudness = settings.NormalizeLoudness;
+            PreviewHandler.Apply(_services.GetRequiredService<PreviewPlayer>(), settings, _services.GetRequiredService<IAudioDevices>());
             player.SelectDevice(MachineSettingsHandler.ResolveDevice(_services.GetRequiredService<IAudioDevices>(), settings.AudioDevice));
 
             // End points are checked on a timer thread, independent of the UI.

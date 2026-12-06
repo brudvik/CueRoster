@@ -89,7 +89,8 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
                     }))
                 .ToList(),
             (file.ZoneByEvent ?? []).ToDictionary(z => new EventId(z.Key), z => new ZoneId(z.Value)),
-            file.NormalizeLoudness ?? true);
+            file.NormalizeLoudness ?? true,
+            file.PreviewDevice);
 
     private static SettingsFile ToFile(MachineSettings settings) =>
         new()
@@ -112,6 +113,7 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
                 .ToList(),
             ZoneByEvent = settings.ZoneByEvent.ToDictionary(z => z.Key.Value, z => z.Value.Value),
             NormalizeLoudness = settings.NormalizeLoudness,
+            PreviewDevice = settings.PreviewDevice,
         };
 
     /// <summary>The settings file as stored.</summary>
@@ -132,6 +134,8 @@ public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStor
         public Dictionary<Guid, Guid>? ZoneByEvent { get; set; }
 
         public bool? NormalizeLoudness { get; set; }
+
+        public string? PreviewDevice { get; set; }
     }
 
     /// <summary>A machine favorite as stored.</summary>

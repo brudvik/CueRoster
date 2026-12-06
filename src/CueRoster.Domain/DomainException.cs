@@ -45,6 +45,9 @@ public enum DomainErrorCode
 
     /// <summary>There is nothing to undo or redo.</summary>
     NothingToUndo,
+
+    /// <summary>No preview output (headphones) is chosen, or it is the show's own output.</summary>
+    PreviewOutputNeeded,
 }
 
 /// <summary>

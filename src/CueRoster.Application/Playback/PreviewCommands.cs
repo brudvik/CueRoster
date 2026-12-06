@@ -1,0 +1,82 @@
+using CueRoster.Application.Messaging;
+using CueRoster.Application.Session;
+using CueRoster.Application.Settings;
+using CueRoster.Domain;
+
+namespace CueRoster.Application.Playback;
+
+/// <summary>Plays a track on the preview output, trimmed as it is in the show.</summary>
+/// <param name="Entry">The entry.</param>
+/// <param name="Track">The track.</param>
+public sealed record PreviewTrack(EntryId Entry, TrackId Track) : ICommand<Unit>;
+
+/// <summary>Stops the preview.</summary>
+public sealed record StopPreview : ICommand<Unit>;
+
+/// <summary>Reads what the preview output plays.</summary>
+public sealed record GetPreviewStatus : IQuery<PreviewStatus>;
+
+/// <summary>Chooses the preview output by name (or none), saved on this computer.</summary>
+/// <param name="DeviceName">The device, or <see langword="null"/> for none.</param>
+public sealed record SetPreviewDevice(string? DeviceName) : ICommand<Unit>;
+
+/// <summary>Handles the preview commands and query.</summary>
+/// <param name="session">The open event.</param>
+/// <param name="preview">The preview player.</param>
+/// <param name="settings">This computer's settings.</param>
+/// <param name="devices">Finds a device's number from its name.</param>
+public sealed class PreviewHandler(IEventSession session, PreviewPlayer preview, IMachineSettingsStore settings, IAudioDevices devices) :
+    ICommandHandler<PreviewTrack, Unit>,
+    ICommandHandler<StopPreview, Unit>,
+    IQueryHandler<GetPreviewStatus, PreviewStatus>,
+    ICommandHandler<SetPreviewDevice, Unit>
+{
+    /// <summary>
+    /// Points the preview player at the saved preview output. It counts as
+    /// chosen only when it is plugged in and is not the show's own output.
+    /// </summary>
+    /// <param name="preview">The preview player.</param>
+    /// <param name="settings">The saved settings.</param>
+    /// <param name="devices">The devices.</param>
+    public static void Apply(PreviewPlayer preview, MachineSettings settings, IAudioDevices devices)
+    {
+        ArgumentNullException.ThrowIfNull(preview);
+        ArgumentNullException.ThrowIfNull(settings);
+        var index = MachineSettingsHandler.ResolveDevice(devices, settings.PreviewDevice);
+        var usable = index is not null && settings.PreviewDevice != settings.AudioDevice;
+        preview.Configure(index, usable);
+    }
+
+    /// <inheritdoc />
+    public Task<Unit> HandleAsync(PreviewTrack command, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        var evt = session.RequireCurrent();
+        var entry = evt.GetEntry(command.Entry);
+        var track = entry.Tracks.FirstOrDefault(t => t.Id == command.Track)
+            ?? throw new DomainException(DomainErrorCode.NotFound, $"Track {command.Track} was not found.");
+        preview.Play(track.Asset, $"{evt.GetTeam(entry.TeamId).Name} · {track.Title}", track.Start, track.End);
+        return Task.FromResult(Unit.Value);
+    }
+
+    /// <inheritdoc />
+    public Task<Unit> HandleAsync(StopPreview command, CancellationToken cancellationToken)
+    {
+        preview.Stop();
+        return Task.FromResult(Unit.Value);
+    }
+
+    /// <inheritdoc />
+    public Task<PreviewStatus> HandleAsync(GetPreviewStatus query, CancellationToken cancellationToken) =>
+        Task.FromResult(preview.GetStatus());
+
+    /// <inheritdoc />
+    public Task<Unit> HandleAsync(SetPreviewDevice command, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        var updated = settings.Load() with { PreviewDevice = command.DeviceName };
+        settings.Save(updated);
+        Apply(preview, updated, devices);
+        return Task.FromResult(Unit.Value);
+    }
+}

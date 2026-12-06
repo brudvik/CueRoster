@@ -226,6 +226,9 @@
   <data name="Cmd_PlayTrack" xml:space="preserve">
     <value>Spill dette sporet</value>
   </data>
+  <data name="Cmd_Preview" xml:space="preserve">
+    <value>Forhåndslytt</value>
+  </data>
   <data name="Cmd_PrintProgram" xml:space="preserve">
     <value>Skriv ut program</value>
   </data>
@@ -258,6 +261,9 @@
   </data>
   <data name="Cmd_Stop" xml:space="preserve">
     <value>Stopp</value>
+  </data>
+  <data name="Cmd_StopPreview" xml:space="preserve">
+    <value>Stopp forhåndslytting</value>
   </data>
   <data name="Cmd_SystemTheme" xml:space="preserve">
     <value>Følg systemet</value>
@@ -357,6 +363,9 @@
   </data>
   <data name="Error_NothingToUndo" xml:space="preserve">
     <value>Det er ingenting å angre.</value>
+  </data>
+  <data name="Error_PreviewOutputNeeded" xml:space="preserve">
+    <value>Velg en utgang for forhåndslytting (hodetelefoner) i innstillingene på Fil-siden. Den må være en annen utgang enn den salen hører.</value>
   </data>
   <data name="Error_SetupLocked" xml:space="preserve">
     <value>Oppsettet er låst for stevnet. Lås det opp på Hjem-fanen for å endre haller, soner, lag, innslag eller musikk.</value>
@@ -627,8 +636,14 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   <data name="Settings_Language" xml:space="preserve">
     <value>Språk</value>
   </data>
+  <data name="Settings_NoPreview" xml:space="preserve">
+    <value>Ingen</value>
+  </data>
   <data name="Settings_Normalize" xml:space="preserve">
     <value>Spill all musikk med lik lydstyrke (EBU R128)</value>
+  </data>
+  <data name="Settings_Preview" xml:space="preserve">
+    <value>Forhåndslytting (hodetelefoner)</value>
   </data>
   <data name="Settings_Restart" xml:space="preserve">
     <value>Det nye språket brukes fra neste oppstart.</value>
@@ -710,6 +725,9 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   </data>
   <data name="Tip_Lock" xml:space="preserve">
     <value>Låser haller, soner, lag, innslag og musikk for stevnet. Programmet og favorittene kan fortsatt endres, og alt logges.</value>
+  </data>
+  <data name="Tip_Preview" xml:space="preserve">
+    <value>Spiller sporet på forhåndslyttingsutgangen (hodetelefoner), så bare du hører det. Velg utgang i innstillingene.</value>
   </data>
   <data name="Welcome_Body" xml:space="preserve">
     <value>Opprett et event eller åpne et du har fått tilsendt. Et event inneholder haller, soner, lag og musikken deres.</value>

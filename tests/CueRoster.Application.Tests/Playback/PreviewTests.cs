@@ -1,0 +1,63 @@
+using CueRoster.Application.Events;
+using CueRoster.Application.Playback;
+using CueRoster.Application.Queries;
+using CueRoster.Application.Settings;
+using CueRoster.Application.Teams;
+using CueRoster.Domain;
+
+namespace CueRoster.Application.Tests.Playback;
+
+/// <summary>Listening ahead on headphones, apart from the show.</summary>
+public sealed class PreviewTests
+{
+    private readonly TestHost _host = new();
+    private EntryId _entry;
+    private TrackId _track;
+
+    private async Task SetUp()
+    {
+        await _host.Send(new CreateEvent("Vårstevnet", null));
+        var team = await _host.Send(new RegisterTeam("Fjordbyen Drill", null));
+        _entry = await _host.Send(new AddEntry(team, "Solo", null, null));
+        _track = await _host.Send(new AttachTrack(_entry, "Solo", TestHost.Audio(90), null));
+    }
+
+    [Fact]
+    public async Task Previewing_needs_a_chosen_output()
+    {
+        await SetUp();
+
+        var error = await Assert.ThrowsAsync<DomainException>(() => _host.Send(new PreviewTrack(_entry, _track)));
+
+        Assert.Equal(DomainErrorCode.PreviewOutputNeeded, error.Code);
+    }
+
+    [Fact]
+    public async Task A_track_previews_on_its_own_output_without_touching_the_show()
+    {
+        await SetUp();
+        await _host.Send(new SetPreviewDevice("USB Audio"));
+
+        await _host.Send(new PreviewTrack(_entry, _track));
+
+        Assert.Equal(1, _host.Sound.LastDevice);
+        var status = await _host.Query(new GetPreviewStatus());
+        Assert.Equal(("Fjordbyen Drill · Solo", true), (status.Title, status.IsPlaying));
+        Assert.Equal(PlaybackState.Idle, (await _host.Query(new GetPlaybackStatus())).State);
+
+        await _host.Send(new StopPreview());
+        Assert.False((await _host.Query(new GetPreviewStatus())).IsPlaying);
+    }
+
+    [Fact]
+    public async Task The_show_output_cannot_double_as_the_preview_output()
+    {
+        await SetUp();
+        await _host.Send(new SetAudioDevice("USB Audio"));
+        await _host.Send(new SetPreviewDevice("USB Audio"));
+
+        var error = await Assert.ThrowsAsync<DomainException>(() => _host.Send(new PreviewTrack(_entry, _track)));
+
+        Assert.Equal(DomainErrorCode.PreviewOutputNeeded, error.Code);
+    }
+}

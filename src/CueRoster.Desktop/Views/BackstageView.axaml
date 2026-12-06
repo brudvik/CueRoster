@@ -63,7 +63,7 @@
         <StackPanel Spacing="12" Margin="0,18,0,0" DataContext="{Binding Settings}" x:DataType="vm:SettingsViewModel">
           <TextBlock Classes="heading" Text="{loc:Localize Settings_Title}" />
           <TextBlock Classes="muted" Text="{loc:Localize Settings_Hint}" TextWrapping="Wrap" />
-          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
             <TextBlock Classes="ink" Text="{loc:Localize Settings_Language}" VerticalAlignment="Center" />
             <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
@@ -75,7 +75,10 @@
             <TextBlock Grid.Row="3" Classes="ink" Text="{loc:Localize Settings_Device}" VerticalAlignment="Center" />
             <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding Device}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
-            <CheckBox Grid.Row="4" Grid.Column="1" IsChecked="{Binding NormalizeLoudness}">
+            <TextBlock Grid.Row="4" Classes="ink" Text="{loc:Localize Settings_Preview}" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding PreviewDevices}" SelectedItem="{Binding PreviewDevice}"
+                      HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
+            <CheckBox Grid.Row="5" Grid.Column="1" IsChecked="{Binding NormalizeLoudness}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_Normalize}" TextWrapping="Wrap" />
             </CheckBox>
           </Grid>

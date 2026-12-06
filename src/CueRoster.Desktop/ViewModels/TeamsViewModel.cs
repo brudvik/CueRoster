@@ -35,6 +35,7 @@ public sealed partial class TeamsViewModel : PageViewModel
         MoveTrackUpCommand = Command(() => MoveTrackAsync(-1), () => _selectedTrack is not null && TrackIndex > 0);
         MoveTrackDownCommand = Command(() => MoveTrackAsync(+1), () => _selectedTrack is not null && TrackIndex < Tracks.Count - 1);
         PlayTrackCommand = Command(PlayTrackAsync, () => _selectedTrack is not null);
+        PreviewTrackCommand = Command(PreviewTrackAsync, () => _selectedTrack is not null);
     }
 
     /// <summary>Gets the teams.</summary>
@@ -145,7 +146,7 @@ public sealed partial class TeamsViewModel : PageViewModel
                  {
                      AddTeamCommand, ImportEntriesCommand, EditTeamCommand, RemoveTeamCommand, AddEntryCommand, EditEntryCommand,
                      RemoveEntryCommand, AddTracksCommand, EditTrackCommand, RemoveTrackCommand,
-                     MoveTrackUpCommand, MoveTrackDownCommand, PlayTrackCommand,
+                     MoveTrackUpCommand, MoveTrackDownCommand, PlayTrackCommand, PreviewTrackCommand,
                  })
         {
             command.RaiseCanExecuteChanged();

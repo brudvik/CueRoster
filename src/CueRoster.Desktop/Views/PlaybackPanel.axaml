@@ -72,6 +72,20 @@
           <Path Data="{StaticResource Icon.Skip}" />
         </Button>
       </UniformGrid>
+
+      <!-- Preview on headphones: only the operator hears it -->
+      <Border Classes="badge" IsVisible="{Binding IsPreviewing}" Padding="8,4">
+        <DockPanel>
+          <Button DockPanel.Dock="Right" Command="{Binding StopPreviewCommand}" Padding="6,2"
+                  ToolTip.Tip="{loc:Localize Cmd_StopPreview}">
+            <Path Data="{StaticResource Icon.Stop}" Width="10" Height="10" Stretch="Uniform"
+                  Fill="{DynamicResource CueRoster.InkBrush}" />
+          </Button>
+          <Path DockPanel.Dock="Left" Data="{StaticResource Icon.Headphones}" Width="14" Height="14" Stretch="Uniform"
+                Fill="{DynamicResource CueRoster.AccentBrush}" Margin="0,0,8,0" />
+          <TextBlock Text="{Binding PreviewText}" Classes="ink" VerticalAlignment="Center" TextTrimming="CharacterEllipsis" />
+        </DockPanel>
+      </Border>
     </StackPanel>
 
     <!-- Favorites: the event's and this computer's -->

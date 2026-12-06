@@ -135,6 +135,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   CSV opens directly in Norwegian Excel and cells that look like formulas are
   neutralised.
 
+- Preview on headphones: a second sound output, chosen in the settings, plays
+  a track (trimmed as in the show) so only the operator hears it. It never
+  touches the show, must be chosen deliberately, and cannot be the hall's
+  output. A line under the transport buttons shows what is previewing.
+
 ### Changed
 
 - Choosing the zone that is already chosen keeps the place in its program.

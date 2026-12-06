@@ -43,6 +43,7 @@ public static class DependencyInjection
         // It needs IMediaStore and IAudioOutputFactory from the outer layers.
         services.AddSingleton<ShowPlayer>();
         services.AddSingleton<PlaybackTicker>();
+        services.AddSingleton<PreviewPlayer>();
         return services.AddHandlersFrom(ApplicationAssembly.Assembly);
     }
 

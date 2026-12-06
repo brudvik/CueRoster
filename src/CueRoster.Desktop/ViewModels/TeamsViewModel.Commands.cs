@@ -45,6 +45,9 @@ public sealed partial class TeamsViewModel
     /// <summary>Gets the command that plays the selected track (to listen before the show).</summary>
     public RelayCommand PlayTrackCommand { get; }
 
+    /// <summary>Gets the command that plays the selected track on the preview output (headphones).</summary>
+    public RelayCommand PreviewTrackCommand { get; }
+
     private async Task AddTeamAsync()
     {
         var values = await PromptTeamAsync("Cmd_AddTeam", string.Empty, string.Empty).ConfigureAwait(true);
@@ -153,6 +156,9 @@ public sealed partial class TeamsViewModel
     private async Task MoveTrackAsync(int delta) =>
         await Context.Send(new MoveTrack(_selectedEntry!.View.Entry.Entry, _selectedTrack!.View.Track, TrackIndex + delta))
             .ConfigureAwait(true);
+
+    private async Task PreviewTrackAsync() =>
+        await Context.Send(new PreviewTrack(_selectedEntry!.View.Entry.Entry, _selectedTrack!.View.Track)).ConfigureAwait(true);
 
     private async Task PlayTrackAsync() =>
         await Context.Send(new PlayTrack(_selectedEntry!.View.Entry.Entry, _selectedTrack!.View.Track)).ConfigureAwait(true);

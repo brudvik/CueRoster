@@ -268,6 +268,13 @@ local application data by `JsonMachineSettingsStore`. Settings commands are not
 changed. A damaged file must never stop the app on the day of a show, so it is
 set aside and defaults are used.
 
+### Preview
+
+`PreviewPlayer` is a second, independent player on its own `IAudioOutput`,
+for listening ahead on headphones. It refuses to play until a preview output
+is chosen that is plugged in and differs from the show's output, because
+falling back to the default device could play into the hall.
+
 ## Desktop
 
 **MVVM without a library.** View models derive from our own `ViewModelBase`

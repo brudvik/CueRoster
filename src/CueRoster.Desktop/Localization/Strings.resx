@@ -226,6 +226,9 @@
   <data name="Cmd_PlayTrack" xml:space="preserve">
     <value>Play this track</value>
   </data>
+  <data name="Cmd_Preview" xml:space="preserve">
+    <value>Preview</value>
+  </data>
   <data name="Cmd_PrintProgram" xml:space="preserve">
     <value>Print program</value>
   </data>
@@ -258,6 +261,9 @@
   </data>
   <data name="Cmd_Stop" xml:space="preserve">
     <value>Stop</value>
+  </data>
+  <data name="Cmd_StopPreview" xml:space="preserve">
+    <value>Stop preview</value>
   </data>
   <data name="Cmd_SystemTheme" xml:space="preserve">
     <value>Follow system</value>
@@ -357,6 +363,9 @@
   </data>
   <data name="Error_NothingToUndo" xml:space="preserve">
     <value>There is nothing to undo.</value>
+  </data>
+  <data name="Error_PreviewOutputNeeded" xml:space="preserve">
+    <value>Choose a preview output (headphones) in the settings on the File page. It must be a different output than the one the hall hears.</value>
   </data>
   <data name="Error_SetupLocked" xml:space="preserve">
     <value>The setup is locked for the show. Unlock it on the Home tab to change halls, zones, teams, entries or music.</value>
@@ -627,8 +636,14 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   <data name="Settings_Language" xml:space="preserve">
     <value>Language</value>
   </data>
+  <data name="Settings_NoPreview" xml:space="preserve">
+    <value>None</value>
+  </data>
   <data name="Settings_Normalize" xml:space="preserve">
     <value>Play all music at the same loudness (EBU R128)</value>
+  </data>
+  <data name="Settings_Preview" xml:space="preserve">
+    <value>Preview output (headphones)</value>
   </data>
   <data name="Settings_Restart" xml:space="preserve">
     <value>The new language is used from the next start.</value>
@@ -710,6 +725,9 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   </data>
   <data name="Tip_Lock" xml:space="preserve">
     <value>Locks halls, zones, teams, entries and music for the show. The program and favorites can still be changed, and everything is logged.</value>
+  </data>
+  <data name="Tip_Preview" xml:space="preserve">
+    <value>Plays the track on the preview output (headphones), so only you hear it. Choose the output in the settings.</value>
   </data>
   <data name="Welcome_Body" xml:space="preserve">
     <value>Create an event or open one you have received. An event holds halls, zones, teams and their music.</value>

@@ -43,6 +43,7 @@ public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
         PauseCommand = Command(() => Context.Send(new TogglePause()), () => !IsIdle);
         FadeOutCommand = Command(() => Context.Send(new StopPlayback(FadeOutTime)), () => !IsIdle);
         StopCommand = Command(() => Context.Send(new StopPlayback(TimeSpan.Zero)), () => !IsIdle);
+        StopPreviewCommand = Command(() => Context.Send(new StopPreview()));
 
         _timer = new DispatcherTimer(PollInterval, DispatcherPriority.Background, async (_, _) => await PollAsync().ConfigureAwait(true));
         _timer.Start();
