@@ -85,7 +85,8 @@ CRA_API int cra_device_count(void)
     return (int)count;
 }
 
-/* Copies the name of playback device `index` into `buffer` (UTF-8, always terminated). */
+/* Copies the name of playback device `index` into `buffer` (UTF-8, always
+ * terminated). Returns 1 instead of MA_SUCCESS for the system default device. */
 CRA_API int cra_device_name(int index, char* buffer, int buffer_size)
 {
     ma_context context;
@@ -102,9 +103,10 @@ CRA_API int cra_device_name(int index, char* buffer, int buffer_size)
         if (length > (size_t)buffer_size - 1) length = (size_t)buffer_size - 1;
         memcpy(buffer, infos[index].name, length);
         buffer[length] = '\0';
+        result = infos[index].isDefault ? 1 : MA_SUCCESS;
     }
     ma_context_uninit(&context);
-    return MA_SUCCESS;
+    return result;
 }
 
 /* ---- engine ------------------------------------------------------------- */

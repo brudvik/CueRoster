@@ -190,6 +190,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- GO after program edits: once a line has played, GO goes to whatever now
+  comes after it. Moving a team that is not ready further down no longer
+  drags GO along, and an entry added after the end is reached. A line chosen
+  with "Set as next" still follows that line.
+- Opening or starting another event without closing the first now asks for
+  the zone again, instead of silently playing the new event's first zone
+  under the old zone's name.
+- Undo no longer removes loudness measurements made in the background.
+- Changes thrown away with "Don't save" before opening or starting another
+  event are no longer offered for recovery at the next start.
+- Undo is not offered for a setup step while the setup is locked.
+- Preview compares sound outputs by device, not name, and refuses the
+  system default while the hall plays to it.
+- Registration lists: a time typed as 2:30 in Excel (which stores it as
+  2 hours 30 minutes) reads as 2:30 minutes; maximum times outside 10 seconds
+  to an hour are reported instead of guessed.
+- Sound outputs whose name cannot be read keep their place in the list, so
+  choosing an output always opens that output.
 - Saving no longer marks the event as saved when it was changed while the
   music was being copied, and the snapshot is taken before copying starts.
 

@@ -102,6 +102,10 @@ public sealed class EventSession : IEventSession
         Current = evt;
         FilePath = filePath;
         HasUnsavedChanges = filePath is null;
+
+        // A zone belongs to one event; keep the operator's name but not a zone
+        // the new event may not have.
+        CurrentOperator = CurrentOperator with { Zone = null };
         RaiseChanged();
     }
 

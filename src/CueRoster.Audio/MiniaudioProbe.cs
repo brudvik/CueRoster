@@ -36,24 +36,31 @@ public sealed class MiniaudioDevices : IAudioDevices
     public MiniaudioDevices() => NativeLibraryResolver.EnsureRegistered();
 
     /// <inheritdoc />
-    public unsafe IReadOnlyList<string> GetPlaybackDevices()
+    public IReadOnlyList<string> GetPlaybackDevices() => [.. Enumerate().Select(device => device.Name)];
+
+    /// <inheritdoc />
+    public int? GetDefaultPlaybackDevice()
+    {
+        var index = Enumerate().FindIndex(device => device.IsDefault);
+        return index >= 0 ? index : null;
+    }
+
+    private static unsafe List<(string Name, bool IsDefault)> Enumerate()
     {
         var count = NativeMethods.DeviceCount();
-        if (count <= 0)
-        {
-            return [];
-        }
-
-        var names = new List<string>(count);
+        var devices = new List<(string Name, bool IsDefault)>(Math.Max(0, count));
         var buffer = stackalloc byte[NameBufferSize];
         for (var i = 0; i < count; i++)
         {
-            if (NativeMethods.DeviceName(i, buffer, NameBufferSize) == 0)
-            {
-                names.Add(Encoding.UTF8.GetString(new ReadOnlySpan<byte>(buffer, NameBufferSize)).TrimEnd('\0'));
-            }
+            // 0: a device; 1: the system's default device. A device whose name
+            // cannot be read keeps its place, so positions match the engine's.
+            var result = NativeMethods.DeviceName(i, buffer, NameBufferSize);
+            var name = result is 0 or 1
+                ? Encoding.UTF8.GetString(new ReadOnlySpan<byte>(buffer, NameBufferSize)).TrimEnd('\0')
+                : $"#{i + 1}";
+            devices.Add((name, result == 1));
         }
 
-        return names;
+        return devices;
     }
 }

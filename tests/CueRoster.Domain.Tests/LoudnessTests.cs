@@ -50,4 +50,19 @@ public sealed class LoudnessTests
         Assert.Equal(-9, restored.Favorites[0].Asset.Loudness!.Integrated);
         Assert.Empty(restored.GetUnmeasuredAudio());
     }
+
+    [Fact]
+    public void Undo_keeps_measurements_made_since_the_step()
+    {
+        var evt = CompetitionEvent.Create("Event");
+        var asset = TestAudio.Asset(120);
+        var entry = evt.AddEntry(evt.RegisterTeam("A"), "Solo");
+        evt.AttachTrack(entry, "One", asset);
+        var before = evt.ToSnapshot();                 // the undo step
+        evt.ApplyLoudness(asset.ContentHash, Loudness.Create(-9, 0.98)); // measured meanwhile
+
+        evt.RestoreState(before);
+
+        Assert.Empty(evt.GetUnmeasuredAudio());
+    }
 }

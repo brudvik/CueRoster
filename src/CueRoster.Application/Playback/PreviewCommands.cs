@@ -34,6 +34,8 @@ public sealed class PreviewHandler(IEventSession session, PreviewPlayer preview,
     /// <summary>
     /// Points the preview player at the saved preview output. It counts as
     /// chosen only when it is plugged in and is not the show's own output.
+    /// Devices are compared by position, not name, and "system default" is
+    /// resolved to the device it means; if that is unknown, preview is refused.
     /// </summary>
     /// <param name="preview">The preview player.</param>
     /// <param name="settings">The saved settings.</param>
@@ -42,8 +44,10 @@ public sealed class PreviewHandler(IEventSession session, PreviewPlayer preview,
     {
         ArgumentNullException.ThrowIfNull(preview);
         ArgumentNullException.ThrowIfNull(settings);
+        ArgumentNullException.ThrowIfNull(devices);
         var index = MachineSettingsHandler.ResolveDevice(devices, settings.PreviewDevice);
-        var usable = index is not null && settings.PreviewDevice != settings.AudioDevice;
+        var show = MachineSettingsHandler.ResolveDevice(devices, settings.AudioDevice) ?? devices.GetDefaultPlaybackDevice();
+        var usable = index is not null && show is not null && index != show;
         preview.Configure(index, usable);
     }
 

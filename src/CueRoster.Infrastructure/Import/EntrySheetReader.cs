@@ -99,6 +99,12 @@ public sealed class EntrySheetReader : IEntrySheetReader
     /// Reads a time as m:ss, h:mm:ss, a number of seconds, or (from .xlsx) a
     /// fraction of a day, which is how spreadsheets store times.
     /// </summary>
+    /// <remarks>
+    /// Excel reads "2:30" typed in a cell as 2 hours 30 minutes, so a time of
+    /// an hour or more from a spreadsheet is taken as minutes and seconds. A
+    /// maximum time outside 10 seconds to an hour is a mistake (such as "2,5"
+    /// meant as minutes) and is refused rather than guessed.
+    /// </remarks>
     /// <param name="text">The cell text.</param>
     /// <returns>The time, or <see langword="null"/> when it is not one.</returns>
     public static TimeSpan? ParseDuration(string text)
@@ -106,18 +112,24 @@ public sealed class EntrySheetReader : IEntrySheetReader
         ArgumentNullException.ThrowIfNull(text);
         var trimmed = text.Trim();
         string[] formats = [@"m\:ss", @"mm\:ss", @"h\:mm\:ss", @"hh\:mm\:ss"];
-        if (TimeSpan.TryParseExact(trimmed, formats, CultureInfo.InvariantCulture, out var time) && time > TimeSpan.Zero)
+        TimeSpan? time = null;
+        if (TimeSpan.TryParseExact(trimmed, formats, CultureInfo.InvariantCulture, out var parsed))
         {
-            return time;
+            time = parsed;
         }
-
-        if (double.TryParse(trimmed.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var number)
+        else if (double.TryParse(trimmed.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out var number)
             && number > 0 && number < 86_400)
         {
-            return number < 1 ? TimeSpan.FromDays(number) : TimeSpan.FromSeconds(number);
+            time = number < 1 ? TimeSpan.FromDays(number) : TimeSpan.FromSeconds(number);
+            if (number < 1 && time >= TimeSpan.FromHours(1))
+            {
+                time /= 60; // typed as m:ss, stored by Excel as h:mm
+            }
         }
 
-        return null;
+        return time is { } value && value >= TimeSpan.FromSeconds(10) && value <= TimeSpan.FromHours(1)
+            ? TimeSpan.FromSeconds(Math.Round(value.TotalSeconds))
+            : null;
     }
 
     private static Dictionary<string, int> MapColumns(List<string> header)

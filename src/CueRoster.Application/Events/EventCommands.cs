@@ -1,5 +1,6 @@
 using CueRoster.Application.Auditing;
 using CueRoster.Application.Messaging;
+using CueRoster.Application.Persistence;
 using CueRoster.Application.Session;
 using CueRoster.Domain;
 
@@ -28,14 +29,21 @@ public sealed record SetOperator(string Name, ZoneId? Zone) : ICommand<Unit>, IE
 
 /// <summary>Handles <see cref="CreateEvent"/>.</summary>
 /// <param name="session">The session the new event is opened in.</param>
-public sealed class CreateEventCommandHandler(IEventSession session) : ICommandHandler<CreateEvent, EventId>
+/// <param name="recovery">The replaced event's recovery point is removed: the user saved or discarded it.</param>
+public sealed class CreateEventCommandHandler(IEventSession session, IRecoveryStore recovery) : ICommandHandler<CreateEvent, EventId>
 {
     /// <inheritdoc />
     public Task<EventId> HandleAsync(CreateEvent command, CancellationToken cancellationToken)
     {
         ArgumentNullException.ThrowIfNull(command);
         var evt = CompetitionEvent.Create(command.Name, command.Date);
+        var replaced = session.Current;
         session.Open(evt, filePath: null);
+        if (replaced is not null)
+        {
+            recovery.Delete(replaced.Id);
+        }
+
         return Task.FromResult(evt.Id);
     }
 }

@@ -221,7 +221,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
     private async Task RefreshAllAsync()
     {
-        var wasOpen = _document.IsOpen;
+        var previous = _document;
         _document = await _context.Query(new GetDocumentState()).ConfigureAwait(true);
         foreach (var name in new[]
                  {
@@ -239,7 +239,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             await page.RefreshAsync(open).ConfigureAwait(true);
         }
 
-        if (open && !wasOpen)
+        // Ask for the zone (and so on) whenever another event is in front,
+        // also when one event replaces another without being closed first.
+        if (open && (!previous.IsOpen || previous.Event != _document.Event))
         {
             await PrepareMachineAsync().ConfigureAwait(true);
         }

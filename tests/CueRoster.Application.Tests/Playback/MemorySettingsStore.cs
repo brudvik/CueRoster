@@ -19,6 +19,8 @@ internal sealed class MemorySettingsStore : IMachineSettingsStore
 internal sealed class FakeDevices : IAudioDevices
 {
     public IReadOnlyList<string> GetPlaybackDevices() => ["Speakers", "USB Audio"];
+
+    public int? GetDefaultPlaybackDevice() => 0; // "Speakers"
 }
 
 /// <summary>Recovery points kept in memory for tests.</summary>

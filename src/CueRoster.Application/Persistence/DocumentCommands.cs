@@ -22,7 +22,8 @@ public sealed record SaveEvent(string? Path) : ICommand<SaveResult>;
 /// <summary>Handles <see cref="OpenEvent"/>.</summary>
 /// <param name="session">The session the event is opened in.</param>
 /// <param name="documents">Reads the document.</param>
-public sealed class OpenEventCommandHandler(IEventSession session, IEventDocumentStore documents)
+/// <param name="recovery">The replaced event's recovery point is removed: the user saved or discarded it.</param>
+public sealed class OpenEventCommandHandler(IEventSession session, IEventDocumentStore documents, IRecoveryStore recovery)
     : ICommandHandler<OpenEvent, EventId>
 {
     /// <inheritdoc />
@@ -32,7 +33,13 @@ public sealed class OpenEventCommandHandler(IEventSession session, IEventDocumen
         // ConfigureAwait(true): the event and the session are only touched on
         // the caller's (UI) thread, so come back to it after the await.
         var evt = await documents.OpenAsync(command.Path, cancellationToken).ConfigureAwait(true);
+        var replaced = session.Current;
         session.Open(evt, command.Path);
+        if (replaced is not null && replaced.Id != evt.Id)
+        {
+            recovery.Delete(replaced.Id);
+        }
+
         return evt.Id;
     }
 }

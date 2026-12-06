@@ -73,8 +73,16 @@ public sealed class EntrySheetTests : IDisposable
     [InlineData("0:02:30", 150)]
     [InlineData("150", 150)]
     [InlineData("0,001736111", 150)]
+    [InlineData("0.104166667", 150)] // "2:30" typed in Excel, stored as 2 h 30 min
     public void Times_are_read_in_the_usual_forms(string text, int seconds) =>
         Assert.Equal(seconds, EntrySheetReader.ParseDuration(text)!.Value.TotalSeconds, 0);
+
+    [Theory]
+    [InlineData("2,5")]
+    [InlineData("1:30:00")]
+    [InlineData("0:00")]
+    public void Times_that_cannot_be_a_maximum_time_are_refused(string text) =>
+        Assert.Null(EntrySheetReader.ParseDuration(text));
 
     /// <summary>A minimal workbook: the parts Excel needs to open it, and no more.</summary>
     private static void WriteXlsx(string path, string extraRows = "")

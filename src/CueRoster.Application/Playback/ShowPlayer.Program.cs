@@ -37,7 +37,7 @@ public sealed partial class ShowPlayer
             }
 
             _currentItem = cue.Item;
-            _cursor = CueCursor.At(cues, index + 1);
+            _cursor = CueCursor.AfterPlayed(cues, index);
             PreloadCue(cues, index + 1);
         }
 

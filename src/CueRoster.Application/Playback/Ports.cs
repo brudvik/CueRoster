@@ -29,6 +29,10 @@ public interface IAudioDevices
     /// <summary>Gets the names of the playback devices, in the order used by <see cref="IAudioOutputFactory"/>.</summary>
     /// <returns>The device names; empty when none can be found.</returns>
     IReadOnlyList<string> GetPlaybackDevices();
+
+    /// <summary>Gets which device the system plays to by default.</summary>
+    /// <returns>Its position in <see cref="GetPlaybackDevices"/>, or <see langword="null"/> if unknown.</returns>
+    int? GetDefaultPlaybackDevice();
 }
 
 /// <summary>Opens sound outputs.</summary>

@@ -53,13 +53,20 @@ internal sealed record Cue(ProgramItemId Item, int TrackIndex, Entry? Entry, Tra
 
 /// <summary>
 /// Where GO goes next. Kept as a program line and track number rather than a
-/// plain index, so it stays on the same line when volunteers reorder the
-/// program during the show.
+/// plain index, so it survives volunteers editing the program during the show.
 /// </summary>
-/// <param name="Item">The line of the next cue, or <see langword="null"/> before anything is known.</param>
+/// <remarks>
+/// Two kinds: a cue the operator chose ("set as next") follows that line
+/// wherever it is moved; after GO, the cursor is anchored on the cue that
+/// just played and means "whatever comes after it now". So moving a team
+/// that is not ready further down does not drag GO along with it, and an
+/// entry added after the last one played is reached even at the end.
+/// </remarks>
+/// <param name="Item">The line of the cue, or <see langword="null"/> before anything is known.</param>
 /// <param name="TrackIndex">The track within that line.</param>
 /// <param name="Fallback">The cue index last seen, used if the line has been removed.</param>
-internal sealed record CueCursor(ProgramItemId? Item, int TrackIndex, int Fallback)
+/// <param name="After">Whether the cursor means the cue after <paramref name="Item"/> (it just played) rather than the cue itself.</param>
+internal sealed record CueCursor(ProgramItemId? Item, int TrackIndex, int Fallback, bool After = false)
 {
     /// <summary>The start of the program.</summary>
     public static CueCursor Start { get; } = new(null, 0, 0);
@@ -70,6 +77,10 @@ internal sealed record CueCursor(ProgramItemId? Item, int TrackIndex, int Fallba
             ? new CueCursor(cues[index].Item, cues[index].TrackIndex, index)
             : new CueCursor(null, 0, Math.Max(0, index));
 
+    /// <summary>Points after the cue with index <paramref name="index"/>, which has just played.</summary>
+    public static CueCursor AfterPlayed(IReadOnlyList<Cue> cues, int index) =>
+        new(cues[index].Item, cues[index].TrackIndex, index + 1, After: true);
+
     /// <summary>Finds the cursor's index in the current cues; may equal the count (end of program).</summary>
     public int Resolve(IReadOnlyList<Cue> cues)
     {
@@ -78,14 +89,28 @@ internal sealed record CueCursor(ProgramItemId? Item, int TrackIndex, int Fallba
             var exact = FindIndex(cues, cue => cue.Item == item && cue.TrackIndex == TrackIndex);
             if (exact >= 0)
             {
-                return exact;
+                return After ? exact + 1 : exact;
             }
 
-            // The entry lost tracks: go to the line's first remaining cue.
+            // The entry lost tracks. Before playing: go to the line's first
+            // remaining cue. After playing: later tracks have moved down into
+            // the played track's place, so continue from there, or after the line.
             var line = FindIndex(cues, cue => cue.Item == item);
-            if (line >= 0)
+            if (line >= 0 && !After)
             {
                 return line;
+            }
+
+            if (line >= 0)
+            {
+                var next = FindIndex(cues, cue => cue.Item == item && cue.TrackIndex >= TrackIndex);
+                var end = line;
+                while (end < cues.Count && cues[end].Item == item)
+                {
+                    end++;
+                }
+
+                return next >= 0 ? next : end;
             }
         }
 

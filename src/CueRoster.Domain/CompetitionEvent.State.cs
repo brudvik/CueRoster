@@ -43,6 +43,19 @@ public sealed partial class CompetitionEvent
 
         // Rebuild with every rule checked first, so a bad snapshot changes nothing.
         var restored = FromSnapshot(snapshot with { ChangeLog = [] });
+
+        // Loudness is measured in the background and is not an undoable
+        // change: keep every measurement made since the snapshot was taken.
+        var measured = Entries.SelectMany(entry => entry.Tracks).Select(track => track.Asset)
+            .Concat(_favorites.Select(favorite => favorite.Asset))
+            .Where(asset => asset.Loudness is not null)
+            .DistinctBy(asset => asset.ContentHash)
+            .ToList();
+        foreach (var asset in measured)
+        {
+            restored.ApplyLoudness(asset.ContentHash, asset.Loudness!);
+        }
+
         Name = restored.Name;
         Date = restored.Date;
         Replace(_halls, restored._halls);

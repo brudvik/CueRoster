@@ -50,6 +50,17 @@ public sealed class PreviewTests
     }
 
     [Fact]
+    public async Task The_system_default_output_cannot_be_the_preview_while_the_show_uses_it()
+    {
+        await SetUp();
+        await _host.Send(new SetPreviewDevice("Speakers")); // the default, which the show plays to
+
+        var error = await Assert.ThrowsAsync<DomainException>(() => _host.Send(new PreviewTrack(_entry, _track)));
+
+        Assert.Equal(DomainErrorCode.PreviewOutputNeeded, error.Code);
+    }
+
+    [Fact]
     public async Task The_show_output_cannot_double_as_the_preview_output()
     {
         await SetUp();

@@ -42,7 +42,11 @@ public sealed class UndoHandler(IEventSession session, UndoHistory history, Time
     /// <inheritdoc />
     public Task<UndoState> HandleAsync(GetUndoState query, CancellationToken cancellationToken) =>
         Task.FromResult(new UndoState(
-            history.PeekUndo(session.Current)?.Action, history.PeekRedo(session.Current)?.Action));
+            Available(history.PeekUndo(session.Current)), Available(history.PeekRedo(session.Current))));
+
+    // A setup step cannot be undone while the setup is locked, so it is not offered.
+    private string? Available(UndoStep? step) =>
+        step is null || (step.IsSetup && session.Current?.IsSetupLocked == true) ? null : step.Action;
 
     private string Apply(bool redo)
     {

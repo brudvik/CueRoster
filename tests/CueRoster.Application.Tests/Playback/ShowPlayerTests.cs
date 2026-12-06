@@ -137,6 +137,36 @@ public sealed class ShowPlayerTests
     }
 
     [Fact]
+    public async Task After_GO_moving_the_next_team_down_does_not_drag_GO_along()
+    {
+        await SetUp();
+        var lines = (await _host.Query(new GetRunOrder(_zone))).Lines;
+        await _host.Send(new CueProgramItem(lines[1].Item)); // the break is next
+        await _host.Send(new Go());                           // the break plays
+
+        // Solo is next, but is not ready: it goes to the top, out of the way.
+        await _host.Send(new MoveProgramItem(_zone, lines[2].Item, 0));
+
+        Assert.False(await _host.Send(new Go()));             // nothing after the break any more
+    }
+
+    [Fact]
+    public async Task An_entry_added_after_the_end_is_reached_by_GO()
+    {
+        await SetUp();
+        var lines = (await _host.Query(new GetRunOrder(_zone))).Lines;
+        await _host.Send(new CueProgramItem(lines[2].Item));
+        await _host.Send(new Go());                           // solo, the last line
+        Assert.False(await _host.Send(new Go()));             // end of program
+
+        await _host.Send(new AddBreak(_zone, "Early break", 0));
+        var late = await _host.Send(new AddBreak(_zone, "Prize-giving", null));
+
+        Assert.True(await _host.Send(new Go()));
+        Assert.Equal(late, (await Status()).CurrentItem);
+    }
+
+    [Fact]
     public async Task The_status_counts_earlier_tracks_against_the_entry_max_time()
     {
         await SetUp();
