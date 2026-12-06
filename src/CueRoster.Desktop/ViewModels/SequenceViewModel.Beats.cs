@@ -2,6 +2,7 @@ using System.Diagnostics;
 using CueRoster.Application.Playback;
 using CueRoster.Desktop.Localization;
 using CueRoster.Desktop.ViewModels.Infrastructure;
+using CueRoster.Domain;
 using CueRoster.Domain.Teams;
 
 namespace CueRoster.Desktop.ViewModels;
