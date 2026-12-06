@@ -22,6 +22,16 @@ public sealed class ShowOutputTests
     }
 
     [Fact]
+    public void A_rehearsal_never_reaches_midi()
+    {
+        var msc = MidiTarget.New("Eos", "USB") with { Mode = MidiMode.ShowControl };
+        var rehearsal = Signal(ShowSignalKind.CuePoint, CueKind.Effect, "7") with { IsRehearsal = true };
+
+        Assert.Empty(MidiMessages.For(msc, rehearsal));
+        Assert.Empty(MidiMessages.For(MidiTarget.New("Notes", "USB"), rehearsal));
+    }
+
+    [Fact]
     public void Show_control_sends_go_with_the_cue_number_for_the_kind_of_equipment()
     {
         var target = MidiTarget.New("Eos", "USB") with { Mode = MidiMode.ShowControl, DeviceId = 1, CueList = "2" };

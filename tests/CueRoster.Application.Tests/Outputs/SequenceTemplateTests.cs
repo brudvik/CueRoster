@@ -42,4 +42,16 @@ public sealed class SequenceTemplateTests
         var transition = Assert.Single(clean.Transitions);
         Assert.False(transition.Crossfade);                                  // a stop cannot also be a crossfade
     }
+
+    [Fact]
+    public void A_crossfade_of_nothing_becomes_a_pause_and_a_long_one_is_shortened()
+    {
+        var wild = new SequenceTemplate("X", TimeSpan.Zero, null, null, FadeCurve.Linear,
+            [new TemplateTransition(1, TimeSpan.Zero, true, false), new TemplateTransition(2, TimeSpan.FromMinutes(5), true, false)]);
+
+        var clean = wild.Clean();
+
+        Assert.False(clean.Transitions[0].Crossfade);
+        Assert.Equal((true, EntrySequence.MaxCrossfade), (clean.Transitions[1].Crossfade, clean.Transitions[1].Duration));
+    }
 }

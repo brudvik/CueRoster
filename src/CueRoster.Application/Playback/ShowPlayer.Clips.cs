@@ -80,7 +80,9 @@ public sealed partial class ShowPlayer
                 return;
             }
 
-            if (_now.Clip.IsPlaying)
+            // Timecode and the equipment follow a pause, so a desk does not run ahead of the music.
+            var playing = _now.Clip.IsPlaying;
+            if (playing)
             {
                 _now.Clip.Pause();
             }
@@ -88,6 +90,8 @@ public sealed partial class ShowPlayer
             {
                 _now.Clip.Play();
             }
+
+            Emit(playing ? ShowSignalKind.Paused : ShowSignalKind.Resumed, _currentItem, null, null, _now.Title);
         }
 
         RaiseStateChanged();

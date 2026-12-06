@@ -359,6 +359,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Security
 
+- A cue point's value from an event file is filled into a receiver's own OSC
+  cue address only when it is a plain cue number or word, so a crafted file
+  cannot use OSC wildcards (`*`, `?`, `[`, `{`) to start every cue in QLab;
+  names become address-safe, null characters are removed from every OSC
+  string, and control characters from cue values.
+- Rehearsals no longer reach MIDI or timecode, which cannot mark them as a
+  rehearsal: a MIDI Show Control GO (pyro included) or a timecode jump is
+  real.
+- MIDI on Windows: a long message the driver has not finished with is no
+  longer freed under it (use after free with a slow interface).
+- OSC refuses multicast addresses as well as the broadcast address.
 - Documents from other computers are read defensively: missing lists,
   duplicate identifiers and durations over a day are refused with a clear
   message instead of crashing; the JSON parts and each music file have size
@@ -376,6 +387,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Timecode stopped whenever the outputs were saved (any edit, or Test), and
+  could stay silent after a quick GO following a track's end; it now
+  restarts only for its own settings, from where the show is. It also holds
+  while the operator pauses (new `Paused` and `Resumed` signals) and stops
+  when a favorite takes over.
+- Timecode's setting is handed to the audio thread as one atomic word, so on
+  ARM processors it can no longer see a new version with old values.
+- A MIDI interface unplugged and plugged in again is opened again on Windows
+  (errors were ignored, so the dead port was kept).
+- An OSC receiver given by name is looked up again after 15 seconds when the
+  lookup fails (such as before the network is up), not given up for the
+  evening.
+- Typing a tempo no longer removes the beat grid on the way ("1", "12" before
+  "120") and loses its first beat.
+- A sequence template with a crossfade of zero, or longer than allowed, is
+  repaired when read instead of being refused when used.
 - A sequence's fade in and the incoming track of a crossfade played silent:
   the volume was set to zero and faded "to the volume", but the sound engine
   multiplies the volume by the fade level. Fades now work on the fade level

@@ -22,7 +22,10 @@ public sealed class LtcOutput : IShowSignalOutput, IDisposable
     private readonly Timer _pauseTimer;
     private EngineHandle? _engine;
     private IntPtr _ltc;
+    private LtcSettings? _openFor;
     private TimecodeState? _pendingPause;
+    private (TimecodeState State, DateTimeOffset At)? _sent;
+    private bool _disposed;
 
     /// <summary>Creates the output.</summary>
     /// <param name="config">The settings in use.</param>
@@ -34,7 +37,7 @@ public sealed class LtcOutput : IShowSignalOutput, IDisposable
         _config = config;
         _devices = devices;
         _pauseTimer = new Timer(_ => ApplyPause());
-        _config.Changed += (_, _) => Close();
+        _config.Changed += (_, _) => Reopen();
     }
 
     /// <summary>Gets the bits of one frame (one per byte), for tests of the native encoder.</summary>
@@ -60,14 +63,16 @@ public sealed class LtcOutput : IShowSignalOutput, IDisposable
     public void Send(ShowSignal signal)
     {
         var settings = _config.Current.Ltc;
-        if (!settings.Enabled || settings.Device is null || signal.OnlyTarget is not null)
+        // A rehearsal must never move the show's timecode: the desk may be running another entry.
+        ArgumentNullException.ThrowIfNull(signal);
+        if (!settings.Enabled || settings.Device is null || signal.OnlyTarget is not null || signal.IsRehearsal)
         {
             return;
         }
 
         lock (_gate)
         {
-            if (_clock.Apply(signal, settings.HourPerEntry) is not { } state)
+            if (_disposed || _clock.Apply(signal, settings.HourPerEntry) is not { } state)
             {
                 return;
             }
@@ -79,21 +84,28 @@ public sealed class LtcOutput : IShowSignalOutput, IDisposable
                 return;
             }
 
-            if (state.Running && _pendingPause is not null)
+            var wasPending = _pendingPause is not null;
+            _pendingPause = null;
+            _pauseTimer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+
+            // The next track started at once and timecode simply runs on: no need to set it again.
+            if (wasPending && state.Running && RunsOnTo(state, signal.At))
             {
-                // The next track started at once: timecode never stopped.
-                _pendingPause = null;
-                _pauseTimer.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
                 return;
             }
 
-            Set(state, settings);
+            Set(state, settings, signal.At);
         }
     }
 
     /// <summary>Stops timecode and closes its sound output.</summary>
     public void Dispose()
     {
+        lock (_gate)
+        {
+            _disposed = true;   // a pause timer firing now must not open the engine again
+        }
+
         _pauseTimer.Dispose();
         Close();
     }
@@ -102,19 +114,50 @@ public sealed class LtcOutput : IShowSignalOutput, IDisposable
     {
         lock (_gate)
         {
-            if (_pendingPause is { } state)
+            var settings = _config.Current.Ltc;
+            if (!_disposed && _pendingPause is { } state && settings.Enabled && settings.Device is not null)
             {
                 _pendingPause = null;
-                Set(state, _config.Current.Ltc);
+                Set(state, settings, DateTimeOffset.Now);
             }
         }
     }
 
-    private void Set(TimecodeState state, LtcSettings settings)
+    /// <summary>Whether timecode, running since it was last set, is at <paramref name="state"/> already (within a frame).</summary>
+    private bool RunsOnTo(TimecodeState state, DateTimeOffset at) =>
+        _sent is ({ Running: true } sent, var since) && sent.Hour == state.Hour
+        && (sent.Position + (at - since) - state.Position).Duration() < TimeSpan.FromMilliseconds(50);
+
+    private void Set(TimecodeState state, LtcSettings settings, DateTimeOffset at)
     {
+        _sent = (state, at);
         if (Open(settings))
         {
             _ = NativeMethods.LtcSet(_ltc, state.Running ? 1 : 0, state.Frame(settings.Fps));
+        }
+    }
+
+    /// <summary>
+    /// The settings were stored. Only a change to timecode's own settings
+    /// restarts it (a new OSC address must not cut the desk's timecode), and
+    /// then it goes on from where the show is.
+    /// </summary>
+    private void Reopen()
+    {
+        lock (_gate)
+        {
+            var settings = _config.Current.Ltc;
+            if (_openFor is null || settings == _openFor)
+            {
+                return;
+            }
+
+            Close();
+            if (!_disposed && settings.Enabled && settings.Device is not null && _sent is ({ } state, var since))
+            {
+                var now = DateTimeOffset.Now;
+                Set(state.Running ? state with { Position = state.Position + (now - since) } : state, settings, now);
+            }
         }
     }
 
@@ -144,6 +187,7 @@ public sealed class LtcOutput : IShowSignalOutput, IDisposable
                 return false;
             }
 
+            _openFor = settings;
             return true;
         }
         catch (Exception e) when (e is DllNotFoundException or EntryPointNotFoundException)
@@ -164,6 +208,7 @@ public sealed class LtcOutput : IShowSignalOutput, IDisposable
 
             _engine?.Dispose();
             _engine = null;
+            _openFor = null;
         }
     }
 }

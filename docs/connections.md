@@ -109,6 +109,7 @@ on itself: set them up the same as on CueRoster A before the event.
 - **Test** beside each receiver sends a test signal to that receiver only,
   even when it is switched off, and the window lists every signal sent.
 - **Rehearse** in the Sequence window plays the whole run on the headphones.
-  With *Send to outputs* ticked, its signals also reach the equipment, under
-  `/rehearsal/…` in OSC, so a technician can check the cues without the
-  hall's speakers.
+  With *Send to outputs* ticked, its signals also reach the OSC receivers,
+  under `/rehearsal/…`, so a technician can check the cues without the
+  hall's speakers. They never go to MIDI or timecode, which cannot mark them
+  as a rehearsal.

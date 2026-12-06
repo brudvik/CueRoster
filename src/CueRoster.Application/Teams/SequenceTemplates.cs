@@ -74,9 +74,12 @@ public sealed record SequenceTemplate(
             FadeIn = Optional(FadeIn, EntrySequence.MaxFadeIn),
             FadeOut = Optional(FadeOut, EntrySequence.MaxFadeOut),
             Curve = Enum.IsDefined(Curve) ? Curve : FadeCurve.Linear,
+            // A crossfade must last more than zero and at most the sequence's longest: otherwise it becomes a pause.
             Transitions = [.. (Transitions ?? []).Where(t => t is not null && t.Position is >= 1 and <= 100)
                 .DistinctBy(t => t.Position)
-                .Select(t => t with { Duration = Within(t.Duration, EntrySequence.MaxWait), Crossfade = t.Crossfade && !t.Hold })],
+                .Select(t => t.Crossfade && !t.Hold && t.Duration > TimeSpan.Zero
+                    ? t with { Duration = Within(t.Duration, EntrySequence.MaxCrossfade) }
+                    : t with { Duration = Within(t.Duration, EntrySequence.MaxWait), Crossfade = false })],
         };
     }
 }

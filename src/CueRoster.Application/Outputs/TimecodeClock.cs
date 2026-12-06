@@ -26,6 +26,7 @@ public sealed class TimecodeClock
     private DateTimeOffset? _since;
     private int _hour;
     private bool _active;
+    private bool _paused;
 
     /// <summary>Takes a signal.</summary>
     /// <param name="signal">The signal.</param>
@@ -38,6 +39,7 @@ public sealed class TimecodeClock
         {
             case ShowSignalKind.EntryStarted:
                 _active = true;
+                _paused = false;
                 _hour = hourPerEntry ? Math.Clamp(signal.EntryNumber ?? 0, 0, 23) : 0;
                 _before = TimeSpan.Zero;
                 _since = signal.At;
@@ -47,14 +49,27 @@ public sealed class TimecodeClock
                 _since = signal.At;
                 return new TimecodeState(true, _before, _hour);
 
+            case ShowSignalKind.Resumed when _active && _since is null && _paused:
+                _paused = false;
+                _since = signal.At;
+                return new TimecodeState(true, _before, _hour);
+
+            case ShowSignalKind.Paused when _active && _since is { } since:
+                _paused = true;
+                _before += signal.At - since;
+                _since = null;
+                return new TimecodeState(false, _before, _hour);
+
             case ShowSignalKind.HoldStarted or ShowSignalKind.TrackEnded when _active && _since is { } since:
                 _before += signal.At - since;
                 _since = null;
                 return new TimecodeState(false, _before, _hour);
 
-            case ShowSignalKind.EntryEnded or ShowSignalKind.Stopped or ShowSignalKind.BreakStarted when _active:
+            // A favorite replaces the music on the floor: the entry's time ends there.
+            case ShowSignalKind.EntryEnded or ShowSignalKind.Stopped or ShowSignalKind.BreakStarted or ShowSignalKind.FavoriteStarted when _active:
                 _before += _since is { } running ? signal.At - running : TimeSpan.Zero;
                 _active = false;
+                _paused = false;
                 _since = null;
                 return new TimecodeState(false, _before, _hour);
 

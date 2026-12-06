@@ -22,6 +22,9 @@ public sealed partial class SequenceViewModel
     /// <summary>Gets the track the beat settings are for: the one at the play position, as "2. Show".</summary>
     public string BeatTrackTitle => BeatTrack() is { } t ? Localizer.Format("Sequence_BeatTrack", $"{t.Index + 1}. {t.Track.Title}") : string.Empty;
 
+    // The first beat of each track's grid, kept when the tempo is cleared.
+    private readonly Dictionary<TrackId, TimeSpan> _firstBeats = [];
+
     /// <summary>Gets or sets the tempo of the track at the play position, in beats per minute; zero for none.</summary>
     public decimal Bpm
     {
@@ -33,9 +36,21 @@ public sealed partial class SequenceViewModel
                 return;
             }
 
-            var old = _beats.FirstOrDefault(b => b.Track == t.Track.Track);
+            // While "120" is typed, "1" and "12" pass by: they must not remove the grid and lose its first beat.
+            // Only zero removes it, and the first beat is remembered should a tempo come back.
             var bpm = (double)value;
-            SetBeats(t.Track.Track, bpm < BeatGrid.MinBpm ? null : new BeatGrid(t.Track.Track, Math.Min(bpm, BeatGrid.MaxBpm), old?.FirstBeat ?? t.Track.Start));
+            if (bpm > 0 && bpm < BeatGrid.MinBpm)
+            {
+                return;
+            }
+
+            if (_beats.FirstOrDefault(b => b.Track == t.Track.Track) is { } old)
+            {
+                _firstBeats[t.Track.Track] = old.FirstBeat;
+            }
+
+            var first = _firstBeats.GetValueOrDefault(t.Track.Track, t.Track.Start);
+            SetBeats(t.Track.Track, bpm <= 0 ? null : new BeatGrid(t.Track.Track, Math.Min(bpm, BeatGrid.MaxBpm), first));
         }
     }
 

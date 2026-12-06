@@ -23,7 +23,7 @@ public static class MidiMessages
     [
         ShowSignalKind.EntryStarted, ShowSignalKind.TrackStarted, ShowSignalKind.FadeStarted, ShowSignalKind.TrackEnded,
         ShowSignalKind.EntryEnded, ShowSignalKind.Stopped, ShowSignalKind.HoldStarted, ShowSignalKind.WaitStarted,
-        ShowSignalKind.BreakStarted, ShowSignalKind.FavoriteStarted, ShowSignalKind.Test,
+        ShowSignalKind.BreakStarted, ShowSignalKind.FavoriteStarted, ShowSignalKind.Test, ShowSignalKind.Paused, ShowSignalKind.Resumed,
     ];
 
     /// <summary>Gets the messages to send to <paramref name="target"/> for <paramref name="signal"/>.</summary>
@@ -34,6 +34,13 @@ public static class MidiMessages
     {
         ArgumentNullException.ThrowIfNull(target);
         ArgumentNullException.ThrowIfNull(signal);
+
+        // MIDI has no way to mark a rehearsal, and a GO on a desk (or pyro) is real: rehearsals stay off MIDI.
+        if (signal.IsRehearsal)
+        {
+            return [];
+        }
+
         if (target.Mode == MidiMode.ShowControl && signal.Kind != ShowSignalKind.Test)
         {
             return signal is { Kind: ShowSignalKind.CuePoint, Value: { } value } && IsCueNumber(value)

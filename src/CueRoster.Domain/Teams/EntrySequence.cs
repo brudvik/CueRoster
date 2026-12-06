@@ -119,7 +119,8 @@ public sealed record EntrySequence(
                 throw new DomainException(DomainErrorCode.InvalidDuration, "A cue point is outside its track.");
             }
 
-            var value = c.Value?.Trim();
+            // Control characters mean nothing in a cue number or note, and could cut a message short on the wire.
+            var value = c.Value is null ? null : string.Concat(c.Value.Where(ch => !char.IsControl(ch))).Trim();
             if (value is { Length: > CuePoint.MaxValueLength })
             {
                 throw new DomainException(DomainErrorCode.InvalidDuration, $"A cue point's value is longer than {CuePoint.MaxValueLength} characters.");

@@ -25,6 +25,18 @@ public sealed class TimecodeClockTests
     }
 
     [Fact]
+    public void Time_holds_while_the_music_is_paused_and_ends_when_a_favorite_takes_over()
+    {
+        var clock = new TimecodeClock();
+        clock.Apply(At(ShowSignalKind.EntryStarted, 0), true);
+
+        Assert.Equal(new TimecodeState(false, TimeSpan.FromSeconds(10), 3), clock.Apply(At(ShowSignalKind.Paused, 10), true));
+        Assert.Equal(new TimecodeState(true, TimeSpan.FromSeconds(10), 3), clock.Apply(At(ShowSignalKind.Resumed, 30), true));
+        Assert.Equal(new TimecodeState(false, TimeSpan.FromSeconds(15), 3), clock.Apply(At(ShowSignalKind.FavoriteStarted, 35), true));
+        Assert.Null(clock.Apply(At(ShowSignalKind.Resumed, 40), true));
+    }
+
+    [Fact]
     public void The_frame_counts_the_hour_and_whole_frames()
     {
         Assert.Equal((ulong)((3 * 3600 * 25) + 1638), new TimecodeState(true, TimeSpan.FromSeconds(65.52), 3).Frame(25));

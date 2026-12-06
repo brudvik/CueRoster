@@ -17,7 +17,9 @@ public sealed class OscOutput : IShowSignalOutput, IDisposable
 {
     private readonly ShowOutputConfig _config;
     private readonly UdpClient _udp = new(AddressFamily.InterNetwork);
-    private readonly ConcurrentDictionary<string, IPEndPoint?> _endpoints = new(StringComparer.OrdinalIgnoreCase);
+    // A name that cannot be found is tried again after this long: the network may not be up yet.
+    private static readonly TimeSpan RetryLookup = TimeSpan.FromSeconds(15);
+    private readonly ConcurrentDictionary<string, (IPEndPoint? Endpoint, DateTimeOffset Until)> _endpoints = new(StringComparer.OrdinalIgnoreCase);
 
     /// <summary>Creates the output.</summary>
     /// <param name="config">The receivers in use.</param>
@@ -48,6 +50,8 @@ public sealed class OscOutput : IShowSignalOutput, IDisposable
             ShowSignalKind.FavoriteStarted => "/favorite/start",
             ShowSignalKind.HoldStarted => "/hold",
             ShowSignalKind.Test => "/test",
+            ShowSignalKind.Paused => "/pause",
+            ShowSignalKind.Resumed => "/resume",
             _ => "/signal",
         };
         return signal.IsRehearsal ? "/rehearsal" + path : path;
@@ -74,13 +78,16 @@ public sealed class OscOutput : IShowSignalOutput, IDisposable
                 (float)(signal.Duration?.TotalSeconds ?? 0)),
         };
 
-        if (signal is { Kind: ShowSignalKind.CuePoint, Value: { Length: > 0 } value, IsRehearsal: false } && target.CueAddress is { } template)
+        // The value and name come from the event file, perhaps someone else's: in an address they must stay
+        // plain words. "*" would start every cue in QLab, and "?", "[", "{" match several.
+        if (signal is { Kind: ShowSignalKind.CuePoint, Value: { Length: > 0 } value, IsRehearsal: false } && target.CueAddress is { } template
+            && value.Length <= 32 && value.All(IsAddressChar))
         {
             var address = template
                 .Replace("{value}", value, StringComparison.OrdinalIgnoreCase)
-                .Replace("{name}", signal.Label ?? string.Empty, StringComparison.OrdinalIgnoreCase)
+                .Replace("{name}", AddressPart(signal.Label), StringComparison.OrdinalIgnoreCase)
                 .Replace("{kind}", (signal.CueKind ?? Domain.Teams.CueKind.General).ToString().ToLowerInvariant(), StringComparison.OrdinalIgnoreCase)
-                .Replace("{zone}", signal.ZoneName ?? string.Empty, StringComparison.OrdinalIgnoreCase);
+                .Replace("{zone}", AddressPart(signal.ZoneName), StringComparison.OrdinalIgnoreCase);
             if (address.StartsWith('/'))
             {
                 packets.Add(OscEncoder.Encode(address));
@@ -89,6 +96,13 @@ public sealed class OscOutput : IShowSignalOutput, IDisposable
 
         return packets;
     }
+
+    /// <summary>Whether a character may be filled into an address: letters, digits, "." (cue 12.5), "-" and "_".</summary>
+    private static bool IsAddressChar(char c) => char.IsAsciiLetterOrDigit(c) || c is '.' or '-' or '_';
+
+    /// <summary>A name made fit for an address: every other character becomes "_".</summary>
+    private static string AddressPart(string? text) =>
+        string.Concat((text ?? string.Empty).Take(60).Select(c => IsAddressChar(c) ? c : '_'));
 
     /// <inheritdoc />
     public void Send(ShowSignal signal)
@@ -117,22 +131,41 @@ public sealed class OscOutput : IShowSignalOutput, IDisposable
     /// <summary>Closes the socket.</summary>
     public void Dispose() => _udp.Dispose();
 
-    /// <summary>The receiver's address, looked up once (a name may need DNS); never a broadcast address.</summary>
-    private IPEndPoint? Resolve(OscTarget target) =>
-        _endpoints.GetOrAdd($"{target.Host}:{target.Port}", _ =>
+    /// <summary>
+    /// The receiver's address, looked up once (a name may need DNS); never a
+    /// broadcast or multicast address. A failed lookup is kept only a short
+    /// while, so a laptop started before the network still finds the desk.
+    /// </summary>
+    private IPEndPoint? Resolve(OscTarget target)
+    {
+        var key = $"{target.Host}:{target.Port}";
+        var now = DateTimeOffset.UtcNow;
+        if (_endpoints.TryGetValue(key, out var known) && (known.Endpoint is not null || now < known.Until))
         {
-            try
-            {
-                var address = IPAddress.TryParse(target.Host, out var parsed)
-                    ? parsed
-                    : Dns.GetHostAddresses(target.Host).FirstOrDefault(a => a.AddressFamily == AddressFamily.InterNetwork);
-                return address is null || address.Equals(IPAddress.Broadcast) || address.AddressFamily != AddressFamily.InterNetwork
-                    ? null
-                    : new IPEndPoint(address, target.Port);
-            }
-            catch (SocketException)
-            {
-                return null;
-            }
-        });
+            return known.Endpoint;
+        }
+
+        var endpoint = Lookup(target);
+        _endpoints[key] = (endpoint, now + RetryLookup);
+        return endpoint;
+    }
+
+    private static IPEndPoint? Lookup(OscTarget target)
+    {
+        try
+        {
+            var address = IPAddress.TryParse(target.Host, out var parsed)
+                ? parsed
+                : Dns.GetHostAddresses(target.Host).FirstOrDefault(a => a.AddressFamily == AddressFamily.InterNetwork);
+            var first = address?.GetAddressBytes()[0];
+            return address is null || address.AddressFamily != AddressFamily.InterNetwork
+                   || address.Equals(IPAddress.Broadcast) || first is >= 224 and <= 239
+                ? null
+                : new IPEndPoint(address, target.Port);
+        }
+        catch (Exception e) when (e is SocketException or ArgumentException)
+        {
+            return null;
+        }
+    }
 }

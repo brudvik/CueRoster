@@ -38,6 +38,12 @@ public enum ShowSignalKind
 
     /// <summary>A test from the outputs window, sent to one receiver to check its address.</summary>
     Test,
+
+    /// <summary>The operator paused what plays.</summary>
+    Paused,
+
+    /// <summary>The operator resumed what was paused.</summary>
+    Resumed,
 }
 
 /// <summary>

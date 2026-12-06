@@ -12,6 +12,9 @@ namespace CueRoster.Audio.Midi;
 internal sealed partial class WindowsMidi : IMidiPort
 {
     private const int MidiHeaderDone = 1;
+
+    // MIDIERR_STILLPLAYING: the driver has not finished with a long message.
+    private const uint StillPlaying = 65;
     private readonly IntPtr _handle;
 
     private WindowsMidi(IntPtr handle) => _handle = handle;
@@ -57,7 +60,7 @@ internal sealed partial class WindowsMidi : IMidiPort
                 packed |= (uint)message[i] << (8 * i);
             }
 
-            _ = Winmm.midiOutShortMsg(_handle, packed);
+            Check(Winmm.midiOutShortMsg(_handle, packed));
             return;
         }
 
@@ -65,30 +68,45 @@ internal sealed partial class WindowsMidi : IMidiPort
         var size = (uint)sizeof(Winmm.MidiHeader);
         var header = (Winmm.MidiHeader*)NativeMemory.AllocZeroed(size);
         var data = (byte*)NativeMemory.Alloc((nuint)message.Length);
+        var free = true;
         try
         {
             message.CopyTo(new Span<byte>(data, message.Length));
             header->Data = (IntPtr)data;
             header->BufferLength = (uint)message.Length;
-            if (Winmm.midiOutPrepareHeader(_handle, header, size) != 0)
+            Check(Winmm.midiOutPrepareHeader(_handle, header, size));
+            var sent = Winmm.midiOutLongMsg(_handle, header, size);
+            for (var waited = 0; sent == 0 && (header->Flags & MidiHeaderDone) == 0 && waited < 200; waited++)
             {
-                return;
+                Thread.Sleep(1);
             }
 
-            if (Winmm.midiOutLongMsg(_handle, header, size) == 0)
+            if (Winmm.midiOutUnprepareHeader(_handle, header, size) == StillPlaying)
             {
-                for (var waited = 0; (header->Flags & MidiHeaderDone) == 0 && waited < 200; waited++)
-                {
-                    Thread.Sleep(1);
-                }
+                // A slow driver still owns the buffers: stop it, and if it still will not let go,
+                // leave the few bytes allocated rather than free memory the driver may write to.
+                _ = Winmm.midiOutReset(_handle);
+                free = Winmm.midiOutUnprepareHeader(_handle, header, size) == 0;
             }
 
-            _ = Winmm.midiOutUnprepareHeader(_handle, header, size);
+            Check(sent);
         }
         finally
         {
-            NativeMemory.Free(data);
-            NativeMemory.Free(header);
+            if (free)
+            {
+                NativeMemory.Free(data);
+                NativeMemory.Free(header);
+            }
+        }
+    }
+
+    /// <summary>Turns a winmm error (such as an unplugged interface) into an <see cref="IOException"/>, so the port is opened again.</summary>
+    private static void Check(uint result)
+    {
+        if (result != 0)
+        {
+            throw new IOException($"MIDI error {result}.");
         }
     }
 
@@ -120,6 +138,9 @@ internal sealed partial class WindowsMidi : IMidiPort
 
         [LibraryImport(Library)]
         public static partial uint midiOutUnprepareHeader(IntPtr handle, MidiHeader* header, uint size);
+
+        [LibraryImport(Library)]
+        public static partial uint midiOutReset(IntPtr handle);
 
         [LibraryImport(Library)]
         public static partial uint midiOutLongMsg(IntPtr handle, MidiHeader* header, uint size);

@@ -9,8 +9,9 @@
  * filter) keeps the square wave from ringing in the interface.
  *
  * The UI thread sets the position and whether it runs; the audio thread
- * takes a new setting at the next buffer, by a version number (no lock, as
- * in cueroster_master). Stopped, it sends silence: a desk then stops too.
+ * takes a new setting at the next buffer. The setting is one 64-bit word
+ * (version, running, frame) swapped atomically, so the audio thread can never
+ * see half of it, on any processor. Stopped, it sends silence: a desk stops too.
  */
 #include "cueroster_master.h"
 
@@ -26,6 +27,19 @@
 
 #define CRA_LTC_BITS 80
 
+/* Atomic 64-bit store and load, full barriers (Interlocked on MSVC, __atomic elsewhere). */
+#if defined(_MSC_VER)
+  #include <intrin.h>
+  #define CRA_STORE64(p, v) (void)_InterlockedExchange64((volatile __int64*)(p), (__int64)(v))
+  #define CRA_LOAD64(p) ((ma_uint64)_InterlockedCompareExchange64((volatile __int64*)(p), 0, 0))
+#else
+  #define CRA_STORE64(p, v) __atomic_store_n((p), (v), __ATOMIC_SEQ_CST)
+  #define CRA_LOAD64(p) __atomic_load_n((p), __ATOMIC_SEQ_CST)
+#endif
+
+/* The setting word: version in the top 32 bits, running in bit 31, the frame below (24 h at 30 fps fits in 22 bits). */
+#define CRA_LTC_FRAME_MASK 0x7FFFFFFFull
+
 typedef struct cra_ltc
 {
     ma_data_source_base base;     /* first: miniaudio treats the struct as a data source */
@@ -35,13 +49,12 @@ typedef struct cra_ltc
     int fps;
     float level;
 
-    /* Written by the UI thread, taken by the audio thread when the version changes. */
-    volatile int want_running;
-    volatile ma_uint64 want_frame;
-    volatile int want_version;
+    /* Written by the UI thread, taken by the audio thread when it changes. */
+    ma_uint64 want;
+    ma_uint32 set_count;          /* the UI thread's own count, the next version */
 
     /* The audio thread's own state. */
-    int version;
+    ma_uint64 taken;
     int running;
     ma_uint64 frame;              /* the frame being sent, counted from 00:00:00:00 */
     unsigned char bits[CRA_LTC_BITS];
@@ -87,10 +100,11 @@ static ma_result cra_ltc_read(ma_data_source* source, void* out, ma_uint64 frame
     float smoothing = 1.0f - expf(-1.0f / (15e-6f * (float)ltc->sample_rate));   /* about a 30 µs edge */
     ma_uint64 i;
 
-    if (ltc->version != ltc->want_version) {
-        ltc->version = ltc->want_version;
-        ltc->running = ltc->want_running;
-        ltc->frame = ltc->want_frame;
+    ma_uint64 want = CRA_LOAD64(&ltc->want);
+    if (want != ltc->taken) {
+        ltc->taken = want;
+        ltc->running = (int)((want >> 31) & 1u);
+        ltc->frame = want & CRA_LTC_FRAME_MASK;
         ltc->bit_pos = 0.0;
         ltc->polarity = 1.0f;
         cra_ltc_fill(ltc->fps, ltc->frame, ltc->bits);
@@ -178,9 +192,8 @@ CRA_API int cra_ltc_create(cra_engine* engine, int fps, float level, cra_ltc** o
 CRA_API int cra_ltc_set(cra_ltc* ltc, int running, ma_uint64 frame)
 {
     if (ltc == NULL) return MA_INVALID_ARGS;
-    ltc->want_running = running;
-    ltc->want_frame = frame;
-    ltc->want_version = ltc->want_version + 1;   /* last: the audio thread takes the values above */
+    ltc->set_count++;             /* a new version, so the same frame set again restarts from it */
+    CRA_STORE64(&ltc->want, ((ma_uint64)ltc->set_count << 32) | ((ma_uint64)(running != 0) << 31) | (frame & CRA_LTC_FRAME_MASK));
     return MA_SUCCESS;
 }
 

@@ -1696,7 +1696,7 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Send til utgangene</value>
   </data>
   <data name="Sequence_RehearsalToOutputsTip" xml:space="preserve">
-    <value>Øvingens signaler går også til lysbordet og andre utganger (merket som øving), så cuene kan sjekkes uten salens høyttalere. Av som standard: et bord i bruk vil reagere.</value>
+    <value>Øvingens signaler går også til OSC-mottakerne (under /rehearsal), så cuene kan sjekkes uten salens høyttalere. Aldri til MIDI eller tidskode, som ikke kan merke dem som øving. Av som standard: et bord i bruk kan reagere.</value>
   </data>
   <data name="Sequence_RehearsalLog" xml:space="preserve">
     <value>Øving</value>
@@ -1781,5 +1781,11 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   </data>
   <data name="Outputs_LogSummary" xml:space="preserve">
     <value>{0} siste</value>
+  </data>
+  <data name="Signal_Paused" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Signal_Resumed" xml:space="preserve">
+    <value>Fortsatt</value>
   </data>
 </root>
