@@ -182,6 +182,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
+- Sound check (Home tab):
+  - Plays the first 10 seconds of every track in the zone's program on the
+    headphones, one after the other, so a wrong, silent or distorted file is
+    found before the event.
+  - The operator can go back, skip, stop and mark tracks that sound wrong;
+    the marked ones are listed when the window closes.
+- Break countdown: a break with a planned length counts down once GO has
+  passed it.
+  - The hall screen shows "Ends in 4:12" (and "Over time" afterwards).
+  - The playback panel shows the time left, and turns to the warning colour
+    in the last minute: call the next team.
 - Installers and updates (Velopack): pushing a version tag builds a Windows
   installer and portable zip, a Linux AppImage and macOS packages (Apple
   Silicon and Intel) and publishes them as a GitHub release. An installed

@@ -1,0 +1,74 @@
+<!--
+  The sound check: the zone's tracks in playing order on the left of each
+  row (number, team, entry · track), a play icon on the one playing, a tick
+  on those heard and a warning on those marked. Under the list: back, start,
+  stop, next and "mark as a problem". Everything plays on the headphones.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization"
+        xmlns:vm="using:CueRoster.Desktop.ViewModels"
+        xmlns:ctl="using:CueRoster.Desktop.Controls"
+        x:Class="CueRoster.Desktop.Dialogs.SoundCheckDialog"
+        x:DataType="vm:SoundCheckViewModel"
+        Title="{loc:Localize SoundCheck_Title}" Width="560" Height="620" MinHeight="420"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource CueRoster.PageBrush}">
+  <DockPanel Margin="24">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,12">
+      <TextBlock Classes="heading" Text="{loc:Localize SoundCheck_Title}" />
+      <TextBlock Classes="muted" Text="{Binding ZoneName}" />
+      <TextBlock Classes="muted" Text="{loc:Localize SoundCheck_Hint}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <DockPanel DockPanel.Dock="Bottom" Margin="0,12,0,0">
+      <Button DockPanel.Dock="Right" Content="{loc:Localize Dialog_Close}" IsCancel="True" Click="OnClose" MinWidth="88" />
+      <StackPanel Orientation="Horizontal" Spacing="6">
+        <Button Classes="transport" Width="44" Command="{Binding PreviousCommand}" ToolTip.Tip="{loc:Localize SoundCheck_Previous}">
+          <Path Data="{StaticResource Icon.Back}" />
+        </Button>
+        <Button Classes="accent" Command="{Binding StartCommand}" MinWidth="96" Content="{loc:Localize SoundCheck_Start}" />
+        <Button Classes="transport" Width="44" Command="{Binding StopCommand}" ToolTip.Tip="{loc:Localize Cmd_Stop}">
+          <Path Data="{StaticResource Icon.Stop}" />
+        </Button>
+        <Button Classes="transport" Width="44" Command="{Binding NextCommand}" ToolTip.Tip="{loc:Localize SoundCheck_Next}">
+          <Path Data="{StaticResource Icon.Skip}" />
+        </Button>
+        <Button Command="{Binding FlagCommand}" ToolTip.Tip="{loc:Localize SoundCheck_FlagHint}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Path Data="{StaticResource Icon.Warning}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource CueRoster.WarningBrush}" />
+            <TextBlock Text="{loc:Localize SoundCheck_Flag}" VerticalAlignment="Center" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+    </DockPanel>
+
+    <TextBlock DockPanel.Dock="Bottom" Classes="muted" Text="{Binding SummaryText}" Margin="0,8,0,0" FontFeatures="+tnum" />
+
+    <Panel>
+      <ctl:EmptyState IsVisible="{Binding IsEmpty}" Icon="{StaticResource Icon.Music}"
+                      Title="{loc:Localize SoundCheck_EmptyTitle}" Text="{loc:Localize SoundCheck_Empty}" />
+      <ListBox ItemsSource="{Binding Rows}" SelectedItem="{Binding Current, Mode=OneWay}" IsVisible="{Binding !IsEmpty}"
+               Background="Transparent">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:SoundCheckRow">
+            <DockPanel>
+              <Panel DockPanel.Dock="Left" Width="22" Margin="0,0,8,0" VerticalAlignment="Center">
+                <Path Data="{StaticResource Icon.Go}" Width="12" Height="12" Stretch="Uniform" IsVisible="{Binding IsCurrent}"
+                      Fill="{DynamicResource CueRoster.AccentBrush}" />
+                <Path Data="{StaticResource Icon.Check}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource CueRoster.MeterGoodBrush}"
+                      IsVisible="{Binding ShowTick}" />
+              </Panel>
+              <Path DockPanel.Dock="Right" Data="{StaticResource Icon.Warning}" Width="16" Height="16" Stretch="Uniform"
+                    Fill="{DynamicResource CueRoster.WarningBrush}" IsVisible="{Binding IsFlagged}" VerticalAlignment="Center" />
+              <StackPanel>
+                <TextBlock Text="{Binding Heading}" Classes="ink" FontWeight="SemiBold" />
+                <TextBlock Text="{Binding Item.Title}" Classes="muted" TextTrimming="CharacterEllipsis" />
+              </StackPanel>
+            </DockPanel>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Panel>
+  </DockPanel>
+</Window>

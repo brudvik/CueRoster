@@ -104,6 +104,14 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
     /// <summary>Gets the entry on the floor.</summary>
     public string NowDetail => _display?.Now?.Detail ?? string.Empty;
 
+    /// <summary>Gets the break's countdown, such as "Ends in 6:00", or "Over time 0:30"; empty without one.</summary>
+    public string BreakText => _display?.BreakRemaining is not { } left ? string.Empty
+        : left >= TimeSpan.Zero ? Localizer.Format("Hall_BreakEndsIn", TimeText.Format(left))
+        : Localizer.Format("Hall_BreakOver", TimeText.Format(-left));
+
+    /// <summary>Gets whether the break has run over its planned length.</summary>
+    public bool IsBreakOver => _display?.BreakRemaining < TimeSpan.Zero;
+
     /// <summary>Gets whether a line comes next.</summary>
     public bool HasNext => _display?.Upcoming.Count > 0;
 
@@ -172,7 +180,7 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
                  {
                      nameof(Heading), nameof(EventName), nameof(ClockText), nameof(HasNow), nameof(IsWaiting), nameof(NowTitle), nameof(NowDetail),
                      nameof(HasNext), nameof(NextTitle), nameof(NextDetail), nameof(NextTime), nameof(GetReady),
-                     nameof(HasGetReady), nameof(DelayText), nameof(WarmUpText), nameof(IsSearching),
+                     nameof(HasGetReady), nameof(DelayText), nameof(WarmUpText), nameof(IsSearching), nameof(BreakText), nameof(IsBreakOver),
                  })
         {
             OnPropertyChanged(name);

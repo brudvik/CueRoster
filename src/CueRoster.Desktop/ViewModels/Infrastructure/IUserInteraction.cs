@@ -85,6 +85,11 @@ public interface IUserInteraction
     /// <returns><see langword="true"/> when the user pressed OK.</returns>
     Task<bool> EditTrackAsync(TrimEditorViewModel editor);
 
+    /// <summary>Shows the sound check; it stops when the window closes.</summary>
+    /// <param name="check">The sound check.</param>
+    /// <returns>A task that completes when the window is closed.</returns>
+    Task ShowSoundCheckAsync(SoundCheckViewModel check);
+
     /// <summary>Shows the keyboard shortcuts.</summary>
     /// <param name="lines">The shortcuts and headings.</param>
     /// <returns>A task that completes when the window is closed.</returns>

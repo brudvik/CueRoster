@@ -56,6 +56,26 @@
         </StackPanel>
       </Border>
 
+      <!-- A break with a planned length: countdown; warning colour in its last minute -->
+      <Border Classes="card" IsVisible="{Binding HasBreak}" Margin="0,6,0,0" BorderThickness="2"
+              BorderBrush="Transparent" Classes.ending="{Binding IsBreakEnding}">
+        <Border.Styles>
+          <Style Selector="Border.ending">
+            <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.WarningBrush}" />
+          </Style>
+        </Border.Styles>
+        <StackPanel Spacing="6">
+          <DockPanel>
+            <Path DockPanel.Dock="Left" Data="{StaticResource Icon.Break}" Width="16" Height="16" Stretch="Uniform"
+                  Fill="{DynamicResource CueRoster.MutedBrush}" Margin="0,0,8,0" />
+            <TextBlock Text="{Binding BreakTitle}" Classes="ink" FontWeight="SemiBold" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+          </DockPanel>
+          <TextBlock Text="{Binding BreakTimeText}" Classes="clock" Classes.warning="{Binding IsBreakEnding}" />
+          <ProgressBar Value="{Binding BreakProgress}" Maximum="100" Height="6" Classes.over="{Binding IsBreakEnding}" />
+          <TextBlock Text="{Binding BreakHint}" Classes="muted" Classes.warning="{Binding IsBreakEnding}" TextWrapping="Wrap" />
+        </StackPanel>
+      </Border>
+
       <!-- Now playing -->
       <Border Classes="card" IsVisible="{Binding !IsIdle}" Margin="0,6,0,0">
         <StackPanel Spacing="6">

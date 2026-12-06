@@ -27,8 +27,8 @@ public sealed partial class PlaybackViewModel
     /// <summary>Gets whether a zone is chosen, so GO has a program to play.</summary>
     public bool HasZone => _selectedZone is not null;
 
-    /// <summary>Gets whether to show the "ready" card: a zone is chosen and nothing plays.</summary>
-    public bool ShowReady => IsIdle && HasZone;
+    /// <summary>Gets whether to show the "ready" card: a zone is chosen, nothing plays and no break counts down.</summary>
+    public bool ShowReady => IsIdle && HasZone && !HasBreak;
 
     /// <summary>Gets whether to show the "choose a zone" card.</summary>
     public bool ShowChooseZone => !HasZone;
@@ -82,6 +82,7 @@ public sealed partial class PlaybackViewModel
     private async Task PollAsync()
     {
         await PollPreviewAsync().ConfigureAwait(true);
+        await PollBreakAsync().ConfigureAwait(true);
         if (!_hasEvent)
         {
             Apply(null);

@@ -1256,4 +1256,65 @@ Restart now?</value>
   <data name="Hall_Searching" xml:space="preserve">
     <value>Looking… computers that share appear in the list.</value>
   </data>
+  <data name="Hall_BreakEndsIn" xml:space="preserve">
+    <value>Ends in {0}</value>
+  </data>
+  <data name="Hall_BreakOver" xml:space="preserve">
+    <value>Over time {0}</value>
+  </data>
+  <data name="Break_Planned" xml:space="preserve">
+    <value>Planned {0}</value>
+  </data>
+  <data name="Break_Ending" xml:space="preserve">
+    <value>Less than a minute left: call the next team.</value>
+  </data>
+  <data name="Break_Over" xml:space="preserve">
+    <value>The break has run over its planned length.</value>
+  </data>
+  <data name="SoundCheck_Title" xml:space="preserve">
+    <value>Sound check</value>
+  </data>
+  <data name="SoundCheck_Tip" xml:space="preserve">
+    <value>Plays the first seconds of every track of the zone on the headphones, one after the other, so a wrong, silent or distorted file is found before the event.</value>
+  </data>
+  <data name="SoundCheck_Hint" xml:space="preserve">
+    <value>The first 10 seconds of each track, on the headphones (preview output). Mark a track that sounds wrong; the marked ones are listed when you close.</value>
+  </data>
+  <data name="SoundCheck_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="SoundCheck_Previous" xml:space="preserve">
+    <value>Previous track</value>
+  </data>
+  <data name="SoundCheck_Next" xml:space="preserve">
+    <value>Next track</value>
+  </data>
+  <data name="SoundCheck_Flag" xml:space="preserve">
+    <value>Mark</value>
+  </data>
+  <data name="SoundCheck_FlagHint" xml:space="preserve">
+    <value>Marks the track playing as a problem (click again to unmark)</value>
+  </data>
+  <data name="SoundCheck_Progress" xml:space="preserve">
+    <value>Track {0} of {1} · {2} marked</value>
+  </data>
+  <data name="SoundCheck_EmptyTitle" xml:space="preserve">
+    <value>No music to check</value>
+  </data>
+  <data name="SoundCheck_Empty" xml:space="preserve">
+    <value>The zone's program has no entries with music yet.</value>
+  </data>
+  <data name="SoundCheck_NoZone" xml:space="preserve">
+    <value>Choose a zone in the navigation pane first.</value>
+  </data>
+  <data name="SoundCheck_FlaggedSummary" xml:space="preserve">
+    <value>You marked these tracks:
+
+{0}
+
+Check them on the Teams page (Title and clip lets you trim or replace).</value>
+  </data>
+  <data name="Dialog_Close" xml:space="preserve">
+    <value>Close</value>
+  </data>
 </root>

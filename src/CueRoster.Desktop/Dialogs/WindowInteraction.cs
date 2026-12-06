@@ -24,6 +24,9 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
         new InputDialog(title, fields).ShowDialog<IReadOnlyList<string>?>(owner);
 
     /// <inheritdoc />
+    public Task ShowSoundCheckAsync(SoundCheckViewModel check) => new SoundCheckDialog(check).ShowDialog(owner);
+
+    /// <inheritdoc />
     public Task ShowShortcutsAsync(IReadOnlyList<ShortcutLine> lines) => new ShortcutsDialog(lines).ShowDialog(owner);
 
     /// <inheritdoc />

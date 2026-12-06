@@ -1256,4 +1256,65 @@ Starte på nytt nå?</value>
   <data name="Hall_Searching" xml:space="preserve">
     <value>Leter … PC-er som deler, dukker opp i listen.</value>
   </data>
+  <data name="Hall_BreakEndsIn" xml:space="preserve">
+    <value>Ferdig om {0}</value>
+  </data>
+  <data name="Hall_BreakOver" xml:space="preserve">
+    <value>Over tiden {0}</value>
+  </data>
+  <data name="Break_Planned" xml:space="preserve">
+    <value>Planlagt {0}</value>
+  </data>
+  <data name="Break_Ending" xml:space="preserve">
+    <value>Under ett minutt igjen: rop opp neste lag.</value>
+  </data>
+  <data name="Break_Over" xml:space="preserve">
+    <value>Pausen har gått over planlagt lengde.</value>
+  </data>
+  <data name="SoundCheck_Title" xml:space="preserve">
+    <value>Lydsjekk</value>
+  </data>
+  <data name="SoundCheck_Tip" xml:space="preserve">
+    <value>Spiller de første sekundene av hvert spor i sonen på hodetelefonene, ett etter ett, så feil, stille eller forvrengte filer oppdages før eventet.</value>
+  </data>
+  <data name="SoundCheck_Hint" xml:space="preserve">
+    <value>De første 10 sekundene av hvert spor, på hodetelefonene (forhåndslytting). Marker spor som høres feil ut; de markerte listes når du lukker.</value>
+  </data>
+  <data name="SoundCheck_Start" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="SoundCheck_Previous" xml:space="preserve">
+    <value>Forrige spor</value>
+  </data>
+  <data name="SoundCheck_Next" xml:space="preserve">
+    <value>Neste spor</value>
+  </data>
+  <data name="SoundCheck_Flag" xml:space="preserve">
+    <value>Marker</value>
+  </data>
+  <data name="SoundCheck_FlagHint" xml:space="preserve">
+    <value>Markerer sporet som spiller som et problem (klikk igjen for å fjerne)</value>
+  </data>
+  <data name="SoundCheck_Progress" xml:space="preserve">
+    <value>Spor {0} av {1} · {2} markert</value>
+  </data>
+  <data name="SoundCheck_EmptyTitle" xml:space="preserve">
+    <value>Ingen musikk å sjekke</value>
+  </data>
+  <data name="SoundCheck_Empty" xml:space="preserve">
+    <value>Programmet i sonen har ingen innslag med musikk ennå.</value>
+  </data>
+  <data name="SoundCheck_NoZone" xml:space="preserve">
+    <value>Velg en sone i navigasjonen først.</value>
+  </data>
+  <data name="SoundCheck_FlaggedSummary" xml:space="preserve">
+    <value>Du markerte disse sporene:
+
+{0}
+
+Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
+  </data>
+  <data name="Dialog_Close" xml:space="preserve">
+    <value>Lukk</value>
+  </data>
 </root>

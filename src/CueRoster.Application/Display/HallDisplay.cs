@@ -39,6 +39,13 @@ public sealed record HallDisplay(
     /// </summary>
     public ShowPosition? Position { get; init; }
 
+    /// <summary>
+    /// Gets how long is left of the break on the floor (negative when it runs
+    /// over), or <see langword="null"/>. Sent as a span, not a time of day, so
+    /// another computer's clock does not matter.
+    /// </summary>
+    public TimeSpan? BreakRemaining { get; init; }
+
     /// <summary>Gets the team whose music plays in the warm-up area, or <see langword="null"/>.</summary>
     public string? WarmUp { get; init; }
 }
@@ -85,6 +92,7 @@ public sealed class GetHallDisplayHandler(IEventSession session, ShowPlayer play
             schedule.Delay, session.CurrentOperator.Machine)
         {
             Position = ShowPosition.From(evt, status),
+            BreakRemaining = BreakCountdown.From(evt, status, time.GetLocalNow())?.Remaining,
             WarmUp = warmUp.GetStatus() is { IsPlaying: true, Title: { } team } ? team : null,
         });
     }

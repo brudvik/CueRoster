@@ -73,6 +73,8 @@
             <StackPanel Orientation="Horizontal">
             <ctl:RibbonButton Icon="{StaticResource Icon.Check}" Label="{loc:Localize Cmd_Check}" Command="{Binding ShowCheckCommand}"
                               ToolTip.Tip="{loc:Localize Tip_Check}" />
+            <ctl:RibbonButton Icon="{StaticResource Icon.Headphones}" Label="{loc:Localize SoundCheck_Title}" Command="{Binding SoundCheckCommand}"
+                              ToolTip.Tip="{loc:Localize SoundCheck_Tip}" />
             <ctl:RibbonButton Icon="{StaticResource Icon.Screen}" Label="{loc:Localize Cmd_HallScreen}" Command="{Binding OpenHallScreenCommand}"
                               ToolTip.Tip="{loc:Localize Tip_HallScreen}" />
             <Panel>

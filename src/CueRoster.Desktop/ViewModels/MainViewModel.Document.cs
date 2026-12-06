@@ -99,7 +99,7 @@ public sealed partial class MainViewModel
     {
         foreach (var command in new[] { SaveCommand, SaveAsCommand, CloseCommand, RenameEventCommand, SetOperatorCommand, SaveZonePackageCommand,
                      ToggleLockCommand, UndoCommand, RedoCommand, PrintProgramCommand, ExportChangeLogCommand, PrintSpeakerScriptCommand,
-                     PrintTimeReportCommand })
+                     PrintTimeReportCommand, SoundCheckCommand })
         {
             command.RaiseCanExecuteChanged();
         }
