@@ -116,6 +116,16 @@ public sealed partial class CompetitionEvent
 
                     entry.AddTrack(track, index: null);
                 }
+
+                if (storedEntry.Sequence is { } sequence)
+                {
+                    entry.Sequence = new EntrySequence(
+                        sequence.StartDelay,
+                        [.. Stored(sequence.Transitions).Select(t => new TrackTransition(new TrackId(t.Track), t.Duration, t.Crossfade))],
+                        sequence.FadeOut,
+                        [.. Stored(sequence.CuePoints).Select(c => new CuePoint(c.Id, new TrackId(c.Track), c.At, c.Name))])
+                        .Validated(entry);
+                }
             }
         }
     }

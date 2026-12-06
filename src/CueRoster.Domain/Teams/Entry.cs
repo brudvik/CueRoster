@@ -41,6 +41,12 @@ public sealed class Entry
     /// <summary>Gets what the speaker says when the entry is announced, or <see langword="null"/> when nothing is written.</summary>
     public string? Announcement { get; internal set; }
 
+    /// <summary>
+    /// Gets how the tracks run on their own after GO (waits, transitions, fade
+    /// and cue points), or <see langword="null"/> when each track needs its own GO.
+    /// </summary>
+    public EntrySequence? Sequence { get; internal set; }
+
     /// <summary>Gets the tracks in playing order.</summary>
     public IReadOnlyList<Track> Tracks => _tracks.AsReadOnly();
 

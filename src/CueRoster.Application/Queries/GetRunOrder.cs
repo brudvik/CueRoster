@@ -37,6 +37,7 @@ public sealed record RunOrderLine(ProgramItemId Item, ProgramItemKind Kind, stri
 /// <param name="Tracks">The tracks in playing order.</param>
 /// <param name="Club">The team's club, if any.</param>
 /// <param name="Announcement">What the speaker says, if written.</param>
+/// <param name="Sequence">How the tracks run after GO, or <see langword="null"/> when each needs its own GO.</param>
 public sealed record EntryView(
     EntryId Entry,
     TeamId Team,
@@ -48,7 +49,8 @@ public sealed record EntryView(
     TimeSpan? Overrun,
     IReadOnlyList<TrackView> Tracks,
     string? Club = null,
-    string? Announcement = null);
+    string? Announcement = null,
+    Domain.Teams.EntrySequence? Sequence = null);
 
 /// <summary>A track as shown in a run order.</summary>
 /// <param name="Track">The track's identifier.</param>
@@ -95,5 +97,6 @@ public sealed class GetRunOrderHandler(IEventSession session) : EventQueryHandle
                     track.Start, track.EffectiveDuration, track.Asset.Duration))
                 .ToList(),
             evt.GetTeam(entry.TeamId).Club,
-            entry.Announcement);
+            entry.Announcement,
+            entry.Sequence);
 }

@@ -1,5 +1,6 @@
 using CueRoster.Domain.Music;
 using CueRoster.Domain.Snapshots;
+using CueRoster.Domain.Teams;
 
 namespace CueRoster.Domain;
 
@@ -32,7 +33,8 @@ public sealed partial class CompetitionEvent
                             entry.Tracks.Select(track => new TrackSnapshot(
                                     track.Id.Value, track.Title, ToSnapshot(track.Asset), track.Start, track.End))
                                 .ToList(),
-                            entry.Announcement))
+                            entry.Announcement,
+                            ToSnapshot(Current(entry))))
                         .ToList()))
                 .ToList(),
             // Run orders follow the display order of zones, so the file reads naturally.
@@ -63,4 +65,11 @@ public sealed partial class CompetitionEvent
     private static AudioAssetSnapshot ToSnapshot(AudioAsset asset) =>
         new(asset.ContentHash, asset.FileName, asset.Duration, asset.Loudness?.Integrated, asset.Loudness?.Peak,
             asset.Loudness?.LeadingSilence, asset.Loudness?.TrailingSilence);
+
+    private static SequenceSnapshot? ToSnapshot(EntrySequence? sequence) =>
+        sequence is null ? null : new SequenceSnapshot(
+            sequence.StartDelay,
+            [.. sequence.Transitions.Select(t => new TransitionSnapshot(t.Track.Value, t.Duration, t.Crossfade))],
+            sequence.FadeOut,
+            [.. sequence.CuePoints.Select(c => new CuePointSnapshot(c.Id, c.Track.Value, c.At, c.Name))]);
 }

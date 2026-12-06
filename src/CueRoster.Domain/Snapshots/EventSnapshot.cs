@@ -62,9 +62,31 @@ public sealed record TeamSnapshot(Guid Id, string Name, string? Club, IReadOnlyL
 /// <param name="MaxDuration">The maximum time, if any.</param>
 /// <param name="Tracks">The tracks in playing order.</param>
 /// <param name="Announcement">What the speaker says, if written (missing in older files).</param>
+/// <param name="Sequence">How the tracks run after GO, if set up (missing in older files).</param>
 public sealed record EntrySnapshot(
     Guid Id, string Title, string? Category, TimeSpan? MaxDuration, IReadOnlyList<TrackSnapshot> Tracks,
-    string? Announcement = null);
+    string? Announcement = null, SequenceSnapshot? Sequence = null);
+
+/// <summary>An entry's sequence as plain data.</summary>
+/// <param name="StartDelay">The wait between GO and the first track.</param>
+/// <param name="Transitions">The transitions into the tracks after the first.</param>
+/// <param name="FadeOut">The fade at the end of the last track, if any.</param>
+/// <param name="CuePoints">The named moments in the tracks.</param>
+public sealed record SequenceSnapshot(
+    TimeSpan StartDelay, IReadOnlyList<TransitionSnapshot> Transitions, TimeSpan? FadeOut, IReadOnlyList<CuePointSnapshot> CuePoints);
+
+/// <summary>A transition into a track as plain data.</summary>
+/// <param name="Track">The track it leads into.</param>
+/// <param name="Duration">The pause, or the overlap of a crossfade.</param>
+/// <param name="Crossfade">Whether the tracks overlap.</param>
+public sealed record TransitionSnapshot(Guid Track, TimeSpan Duration, bool Crossfade);
+
+/// <summary>A cue point as plain data.</summary>
+/// <param name="Id">The cue point's identity.</param>
+/// <param name="Track">The track it belongs to.</param>
+/// <param name="At">The position in the music file.</param>
+/// <param name="Name">What happens.</param>
+public sealed record CuePointSnapshot(Guid Id, Guid Track, TimeSpan At, string Name);
 
 /// <summary>A track as plain data.</summary>
 /// <param name="Id">The track identifier.</param>
