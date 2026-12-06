@@ -103,8 +103,9 @@ public sealed record ShowSignal(
 
 /// <summary>
 /// Sends show signals on to other equipment, such as a lighting desk. Every
-/// registered output receives every signal, on the thread that raised it:
-/// return quickly, and never throw (a failing output must not stop the show).
+/// registered output receives every signal, in order, on a thread of its own
+/// (see <see cref="ShowSignalRelay"/>): it may block on the network or a
+/// driver without holding up the music. An exception is swallowed.
 /// </summary>
 public interface IShowSignalOutput
 {
@@ -113,11 +114,14 @@ public interface IShowSignalOutput
     void Send(ShowSignal signal);
 }
 
-/// <summary>Passes the player's signals to every <see cref="IShowSignalOutput"/>.</summary>
+/// <summary>
+/// Passes the player's signals to every <see cref="IShowSignalOutput"/>, each
+/// through a queue of its own, so the player never waits for equipment.
+/// </summary>
 public sealed class ShowSignalRelay : IDisposable
 {
     private readonly ShowPlayer _player;
-    private readonly IReadOnlyList<IShowSignalOutput> _outputs;
+    private readonly IReadOnlyList<ShowSignalQueue> _outputs;
     private readonly Queue<ShowSignal> _sent = new();
     private readonly Lock _gate = new();
 
@@ -128,12 +132,19 @@ public sealed class ShowSignalRelay : IDisposable
     {
         ArgumentNullException.ThrowIfNull(player);
         _player = player;
-        _outputs = [.. outputs];
+        _outputs = [.. outputs.Select(output => new ShowSignalQueue(output))];
         _player.Signal += OnSignal;
     }
 
-    /// <summary>Stops listening.</summary>
-    public void Dispose() => _player.Signal -= OnSignal;
+    /// <summary>Stops listening and lets the outputs send what is still queued.</summary>
+    public void Dispose()
+    {
+        _player.Signal -= OnSignal;
+        foreach (var output in _outputs)
+        {
+            output.Dispose();
+        }
+    }
 
     /// <summary>Sends a signal that does not come from the player, such as a test or a rehearsal's.</summary>
     /// <param name="signal">The signal.</param>
@@ -158,18 +169,11 @@ public sealed class ShowSignalRelay : IDisposable
             {
                 _sent.Dequeue();
             }
-        }
 
-        foreach (var output in _outputs)
-        {
-            try
+            // Under the lock, so every output gets signals in the order of the log. Adding never blocks.
+            foreach (var output in _outputs)
             {
-                output.Send(signal);
-            }
-#pragma warning disable CA1031 // An output is outside equipment: whatever it throws, the show goes on.
-            catch (Exception)
-#pragma warning restore CA1031
-            {
+                output.Add(signal);
             }
         }
     }

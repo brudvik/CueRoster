@@ -393,6 +393,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Show outputs never hold up the music: every output (OSC, MIDI, timecode)
+  gets the signals on a queue and thread of its own. Before, looking up an
+  OSC receiver by name or a slow MIDI driver could stall playback for a
+  moment, and a hanging receiver delayed the others.
 - Timecode follows a jump in the music: moving the play position sends a new
   `Seeked` signal (OSC `/seek`, MIDI base note + 13), and timecode jumps as
   far. In a sequence, cue points jumped past are not fired all at once, a jump

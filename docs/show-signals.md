@@ -125,9 +125,11 @@ timecode's own settings restarts it where the show is.
 ## Adding an output
 
 Implement `IShowSignalOutput` and register it in the service collection; the
-`ShowSignalRelay` passes every signal to every output. `Send` runs on the
-thread that raised the signal (often the playback timer): return quickly, and
-do slow work (network, serial ports) on a queue of your own. An exception from
-an output is swallowed, so a failing lighting desk never stops the music.
+`ShowSignalRelay` passes every signal to every output. Each output has a
+queue and a thread of its own, so `Send` may block on the network or a driver
+(a name lookup, a slow MIDI interface) without holding up the music or the
+other outputs; signals arrive in the order they were raised, and their `At`
+says when that was. An exception from an output is swallowed, so a failing
+lighting desk never stops the music.
 
 The latest 100 signals can also be read with the `GetRecentSignals` query.
