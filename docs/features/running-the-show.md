@@ -16,6 +16,17 @@ program. The button says what it will start, such as "Northern Lights Drill
 sequence, or the music after a stop in a sequence. GO on a break passes the
 break.
 
+While nothing plays, the card above GO says what happens next:
+
+- **Ready for the next team**: GO starts the next entry.
+- **"Northern Lights Drill is not done"**, with an orange border: the team
+  is still on the floor and GO starts its next track. This shows for an entry
+  whose tracks each wait for their own GO, or after a fade out in the middle
+  of a performance.
+- **Nothing to play yet**: the zone's program is empty. GO is greyed out.
+- **The program is done**: everything has been played. GO is greyed out;
+  use Back or double-click a line to play something again.
+
 To change what GO starts, **double-click** a line in the program, or select
 it and press **Set as next** on the Program tab. Every track also has its own
 play button in the program, so a single track can be played by hand at any
@@ -40,9 +51,14 @@ The **level meter** under it shows the sound that goes out, in dB.
 |---|---|---|
 | Back | Page Up (clicker) | Moves GO one cue back, without changing what plays |
 | Pause | | Pauses; while paused the button shows play and is called Resume |
-| Fade out | Esc | Fades out what plays |
+| Fade out | Esc twice | Fades out what plays |
 | Stop | | Stops at once |
 | Skip | | Moves GO one cue forward (skips a cue), without changing what plays |
+
+**Escape must be pressed twice** to fade out: most people press Escape to
+close something, and one stray press must never fade a team's music. After
+the first press the panel says "Press Esc again to fade out"; a second press
+within two seconds fades out.
 
 ## The schedule
 

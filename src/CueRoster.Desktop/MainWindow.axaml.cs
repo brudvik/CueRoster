@@ -91,8 +91,8 @@ public sealed partial class MainWindow : Window
         }
         else if (e.Key == Key.Escape)
         {
-            vm.Playback.FadeOutCommand.TryExecute();
-            e.Handled = true;
+            // Twice to fade out: a single Escape is often meant to close something.
+            e.Handled = vm.Playback.PressEscape();
         }
         else if (vm.Settings.PresenterKeys && !vm.IsBackstageOpen && e.Key is Key.PageDown or Key.PageUp)
         {

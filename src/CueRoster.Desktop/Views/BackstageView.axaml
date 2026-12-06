@@ -78,15 +78,34 @@
             <ComboBox Grid.Row="1" Grid.Column="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
             <TextBlock Grid.Row="2" Classes="ink" Text="{loc:Localize Settings_Device}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
-            <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding Device}"
-                      HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
+            <!-- Each output has a chime button, so the operator hears which speakers it is -->
+            <DockPanel Grid.Row="2" Grid.Column="1">
+              <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{loc:Localize Cmd_TestSound}" Command="{Binding TestDeviceCommand}"
+                      ToolTip.Tip="{loc:Localize Tip_TestSound}" />
+              <ComboBox ItemsSource="{Binding Devices}" SelectedItem="{Binding Device}"
+                        HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
+            </DockPanel>
             <TextBlock Grid.Row="3" Classes="ink" Text="{loc:Localize Settings_Preview}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
-            <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding PreviewDevices}" SelectedItem="{Binding PreviewDevice}"
-                      HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
+            <StackPanel Grid.Row="3" Grid.Column="1" Spacing="4">
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{loc:Localize Cmd_TestSound}" Command="{Binding TestPreviewCommand}"
+                        ToolTip.Tip="{loc:Localize Tip_TestSound}" />
+                <ComboBox ItemsSource="{Binding PreviewDevices}" SelectedItem="{Binding PreviewDevice}"
+                          HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
+              </DockPanel>
+              <TextBlock Classes="warning" Text="{loc:Localize Settings_PreviewIsShow}" TextWrapping="Wrap" IsVisible="{Binding PreviewIsShowOutput}" />
+            </StackPanel>
             <TextBlock Grid.Row="4" Classes="ink" Text="{loc:Localize Settings_WarmUp}" VerticalAlignment="Center" TextWrapping="Wrap" Margin="0,0,12,0" />
-            <ComboBox Grid.Row="4" Grid.Column="1" ItemsSource="{Binding WarmUpDevices}" SelectedItem="{Binding WarmUpDevice}"
-                      HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}"
-                      ToolTip.Tip="{loc:Localize Settings_WarmUpHint}" />
+            <StackPanel Grid.Row="4" Grid.Column="1" Spacing="4">
+              <DockPanel>
+                <Button DockPanel.Dock="Right" Margin="8,0,0,0" Content="{loc:Localize Cmd_TestSound}" Command="{Binding TestWarmUpCommand}"
+                        ToolTip.Tip="{loc:Localize Tip_TestSound}" />
+                <ComboBox ItemsSource="{Binding WarmUpDevices}" SelectedItem="{Binding WarmUpDevice}"
+                          HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}"
+                          ToolTip.Tip="{loc:Localize Settings_WarmUpHint}" />
+              </DockPanel>
+              <TextBlock Classes="warning" Text="{loc:Localize Settings_WarmUpIsShow}" TextWrapping="Wrap" IsVisible="{Binding WarmUpIsShowOutput}" />
+            </StackPanel>
             <CheckBox Grid.Row="5" Grid.Column="1" IsChecked="{Binding NormalizeLoudness}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_Normalize}" TextWrapping="Wrap" />
             </CheckBox>

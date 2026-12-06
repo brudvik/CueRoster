@@ -10,6 +10,11 @@ moments in the music.
 
 ![The Sequence window](../images/sequence.png)
 
+When an entry gets its second track, CueRoster asks whether the tracks
+should play straight after each other. **Yes** turns on a plain sequence (no
+waits or fades), so one GO plays the whole performance; **No** leaves each
+track waiting for its own GO.
+
 Select an entry on the Teams page and press **Sequence** to open the window.
 Turn on **Runs as a sequence** to use it. The program then marks the entry
 with SEQUENCE.

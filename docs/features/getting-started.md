@@ -92,6 +92,9 @@ computer, not in the event:
 - **Preview output**: headphones, so you can listen to a track without the
   hall hearing it.
 - **Warm-up output**: speakers in the warm-up area.
+- **Test sound** next to each output plays a short chime on it, so you hear
+  which speakers or headphones it is. If the preview or warm-up output is the
+  same as the sound output, a warning says so: the hall would hear it.
 - **Equal loudness** (EBU R128): plays every track at the same loudness, so
   a quiet recording and a loud one sound alike. It is on by default.
 - **Presenter clicker**: Page Down is GO and Page Up steps back.
@@ -108,7 +111,7 @@ Press **F1** at any time for the overview. The most important keys:
 | Key | Does |
 |---|---|
 | Space | GO: start the next cue of the program |
-| Esc | Fade out what plays |
+| Esc, twice | Fade out what plays |
 | Ctrl+1 … 9 | Play favorite 1 to 9 |
 | Page Down / Page Up | GO and back from a presenter clicker (turn on in the settings) |
 | Ctrl+Z / Ctrl+Y | Undo / redo |

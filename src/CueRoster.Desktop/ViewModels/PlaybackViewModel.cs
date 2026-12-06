@@ -38,7 +38,7 @@ public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
     public PlaybackViewModel(UiContext context)
         : base(context)
     {
-        GoCommand = Command(GoAsync, () => _hasEvent && _selectedZone is not null);
+        GoCommand = Command(GoAsync, () => _hasEvent && _selectedZone is not null && _hasNext);
         BackCommand = Command(() => Context.Send(new StepBack()), () => _hasEvent);
         SkipCommand = Command(() => Context.Send(new StepForward()), () => _hasEvent);
         PauseCommand = Command(() => Context.Send(new TogglePause()), () => !IsIdle);
@@ -128,6 +128,7 @@ public sealed partial class PlaybackViewModel : PageViewModel, IDisposable
         }
 
         _lastNextItem = null;
+        _describeDue = true;
         GoCommand.RaiseCanExecuteChanged();
         BackCommand.RaiseCanExecuteChanged();
         SkipCommand.RaiseCanExecuteChanged();

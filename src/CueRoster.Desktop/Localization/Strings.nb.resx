@@ -661,7 +661,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Innstillinger for denne maskinen</value>
   </data>
   <data name="Status_Keys" xml:space="preserve">
-    <value>Mellomrom = GO · Esc = fade ut · F1 = alle taster</value>
+    <value>Mellomrom = GO · Esc to ganger = ton ut · F1 = alle taster</value>
   </data>
   <data name="Status_Locked" xml:space="preserve">
     <value>Oppsett låst</value>
@@ -1121,7 +1121,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>GO: start neste spor i programmet</value>
   </data>
   <data name="Keys_Fade" xml:space="preserve">
-    <value>Fade ut det som spilles</value>
+    <value>Ton ut det som spiller (trykk Esc to ganger)</value>
   </data>
   <data name="Keys_Favorites" xml:space="preserve">
     <value>Spill favoritt 1 til 9, slik de er nummerert i listen</value>
@@ -1808,5 +1808,47 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   </data>
   <data name="Favorite_TipKey" xml:space="preserve">
     <value>Klikk for å spille, gi nytt navn eller fjerne den. {0} spiller den med en gang.</value>
+  </data>
+  <data name="PlayThrough_Title" xml:space="preserve">
+    <value>Flere låter</value>
+  </data>
+  <data name="PlayThrough_Ask" xml:space="preserve">
+    <value>{0} har nå {1} låter. Skal de spilles rett etter hverandre (én forestilling, ett GO)?
+
+Ja: GO starter første låt, og resten følger av seg selv.
+Nei: hver låt venter på sitt eget GO.</value>
+  </data>
+  <data name="Playback_ContinueTitle" xml:space="preserve">
+    <value>{0} er ikke ferdig</value>
+  </data>
+  <data name="Playback_ContinueText" xml:space="preserve">
+    <value>Neste låt: {0}. Trykk GO når laget er klart for den.</value>
+  </data>
+  <data name="Playback_EmptyTitle" xml:space="preserve">
+    <value>Ingenting å spille ennå</value>
+  </data>
+  <data name="Playback_EmptyText" xml:space="preserve">
+    <value>Programmet for denne sonen er tomt. Legg til innslag på Program-siden, så starter GO dem i rekkefølge.</value>
+  </data>
+  <data name="Playback_EndedTitle" xml:space="preserve">
+    <value>Programmet er ferdig</value>
+  </data>
+  <data name="Playback_EndedText" xml:space="preserve">
+    <value>Alt er spilt. Bruk Tilbake, eller dobbeltklikk en linje i programmet, for å spille noe på nytt.</value>
+  </data>
+  <data name="Playback_EscapeAgain" xml:space="preserve">
+    <value>Trykk Esc igjen for å tone ut</value>
+  </data>
+  <data name="Cmd_TestSound" xml:space="preserve">
+    <value>Test lyden</value>
+  </data>
+  <data name="Tip_TestSound" xml:space="preserve">
+    <value>Spiller en kort ringelyd på denne utgangen, så du hører hvilke høyttalere eller hodetelefoner det er</value>
+  </data>
+  <data name="Settings_PreviewIsShow" xml:space="preserve">
+    <value>Dette er samme utgang som showet. Forhåndslytting ville blitt hørt i hallen, så den er slått av. Velg hodetelefonene dine.</value>
+  </data>
+  <data name="Settings_WarmUpIsShow" xml:space="preserve">
+    <value>Dette er samme utgang som showet: oppvarmingsmusikk ville spilt i hallen. Velg en annen utgang.</value>
   </data>
 </root>

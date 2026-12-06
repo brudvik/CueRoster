@@ -661,7 +661,7 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
     <value>Settings for this computer</value>
   </data>
   <data name="Status_Keys" xml:space="preserve">
-    <value>Space = GO · Esc = fade out · F1 = all keys</value>
+    <value>Space = GO · Esc twice = fade out · F1 = all keys</value>
   </data>
   <data name="Status_Locked" xml:space="preserve">
     <value>Setup locked</value>
@@ -1121,7 +1121,7 @@ Trim the silence away? A little of it is kept.</value>
     <value>GO: start the next cue of the program</value>
   </data>
   <data name="Keys_Fade" xml:space="preserve">
-    <value>Fade out what plays</value>
+    <value>Fade out what plays (press Esc twice)</value>
   </data>
   <data name="Keys_Favorites" xml:space="preserve">
     <value>Play favorite 1 to 9, as numbered in the list</value>
@@ -1808,5 +1808,47 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   </data>
   <data name="Favorite_TipKey" xml:space="preserve">
     <value>Click to play, rename or remove it. {0} plays it at once.</value>
+  </data>
+  <data name="PlayThrough_Title" xml:space="preserve">
+    <value>Several tracks</value>
+  </data>
+  <data name="PlayThrough_Ask" xml:space="preserve">
+    <value>{0} now has {1} tracks. Should they play straight after each other (one performance, one GO)?
+
+Yes: GO starts the first track and the rest follow on by themselves.
+No: each track waits for its own GO.</value>
+  </data>
+  <data name="Playback_ContinueTitle" xml:space="preserve">
+    <value>{0} is not done</value>
+  </data>
+  <data name="Playback_ContinueText" xml:space="preserve">
+    <value>Next track: {0}. Press GO when the team is ready for it.</value>
+  </data>
+  <data name="Playback_EmptyTitle" xml:space="preserve">
+    <value>Nothing to play yet</value>
+  </data>
+  <data name="Playback_EmptyText" xml:space="preserve">
+    <value>The program for this zone is empty. Add entries on the Program page, then GO starts them in order.</value>
+  </data>
+  <data name="Playback_EndedTitle" xml:space="preserve">
+    <value>The program is done</value>
+  </data>
+  <data name="Playback_EndedText" xml:space="preserve">
+    <value>Everything has been played. Use Back, or double-click a line in the program, to play something again.</value>
+  </data>
+  <data name="Playback_EscapeAgain" xml:space="preserve">
+    <value>Press Esc again to fade out</value>
+  </data>
+  <data name="Cmd_TestSound" xml:space="preserve">
+    <value>Test sound</value>
+  </data>
+  <data name="Tip_TestSound" xml:space="preserve">
+    <value>Plays a short chime on this output, so you hear which speakers or headphones it is</value>
+  </data>
+  <data name="Settings_PreviewIsShow" xml:space="preserve">
+    <value>This is the same output as the show. Listening ahead would be heard in the hall, so it is turned off. Choose your headphones.</value>
+  </data>
+  <data name="Settings_WarmUpIsShow" xml:space="preserve">
+    <value>This is the same output as the show: warm-up music would play in the hall. Choose another output.</value>
   </data>
 </root>

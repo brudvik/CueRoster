@@ -7,7 +7,24 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- When an entry gets its second track, CueRoster asks whether the tracks
+  play straight after each other on one GO (a plain sequence) or each on its
+  own GO.
+- A **Test sound** button next to each sound output in the settings plays a
+  short chime on it, and a warning shows when the preview or warm-up output
+  is the show's own output.
+
 ### Changed
+
+- While nothing plays, the card above GO says what GO does next: the next
+  team, the next track of a team that is not done (with a warning border),
+  an empty program or the end of it. GO is greyed out when there is nothing
+  to start.
+- Escape must be pressed twice, within two seconds, to fade out. The first
+  press shows "Press Esc again to fade out", so a stray Escape never fades a
+  team's music.
 
 - The pause button shows play, and is called Resume on the ribbon, while
   the music is paused, so the operator sees how to go on.

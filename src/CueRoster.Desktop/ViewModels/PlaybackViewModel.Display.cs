@@ -98,7 +98,7 @@ public sealed partial class PlaybackViewModel
         var status = await Context.Query(new GetPlaybackStatus()).ConfigureAwait(true);
         Apply(status);
         await ApplyWaveformAsync(status).ConfigureAwait(true);
-        if (status.NextItem != _lastNextItem || status.NextTrackIndex != _lastNextTrack || status.CurrentItem != _lastCurrentItem)
+        if (_describeDue || status.NextItem != _lastNextItem || status.NextTrackIndex != _lastNextTrack || status.CurrentItem != _lastCurrentItem)
         {
             _lastNextItem = status.NextItem;
             _lastNextTrack = status.NextTrackIndex;
@@ -134,30 +134,5 @@ public sealed partial class PlaybackViewModel
             FadeOutCommand.RaiseCanExecuteChanged();
             StopCommand.RaiseCanExecuteChanged();
         }
-    }
-
-    private async Task<string> DescribeNextAsync(PlaybackStatus status)
-    {
-        if (status.Zone is not { } zone)
-        {
-            return string.Empty;
-        }
-
-        if (status.NextItem is not { } next)
-        {
-            return Localizer.Get("Playback_NoNext");
-        }
-
-        var view = await Context.Query(new GetRunOrder(zone)).ConfigureAwait(true);
-        var line = view.Lines.FirstOrDefault(l => l.Item == next);
-        if (line?.Entry is not { } entry)
-        {
-            return line?.BreakLabel ?? string.Empty;
-        }
-
-        var text = $"{entry.TeamName} – {entry.Title}";
-        return entry.Tracks.Count > 1
-            ? $"{text} · {Localizer.Format("Playback_TrackOf", status.NextTrackIndex + 1, entry.Tracks.Count)}"
-            : text;
     }
 }

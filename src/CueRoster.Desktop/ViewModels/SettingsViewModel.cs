@@ -13,9 +13,10 @@ public sealed record SettingChoice(string? Value, string Label);
 
 /// <summary>
 /// The settings on the File page: language, light or dark mode and the sound
-/// output. They belong to this computer and are saved at once.
+/// output. They belong to this computer and are saved at once. Testing the
+/// outputs is in <c>SettingsViewModel.Outputs.cs</c>.
 /// </summary>
-public sealed class SettingsViewModel : PageViewModel
+public sealed partial class SettingsViewModel : PageViewModel
 {
     private readonly IAudioDevices _devices;
     private readonly Action<ThemeChoice> _applyTheme;
@@ -47,6 +48,7 @@ public sealed class SettingsViewModel : PageViewModel
             new("light", Localizer.Get("Cmd_Light")),
             new("dark", Localizer.Get("Cmd_Dark")),
         ];
+        CreateOutputChecks();
     }
 
     /// <summary>Gets the languages.</summary>

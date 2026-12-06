@@ -5,7 +5,7 @@
   transport buttons, preview and warm-up badges, the sound section (MixerPanel) and the favorites
   (FavoritesPanel), and standby for another computer (StandbyPanel). When nothing plays, a card says what GO will start; with
   no zone chosen, a card says to choose one.
-  Space is GO and Escape fades out anywhere in the window (MainWindow.axaml.cs).
+  Space is GO and Escape pressed twice fades out anywhere in the window (MainWindow.axaml.cs).
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -47,12 +47,26 @@
         </StackPanel>
       </Border>
 
-      <!-- Empty state: ready, nothing plays -->
-      <Border Classes="card" IsVisible="{Binding ShowReady}" Padding="16,20" Margin="0,6,0,0">
+      <!-- Nothing plays: ready for the next team, a team that is not done (warning
+           border: its next track needs GO), an empty program or its end -->
+      <Border Classes="card" IsVisible="{Binding ShowReady}" Padding="16,20" Margin="0,6,0,0"
+              BorderThickness="2" Classes.continuing="{Binding IsContinuing}">
+        <Border.Styles>
+          <!-- Set by style, not on the element: only a team that is not done gets the warning border -->
+          <Style Selector="Border.card">
+            <Setter Property="BorderBrush" Value="Transparent" />
+          </Style>
+          <Style Selector="Border.card.continuing">
+            <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.WarningBrush}" />
+          </Style>
+          <Style Selector="TextBlock.emptyTitle.warning">
+            <Setter Property="Foreground" Value="{DynamicResource CueRoster.WarningBrush}" />
+          </Style>
+        </Border.Styles>
         <StackPanel Spacing="10">
           <Border Classes="emptyIcon small"><Path Data="{StaticResource Icon.Music}" /></Border>
-          <TextBlock Classes="emptyTitle" Text="{loc:Localize Playback_ReadyTitle}" />
-          <TextBlock Classes="emptyText" Text="{loc:Localize Playback_ReadyText}" />
+          <TextBlock Classes="emptyTitle" Text="{Binding ReadyTitle}" Classes.warning="{Binding IsContinuing}" />
+          <TextBlock Classes="emptyText" Text="{Binding ReadyText}" />
         </StackPanel>
       </Border>
 
@@ -182,6 +196,10 @@
           <Path Data="{StaticResource Icon.Skip}" />
         </Button>
       </UniformGrid>
+
+      <!-- After one Escape while music plays: a second one fades out -->
+      <TextBlock Text="{loc:Localize Playback_EscapeAgain}" IsVisible="{Binding IsEscapeArmed}" Classes="warning"
+                 HorizontalAlignment="Center" TextWrapping="Wrap" TextAlignment="Center" />
 
       <!-- Preview on headphones: only the operator hears it -->
       <Border Classes="badge" IsVisible="{Binding IsPreviewing}" Padding="8,4">
