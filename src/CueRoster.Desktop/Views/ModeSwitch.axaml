@@ -24,7 +24,7 @@
   <Panel>
     <!-- The track: the frame's light colour, faint, so it is recessed in both light and dark -->
     <Border Background="{DynamicResource CueRoster.FrameMutedBrush}" Opacity="0.14" CornerRadius="7" />
-    <StackPanel Orientation="Horizontal" Spacing="2" Margin="3">
+    <StackPanel Orientation="Horizontal" Spacing="2" Margin="2">
       <Button Theme="{StaticResource ModeSwitchButton}" Classes.selected="{Binding Mode.IsPrepareMode}"
               Command="{Binding PrepareModeCommand}" ToolTip.Tip="{loc:Localize Tip_ModePrepare}">
         <StackPanel Orientation="Horizontal" Spacing="7">

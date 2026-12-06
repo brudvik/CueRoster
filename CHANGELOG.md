@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-07
+
 ### Added
 
 - When an entry gets its second track, CueRoster asks whether the tracks
@@ -31,6 +33,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   it is shown.
 - Every line on the Check page has a button that fixes it or goes where it
   can be fixed, and a double-click opens the entry or zone.
+- Feature pages and screenshots for the new event dialog, the first steps
+  of an empty program and Run the show; the other screenshots show the
+  new ribbon and settings.
 
 ### Changed
 
@@ -65,7 +70,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   The program then fills the whole desk instead of sitting on a sheet with
   margins. The switch sits in a recessed track like the tabs beside it, with
   an icon per mode and a dot while the show runs.
-
 - The pause button shows play, and is called Resume on the ribbon, while
   the music is paused, so the operator sees how to go on.
 - A click on a favorite opens its choices (play now, rename, remove)
@@ -81,7 +85,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   states no longer repeat their heading in the text.
 - On a narrow window the NEXT and SEQUENCE badges in the program wrap
   instead of running into the playing time.
-
 - The README and the release notes name the Linux download as it is
   published: `CueRosterApp.AppImage`.
 
@@ -550,5 +553,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Saving no longer marks the event as saved when it was changed while the
   music was being copied, and the snapshot is taken before copying starts.
 
-[Unreleased]: https://github.com/brudvik/CueRoster/compare/v0.1.0...HEAD
+[Unreleased]: https://github.com/brudvik/CueRoster/compare/v0.2.0...HEAD
+[0.2.0]: https://github.com/brudvik/CueRoster/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/brudvik/CueRoster/releases/tag/v0.1.0

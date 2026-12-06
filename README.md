@@ -25,18 +25,22 @@ cheerleading, rhythmic gymnastics, figure skating and similar sports.
 ![CueRoster playing a show](docs/images/main-playing.png)
 
 - An **event** has halls, each split into **zones**; one PC runs one zone.
+  A new event asks for its name, date, hall and floors, and then shows the
+  first steps until the show is ready.
 - **Teams** register **entries**, each with one or more music **tracks** and
-  an optional maximum time. Import them from a spreadsheet.
+  an optional maximum time. Import them from a spreadsheet, with start
+  numbers and floors, or drag the music onto an entry.
 - The organiser sets up the whole event and shares it with volunteers, as the
   whole event or as a package for one zone.
 - During the show the operator plays the **program** with one key (GO), can
   go back, start any single track, and switch to **favorites** such as break
-  music without losing the place.
+  music without losing the place. **Run the show** hides everything that
+  edits and shows the next team in large type.
 - **Sequences** play several tracks as one performance, with waits,
   crossfades, fades and cue points for lighting, sound and video.
 - A **hall screen** shows who is on the floor, who is next and who should
-  get ready, and **show outputs** (OSC, MIDI, timecode) drive lighting
-  desks, QLab and video.
+  get ready. Turn on the advanced features for **show outputs** (OSC, MIDI,
+  timecode) that drive lighting desks, QLab and video.
 - Every change made on the day is logged, and can be undone.
 
 The interface feels like Microsoft Word, so first-time volunteers find their
@@ -45,6 +49,14 @@ way. English and Norwegian, light and dark mode, on Windows, Linux and macOS.
 **[See every feature, with screenshots →](docs/features/README.md)**
 
 <table>
+  <tr>
+    <td><a href="docs/features/running-the-show.md#run-the-show-mode"><img src="docs/images/show-mode.png" alt="Run the show"></a></td>
+    <td><a href="docs/features/getting-started.md#the-welcome-page"><img src="docs/images/getting-started.png" alt="The first steps of a new event"></a></td>
+  </tr>
+  <tr>
+    <td align="center"><a href="docs/features/running-the-show.md#run-the-show-mode">Run the show</a></td>
+    <td align="center"><a href="docs/features/getting-started.md#the-welcome-page">From empty event to show</a></td>
+  </tr>
   <tr>
     <td><a href="docs/features/sequences.md"><img src="docs/images/sequence.png" alt="Sequence window"></a></td>
     <td><a href="docs/features/hall-screen.md"><img src="docs/images/hall-active.png" alt="Hall screen"></a></td>
@@ -55,8 +67,9 @@ way. English and Norwegian, light and dark mode, on Windows, Linux and macOS.
   </tr>
 </table>
 
-> **Status:** version 0.1, the first release. The show can be set up and
-> run from start to finish; see the [changelog](CHANGELOG.md) and the
+> **Status:** version 0.2. The show can be set up and run from start to
+> finish, and 0.2 makes the first event easier to set up and adds a calm
+> mode for running the show; see the [changelog](CHANGELOG.md) and the
 > [concept](docs/konsept/index.html) (Norwegian). Feedback and bug reports
 > are welcome in the [issues](https://github.com/brudvik/CueRoster/issues).
 

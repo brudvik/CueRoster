@@ -104,7 +104,7 @@
     Background and Foreground and would otherwise win.
   -->
   <ControlTheme x:Key="ModeSwitchButton" TargetType="Button">
-    <Setter Property="Padding" Value="12,5" />
+    <Setter Property="Padding" Value="12,4" />
     <Setter Property="Cursor" Value="Hand" />
     <Setter Property="Focusable" Value="False" />
     <Setter Property="Template">

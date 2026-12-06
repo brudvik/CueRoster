@@ -10,7 +10,11 @@ When no event is open, CueRoster offers to make a **new event** or **open**
 one: your own, or one the organiser sent you.
 
 **New event** asks for the event's name, its **date**, the **hall** and how
-many **floors** it has. The hall and "Floor 1", "Floor 2" and so on are made
+many **floors** it has.
+
+![The new event dialog](../images/new-event.png)
+
+The hall and "Floor 1", "Floor 2" and so on are made
 at once, and this computer plays the first floor. The date matters on the
 day: only then does CueRoster compare the program with the clock (a
 rehearsal the evening before does not say the show is hours late). The date
@@ -20,12 +24,15 @@ An empty program shows the four first steps: enter the teams, add their
 music, set up the program and check the sound. Each step is ticked off when
 it is done, and has a button for doing it.
 
+![The first steps of a new event](../images/getting-started.png)
+
 Three things work without an event at all:
 
 - the **hall screen**, following another computer on the network
   ([hall screen](hall-screen.md));
 - the **show outputs** this computer sends to lighting, sound and video
-  ([show outputs](show-outputs.md));
+  ([show outputs](show-outputs.md)), once **Show advanced features** is
+  turned on in the settings;
 - the **settings** for sound outputs, headphones, language and look.
 
 ## Choosing the zone this computer plays
@@ -64,7 +71,8 @@ finds their way:
 
 **Home**: the show itself (GO, back, skip, pause, fade out, stop),
 favorites, saving, undo and redo, and the show-day tools: check, sound
-check, hall screen, outputs and the setup lock.
+check, hall screen and the setup lock. With advanced features turned on,
+**Outputs** sits next to the hall screen.
 
 ![Home tab](../images/ribbon-home.png)
 
@@ -79,8 +87,8 @@ on headphones (preview) or in the warm-up area.
 
 ![Teams tab](../images/ribbon-teams.png)
 
-**Program**: add entries and breaks to the zone's program and order them,
-set the start time and break lengths, choose which line GO starts next, and
+**Program**: add entries and breaks to the zone's program (one by one or
+all at once) and order them, set the start time and break lengths, choose which line GO starts next, and
 print or export.
 
 ![Program tab](../images/ribbon-program.png)

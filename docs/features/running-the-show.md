@@ -15,6 +15,8 @@ The switch at the top right of the window, or **F5**, changes from
 button that edits are hidden, so nothing can be changed by mistake. What is
 left:
 
+![Running the show](../images/show-mode.png)
+
 - the program of the zone this computer plays, with the **next** team in
   large type on top, its planned time and length, and what plays now;
 - the right-hand panel: GO, the playback buttons, sound and the favorites.
