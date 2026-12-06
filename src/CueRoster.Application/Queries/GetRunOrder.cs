@@ -57,8 +57,9 @@ public sealed record EntryView(
 /// <param name="ContentHash">The file's SHA-256, used to find the audio for playback.</param>
 /// <param name="Start">Where playback starts within the file.</param>
 /// <param name="Duration">The time the track plays, after trimming.</param>
+/// <param name="FileLength">The length of the whole file, before start and end points.</param>
 public sealed record TrackView(
-    TrackId Track, string Title, string FileName, string ContentHash, TimeSpan Start, TimeSpan Duration);
+    TrackId Track, string Title, string FileName, string ContentHash, TimeSpan Start, TimeSpan Duration, TimeSpan FileLength = default);
 
 /// <summary>Handles <see cref="GetRunOrder"/>.</summary>
 /// <param name="session">The session holding the open event.</param>
@@ -91,7 +92,7 @@ public sealed class GetRunOrderHandler(IEventSession session) : EventQueryHandle
             entry.Tracks
                 .Select(track => new TrackView(
                     track.Id, track.Title, track.Asset.FileName, track.Asset.ContentHash,
-                    track.Start, track.EffectiveDuration))
+                    track.Start, track.EffectiveDuration, track.Asset.Duration))
                 .ToList(),
             evt.GetTeam(entry.TeamId).Club,
             entry.Announcement);

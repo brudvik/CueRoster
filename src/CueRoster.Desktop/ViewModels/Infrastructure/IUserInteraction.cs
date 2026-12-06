@@ -80,6 +80,11 @@ public interface IUserInteraction
     /// <param name="screen">The screen; it is disposed when its window closes.</param>
     void OpenHallScreen(HallScreenViewModel screen);
 
+    /// <summary>Shows the track editor (title, start and end on the waveform).</summary>
+    /// <param name="editor">The track being edited.</param>
+    /// <returns><see langword="true"/> when the user pressed OK.</returns>
+    Task<bool> EditTrackAsync(TrimEditorViewModel editor);
+
     /// <summary>Asks for one or more music files.</summary>
     /// <returns>The paths; empty when cancelled.</returns>
     Task<IReadOnlyList<string>> PickAudioFilesAsync();

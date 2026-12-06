@@ -48,11 +48,29 @@ public sealed class WaveformView : Control
     /// <summary>Defines the <see cref="SeekCommand"/> property.</summary>
     public static readonly StyledProperty<ICommand?> SeekCommandProperty = AvaloniaProperty.Register<WaveformView, ICommand?>(nameof(SeekCommand));
 
-    private const double BarWidth = 2, BarGap = 1;
+    /// <summary>Defines the <see cref="IsEditable"/> property.</summary>
+    public static readonly StyledProperty<bool> IsEditableProperty = AvaloniaProperty.Register<WaveformView, bool>(nameof(IsEditable));
+
+    private const double BarWidth = 2, BarGap = 1, HandleWidth = 3, TabSize = 10;
+    private Handle _dragging;
 
     static WaveformView() =>
         AffectsRender<WaveformView>(PeaksProperty, StartProperty, EndProperty, PositionProperty, MarkerProperty,
-            PlayedBrushProperty, WaveBrushProperty, TrimmedBrushProperty, MarkerBrushProperty);
+            PlayedBrushProperty, WaveBrushProperty, TrimmedBrushProperty, MarkerBrushProperty, IsEditableProperty);
+
+    private enum Handle
+    {
+        None,
+        Start,
+        End,
+    }
+
+    /// <summary>
+    /// Gets or sets whether the start and end points are drawn as handles that
+    /// can be dragged (bind <see cref="Start"/> and <see cref="End"/> two-way).
+    /// Editing replaces seeking.
+    /// </summary>
+    public bool IsEditable { get => GetValue(IsEditableProperty); set => SetValue(IsEditableProperty, value); }
 
     /// <summary>Gets or sets the loudest sample of each slice of the file; <see langword="null"/> draws a flat line.</summary>
     public float[]? Peaks { get => GetValue(PeaksProperty); set => SetValue(PeaksProperty, value); }
@@ -114,6 +132,59 @@ public sealed class WaveformView : Control
         {
             context.DrawRectangle(PlayedBrush, null, new Rect(Math.Min(width - 2, Position * width), 0, 2, height));
         }
+
+        if (IsEditable)
+        {
+            // A handle with a tab at the top, like the trim handles of an audio editor.
+            foreach (var at in new[] { Start, End })
+            {
+                var x = Math.Clamp((at * width) - (HandleWidth / 2), 0, width - HandleWidth);
+                context.DrawRectangle(MarkerBrush, null, new Rect(x, 0, HandleWidth, height));
+                var tab = Math.Clamp(x + (HandleWidth / 2) - (TabSize / 2), 0, width - TabSize);
+                context.DrawRectangle(MarkerBrush, null, new Rect(tab, 0, TabSize, TabSize), 2, 2);
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    protected override void OnPointerMoved(PointerEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnPointerMoved(e);
+        if (_dragging != Handle.None)
+        {
+            MoveHandle(_dragging, FractionAt(e));
+            e.Handled = true;
+        }
+    }
+
+    /// <inheritdoc />
+    protected override void OnPointerReleased(PointerReleasedEventArgs e)
+    {
+        ArgumentNullException.ThrowIfNull(e);
+        base.OnPointerReleased(e);
+        if (_dragging != Handle.None)
+        {
+            _dragging = Handle.None;
+            e.Pointer.Capture(null);
+            e.Handled = true;
+        }
+    }
+
+    private double FractionAt(PointerEventArgs e) => Math.Clamp(e.GetPosition(this).X / Math.Max(1, Bounds.Width), 0, 1);
+
+    /// <summary>Moves a handle; the start always stays a little before the end.</summary>
+    private void MoveHandle(Handle handle, double at)
+    {
+        const double MinGap = 0.002;
+        if (handle == Handle.Start)
+        {
+            SetCurrentValue(StartProperty, Math.Min(at, End - MinGap));
+        }
+        else
+        {
+            SetCurrentValue(EndProperty, Math.Max(at, Start + MinGap));
+        }
     }
 
     /// <inheritdoc />
@@ -121,7 +192,17 @@ public sealed class WaveformView : Control
     {
         ArgumentNullException.ThrowIfNull(e);
         base.OnPointerPressed(e);
-        var at = Math.Clamp(e.GetPosition(this).X / Math.Max(1, Bounds.Width), 0, 1);
+        var at = FractionAt(e);
+        if (IsEditable)
+        {
+            // The nearer handle follows the pointer from here.
+            _dragging = Math.Abs(at - Start) <= Math.Abs(at - End) ? Handle.Start : Handle.End;
+            MoveHandle(_dragging, at);
+            e.Pointer.Capture(this);
+            e.Handled = true;
+            return;
+        }
+
         if (SeekCommand is { } command && command.CanExecute(at))
         {
             command.Execute(at);

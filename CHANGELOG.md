@@ -182,6 +182,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
+- Track editor: set start and end points by dragging handles on a large
+  waveform (or typing times with tenths), listen from the start or to the
+  last five seconds in the headphones, trim silence with one click, or use
+  the whole file.
 - Friendly, illustrated empty states everywhere: the playback panel (choose
   a zone, ready for the next team, favorites), the program (no zone, empty
   program, everything scheduled), the Teams page (import or add teams, and

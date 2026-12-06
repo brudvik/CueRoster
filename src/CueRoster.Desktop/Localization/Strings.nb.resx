@@ -1060,4 +1060,28 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   <data name="Hall_WaitingText" xml:space="preserve">
     <value>Programmet starter snart. Denne skjermen viser hvem som er på gulvet og hvem som skal gjøre seg klar.</value>
   </data>
+  <data name="Trim_Length" xml:space="preserve">
+    <value>Spiller {0} av {1}</value>
+  </data>
+  <data name="Trim_Reading" xml:space="preserve">
+    <value>Leser bølgeformen …</value>
+  </data>
+  <data name="Trim_Hint" xml:space="preserve">
+    <value>Dra håndtakene dit musikken skal starte og slutte. Lytting bruker hodetelefon-utgangen som er valgt under Fil.</value>
+  </data>
+  <data name="Trim_PlayStart" xml:space="preserve">
+    <value>Lytt fra startpunktet</value>
+  </data>
+  <data name="Trim_PlayEnd" xml:space="preserve">
+    <value>Lytt til de siste 5 sekundene før sluttpunktet</value>
+  </data>
+  <data name="Trim_Auto" xml:space="preserve">
+    <value>Trim stillhet</value>
+  </data>
+  <data name="Trim_AutoHint" xml:space="preserve">
+    <value>Flytter punktene forbi stillhet i starten og på slutten, og beholder litt av den.</value>
+  </data>
+  <data name="Trim_WholeFile" xml:space="preserve">
+    <value>Hele filen</value>
+  </data>
 </root>

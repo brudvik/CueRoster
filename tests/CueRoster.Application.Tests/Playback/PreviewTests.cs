@@ -23,6 +23,19 @@ public sealed class PreviewTests
     }
 
     [Fact]
+    public async Task A_section_previews_from_any_point_of_the_file_while_trimming()
+    {
+        await SetUp();
+        await _host.Send(new SetPreviewDevice("USB Audio"));
+
+        await _host.Send(new PreviewSection(_entry, _track, TimeSpan.FromSeconds(80), TimeSpan.FromSeconds(85)));
+
+        var clip = Assert.Single(_host.Sound.Live);
+        Assert.Equal(TimeSpan.FromSeconds(80), clip.Position);
+        Assert.Equal(TimeSpan.FromSeconds(5), (await _host.Query(new GetPreviewStatus())).Length);
+    }
+
+    [Fact]
     public async Task Previewing_needs_a_chosen_output()
     {
         await SetUp();

@@ -122,29 +122,18 @@ public sealed partial class TeamsViewModel
     {
         var entry = _selectedEntry!.View.Entry.Entry;
         var track = _selectedTrack!.View;
-        var values = await Context.Ui.PromptAsync(
-            Localizer.Get("Cmd_Edit"),
-            new InputField(Localizer.Get("Field_Title"), track.Title),
-            new InputField(Localizer.Get("Field_Start"), TimeText.Format(track.Start), "m:ss"),
-            new InputField(Localizer.Get("Field_End"), TimeText.Format(track.Start + track.Duration), "m:ss"))
-            .ConfigureAwait(true);
-        if (values is null)
+        var editor = new TrimEditorViewModel(Context, entry, track);
+        if (!await Context.Ui.EditTrackAsync(editor).ConfigureAwait(true))
         {
             return;
         }
 
-        if (!TimeText.TryParse(values[1], out var start) || !TimeText.TryParse(values[2], out var end))
+        if (editor.Title != track.Title && !string.IsNullOrWhiteSpace(editor.Title))
         {
-            await ShowInvalidTimeAsync().ConfigureAwait(true);
-            return;
+            await Context.Send(new RenameTrack(entry, track.Track, editor.Title.Trim())).ConfigureAwait(true);
         }
 
-        if (values[0] != track.Title)
-        {
-            await Context.Send(new RenameTrack(entry, track.Track, values[0])).ConfigureAwait(true);
-        }
-
-        await Context.Send(new TrimTrack(entry, track.Track, start ?? TimeSpan.Zero, end)).ConfigureAwait(true);
+        await Context.Send(new TrimTrack(entry, track.Track, editor.StartTime, editor.EndToSave)).ConfigureAwait(true);
     }
 
     private async Task RemoveTrackAsync()

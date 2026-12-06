@@ -1060,4 +1060,28 @@ Trim the silence away? A little of it is kept.</value>
   <data name="Hall_WaitingText" xml:space="preserve">
     <value>The program starts soon. This screen shows who is on the floor and who should get ready.</value>
   </data>
+  <data name="Trim_Length" xml:space="preserve">
+    <value>Plays {0} of {1}</value>
+  </data>
+  <data name="Trim_Reading" xml:space="preserve">
+    <value>Reading the waveform…</value>
+  </data>
+  <data name="Trim_Hint" xml:space="preserve">
+    <value>Drag the handles to where the music should start and end. Listening uses the headphone output chosen on the File page.</value>
+  </data>
+  <data name="Trim_PlayStart" xml:space="preserve">
+    <value>Listen from the start point</value>
+  </data>
+  <data name="Trim_PlayEnd" xml:space="preserve">
+    <value>Listen to the last 5 seconds before the end point</value>
+  </data>
+  <data name="Trim_Auto" xml:space="preserve">
+    <value>Trim silence</value>
+  </data>
+  <data name="Trim_AutoHint" xml:space="preserve">
+    <value>Moves the points past silence at the start and end, keeping a little of it.</value>
+  </data>
+  <data name="Trim_WholeFile" xml:space="preserve">
+    <value>Whole file</value>
+  </data>
 </root>

@@ -24,6 +24,9 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
         new InputDialog(title, fields).ShowDialog<IReadOnlyList<string>?>(owner);
 
     /// <inheritdoc />
+    public Task<bool> EditTrackAsync(TrimEditorViewModel editor) => new TrimDialog(editor).ShowDialog<bool>(owner);
+
+    /// <inheritdoc />
     public Task ShowMessageAsync(string title, string message) =>
         new MessageDialog(title, message, MessageButtons.Ok).ShowDialog<DialogChoice>(owner);
 

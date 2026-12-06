@@ -23,6 +23,15 @@ public static class TimeText
             : string.Create(CultureInfo.InvariantCulture, $"{(int)time.TotalMinutes}:{time.Seconds:00}");
     }
 
+    /// <summary>Formats a time with tenths, <c>m:ss.f</c>, for setting start and end points.</summary>
+    /// <param name="time">The time; negative values show as 0:00.0.</param>
+    /// <returns>The text.</returns>
+    public static string FormatPrecise(TimeSpan time)
+    {
+        var tenths = (long)Math.Round(Math.Max(0, time.TotalSeconds) * 10);
+        return string.Create(CultureInfo.InvariantCulture, $"{tenths / 600}:{tenths / 10 % 60:00}.{tenths % 10}");
+    }
+
     /// <summary>Formats an optional time; empty when there is none.</summary>
     /// <param name="time">The time.</param>
     /// <returns>The text, or an empty string.</returns>

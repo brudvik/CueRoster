@@ -10,6 +10,13 @@ namespace CueRoster.Application.Playback;
 /// <param name="Track">The track.</param>
 public sealed record PreviewTrack(EntryId Entry, TrackId Track) : ICommand<Unit>;
 
+/// <summary>Plays part of a track's file on the preview output, for setting its start and end points.</summary>
+/// <param name="Entry">The entry.</param>
+/// <param name="Track">The track.</param>
+/// <param name="From">Where to start in the file.</param>
+/// <param name="To">Where to stop in the file, or <see langword="null"/> for its end.</param>
+public sealed record PreviewSection(EntryId Entry, TrackId Track, TimeSpan From, TimeSpan? To) : ICommand<Unit>;
+
 /// <summary>Stops the preview.</summary>
 public sealed record StopPreview : ICommand<Unit>;
 
@@ -27,6 +34,7 @@ public sealed record SetPreviewDevice(string? DeviceName) : ICommand<Unit>;
 /// <param name="devices">Finds a device's number from its name.</param>
 public sealed class PreviewHandler(IEventSession session, PreviewPlayer preview, IMachineSettingsStore settings, IAudioDevices devices) :
     ICommandHandler<PreviewTrack, Unit>,
+    ICommandHandler<PreviewSection, Unit>,
     ICommandHandler<StopPreview, Unit>,
     IQueryHandler<GetPreviewStatus, PreviewStatus>,
     ICommandHandler<SetPreviewDevice, Unit>
@@ -60,6 +68,19 @@ public sealed class PreviewHandler(IEventSession session, PreviewPlayer preview,
         var track = entry.Tracks.FirstOrDefault(t => t.Id == command.Track)
             ?? throw new DomainException(DomainErrorCode.NotFound, $"Track {command.Track} was not found.");
         preview.Play(track.Asset, $"{evt.GetTeam(entry.TeamId).Name} · {track.Title}", track.Start, track.End);
+        return Task.FromResult(Unit.Value);
+    }
+
+    /// <inheritdoc />
+    public Task<Unit> HandleAsync(PreviewSection command, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        var evt = session.RequireCurrent();
+        var entry = evt.GetEntry(command.Entry);
+        var track = entry.Tracks.FirstOrDefault(t => t.Id == command.Track)
+            ?? throw new DomainException(DomainErrorCode.NotFound, $"Track {command.Track} was not found.");
+        var from = TimeSpan.FromTicks(Math.Clamp(command.From.Ticks, 0, track.Asset.Duration.Ticks));
+        preview.Play(track.Asset, $"{evt.GetTeam(entry.TeamId).Name} · {track.Title}", from, command.To);
         return Task.FromResult(Unit.Value);
     }
 
