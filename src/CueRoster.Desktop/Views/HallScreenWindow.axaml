@@ -1,0 +1,92 @@
+<!--
+  The hall screen: who is on the floor, who is next and who should get
+  ready, for a projector or TV. Always dark (easier on a projector), and
+  laid out on a fixed 1600×900 canvas inside a Viewbox, so it fills any
+  screen at the same proportions. F11 or a double-click toggles full screen;
+  the bar with the source list hides in full screen.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization"
+        xmlns:vm="using:CueRoster.Desktop.ViewModels"
+        x:Class="CueRoster.Desktop.Views.HallScreenWindow"
+        x:DataType="vm:HallScreenViewModel"
+        Title="{loc:Localize Hall_Title}" Width="1024" Height="640"
+        RequestedThemeVariant="Dark" Background="{DynamicResource CueRoster.CanvasBrush}">
+  <DockPanel>
+    <!-- Which zone to follow; hidden in full screen -->
+    <Border x:Name="Bar" DockPanel.Dock="Top" Background="{DynamicResource CueRoster.PaneBrush}" Padding="12,8">
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{loc:Localize Hall_FullScreenHint}" VerticalAlignment="Center" />
+        <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" MinWidth="320"
+                  DisplayMemberBinding="{Binding Label, x:DataType=vm:HallSource}" />
+      </DockPanel>
+    </Border>
+
+    <Viewbox Stretch="Uniform" Margin="24">
+      <Grid Width="1600" Height="900" RowDefinitions="Auto,*,Auto">
+        <!-- Hall, zone and the time -->
+        <DockPanel>
+          <TextBlock DockPanel.Dock="Right" Text="{Binding ClockText}" FontSize="64" FontWeight="SemiBold"
+                     Foreground="{DynamicResource CueRoster.InkBrush}" FontFeatures="+tnum" />
+          <StackPanel>
+            <TextBlock Text="{Binding Heading}" FontSize="48" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.InkBrush}" />
+            <TextBlock Text="{Binding EventName}" FontSize="28" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+          </StackPanel>
+        </DockPanel>
+
+        <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="48" Margin="0,40,0,0">
+          <StackPanel Spacing="36">
+            <!-- On the floor -->
+            <StackPanel IsVisible="{Binding HasNow}" Spacing="4">
+              <TextBlock Text="{loc:Localize Hall_Now}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+              <TextBlock Text="{Binding NowTitle}" FontSize="96" FontWeight="Bold" TextWrapping="Wrap" MaxLines="2"
+                         Foreground="{DynamicResource CueRoster.InkBrush}" />
+              <TextBlock Text="{Binding NowDetail}" FontSize="44" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+            </StackPanel>
+
+            <!-- Next -->
+            <StackPanel IsVisible="{Binding HasNext}" Spacing="4">
+              <DockPanel>
+                <TextBlock DockPanel.Dock="Right" Text="{Binding NextTime}" FontSize="30" Foreground="{DynamicResource CueRoster.MutedBrush}" FontFeatures="+tnum" />
+                <TextBlock Text="{loc:Localize Hall_Next}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+              </DockPanel>
+              <TextBlock Text="{Binding NextTitle}" FontSize="64" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                         Foreground="{DynamicResource CueRoster.InkBrush}" />
+              <TextBlock Text="{Binding NextDetail}" FontSize="36" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+            </StackPanel>
+          </StackPanel>
+
+          <!-- Get ready: the teams after the next one -->
+          <Border Grid.Column="1" IsVisible="{Binding HasGetReady}" Background="{DynamicResource CueRoster.PaneBrush}"
+                  CornerRadius="16" Padding="32,24" VerticalAlignment="Top">
+            <StackPanel Spacing="18">
+              <TextBlock Text="{loc:Localize Hall_GetReady}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+              <ItemsControl ItemsSource="{Binding GetReady}">
+                <ItemsControl.ItemsPanel>
+                  <ItemsPanelTemplate>
+                    <StackPanel Spacing="14" />
+                  </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                  <DataTemplate x:DataType="vm:GetReadyLine">
+                    <DockPanel>
+                      <TextBlock DockPanel.Dock="Left" Text="{Binding Time}" Width="110" FontSize="30"
+                                 Foreground="{DynamicResource CueRoster.MutedBrush}" FontFeatures="+tnum" />
+                      <TextBlock Text="{Binding Text}" FontSize="30" TextTrimming="CharacterEllipsis"
+                                 Foreground="{DynamicResource CueRoster.InkBrush}" />
+                    </DockPanel>
+                  </DataTemplate>
+                </ItemsControl.ItemTemplate>
+              </ItemsControl>
+            </StackPanel>
+          </Border>
+        </Grid>
+
+        <!-- Behind or ahead of schedule -->
+        <TextBlock Grid.Row="2" Text="{Binding DelayText}" FontSize="32" HorizontalAlignment="Right"
+                   Foreground="{DynamicResource CueRoster.WarningBrush}" />
+      </Grid>
+    </Viewbox>
+  </DockPanel>
+</Window>

@@ -810,4 +810,37 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   <data name="Settings_PresenterKeys" xml:space="preserve">
     <value>Presenter-klikker: Page Down er GO og Page Up går ett steg tilbake (de fleste trådløse klikkere sender disse tastene)</value>
   </data>
+  <data name="Cmd_HallScreen" xml:space="preserve">
+    <value>Salskjerm</value>
+  </data>
+  <data name="Tip_HallScreen" xml:space="preserve">
+    <value>Åpner en skjerm for prosjektor eller TV i hallen: hvem som er på gulvet, hvem som er neste og hvem som skal gjøre seg klar.</value>
+  </data>
+  <data name="Hall_Title" xml:space="preserve">
+    <value>CueRoster – salskjerm</value>
+  </data>
+  <data name="Hall_ThisComputer" xml:space="preserve">
+    <value>Sonen denne PC-en spiller</value>
+  </data>
+  <data name="Hall_Waiting" xml:space="preserve">
+    <value>Venter på programmet …</value>
+  </data>
+  <data name="Hall_Now" xml:space="preserve">
+    <value>PÅ GULVET NÅ</value>
+  </data>
+  <data name="Hall_Next" xml:space="preserve">
+    <value>NESTE</value>
+  </data>
+  <data name="Hall_GetReady" xml:space="preserve">
+    <value>GJØR KLAR</value>
+  </data>
+  <data name="Hall_About" xml:space="preserve">
+    <value>ca. {0}</value>
+  </data>
+  <data name="Hall_FullScreenHint" xml:space="preserve">
+    <value>F11 eller dobbeltklikk: fullskjerm</value>
+  </data>
+  <data name="Settings_ShareLiveStatus" xml:space="preserve">
+    <value>Del salskjermen til denne PC-en på det lokale nettverket, så salskjermer på andre PC-er kan følge sonen</value>
+  </data>
 </root>

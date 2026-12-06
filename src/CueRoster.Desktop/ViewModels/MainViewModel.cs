@@ -1,4 +1,5 @@
 using Avalonia.Threading;
+using CueRoster.Application.Display;
 using CueRoster.Application.Playback;
 using CueRoster.Application.Queries;
 using CueRoster.Application.Settings;
@@ -44,7 +45,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     /// </param>
     /// <param name="applyTheme">Switches light and dark mode.</param>
     /// <param name="devices">Lists the sound outputs for the settings.</param>
-    public MainViewModel(UiContext context, IEventSession session, Action<ThemeChoice> applyTheme, IAudioDevices devices)
+    /// <param name="liveStatus">Shares hall screens on the local network.</param>
+    public MainViewModel(
+        UiContext context, IEventSession session, Action<ThemeChoice> applyTheme, IAudioDevices devices, ILiveStatusChannel liveStatus)
     {
         ArgumentNullException.ThrowIfNull(session);
         _context = context;
@@ -68,6 +71,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         _session.Changed += OnSessionChanged;
 
         InitializeDocumentCommands();
+        InitializeScreens(liveStatus);
         ShowProgramCommand = new RelayCommand(() => ShowPage(Page.Program));
         ShowTeamsCommand = new RelayCommand(() => ShowPage(Page.Teams));
         ShowChangeLogCommand = new RelayCommand(() => ShowPage(Page.ChangeLog));
@@ -200,6 +204,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     {
         _session.Changed -= OnSessionChanged;
         _autosave?.Stop();
+        _sharer?.Dispose();
         Playback.Dispose();
     }
 

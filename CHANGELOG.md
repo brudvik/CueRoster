@@ -176,6 +176,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Presenter clicker: with the setting on, Page Down is GO and Page Up steps
   back, so the operator can stand by the floor with a wireless clicker.
   Arrow keys are left alone, so moving through a list never starts music.
+- Hall screen: a window for a projector or TV with the team on the floor,
+  the next team with its expected time, and a "get ready" list of the teams
+  after it for the warm-up area, plus the delay. Always dark, it scales to
+  any screen; F11 or a double-click toggles full screen. Open it from the
+  Home or View tab or the File page, as many as there are screens.
+- Sharing on the local network: with the setting on, a computer announces
+  its hall screen every second (UDP multicast, never beyond the local
+  network), and a hall screen on any other computer can follow that zone,
+  also without the event open. Received packets are size-limited, checked
+  and shown only as text; nothing received changes an event.
 
 ### Changed
 

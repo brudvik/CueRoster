@@ -76,6 +76,10 @@ public interface IUserInteraction
     /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
     Task<string?> PickFolderAsync(string title);
 
+    /// <summary>Opens a hall screen in a window of its own, to drag to a projector or TV.</summary>
+    /// <param name="screen">The screen; it is disposed when its window closes.</param>
+    void OpenHallScreen(HallScreenViewModel screen);
+
     /// <summary>Asks for one or more music files.</summary>
     /// <returns>The paths; empty when cancelled.</returns>
     Task<IReadOnlyList<string>> PickAudioFilesAsync();

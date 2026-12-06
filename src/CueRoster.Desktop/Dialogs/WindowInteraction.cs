@@ -1,7 +1,9 @@
 using Avalonia.Controls;
 using Avalonia.Platform.Storage;
 using CueRoster.Desktop.Localization;
+using CueRoster.Desktop.ViewModels;
 using CueRoster.Desktop.ViewModels.Infrastructure;
+using CueRoster.Desktop.Views;
 
 namespace CueRoster.Desktop.Dialogs;
 
@@ -57,6 +59,16 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
             FileTypeChoices = [EventFileType()],
         }).ConfigureAwait(true);
         return file?.TryGetLocalPath();
+    }
+
+    /// <inheritdoc />
+    public void OpenHallScreen(HallScreenViewModel screen)
+    {
+        // Not owned by the main window, so it can go full screen on another
+        // display and stay there while the main window is minimised.
+        var window = new HallScreenWindow { DataContext = screen };
+        window.Closed += (_, _) => screen.Dispose();
+        window.Show();
     }
 
     /// <inheritdoc />

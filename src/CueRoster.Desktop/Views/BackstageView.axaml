@@ -32,6 +32,7 @@
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_SaveZonePackage}" Command="{Binding SaveZonePackageCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Print}" Label="{loc:Localize Cmd_PrintProgram}" Command="{Binding PrintProgramCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Log}" Label="{loc:Localize Cmd_ExportChangeLog}" Command="{Binding ExportChangeLogCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Screen}" Label="{loc:Localize Cmd_HallScreen}" Command="{Binding OpenHallScreenCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Close}" Label="{loc:Localize Cmd_Close}" Command="{Binding CloseCommand}" />
       </StackPanel>
     </Border>
@@ -63,7 +64,7 @@
         <StackPanel Spacing="12" Margin="0,18,0,0" DataContext="{Binding Settings}" x:DataType="vm:SettingsViewModel">
           <TextBlock Classes="heading" Text="{loc:Localize Settings_Title}" />
           <TextBlock Classes="muted" Text="{loc:Localize Settings_Hint}" TextWrapping="Wrap" />
-          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
+          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto,Auto,Auto,Auto" RowSpacing="10">
             <TextBlock Classes="ink" Text="{loc:Localize Settings_Language}" VerticalAlignment="Center" />
             <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
                       HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
@@ -83,6 +84,9 @@
             </CheckBox>
             <CheckBox Grid.Row="6" Grid.Column="1" IsChecked="{Binding PresenterKeys}">
               <TextBlock Classes="ink" Text="{loc:Localize Settings_PresenterKeys}" TextWrapping="Wrap" />
+            </CheckBox>
+            <CheckBox Grid.Row="7" Grid.Column="1" IsChecked="{Binding ShareLiveStatus}">
+              <TextBlock Classes="ink" Text="{loc:Localize Settings_ShareLiveStatus}" TextWrapping="Wrap" />
             </CheckBox>
           </Grid>
         </StackPanel>

@@ -43,24 +43,32 @@ public sealed class GetScheduleHandler(IEventSession session, ShowPlayer player,
     : EventQueryHandler<GetSchedule, ScheduleView>(session)
 {
     /// <inheritdoc />
-    protected override ScheduleView Read(CompetitionEvent evt, GetSchedule query)
+    protected override ScheduleView Read(CompetitionEvent evt, GetSchedule query) =>
+        Build(evt, query.Zone, player.GetStatus(), time.GetLocalNow());
+
+    /// <summary>Builds a zone's schedule.</summary>
+    /// <param name="evt">The event.</param>
+    /// <param name="zone">The zone.</param>
+    /// <param name="status">The player's status; it counts only when it plays this zone.</param>
+    /// <param name="now">The local time now.</param>
+    /// <returns>The schedule.</returns>
+    internal static ScheduleView Build(CompetitionEvent evt, ZoneId zone, PlaybackStatus status, DateTimeOffset now)
     {
-        var runOrder = evt.GetRunOrder(query.Zone);
+        var runOrder = evt.GetRunOrder(zone);
         var (plan, end) = ProgramTimes.Plan(evt, runOrder);
-        var status = player.GetStatus();
-        if (status.Zone != query.Zone || runOrder.StartTime is null)
+        if (status.Zone != zone || runOrder.StartTime is null)
         {
             // Not the zone being played: the plan is all there is to show.
-            return new ScheduleView(query.Zone, runOrder.StartTime, runOrder.Changeover,
+            return new ScheduleView(zone, runOrder.StartTime, runOrder.Changeover,
                 [.. plan.Select(p => new ScheduledLine(p.Item, p.Start, p.Start))], null, end);
         }
 
         TimeOnly? PlannedOf(ProgramItemId? item) => plan.FirstOrDefault(p => p.Item == item).Start;
-        var delay = ProgramTimes.Delay(PlannedOf(status.CurrentItem), status.CurrentStartedAt, PlannedOf(status.NextItem), time.GetLocalNow());
+        var delay = ProgramTimes.Delay(PlannedOf(status.CurrentItem), status.CurrentStartedAt, PlannedOf(status.NextItem), now);
         var nextIndex = status.NextItem is { } next ? plan.ToList().FindIndex(p => p.Item == next) : plan.Count;
         var lines = plan.Select((p, i) => new ScheduledLine(
                 p.Item, p.Start, i >= nextIndex || nextIndex < 0 ? p.Start?.Add(delay ?? TimeSpan.Zero) : null))
             .ToList();
-        return new ScheduleView(query.Zone, runOrder.StartTime, runOrder.Changeover, lines, delay, end?.Add(delay ?? TimeSpan.Zero));
+        return new ScheduleView(zone, runOrder.StartTime, runOrder.Changeover, lines, delay, end?.Add(delay ?? TimeSpan.Zero));
     }
 }

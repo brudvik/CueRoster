@@ -7,6 +7,8 @@ using CueRoster.Application.Reports;
 using CueRoster.Application.Import;
 using CueRoster.Infrastructure.Settings;
 using CueRoster.Application.Settings;
+using CueRoster.Application.Display;
+using CueRoster.Infrastructure.Network;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 
@@ -42,6 +44,7 @@ public static class DependencyInjection
         services.AddSingleton<IReportWriter, ReportWriter>();
         services.AddSingleton<IRecoveryStore>(_ =>
             new JsonRecoveryStore(recoveryRoot ?? JsonRecoveryStore.DefaultRoot));
+        services.AddSingleton<ILiveStatusChannel, UdpLiveStatusChannel>();
         services.AddSingleton<IMachineSettingsStore>(_ =>
             new JsonMachineSettingsStore(settingsPath ?? JsonMachineSettingsStore.DefaultPath));
         return services;

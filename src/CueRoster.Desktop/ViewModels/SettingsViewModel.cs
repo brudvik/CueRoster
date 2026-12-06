@@ -26,6 +26,7 @@ public sealed class SettingsViewModel : PageViewModel
     private bool _restartNeeded;
     private bool _normalize = true;
     private bool _presenterKeys;
+    private bool _shareLiveStatus;
 
     /// <summary>Creates the settings.</summary>
     /// <param name="context">Dispatcher and dialogs.</param>
@@ -144,6 +145,19 @@ public sealed class SettingsViewModel : PageViewModel
         }
     }
 
+    /// <summary>Gets or sets whether this computer's hall screen is shared on the local network.</summary>
+    public bool ShareLiveStatus
+    {
+        get => _shareLiveStatus;
+        set
+        {
+            if (SetProperty(ref _shareLiveStatus, value) && !_loading)
+            {
+                _ = Context.RunAsync(() => Context.Send(new SetShareLiveStatus(value)));
+            }
+        }
+    }
+
     /// <summary>Converts a stored mode to a <see cref="ThemeChoice"/>.</summary>
     /// <param name="value">"light", "dark" or <see langword="null"/>.</param>
     /// <returns>The choice.</returns>
@@ -180,6 +194,7 @@ public sealed class SettingsViewModel : PageViewModel
             Device = Devices.FirstOrDefault(d => d.Value == settings.AudioDevice) ?? Devices[0];
             NormalizeLoudness = settings.NormalizeLoudness;
             PresenterKeys = settings.PresenterKeys;
+            ShareLiveStatus = settings.ShareLiveStatus;
         }
         finally
         {

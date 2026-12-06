@@ -4,6 +4,7 @@ using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using CueRoster.Application;
 using CueRoster.Application.Messaging;
+using CueRoster.Application.Display;
 using CueRoster.Application.Playback;
 using CueRoster.Application.Session;
 using CueRoster.Application.Settings;
@@ -48,7 +49,8 @@ public sealed partial class App : Avalonia.Application
             var window = new MainWindow();
             var context = new UiContext(_services.GetRequiredService<IDispatcher>(), new WindowInteraction(window));
             var viewModel = new MainViewModel(
-                context, _services.GetRequiredService<IEventSession>(), ApplyTheme, _services.GetRequiredService<IAudioDevices>());
+                context, _services.GetRequiredService<IEventSession>(), ApplyTheme, _services.GetRequiredService<IAudioDevices>(),
+                _services.GetRequiredService<ILiveStatusChannel>());
             window.DataContext = viewModel;
             window.Opened += async (_, _) => await viewModel.InitializeAsync(options.FilePath).ConfigureAwait(true);
             desktop.MainWindow = window;

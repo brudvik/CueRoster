@@ -810,4 +810,37 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   <data name="Settings_PresenterKeys" xml:space="preserve">
     <value>Presenter clicker: Page Down is GO and Page Up steps back (most wireless clickers send these keys)</value>
   </data>
+  <data name="Cmd_HallScreen" xml:space="preserve">
+    <value>Hall screen</value>
+  </data>
+  <data name="Tip_HallScreen" xml:space="preserve">
+    <value>Opens a screen for a projector or TV in the hall: who is on the floor, who is next and who should get ready.</value>
+  </data>
+  <data name="Hall_Title" xml:space="preserve">
+    <value>CueRoster – hall screen</value>
+  </data>
+  <data name="Hall_ThisComputer" xml:space="preserve">
+    <value>The zone this computer plays</value>
+  </data>
+  <data name="Hall_Waiting" xml:space="preserve">
+    <value>Waiting for the program…</value>
+  </data>
+  <data name="Hall_Now" xml:space="preserve">
+    <value>ON THE FLOOR</value>
+  </data>
+  <data name="Hall_Next" xml:space="preserve">
+    <value>NEXT</value>
+  </data>
+  <data name="Hall_GetReady" xml:space="preserve">
+    <value>GET READY</value>
+  </data>
+  <data name="Hall_About" xml:space="preserve">
+    <value>about {0}</value>
+  </data>
+  <data name="Hall_FullScreenHint" xml:space="preserve">
+    <value>F11 or double-click: full screen</value>
+  </data>
+  <data name="Settings_ShareLiveStatus" xml:space="preserve">
+    <value>Share this computer's hall screen on the local network, so hall screens on other computers can follow the zone</value>
+  </data>
 </root>
