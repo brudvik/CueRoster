@@ -35,7 +35,20 @@ public sealed class ChangeLogViewModel(UiContext context) : PageViewModel(contex
 
         var overview = await Context.Query(new GetEventOverview()).ConfigureAwait(true);
         var zones = overview.Halls.SelectMany(h => h.Zones).ToDictionary(z => z.Zone, z => z.Name);
-        var zoneNames = zones.ToDictionary(z => z.Key.Value, z => z.Value);
+        var names = zones.ToDictionary(z => z.Key.Value, z => z.Value);
+        foreach (var team in await Context.Query(new GetTeams()).ConfigureAwait(true))
+        {
+            names[team.Team.Value] = team.Name;
+            foreach (var entry in team.Entries.Select(e => e.Entry))
+            {
+                names[entry.Entry.Value] = $"{team.Name} – {entry.Title}";
+                foreach (var track in entry.Tracks)
+                {
+                    names[track.Track.Value] = track.Title;
+                }
+            }
+        }
+
         var entries = await Context.Query(new GetChangeLog(null)).ConfigureAwait(true);
         foreach (var entry in entries.Reverse())
         {
@@ -45,7 +58,7 @@ public sealed class ChangeLogViewModel(UiContext context) : PageViewModel(contex
                 entry.Zone is { } zone && zones.TryGetValue(zone, out var name) ? name : string.Empty,
                 ActionName(entry.Action),
                 entry.Details,
-                ChangeLogDetails.Summarize(entry.Details, zoneNames)));
+                ChangeLogDetails.Summarize(entry.Details, names)));
         }
     }
 
