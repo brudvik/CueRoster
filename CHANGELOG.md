@@ -310,6 +310,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   QLab, Companion, MIDI, timecode and hall screens, which cue goes where, and
   several computers on one network; `docs/show-signals.md` lists the OSC
   addresses and arguments, MIDI notes, MIDI Show Control and timecode.
+- MIDI on macOS through CoreMIDI: the outputs window lists the Mac's MIDI
+  destinations (interfaces, and the IAC driver between programs), and notes
+  and MIDI Show Control go to them as on Windows and Linux.
 
 ### Changed
 

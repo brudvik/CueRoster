@@ -1516,7 +1516,7 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Noter: hvert øyeblikk har sin egen note fra grunntonen, og et cue-punkt med et tall 0–127 spiller den noten. MIDI Show Control: et cue-punkt med et cue-nummer (f.eks. 12,5) blir GO på bordet.</value>
   </data>
   <data name="Outputs_NoMidi" xml:space="preserve">
-    <value>Fant ingen MIDI-porter på denne maskinen. Koble til et MIDI-grensesnitt, eller bruk OSC. (MIDI støttes ennå ikke på macOS.)</value>
+    <value>Fant ingen MIDI-porter på denne maskinen. Koble til et MIDI-grensesnitt, eller bruk OSC. På Mac gir IAC-driveren i Audio MIDI-oppsett porter mellom programmer.</value>
   </data>
   <data name="Outputs_ModeNotes" xml:space="preserve">
     <value>Noter</value>

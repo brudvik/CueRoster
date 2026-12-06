@@ -1516,7 +1516,7 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
     <value>Notes: each moment has its own note from the base note, and a cue point with a number 0–127 plays that note. MIDI Show Control: a cue point with a cue number (such as 12.5) becomes GO on the desk.</value>
   </data>
   <data name="Outputs_NoMidi" xml:space="preserve">
-    <value>No MIDI ports were found on this computer. Connect a MIDI interface, or use OSC. (MIDI is not yet supported on macOS.)</value>
+    <value>No MIDI ports were found on this computer. Connect a MIDI interface, or use OSC. On a Mac, the IAC driver in Audio MIDI Setup gives ports between programs.</value>
   </data>
   <data name="Outputs_ModeNotes" xml:space="preserve">
     <value>Notes</value>

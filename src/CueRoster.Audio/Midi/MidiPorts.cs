@@ -12,7 +12,7 @@ internal interface IMidiPort : IDisposable
 
 /// <summary>
 /// This computer's MIDI ports: Windows through winmm, Linux through ALSA's raw
-/// MIDI devices. Other systems (macOS) list none for now.
+/// MIDI devices, macOS through CoreMIDI.
 /// </summary>
 public sealed class MidiPortList : IMidiPortList
 {
@@ -20,6 +20,7 @@ public sealed class MidiPortList : IMidiPortList
     public IReadOnlyList<string> Names() =>
         OperatingSystem.IsWindows() ? WindowsMidi.Names()
         : OperatingSystem.IsLinux() ? LinuxMidi.Names()
+        : OperatingSystem.IsMacOS() ? MacMidi.Names()
         : [];
 
     /// <summary>Opens a port by name; <see langword="null"/> when it is not there (unplugged).</summary>
@@ -28,5 +29,6 @@ public sealed class MidiPortList : IMidiPortList
     internal static IMidiPort? Open(string name) =>
         OperatingSystem.IsWindows() ? WindowsMidi.Open(name)
         : OperatingSystem.IsLinux() ? LinuxMidi.Open(name)
+        : OperatingSystem.IsMacOS() ? MacMidi.Open(name)
         : null;
 }

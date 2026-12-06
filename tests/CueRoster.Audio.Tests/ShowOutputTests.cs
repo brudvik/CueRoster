@@ -69,4 +69,20 @@ public sealed class ShowOutputTests
 
         Assert.Equal("Speakers (Headset)", MiniaudioDevices.NameIn(buffer));
     }
+
+    [Fact]
+    public void A_mac_packet_list_holds_one_packet_sent_now()
+    {
+        var list = MacMidi.PacketList([0x91, 61, 127]);
+
+        Assert.Equal([1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 3, 0, 0x91, 61, 127], list);
+        Assert.Throws<ArgumentException>(() => MacMidi.PacketList([]));
+    }
+
+    [Fact]
+    public void Listing_midi_ports_works_on_every_system()
+    {
+        // On a build server there are usually none; what matters is that the system's own MIDI library loads.
+        Assert.NotNull(new MidiPortList().Names());
+    }
 }

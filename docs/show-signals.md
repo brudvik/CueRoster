@@ -76,7 +76,8 @@ character becomes `_`.
 
 ## MIDI
 
-On Windows (winmm) and Linux (ALSA raw MIDI); macOS lists no ports yet.
+On Windows (winmm), Linux (ALSA raw MIDI) and macOS (CoreMIDI, the
+destinations by the names Audio MIDI Setup shows).
 
 **Notes** (on the receiver's channel, velocity 127, note off right after),
 counted from the receiver's base note (default 60):
