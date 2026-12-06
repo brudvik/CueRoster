@@ -1,0 +1,139 @@
+<!--
+  The hall screen's quiet state, between performances: the hall and the time,
+  the team on the floor or the break with its countdown, who is next and who
+  should get ready, the warm-up and the delay. Drawn on the window's fixed
+  1600×900 canvas (Views/HallScreenWindow.axaml).
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             xmlns:ctl="using:CueRoster.Desktop.Controls"
+             x:Class="CueRoster.Desktop.Views.Hall.HallQuietView"
+             x:DataType="vm:HallScreenViewModel">
+  <Grid Width="1600" Height="900" RowDefinitions="Auto,*,Auto">
+    <!-- Hall, zone and the time -->
+    <DockPanel>
+      <TextBlock DockPanel.Dock="Right" Text="{Binding ClockText}" FontSize="64" FontWeight="SemiBold"
+                 Foreground="{DynamicResource CueRoster.InkBrush}" FontFeatures="+tnum" />
+      <StackPanel>
+        <TextBlock Text="{Binding Heading}" FontSize="48" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.InkBrush}" />
+        <TextBlock Text="{Binding EventName}" FontSize="28" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+      </StackPanel>
+    </DockPanel>
+
+    <Grid Grid.Row="1" ColumnDefinitions="3*,2*" ColumnSpacing="48" Margin="0,40,0,0">
+      <StackPanel Spacing="36">
+        <!-- Waiting: before the program starts, or before another computer is heard -->
+        <StackPanel IsVisible="{Binding IsWaiting}" Spacing="24" Margin="0,60,0,0">
+          <Border Background="{DynamicResource CueRoster.AccentSoftBrush}" Width="160" Height="160" CornerRadius="80"
+                  HorizontalAlignment="Left">
+            <Path Data="{StaticResource Icon.Music}" Width="72" Height="72" Stretch="Uniform" Fill="{DynamicResource CueRoster.AccentBrush}" />
+          </Border>
+          <TextBlock Text="{loc:Localize Hall_WaitingTitle}" FontSize="64" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.InkBrush}" />
+          <TextBlock Text="{loc:Localize Hall_WaitingText}" FontSize="32" TextWrapping="Wrap" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+        </StackPanel>
+
+        <!-- On the floor -->
+        <StackPanel IsVisible="{Binding HasNow}" Spacing="4">
+          <TextBlock Text="{loc:Localize Hall_Now}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+          <TextBlock Text="{Binding NowTitle}" FontSize="96" FontWeight="Bold" TextWrapping="Wrap" MaxLines="2"
+                     Foreground="{DynamicResource CueRoster.InkBrush}" />
+          <TextBlock Text="{Binding NowDetail}" FontSize="44" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}"
+                     IsVisible="{Binding NowDetail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          <!-- The music on the floor: its title, how far it has come and a picture that moves with it -->
+          <StackPanel IsVisible="{Binding IsPlayingMusic}" Spacing="10" Margin="0,20,0,0">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding TrackNumberText}" FontSize="30" VerticalAlignment="Center"
+                         Foreground="{DynamicResource CueRoster.MutedBrush}" />
+              <Path DockPanel.Dock="Left" Data="{StaticResource Icon.Music}" Width="36" Height="36" Stretch="Uniform"
+                    Fill="{DynamicResource CueRoster.AccentBrush}" Margin="0,0,16,0" />
+              <TextBlock Text="{Binding TrackTitle}" FontSize="44" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                         Foreground="{DynamicResource CueRoster.AccentBrush}" />
+            </DockPanel>
+            <ProgressBar Value="{Binding TrackProgress}" Maximum="100" Height="6" />
+            <ctl:MusicVisual Height="170" Level="{Binding Level}" IsVisible="{Binding ShowsVisual}" Margin="0,14,0,0"
+                             BarBrush="{DynamicResource CueRoster.AccentBrush}" />
+          </StackPanel>
+          <!-- A break with a planned length counts down; over time it turns to the warning colour -->
+          <TextBlock Text="{Binding BreakText}" FontSize="72" FontWeight="SemiBold" FontFeatures="+tnum" Margin="0,12,0,0"
+                     Classes="countdown" Classes.over="{Binding IsBreakOver}"
+                     IsVisible="{Binding BreakText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
+            <TextBlock.Styles>
+              <!-- Colours by style, not on the element, so the over-time style can replace them -->
+              <Style Selector="TextBlock.countdown">
+                <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
+              </Style>
+              <Style Selector="TextBlock.countdown.over">
+                <Setter Property="Foreground" Value="{DynamicResource CueRoster.WarningBrush}" />
+              </Style>
+            </TextBlock.Styles>
+          </TextBlock>
+        </StackPanel>
+
+        <!-- Next, as the main news while the floor is empty: a card with an accent edge -->
+        <Border IsVisible="{Binding IsNextHero}" Background="{DynamicResource CueRoster.PaneBrush}" CornerRadius="20"
+                BorderBrush="{DynamicResource CueRoster.AccentBrush}" BorderThickness="10,0,0,0" Padding="44,36" Margin="0,30,0,0">
+          <StackPanel Spacing="6">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding NextTime}" FontSize="34" FontFeatures="+tnum" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+              <TextBlock Text="{loc:Localize Hall_NextUp}" FontSize="30" FontWeight="Bold" LetterSpacing="6" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+            </DockPanel>
+            <TextBlock Text="{Binding NextTitle}" FontSize="110" FontWeight="Bold" TextWrapping="Wrap" MaxLines="2"
+                       Foreground="{DynamicResource CueRoster.InkBrush}" />
+            <TextBlock Text="{Binding NextDetail}" FontSize="42" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+          </StackPanel>
+        </Border>
+
+        <!-- Next, after the line on the floor (a break) -->
+        <StackPanel IsVisible="{Binding IsNextAfterNow}" Spacing="4">
+          <DockPanel>
+            <TextBlock DockPanel.Dock="Right" Text="{Binding NextTime}" FontSize="30" Foreground="{DynamicResource CueRoster.MutedBrush}" FontFeatures="+tnum" />
+            <TextBlock Text="{loc:Localize Hall_Next}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+          </DockPanel>
+          <TextBlock Text="{Binding NextTitle}" FontSize="64" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                     Foreground="{DynamicResource CueRoster.InkBrush}" />
+          <TextBlock Text="{Binding NextDetail}" FontSize="36" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+        </StackPanel>
+      </StackPanel>
+
+      <!-- Get ready: the teams after the next one -->
+      <Border Grid.Column="1" IsVisible="{Binding HasGetReady}" Background="{DynamicResource CueRoster.PaneBrush}"
+              CornerRadius="16" Padding="32,24" VerticalAlignment="Top">
+        <StackPanel Spacing="18">
+          <TextBlock Text="{loc:Localize Hall_GetReady}" FontSize="30" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+          <ItemsControl ItemsSource="{Binding GetReady}">
+            <ItemsControl.ItemsPanel>
+              <ItemsPanelTemplate>
+                <StackPanel Spacing="14" />
+              </ItemsPanelTemplate>
+            </ItemsControl.ItemsPanel>
+            <ItemsControl.ItemTemplate>
+              <DataTemplate x:DataType="vm:GetReadyLine">
+                <DockPanel>
+                  <TextBlock DockPanel.Dock="Left" Text="{Binding Time}" Width="110" FontSize="30"
+                             Foreground="{DynamicResource CueRoster.MutedBrush}" FontFeatures="+tnum" />
+                  <TextBlock Text="{Binding Text}" FontSize="30" TextTrimming="CharacterEllipsis"
+                             Foreground="{DynamicResource CueRoster.InkBrush}" />
+                </DockPanel>
+              </DataTemplate>
+            </ItemsControl.ItemTemplate>
+          </ItemsControl>
+        </StackPanel>
+      </Border>
+    </Grid>
+
+    <!-- A text cue point just passed, for the audience: across the bottom of the right column -->
+    <Border Grid.Row="1" IsVisible="{Binding HasCaption}" Background="{DynamicResource CueRoster.FrameBrush}"
+            CornerRadius="16" Padding="36,28" Margin="0,0,0,24" HorizontalAlignment="Right" VerticalAlignment="Bottom" Width="610">
+      <TextBlock Text="{Binding Caption}" FontSize="44" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="4"
+                 Foreground="{DynamicResource CueRoster.FrameForegroundBrush}" />
+    </Border>
+
+    <!-- Who warms up (left) and behind or ahead of schedule (right) -->
+    <TextBlock Grid.Row="2" Text="{Binding WarmUpText}" FontSize="32" HorizontalAlignment="Left"
+               Foreground="{DynamicResource CueRoster.AccentBrush}" />
+    <TextBlock Grid.Row="2" Text="{Binding DelayText}" FontSize="32" HorizontalAlignment="Right"
+               Foreground="{DynamicResource CueRoster.WarningBrush}" />
+  </Grid>
+</UserControl>

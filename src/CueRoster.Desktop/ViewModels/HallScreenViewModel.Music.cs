@@ -21,6 +21,19 @@ public sealed partial class HallScreenViewModel
     /// <summary>Gets whether a program track plays on the floor.</summary>
     public bool IsPlayingMusic => _display?.Playing is not null;
 
+    /// <summary>
+    /// Gets whether the screen is in its active state: a team's music plays
+    /// on the floor, so the team and the track take the whole screen. Between
+    /// performances and in breaks it is quiet, with who is next and who gets ready.
+    /// </summary>
+    public bool IsActive => IsPlayingMusic && _display?.Now is { IsBreak: false };
+
+    /// <summary>Gets whether the next team is the screen's main news: nothing is on the floor yet.</summary>
+    public bool IsNextHero => HasNext && !HasNow;
+
+    /// <summary>Gets whether the next team shows under the line on the floor (a break).</summary>
+    public bool IsNextAfterNow => HasNext && HasNow;
+
     /// <summary>Gets the track's title.</summary>
     public string TrackTitle => _display?.Playing?.Title ?? string.Empty;
 
@@ -44,7 +57,7 @@ public sealed partial class HallScreenViewModel
     }
 
     private static readonly string[] MusicProperties =
-        [nameof(IsPlayingMusic), nameof(TrackTitle), nameof(TrackNumberText), nameof(TrackProgress), nameof(ShowsVisual), nameof(Caption), nameof(HasCaption)];
+        [nameof(IsPlayingMusic), nameof(IsActive), nameof(IsNextHero), nameof(IsNextAfterNow), nameof(TrackTitle), nameof(TrackNumberText), nameof(TrackProgress), nameof(ShowsVisual), nameof(Caption), nameof(HasCaption)];
 
     /// <summary>Gets the text of a text cue point just passed, such as "Welcome the team from Bergen".</summary>
     public string Caption => _display?.Caption ?? string.Empty;

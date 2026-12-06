@@ -313,6 +313,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The hall screen has two states. Quiet between performances, with the next
+  team as the main news in a card of its own while the floor is empty; and
+  active while a team's music plays, with the team and the track filling the
+  screen, a breathing "on the floor" mark, the live picture of the music and
+  the hall and time kept small; the next team is toned down in the corner.
+  A soft glow in the brand colours lies behind both.
 - A new start page when no event is open: large tiles for a new event and
   opening one, and smaller ones for what works without an event (hall
   screen, show outputs, settings). The ribbon and navigation pane are hidden
@@ -387,6 +393,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Closing the main window ends CueRoster also when a hall screen is still
+  open (it kept running with no main window).
 - Timecode stopped whenever the outputs were saved (any edit, or Test), and
   could stay silent after a quick GO following a track's end; it now
   restarts only for its own settings, from where the show is. It also holds

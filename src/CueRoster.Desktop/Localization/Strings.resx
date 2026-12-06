@@ -1788,4 +1788,10 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   <data name="Signal_Resumed" xml:space="preserve">
     <value>Resumed</value>
   </data>
+  <data name="Hall_OnTheFloor" xml:space="preserve">
+    <value>ON THE FLOOR</value>
+  </data>
+  <data name="Hall_NextUp" xml:space="preserve">
+    <value>NEXT UP</value>
+  </data>
 </root>

@@ -1,0 +1,86 @@
+<!--
+  The hall screen's active state, while a team's music plays: the team and
+  the track fill the screen (over the window's glow), with a
+  live picture of the music and how far the track has come. The hall and the
+  time are small at the top (everyone knows where they are), and who is next
+  is toned down in the bottom right corner. A text cue point shows large at
+  the bottom left. Drawn on the window's fixed 1600×900 canvas.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             xmlns:ctl="using:CueRoster.Desktop.Controls"
+             x:Class="CueRoster.Desktop.Views.Hall.HallActiveView"
+             x:DataType="vm:HallScreenViewModel">
+  <UserControl.Styles>
+    <!-- The "on the floor" dot breathes, so the screen looks alive even in a quiet passage -->
+    <Style Selector="Ellipse.live">
+      <Style.Animations>
+        <Animation Duration="0:0:1.6" IterationCount="Infinite">
+          <KeyFrame Cue="0%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+          <KeyFrame Cue="50%"><Setter Property="Opacity" Value="0.25" /></KeyFrame>
+          <KeyFrame Cue="100%"><Setter Property="Opacity" Value="1" /></KeyFrame>
+        </Animation>
+      </Style.Animations>
+    </Style>
+  </UserControl.Styles>
+
+  <Panel>
+    <Grid RowDefinitions="Auto,*,Auto" Margin="8">
+      <!-- Where and when, kept small -->
+      <DockPanel>
+        <TextBlock DockPanel.Dock="Right" Text="{Binding ClockText}" FontSize="36" FontFeatures="+tnum"
+                   Foreground="{DynamicResource CueRoster.MutedBrush}" />
+        <TextBlock Text="{Binding Heading}" FontSize="28" Foreground="{DynamicResource CueRoster.MutedBrush}" TextTrimming="CharacterEllipsis" />
+      </DockPanel>
+
+      <!-- The team and its music -->
+      <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="6" Margin="0,0,0,40">
+        <StackPanel Orientation="Horizontal" Spacing="16">
+          <Ellipse Classes="live" Width="22" Height="22" Fill="{DynamicResource CueRoster.MeterGoodBrush}" VerticalAlignment="Center" />
+          <TextBlock Text="{loc:Localize Hall_OnTheFloor}" FontSize="30" FontWeight="Bold" LetterSpacing="6"
+                     Foreground="{DynamicResource CueRoster.AccentBrush}" VerticalAlignment="Center" />
+        </StackPanel>
+        <TextBlock Text="{Binding NowTitle}" FontSize="150" FontWeight="Bold" TextWrapping="Wrap" MaxLines="2"
+                   Foreground="{DynamicResource CueRoster.InkBrush}" />
+        <TextBlock Text="{Binding NowDetail}" FontSize="44" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}"
+                   IsVisible="{Binding NowDetail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+
+        <DockPanel Margin="0,44,0,0">
+          <TextBlock DockPanel.Dock="Right" Text="{Binding TrackNumberText}" FontSize="32" VerticalAlignment="Center"
+                     Foreground="{DynamicResource CueRoster.MutedBrush}" />
+          <Path DockPanel.Dock="Left" Data="{StaticResource Icon.Music}" Width="48" Height="48" Stretch="Uniform"
+                Fill="{DynamicResource CueRoster.AccentBrush}" Margin="0,0,20,0" VerticalAlignment="Center" />
+          <TextBlock Text="{Binding TrackTitle}" FontSize="64" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                     Foreground="{DynamicResource CueRoster.AccentBrush}" VerticalAlignment="Center" />
+        </DockPanel>
+        <ctl:MusicVisual Height="190" Level="{Binding Level}" IsVisible="{Binding ShowsVisual}" Margin="0,18,0,0"
+                         BarBrush="{DynamicResource CueRoster.AccentBrush}" />
+        <ProgressBar Value="{Binding TrackProgress}" Maximum="100" Height="12" MinHeight="12" CornerRadius="6" Margin="0,18,0,0" />
+      </StackPanel>
+
+      <!-- A text cue point, large, and who is next, toned down in the corner -->
+      <Grid Grid.Row="2" ColumnDefinitions="*,Auto" ColumnSpacing="40">
+        <Border IsVisible="{Binding HasCaption}" Background="{DynamicResource CueRoster.FrameBrush}" CornerRadius="18" Padding="36,24"
+                HorizontalAlignment="Left" VerticalAlignment="Bottom">
+          <TextBlock Text="{Binding Caption}" FontSize="48" FontWeight="SemiBold" TextWrapping="Wrap" MaxLines="3"
+                     Foreground="{DynamicResource CueRoster.FrameForegroundBrush}" />
+        </Border>
+        <Border Grid.Column="1" IsVisible="{Binding HasNext}" Background="{DynamicResource CueRoster.PaneBrush}" CornerRadius="16"
+                Padding="26,18" Width="480" Opacity="0.8" VerticalAlignment="Bottom">
+          <StackPanel Spacing="2">
+            <DockPanel>
+              <TextBlock DockPanel.Dock="Right" Text="{Binding NextTime}" FontSize="22" FontFeatures="+tnum" Foreground="{DynamicResource CueRoster.MutedBrush}" />
+              <TextBlock Text="{loc:Localize Hall_Next}" FontSize="22" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+            </DockPanel>
+            <TextBlock Text="{Binding NextTitle}" FontSize="34" FontWeight="SemiBold" TextTrimming="CharacterEllipsis"
+                       Foreground="{DynamicResource CueRoster.InkBrush}" />
+            <TextBlock Text="{Binding NextDetail}" FontSize="24" TextTrimming="CharacterEllipsis" Foreground="{DynamicResource CueRoster.MutedBrush}"
+                       IsVisible="{Binding NextDetail, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
+          </StackPanel>
+        </Border>
+      </Grid>
+    </Grid>
+  </Panel>
+</UserControl>

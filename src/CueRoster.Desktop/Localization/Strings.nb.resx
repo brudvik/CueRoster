@@ -1788,4 +1788,10 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   <data name="Signal_Resumed" xml:space="preserve">
     <value>Fortsatt</value>
   </data>
+  <data name="Hall_OnTheFloor" xml:space="preserve">
+    <value>PÅ GULVET</value>
+  </data>
+  <data name="Hall_NextUp" xml:space="preserve">
+    <value>NESTE PÅ GULVET</value>
+  </data>
 </root>

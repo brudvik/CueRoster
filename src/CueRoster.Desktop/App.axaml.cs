@@ -1,4 +1,5 @@
 using Avalonia;
+using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
@@ -54,6 +55,10 @@ public sealed partial class App : Avalonia.Application
             window.DataContext = viewModel;
             window.Opened += async (_, _) => await viewModel.InitializeAsync(options.FilePath).ConfigureAwait(true);
             desktop.MainWindow = window;
+
+            // Closing the main window ends CueRoster, also with a hall screen still open on a projector:
+            // otherwise the program would keep running with no way back to it.
+            desktop.ShutdownMode = ShutdownMode.OnMainWindowClose;
 
             // The saved sound output, by name; a missing one is shown as a warning.
             var player = _services.GetRequiredService<ShowPlayer>();
