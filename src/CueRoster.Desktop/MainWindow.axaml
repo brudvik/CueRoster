@@ -57,7 +57,7 @@
       </Border>
 
       <!-- Navigation pane -->
-      <Border DockPanel.Dock="Left" Width="250" Classes="pane" BorderThickness="0,0,1,0">
+      <Border DockPanel.Dock="Left" Width="250" Classes="pane" BorderThickness="0,0,1,0" IsVisible="{Binding HasEvent}">
         <views:NavigationPane DataContext="{Binding Navigation}" />
       </Border>
 
@@ -74,19 +74,7 @@
         <views:CheckPage DataContext="{Binding Check}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsCheckPage}" />
 
         <!-- Welcome page when no event is open -->
-        <Border Classes="page" MaxWidth="640" Margin="24" VerticalAlignment="Top" Padding="36,32"
-                IsVisible="{Binding HasNoEvent}">
-          <StackPanel Spacing="14">
-            <Image Source="avares://CueRoster/Assets/cueroster.ico" Width="56" Height="56" HorizontalAlignment="Left" />
-            <TextBlock Text="{loc:Localize Welcome_Heading}" FontSize="28" FontWeight="SemiBold" Classes="ink" />
-            <TextBlock Text="{loc:Localize Welcome_Body}" TextWrapping="Wrap" FontSize="15"
-                       Foreground="{DynamicResource CueRoster.MutedBrush}" />
-            <StackPanel Orientation="Horizontal" Spacing="10" Margin="0,8,0,0">
-              <Button Content="{loc:Localize Welcome_New}" Command="{Binding NewCommand}" Classes="accent" />
-              <Button Content="{loc:Localize Welcome_Open}" Command="{Binding OpenCommand}" />
-            </StackPanel>
-          </StackPanel>
-        </Border>
+        <views:WelcomePage IsVisible="{Binding HasNoEvent}" />
       </Panel>
     </DockPanel>
 

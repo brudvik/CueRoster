@@ -313,6 +313,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- A new start page when no event is open: large tiles for a new event and
+  opening one, and smaller ones for what works without an event (hall
+  screen, show outputs, settings). The ribbon and navigation pane are hidden
+  until an event is open.
+- The program page shows the "Not in any program" column only while there is
+  something in it.
+- The show outputs window has a side menu with a tab each for network (OSC),
+  MIDI, timecode and the signal log, saying how each stands; receivers are
+  cards with labelled fields, an on/off dot and the cue point kinds as chips,
+  and empty tabs say what to do.
 - The hall screen listens on the network only after "Find other computers"
   is clicked. Windows' firewall question then comes only for someone who
   uses the network, not every time a hall screen is opened.

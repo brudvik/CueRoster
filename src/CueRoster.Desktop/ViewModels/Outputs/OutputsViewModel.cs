@@ -135,6 +135,8 @@ public sealed partial class OutputsViewModel : ViewModelBase
         {
             OnPropertyChanged(name);
         }
+
+        RaiseSummaries();
     }
 
     /// <summary>Stores a change still waiting and stops the signal log, when the window closes.</summary>
@@ -205,6 +207,7 @@ public sealed partial class OutputsViewModel : ViewModelBase
             return;
         }
 
+        RaiseSummaries();
         _saveTimer.Stop();
         _saveTimer.Start();
     }

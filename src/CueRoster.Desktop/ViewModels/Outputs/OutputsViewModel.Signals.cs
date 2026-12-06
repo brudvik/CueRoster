@@ -59,5 +59,9 @@ public sealed partial class OutputsViewModel
         }
 
         _newest = recent.Count > 0 ? recent[^1] : _newest;
+        if (fresh.Count > 0)
+        {
+            OnPropertyChanged(nameof(LogSummary));
+        }
     }
 }

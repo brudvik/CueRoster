@@ -736,7 +736,7 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
     <value>Plays the track on the preview output (headphones), so only you hear it. Choose the output in the settings.</value>
   </data>
   <data name="Welcome_Body" xml:space="preserve">
-    <value>Create an event or open one you have received. An event holds halls, zones, teams and their music.</value>
+    <value>Competition music organised and ready: every team and every track in its place, and one press of GO when the team is on the floor.</value>
   </data>
   <data name="Welcome_Heading" xml:space="preserve">
     <value>Welcome to CueRoster</value>
@@ -1014,9 +1014,6 @@ Trim the silence away? A little of it is kept.</value>
   </data>
   <data name="Program_EmptyTitle" xml:space="preserve">
     <value>The program is empty</value>
-  </data>
-  <data name="Program_AllScheduled" xml:space="preserve">
-    <value>Every entry is in a program. New entries are added on the Teams tab.</value>
   </data>
   <data name="ChangeLog_EmptyTitle" xml:space="preserve">
     <value>No changes yet</value>
@@ -1703,5 +1700,86 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   </data>
   <data name="Sequence_RehearsalLog" xml:space="preserve">
     <value>Rehearsal</value>
+  </data>
+  <data name="Welcome_NewHelp" xml:space="preserve">
+    <value>Set up halls, zones, teams and their music for a competition.</value>
+  </data>
+  <data name="Welcome_OpenHelp" xml:space="preserve">
+    <value>An event you have made, or one sent to you by the organiser.</value>
+  </data>
+  <data name="Welcome_WithoutEvent" xml:space="preserve">
+    <value>Also without an event</value>
+  </data>
+  <data name="Welcome_HallScreenHelp" xml:space="preserve">
+    <value>Show who is on the floor, following another computer on the network.</value>
+  </data>
+  <data name="Welcome_OutputsHelp" xml:space="preserve">
+    <value>Lighting, sound and timecode this computer sends to.</value>
+  </data>
+  <data name="Welcome_Settings" xml:space="preserve">
+    <value>Settings</value>
+  </data>
+  <data name="Welcome_SettingsHelp" xml:space="preserve">
+    <value>Sound outputs, headphones, language and look.</value>
+  </data>
+  <data name="Outputs_HostLabel" xml:space="preserve">
+    <value>Address</value>
+  </data>
+  <data name="Outputs_Prefix" xml:space="preserve">
+    <value>Prefix</value>
+  </data>
+  <data name="Outputs_CueAddressLabel" xml:space="preserve">
+    <value>Own cue address (optional)</value>
+  </data>
+  <data name="Outputs_Takes" xml:space="preserve">
+    <value>Takes</value>
+  </data>
+  <data name="Outputs_MidiPort" xml:space="preserve">
+    <value>MIDI port</value>
+  </data>
+  <data name="Outputs_Mode" xml:space="preserve">
+    <value>Sends as</value>
+  </data>
+  <data name="Outputs_FrameRate" xml:space="preserve">
+    <value>Frame rate</value>
+  </data>
+  <data name="Outputs_Saved" xml:space="preserve">
+    <value>Changes are saved on their own, on this computer.</value>
+  </data>
+  <data name="Outputs_NoOscTitle" xml:space="preserve">
+    <value>No receivers on the network yet</value>
+  </data>
+  <data name="Outputs_NoOscText" xml:space="preserve">
+    <value>Add a lighting desk, QLab or Companion. Nothing is sent until a receiver is switched on.</value>
+  </data>
+  <data name="Outputs_NoMidiTitle" xml:space="preserve">
+    <value>No MIDI receivers yet</value>
+  </data>
+  <data name="Outputs_NoMidiText" xml:space="preserve">
+    <value>Send notes or MIDI Show Control to a desk through a MIDI interface.</value>
+  </data>
+  <data name="Outputs_NoSignalsTitle" xml:space="preserve">
+    <value>Nothing sent yet</value>
+  </data>
+  <data name="Outputs_NoSignalsText" xml:space="preserve">
+    <value>Press Test beside a receiver, or play: every signal shows up here.</value>
+  </data>
+  <data name="Outputs_SummaryNone" xml:space="preserve">
+    <value>None yet</value>
+  </data>
+  <data name="Outputs_SummaryCount" xml:space="preserve">
+    <value>{0} · {1} in use</value>
+  </data>
+  <data name="Outputs_SummaryNoPorts" xml:space="preserve">
+    <value>No MIDI ports</value>
+  </data>
+  <data name="Outputs_LtcOff" xml:space="preserve">
+    <value>Off</value>
+  </data>
+  <data name="Outputs_LtcOnSummary" xml:space="preserve">
+    <value>On · {0} fps</value>
+  </data>
+  <data name="Outputs_LogSummary" xml:space="preserve">
+    <value>{0} recent</value>
   </data>
 </root>

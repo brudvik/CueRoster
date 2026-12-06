@@ -1,0 +1,33 @@
+<!--
+  Outputs window, log tab: the latest signals sent, newest first, with tests
+  and rehearsals, so the operator and the technician can check together.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:ctl="using:CueRoster.Desktop.Controls"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels.Outputs"
+             x:Class="CueRoster.Desktop.Views.Outputs.SignalLogView"
+             x:DataType="vm:OutputsViewModel">
+  <DockPanel Margin="28,22,28,24">
+    <StackPanel DockPanel.Dock="Top" Spacing="4" Margin="0,0,0,16">
+      <TextBlock Classes="heading" Text="{loc:Localize Outputs_Log}" />
+      <TextBlock Classes="muted" Text="{loc:Localize Outputs_LogHint}" TextWrapping="Wrap" />
+    </StackPanel>
+    <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding !Signals.Count}" Icon="{StaticResource Icon.Log}"
+                    Title="{loc:Localize Outputs_NoSignalsTitle}" Text="{loc:Localize Outputs_NoSignalsText}" />
+    <Border Classes="target" Padding="6" IsVisible="{Binding !!Signals.Count}">
+      <ListBox ItemsSource="{Binding Signals}" Background="Transparent">
+        <ListBox.ItemTemplate>
+          <DataTemplate x:DataType="vm:SignalLine">
+            <Grid ColumnDefinitions="80,180,*">
+              <TextBlock Text="{Binding Time}" Classes="muted" FontFeatures="+tnum" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="1" Text="{Binding What}" Classes="ink" FontWeight="SemiBold" VerticalAlignment="Center" />
+              <TextBlock Grid.Column="2" Text="{Binding Detail}" Classes="muted" TextTrimming="CharacterEllipsis" VerticalAlignment="Center" />
+            </Grid>
+          </DataTemplate>
+        </ListBox.ItemTemplate>
+      </ListBox>
+    </Border>
+  </DockPanel>
+</UserControl>

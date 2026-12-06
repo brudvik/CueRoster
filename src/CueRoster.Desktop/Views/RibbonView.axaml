@@ -19,7 +19,7 @@
                 Background="Transparent" Foreground="{DynamicResource CueRoster.FrameForegroundBrush}"
                 Padding="14,7" FontWeight="SemiBold" Margin="0,0,6,0" />
         <ListBox SelectedIndex="{Binding RibbonTab}" ItemContainerTheme="{StaticResource RibbonTabItem}"
-                 Background="Transparent" IsEnabled="{Binding HasEvent}">
+                 Background="Transparent" IsVisible="{Binding HasEvent}">
           <ListBox.ItemsPanel>
             <ItemsPanelTemplate>
               <StackPanel Orientation="Horizontal" Spacing="2" />
@@ -35,7 +35,8 @@
     </Border>
 
     <!-- Ribbon body -->
-    <Border Height="96" Background="{DynamicResource CueRoster.RibbonBrush}" Padding="6,0"
+    <!-- Without an event there is nothing to show: the start page has the way in -->
+    <Border Height="96" Background="{DynamicResource CueRoster.RibbonBrush}" Padding="6,0" IsVisible="{Binding HasEvent}"
             BorderBrush="{DynamicResource CueRoster.LineBrush}" BorderThickness="0,0,0,1">
       <Panel IsVisible="{Binding HasEvent}">
         <!-- Home: the show -->

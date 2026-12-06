@@ -1,0 +1,89 @@
+<!--
+  Outputs window, network tab: the OSC receivers as cards, with presets for
+  QLab and Companion. Each card has its address, port and prefix with labels,
+  an optional cue address, and the cue point kinds it takes as chips.
+  Styles come from Dialogs/OutputsWindow.axaml.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:ctl="using:CueRoster.Desktop.Controls"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels.Outputs"
+             x:Class="CueRoster.Desktop.Views.Outputs.OscOutputsView"
+             x:DataType="vm:OutputsViewModel">
+  <DockPanel Margin="28,22,28,0">
+    <DockPanel DockPanel.Dock="Top" Margin="0,0,0,16">
+      <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6" VerticalAlignment="Top" Margin="16,0,0,0">
+        <Button Content="QLab" Command="{Binding AddOscCommand}" CommandParameter="qlab" />
+        <Button Content="Companion" Command="{Binding AddOscCommand}" CommandParameter="companion" />
+        <Button Classes="accent" Command="{Binding AddOscCommand}">
+          <StackPanel Orientation="Horizontal" Spacing="6">
+            <Path Data="{StaticResource Icon.Add}" Width="12" Height="12" Stretch="Uniform" Fill="{DynamicResource CueRoster.FrameForegroundBrush}" />
+            <TextBlock Text="{loc:Localize Outputs_AddOsc}" />
+          </StackPanel>
+        </Button>
+      </StackPanel>
+      <StackPanel Spacing="4">
+        <TextBlock Classes="heading" Text="{loc:Localize Outputs_Osc}" />
+        <TextBlock Classes="muted" Text="{loc:Localize Outputs_OscHint}" TextWrapping="Wrap" />
+      </StackPanel>
+    </DockPanel>
+
+    <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding !Osc.Count}" Icon="{StaticResource Icon.Network}"
+                    Title="{loc:Localize Outputs_NoOscTitle}" Text="{loc:Localize Outputs_NoOscText}"
+                    ActionText="{loc:Localize Outputs_AddOsc}" ActionCommand="{Binding AddOscCommand}" />
+
+    <ScrollViewer>
+      <ItemsControl ItemsSource="{Binding Osc}" Margin="0,0,0,24">
+        <ItemsControl.ItemsPanel>
+          <ItemsPanelTemplate><StackPanel Spacing="12" /></ItemsPanelTemplate>
+        </ItemsControl.ItemsPanel>
+        <ItemsControl.ItemTemplate>
+          <DataTemplate x:DataType="vm:OscTargetRow">
+            <Border Classes="target" Classes.on="{Binding Enabled}">
+              <StackPanel Spacing="14">
+                <DockPanel>
+                  <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6">
+                    <Button Content="{loc:Localize Outputs_Test}" Command="{Binding $parent[Window].((vm:OutputsViewModel)DataContext).TestCommand}" CommandParameter="{Binding}" />
+                    <Button Classes="iconOnly" ToolTip.Tip="{loc:Localize Cmd_Remove}" Command="{Binding $parent[Window].((vm:OutputsViewModel)DataContext).RemoveCommand}" CommandParameter="{Binding}">
+                      <Path Data="{StaticResource Icon.Remove}" />
+                    </Button>
+                  </StackPanel>
+                  <Ellipse DockPanel.Dock="Left" Classes="dot" Classes.on="{Binding Enabled}" Margin="0,0,10,0" />
+                  <TextBox DockPanel.Dock="Left" Classes="name" Text="{Binding Name}" />
+                  <CheckBox Content="{loc:Localize Outputs_Enabled}" IsChecked="{Binding Enabled}" Margin="14,0,0,0" ToolTip.Tip="{loc:Localize Outputs_EnabledTip}" />
+                </DockPanel>
+                <Grid ColumnDefinitions="2*,12,150,12,*" RowDefinitions="Auto,Auto">
+                  <TextBlock Classes="label" Text="{loc:Localize Outputs_HostLabel}" />
+                  <TextBlock Grid.Column="2" Classes="label" Text="{loc:Localize Outputs_Port}" />
+                  <TextBlock Grid.Column="4" Classes="label" Text="{loc:Localize Outputs_Prefix}" />
+                  <TextBox Grid.Row="1" Text="{Binding Host}" Watermark="{loc:Localize Outputs_Host}" />
+                  <NumericUpDown Grid.Row="1" Grid.Column="2" Value="{Binding Port}" Minimum="1" Maximum="65535" Increment="1" FormatString="0" />
+                  <TextBox Grid.Row="1" Grid.Column="4" Text="{Binding Prefix}" Watermark="/cueroster" ToolTip.Tip="{loc:Localize Outputs_PrefixTip}" />
+                </Grid>
+                <StackPanel>
+                  <TextBlock Classes="label" Text="{loc:Localize Outputs_CueAddressLabel}" />
+                  <TextBox Text="{Binding CueAddress}" Watermark="/cue/{value}/start" ToolTip.Tip="{loc:Localize Outputs_CueAddressTip}" />
+                </StackPanel>
+                <StackPanel>
+                  <TextBlock Classes="label" Text="{loc:Localize Outputs_Takes}" />
+                  <ItemsControl ItemsSource="{Binding Kinds}">
+                    <ItemsControl.ItemsPanel>
+                      <ItemsPanelTemplate><WrapPanel /></ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                      <DataTemplate x:DataType="vm:KindChoice">
+                        <ToggleButton Classes="chip" Content="{Binding Label}" IsChecked="{Binding IsChecked}" />
+                      </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                  </ItemsControl>
+                  <CheckBox Content="{loc:Localize Outputs_AllSignals}" IsChecked="{Binding AllSignals}" Margin="0,2,0,0" />
+                </StackPanel>
+              </StackPanel>
+            </Border>
+          </DataTemplate>
+        </ItemsControl.ItemTemplate>
+      </ItemsControl>
+    </ScrollViewer>
+  </DockPanel>
+</UserControl>

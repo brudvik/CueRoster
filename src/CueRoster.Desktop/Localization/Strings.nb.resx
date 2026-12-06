@@ -736,7 +736,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Spiller sporet på forhåndslyttingsutgangen (hodetelefoner), så bare du hører det. Velg utgang i innstillingene.</value>
   </data>
   <data name="Welcome_Body" xml:space="preserve">
-    <value>Opprett et event eller åpne et du har fått tilsendt. Et event inneholder haller, soner, lag og musikken deres.</value>
+    <value>Konkurransemusikken organisert og klar: hvert lag og hver låt på rett plass, og ett trykk på GO når laget står på gulvet.</value>
   </data>
   <data name="Welcome_Heading" xml:space="preserve">
     <value>Velkommen til CueRoster</value>
@@ -1014,9 +1014,6 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
   </data>
   <data name="Program_EmptyTitle" xml:space="preserve">
     <value>Programmet er tomt</value>
-  </data>
-  <data name="Program_AllScheduled" xml:space="preserve">
-    <value>Alle innslag er med i et program. Nye innslag legges til i fanen Lag og påmelding.</value>
   </data>
   <data name="ChangeLog_EmptyTitle" xml:space="preserve">
     <value>Ingen endringer ennå</value>
@@ -1703,5 +1700,86 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   </data>
   <data name="Sequence_RehearsalLog" xml:space="preserve">
     <value>Øving</value>
+  </data>
+  <data name="Welcome_NewHelp" xml:space="preserve">
+    <value>Sett opp haller, soner, lag og musikken deres for en konkurranse.</value>
+  </data>
+  <data name="Welcome_OpenHelp" xml:space="preserve">
+    <value>Et event du har laget, eller et du har fått tilsendt fra arrangøren.</value>
+  </data>
+  <data name="Welcome_WithoutEvent" xml:space="preserve">
+    <value>Også uten event</value>
+  </data>
+  <data name="Welcome_HallScreenHelp" xml:space="preserve">
+    <value>Vis hvem som er på gulvet, fra en annen maskin på nettverket.</value>
+  </data>
+  <data name="Welcome_OutputsHelp" xml:space="preserve">
+    <value>Lys, lyd og tidskode denne maskinen sender til.</value>
+  </data>
+  <data name="Welcome_Settings" xml:space="preserve">
+    <value>Innstillinger</value>
+  </data>
+  <data name="Welcome_SettingsHelp" xml:space="preserve">
+    <value>Lydutganger, hodetelefoner, språk og utseende.</value>
+  </data>
+  <data name="Outputs_HostLabel" xml:space="preserve">
+    <value>Adresse</value>
+  </data>
+  <data name="Outputs_Prefix" xml:space="preserve">
+    <value>Prefiks</value>
+  </data>
+  <data name="Outputs_CueAddressLabel" xml:space="preserve">
+    <value>Egen cue-adresse (valgfritt)</value>
+  </data>
+  <data name="Outputs_Takes" xml:space="preserve">
+    <value>Tar imot</value>
+  </data>
+  <data name="Outputs_MidiPort" xml:space="preserve">
+    <value>MIDI-port</value>
+  </data>
+  <data name="Outputs_Mode" xml:space="preserve">
+    <value>Sender som</value>
+  </data>
+  <data name="Outputs_FrameRate" xml:space="preserve">
+    <value>Bildefrekvens</value>
+  </data>
+  <data name="Outputs_Saved" xml:space="preserve">
+    <value>Endringer lagres av seg selv, på denne maskinen.</value>
+  </data>
+  <data name="Outputs_NoOscTitle" xml:space="preserve">
+    <value>Ingen mottakere på nettverket ennå</value>
+  </data>
+  <data name="Outputs_NoOscText" xml:space="preserve">
+    <value>Legg til et lysbord, QLab eller Companion. Ingenting sendes før en mottaker er slått på.</value>
+  </data>
+  <data name="Outputs_NoMidiTitle" xml:space="preserve">
+    <value>Ingen MIDI-mottakere ennå</value>
+  </data>
+  <data name="Outputs_NoMidiText" xml:space="preserve">
+    <value>Send noter eller MIDI Show Control til et bord gjennom et MIDI-grensesnitt.</value>
+  </data>
+  <data name="Outputs_NoSignalsTitle" xml:space="preserve">
+    <value>Ingenting sendt ennå</value>
+  </data>
+  <data name="Outputs_NoSignalsText" xml:space="preserve">
+    <value>Trykk Test ved en mottaker, eller spill: hvert signal dukker opp her.</value>
+  </data>
+  <data name="Outputs_SummaryNone" xml:space="preserve">
+    <value>Ingen ennå</value>
+  </data>
+  <data name="Outputs_SummaryCount" xml:space="preserve">
+    <value>{0} · {1} i bruk</value>
+  </data>
+  <data name="Outputs_SummaryNoPorts" xml:space="preserve">
+    <value>Ingen MIDI-porter</value>
+  </data>
+  <data name="Outputs_LtcOff" xml:space="preserve">
+    <value>Av</value>
+  </data>
+  <data name="Outputs_LtcOnSummary" xml:space="preserve">
+    <value>På · {0} fps</value>
+  </data>
+  <data name="Outputs_LogSummary" xml:space="preserve">
+    <value>{0} siste</value>
   </data>
 </root>

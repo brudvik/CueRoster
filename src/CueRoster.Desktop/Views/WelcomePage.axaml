@@ -1,0 +1,148 @@
+<!--
+  The start page when no event is open: what CueRoster is, and the way in.
+  Two large tiles for what almost everyone does first (a new event, or one
+  received from the organiser), and smaller ones for what works without an
+  event: a hall screen following another computer, this computer's show
+  outputs and the settings.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels"
+             x:Class="CueRoster.Desktop.Views.WelcomePage"
+             x:DataType="vm:MainViewModel">
+  <UserControl.Styles>
+    <!-- A tile: an icon in a soft circle, a title and a line of help; lights up under the pointer -->
+    <Style Selector="Button.tile">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.PageBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.LineBrush}" />
+      <Setter Property="BorderThickness" Value="1" />
+      <Setter Property="CornerRadius" Value="14" />
+      <Setter Property="Padding" Value="22,20" />
+      <Setter Property="HorizontalAlignment" Value="Stretch" />
+      <Setter Property="VerticalAlignment" Value="Stretch" />
+      <Setter Property="HorizontalContentAlignment" Value="Stretch" />
+      <Setter Property="VerticalContentAlignment" Value="Top" />
+      <Setter Property="Cursor" Value="Hand" />
+    </Style>
+    <Style Selector="Button.tile:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.AccentSoftBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.AccentBrush}" />
+    </Style>
+    <Style Selector="Button.tile.primary">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.GoBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.GoBrush}" />
+    </Style>
+    <Style Selector="Button.tile.primary:pointerover /template/ ContentPresenter">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.GoBrush}" />
+      <Setter Property="BorderBrush" Value="{DynamicResource CueRoster.GoBrush}" />
+      <Setter Property="Opacity" Value="0.92" />
+    </Style>
+    <Style Selector="Button.tile TextBlock.title">
+      <Setter Property="FontSize" Value="17" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.InkBrush}" />
+    </Style>
+    <Style Selector="Button.tile TextBlock.help">
+      <Setter Property="FontSize" Value="13" />
+      <Setter Property="TextWrapping" Value="Wrap" />
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.MutedBrush}" />
+    </Style>
+    <Style Selector="Button.tile.primary TextBlock.title, Button.tile.primary TextBlock.help">
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
+    </Style>
+    <Style Selector="Button.tile.small">
+      <Setter Property="Padding" Value="16,14" />
+    </Style>
+    <Style Selector="Button.tile.small TextBlock.title">
+      <Setter Property="FontSize" Value="14" />
+    </Style>
+    <Style Selector="Border.tileIcon">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.AccentSoftBrush}" />
+      <Setter Property="Width" Value="48" />
+      <Setter Property="Height" Value="48" />
+      <Setter Property="CornerRadius" Value="24" />
+      <Setter Property="HorizontalAlignment" Value="Left" />
+    </Style>
+    <Style Selector="Border.tileIcon > Path">
+      <Setter Property="Width" Value="22" />
+      <Setter Property="Height" Value="22" />
+      <Setter Property="Stretch" Value="Uniform" />
+      <Setter Property="Fill" Value="{DynamicResource CueRoster.AccentBrush}" />
+    </Style>
+    <Style Selector="Button.tile.primary Border.tileIcon">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
+    </Style>
+    <Style Selector="Button.tile.small Border.tileIcon">
+      <Setter Property="Width" Value="36" />
+      <Setter Property="Height" Value="36" />
+      <Setter Property="CornerRadius" Value="18" />
+    </Style>
+    <Style Selector="Button.tile.small Border.tileIcon > Path">
+      <Setter Property="Width" Value="16" />
+      <Setter Property="Height" Value="16" />
+    </Style>
+  </UserControl.Styles>
+
+  <ScrollViewer>
+    <StackPanel MaxWidth="860" Margin="40,48" Spacing="28" VerticalAlignment="Center">
+      <!-- Who we are -->
+      <StackPanel Spacing="10">
+        <StackPanel Orientation="Horizontal" Spacing="14">
+          <Image Source="avares://CueRoster/Assets/cueroster.ico" Width="52" Height="52" />
+          <TextBlock Text="CueRoster" FontSize="22" FontWeight="SemiBold" VerticalAlignment="Center"
+                     Foreground="{DynamicResource CueRoster.AccentBrush}" />
+        </StackPanel>
+        <TextBlock Text="{loc:Localize Welcome_Heading}" FontSize="36" FontWeight="Bold" Classes="ink" TextWrapping="Wrap" />
+        <TextBlock Text="{loc:Localize Welcome_Body}" FontSize="16" TextWrapping="Wrap" MaxWidth="640" HorizontalAlignment="Left"
+                   Foreground="{DynamicResource CueRoster.MutedBrush}" />
+      </StackPanel>
+
+      <!-- The way in -->
+      <Grid ColumnDefinitions="*,16,*" MinHeight="150">
+        <Button Classes="tile primary" Command="{Binding NewCommand}" ToolTip.Tip="Ctrl+N">
+          <StackPanel Spacing="10">
+            <Border Classes="tileIcon"><Path Data="{StaticResource Icon.New}" /></Border>
+            <TextBlock Classes="title" Text="{loc:Localize Welcome_New}" />
+            <TextBlock Classes="help" Text="{loc:Localize Welcome_NewHelp}" />
+          </StackPanel>
+        </Button>
+        <Button Grid.Column="2" Classes="tile" Command="{Binding OpenCommand}" ToolTip.Tip="Ctrl+O">
+          <StackPanel Spacing="10">
+            <Border Classes="tileIcon"><Path Data="{StaticResource Icon.Open}" /></Border>
+            <TextBlock Classes="title" Text="{loc:Localize Welcome_Open}" />
+            <TextBlock Classes="help" Text="{loc:Localize Welcome_OpenHelp}" />
+          </StackPanel>
+        </Button>
+      </Grid>
+
+      <!-- What works without an event -->
+      <StackPanel Spacing="10">
+        <TextBlock Text="{loc:Localize Welcome_WithoutEvent}" Classes="section" />
+        <Grid ColumnDefinitions="*,12,*,12,*">
+          <Button Classes="tile small" Command="{Binding OpenHallScreenCommand}">
+            <StackPanel Spacing="8">
+              <Border Classes="tileIcon"><Path Data="{StaticResource Icon.Screen}" /></Border>
+              <TextBlock Classes="title" Text="{loc:Localize Cmd_HallScreen}" />
+              <TextBlock Classes="help" Text="{loc:Localize Welcome_HallScreenHelp}" />
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="2" Classes="tile small" Command="{Binding OpenOutputsCommand}">
+            <StackPanel Spacing="8">
+              <Border Classes="tileIcon"><Path Data="{StaticResource Icon.Network}" /></Border>
+              <TextBlock Classes="title" Text="{loc:Localize Outputs_Title}" />
+              <TextBlock Classes="help" Text="{loc:Localize Welcome_OutputsHelp}" />
+            </StackPanel>
+          </Button>
+          <Button Grid.Column="4" Classes="tile small" Command="{Binding OpenBackstageCommand}">
+            <StackPanel Spacing="8">
+              <Border Classes="tileIcon"><Path Data="{StaticResource Icon.Sliders}" /></Border>
+              <TextBlock Classes="title" Text="{loc:Localize Welcome_Settings}" />
+              <TextBlock Classes="help" Text="{loc:Localize Welcome_SettingsHelp}" />
+            </StackPanel>
+          </Button>
+        </Grid>
+      </StackPanel>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>

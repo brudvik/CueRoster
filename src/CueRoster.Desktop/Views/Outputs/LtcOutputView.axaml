@@ -1,0 +1,46 @@
+<!--
+  Outputs window, timecode tab: one card to switch LTC on and choose the
+  sound output, frame rate, level and whether each entry gets its own hour.
+  Styles come from Dialogs/OutputsWindow.axaml.
+-->
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:loc="using:CueRoster.Desktop.Localization"
+             xmlns:vm="using:CueRoster.Desktop.ViewModels.Outputs"
+             x:Class="CueRoster.Desktop.Views.Outputs.LtcOutputView"
+             x:DataType="vm:OutputsViewModel">
+  <ScrollViewer>
+    <StackPanel Margin="28,22" Spacing="16" MaxWidth="760" HorizontalAlignment="Left">
+      <StackPanel Spacing="4">
+        <TextBlock Classes="heading" Text="{loc:Localize Outputs_Ltc}" />
+        <TextBlock Classes="muted" Text="{loc:Localize Outputs_LtcHint}" TextWrapping="Wrap" />
+      </StackPanel>
+      <Border Classes="target" Classes.on="{Binding LtcEnabled}">
+        <StackPanel Spacing="16">
+          <StackPanel Orientation="Horizontal" Spacing="10">
+            <Ellipse Classes="dot" Classes.on="{Binding LtcEnabled}" />
+            <CheckBox Content="{loc:Localize Outputs_LtcOn}" IsChecked="{Binding LtcEnabled}" FontWeight="SemiBold" FontSize="15" />
+          </StackPanel>
+          <Grid ColumnDefinitions="2*,12,*" RowDefinitions="Auto,Auto" IsEnabled="{Binding LtcEnabled}">
+            <TextBlock Classes="label" Text="{loc:Localize Outputs_LtcDevice}" />
+            <TextBlock Grid.Column="2" Classes="label" Text="{loc:Localize Outputs_FrameRate}" />
+            <ComboBox Grid.Row="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding LtcDevice}" HorizontalAlignment="Stretch" />
+            <ComboBox Grid.Row="1" Grid.Column="2" SelectedIndex="{Binding LtcFpsIndex}" HorizontalAlignment="Stretch">
+              <ComboBoxItem Content="24 fps" />
+              <ComboBoxItem Content="25 fps (EBU)" />
+              <ComboBoxItem Content="30 fps" />
+            </ComboBox>
+          </Grid>
+          <Border Background="{DynamicResource CueRoster.WarningSoftBrush}" CornerRadius="8" Padding="12,8">
+            <TextBlock Text="{loc:Localize Outputs_LtcWarning}" TextWrapping="Wrap" Classes="ink" />
+          </Border>
+          <StackPanel IsEnabled="{Binding LtcEnabled}">
+            <TextBlock Classes="label" Text="{loc:Localize Outputs_Level}" />
+            <Slider Minimum="0.05" Maximum="1" Value="{Binding LtcLevel}" />
+          </StackPanel>
+          <CheckBox Content="{loc:Localize Outputs_HourPerEntry}" IsChecked="{Binding LtcHourPerEntry}" IsEnabled="{Binding LtcEnabled}" />
+        </StackPanel>
+      </Border>
+    </StackPanel>
+  </ScrollViewer>
+</UserControl>
