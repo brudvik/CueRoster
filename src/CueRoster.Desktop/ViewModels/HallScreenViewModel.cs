@@ -33,6 +33,7 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
     private HallSource _source;
     private HallDisplay? _display;
     private string _clockText = string.Empty;
+    private bool _isListening;
 
     /// <summary>Creates the screen and starts following this computer's zone.</summary>
     /// <param name="context">Dispatcher.</param>
@@ -44,11 +45,27 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
         _network = network;
         _source = new HallSource(null, Localizer.Get("Hall_ThisComputer"));
         Sources.Add(_source);
-        _network?.Listen();
+
+        // Listening is started only when asked (FindOthersCommand): opening a
+        // socket makes Windows ask about the firewall, which should happen
+        // only for someone who uses the network.
+        FindOthersCommand = new RelayCommand(
+            () =>
+            {
+                StartListening();
+                return Task.CompletedTask;
+            },
+            () => _network is not null && !_isListening);
         _timer = new DispatcherTimer(PollInterval, DispatcherPriority.Background, async (_, _) => await PollAsync().ConfigureAwait(true));
         _timer.Start();
         _ = PollAsync();
     }
+
+    /// <summary>Gets the command that starts listening for zones shared by other computers.</summary>
+    public RelayCommand FindOthersCommand { get; }
+
+    /// <summary>Gets whether it listens for other computers (and none is heard yet).</summary>
+    public bool IsSearching => _isListening && Sources.Count == 1;
 
     /// <summary>Gets the zones that can be followed.</summary>
     public ObservableCollection<HallSource> Sources { get; } = [];
@@ -125,7 +142,23 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
     public void Dispose()
     {
         _timer.Stop();
-        _network?.StopListening();
+        if (_isListening)
+        {
+            _network?.StopListening();
+        }
+    }
+
+    private void StartListening()
+    {
+        if (_network is null || _isListening)
+        {
+            return;
+        }
+
+        _network.Listen();
+        _isListening = true;
+        FindOthersCommand.RaiseCanExecuteChanged();
+        OnPropertyChanged(nameof(IsSearching));
     }
 
     private async Task PollAsync()
@@ -139,7 +172,7 @@ public sealed class HallScreenViewModel : ViewModelBase, IDisposable
                  {
                      nameof(Heading), nameof(EventName), nameof(ClockText), nameof(HasNow), nameof(IsWaiting), nameof(NowTitle), nameof(NowDetail),
                      nameof(HasNext), nameof(NextTitle), nameof(NextDetail), nameof(NextTime), nameof(GetReady),
-                     nameof(HasGetReady), nameof(DelayText), nameof(WarmUpText),
+                     nameof(HasGetReady), nameof(DelayText), nameof(WarmUpText), nameof(IsSearching),
                  })
         {
             OnPropertyChanged(name);

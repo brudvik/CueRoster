@@ -236,6 +236,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
+- The hall screen listens on the network only after "Find other computers"
+  is clicked. Windows' firewall question then comes only for someone who
+  uses the network, not every time a hall screen is opened.
 - Visual polish:
   - Ordinary buttons have a soft fill, so they no longer look like text
     fields. The default choice in dialogs is brand blue, and so are check

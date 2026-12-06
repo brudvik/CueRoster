@@ -1247,4 +1247,13 @@ Starte på nytt nå?</value>
   <data name="Keys_Space" xml:space="preserve">
     <value>Mellomrom</value>
   </data>
+  <data name="Hall_FindOthers" xml:space="preserve">
+    <value>Finn andre PC-er</value>
+  </data>
+  <data name="Hall_FindOthersHint" xml:space="preserve">
+    <value>Lytter på det lokale nettverket etter PC-er som deler sonen sin (Fil, Innstillinger). Windows kan spørre om CueRoster får bruke nettverket første gang.</value>
+  </data>
+  <data name="Hall_Searching" xml:space="preserve">
+    <value>Leter … PC-er som deler, dukker opp i listen.</value>
+  </data>
 </root>

@@ -18,8 +18,18 @@
     <Border x:Name="Bar" DockPanel.Dock="Top" Background="{DynamicResource CueRoster.PaneBrush}" Padding="12,8">
       <DockPanel>
         <TextBlock DockPanel.Dock="Right" Classes="muted" Text="{loc:Localize Hall_FullScreenHint}" VerticalAlignment="Center" />
-        <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" MinWidth="320"
-                  DisplayMemberBinding="{Binding Label, x:DataType=vm:HallSource}" />
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <ComboBox ItemsSource="{Binding Sources}" SelectedItem="{Binding Source}" MinWidth="320"
+                    DisplayMemberBinding="{Binding Label, x:DataType=vm:HallSource}" />
+          <!-- Listening for other computers starts only on request (Windows may ask about the firewall) -->
+          <Button Command="{Binding FindOthersCommand}" ToolTip.Tip="{loc:Localize Hall_FindOthersHint}">
+            <StackPanel Orientation="Horizontal" Spacing="8">
+              <Path Data="{StaticResource Icon.Network}" Width="14" Height="14" Stretch="Uniform" Fill="{DynamicResource CueRoster.AccentBrush}" />
+              <TextBlock Text="{loc:Localize Hall_FindOthers}" />
+            </StackPanel>
+          </Button>
+          <TextBlock Classes="muted" Text="{loc:Localize Hall_Searching}" IsVisible="{Binding IsSearching}" VerticalAlignment="Center" />
+        </StackPanel>
       </DockPanel>
     </Border>
 

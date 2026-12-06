@@ -1247,4 +1247,13 @@ Restart now?</value>
   <data name="Keys_Space" xml:space="preserve">
     <value>Space</value>
   </data>
+  <data name="Hall_FindOthers" xml:space="preserve">
+    <value>Find other computers</value>
+  </data>
+  <data name="Hall_FindOthersHint" xml:space="preserve">
+    <value>Listens on the local network for computers that share their zone (File, Settings). Windows may ask whether CueRoster may use the network the first time.</value>
+  </data>
+  <data name="Hall_Searching" xml:space="preserve">
+    <value>Looking… computers that share appear in the list.</value>
+  </data>
 </root>
