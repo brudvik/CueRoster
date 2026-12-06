@@ -23,7 +23,7 @@ versions update to releases only.
 |---|---|
 | `CueRoster-win-Setup.exe` | Installs for the current user, without administrator rights, to `%LOCALAPPDATA%\CueRosterApp`, with shortcuts and an entry under Settings → Apps |
 | `CueRoster-win-Portable.zip` | The same, to unpack and run from any folder |
-| `CueRoster-linux.AppImage` | Runs on most Linux distributions (mark it executable) |
+| `CueRosterApp.AppImage` | Runs on most Linux distributions (mark it executable) |
 | `CueRoster-osx-Setup.pkg`, `CueRoster-osx-x64-Setup.pkg` | macOS, Apple Silicon and Intel |
 | `CueRosterApp-<version>-…-full.nupkg`, `releases.<channel>.json` | What installed copies read and download to update |
 

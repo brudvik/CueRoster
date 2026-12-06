@@ -7,6 +7,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- The README and the release notes name the Linux download as it is
+  published: `CueRosterApp.AppImage`.
+
 ## [0.1.0] - 2026-12-06
 
 ### Added

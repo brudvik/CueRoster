@@ -4,7 +4,7 @@
 #
 #   Windows  CueRoster-win-Setup.exe        installs per user, no admin rights
 #            CueRoster-win-Portable.zip     unpack and run
-#   Linux    CueRoster-linux.AppImage       runs on most distributions
+#   Linux    CueRosterApp.AppImage         runs on most distributions
 #   macOS    CueRoster-osx-Setup.pkg        Apple Silicon
 #            CueRoster-osx-x64-Setup.pkg    Intel
 #
