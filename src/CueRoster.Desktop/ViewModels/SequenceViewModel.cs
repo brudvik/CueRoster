@@ -40,6 +40,9 @@ public sealed partial class SequenceViewModel : PageViewModel
         _previewTimer = new DispatcherTimer(TimeSpan.FromMilliseconds(80), DispatcherPriority.Background, async (_, _) => await PollPreviewAsync().ConfigureAwait(true));
         _previewTimer.Stop();
         InitializeCueCommands();
+        InitializeBeatCommands();
+        InitializeCopyCommands();
+        InitializeRehearsal();
     }
 
     /// <summary>Gets whether an entry is shown.</summary>
@@ -111,6 +114,7 @@ public sealed partial class SequenceViewModel : PageViewModel
         _entryId = entry;
         Playhead = null;
         await LoadAsync(rebuild: true).ConfigureAwait(true);
+        await LoadTemplatesAsync().ConfigureAwait(true);
     }
 
     /// <inheritdoc />
@@ -134,6 +138,7 @@ public sealed partial class SequenceViewModel : PageViewModel
         }
 
         await StopPreviewAsync().ConfigureAwait(true);
+        await StopRehearsalAsync().ConfigureAwait(true);
     }
 
     private async Task LoadAsync(bool rebuild)
@@ -142,6 +147,7 @@ public sealed partial class SequenceViewModel : PageViewModel
         var found = teams.SelectMany(t => t.Entries.Select(e => (Team: t.Name, e.Entry))).FirstOrDefault(x => x.Entry.Entry == _entryId);
         _entry = found.Entry;
         _team = found.Team ?? string.Empty;
+        FillCopySources(teams);
         foreach (var track in _entry?.Tracks ?? [])
         {
             if (!_peaks.ContainsKey(track.ContentHash) && await Context.Query(new GetWaveform(track.ContentHash)).ConfigureAwait(true) is { } peaks)
@@ -158,6 +164,7 @@ public sealed partial class SequenceViewModel : PageViewModel
         }
 
         UpdateLayout();
+        RaiseBeats();
         foreach (var name in new[] { nameof(HasEntry), nameof(Heading), nameof(WindowTitle), nameof(Summary), nameof(HasTransitions) })
         {
             OnPropertyChanged(name);

@@ -14,6 +14,14 @@ namespace CueRoster.Desktop.Dialogs;
 /// <param name="owner">The window dialogs belong to.</param>
 public sealed class WindowInteraction(Window owner) : IUserInteraction
 {
+    /// <summary>
+    /// The window a dialog belongs to: the one the operator works in (such as
+    /// the Sequence window), so a message is never hidden behind it.
+    /// </summary>
+    private Window Owner =>
+        (Avalonia.Application.Current?.ApplicationLifetime as Avalonia.Controls.ApplicationLifetimes.IClassicDesktopStyleApplicationLifetime)?
+            .Windows.FirstOrDefault(w => w.IsActive && w.IsVisible) ?? owner;
+
     // mp3, wav and flac are decoded by miniaudio; m4a and aac (AAC) by the
     // operating system, or by ffmpeg on Linux.
     private static readonly string[] AudioPatterns =
@@ -21,10 +29,10 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
 
     /// <inheritdoc />
     public Task<IReadOnlyList<string>?> PromptAsync(string title, params InputField[] fields) =>
-        new InputDialog(title, fields).ShowDialog<IReadOnlyList<string>?>(owner);
+        new InputDialog(title, fields).ShowDialog<IReadOnlyList<string>?>(Owner);
 
     /// <inheritdoc />
-    public Task ShowSoundCheckAsync(SoundCheckViewModel check) => new SoundCheckDialog(check).ShowDialog(owner);
+    public Task ShowSoundCheckAsync(SoundCheckViewModel check) => new SoundCheckDialog(check).ShowDialog(Owner);
 
     /// <inheritdoc />
     public void ShowSequence(SequenceViewModel sequence) => SequenceWindow.Show(owner, sequence);
@@ -33,28 +41,28 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     public void ShowOutputs(ViewModels.Outputs.OutputsViewModel outputs) => OutputsWindow.Show(owner, outputs);
 
     /// <inheritdoc />
-    public Task ShowShortcutsAsync(IReadOnlyList<ShortcutLine> lines) => new ShortcutsDialog(lines).ShowDialog(owner);
+    public Task ShowShortcutsAsync(IReadOnlyList<ShortcutLine> lines) => new ShortcutsDialog(lines).ShowDialog(Owner);
 
     /// <inheritdoc />
-    public Task<bool> EditTrackAsync(TrimEditorViewModel editor) => new TrimDialog(editor).ShowDialog<bool>(owner);
+    public Task<bool> EditTrackAsync(TrimEditorViewModel editor) => new TrimDialog(editor).ShowDialog<bool>(Owner);
 
     /// <inheritdoc />
     public Task ShowMessageAsync(string title, string message) =>
-        new MessageDialog(title, message, MessageButtons.Ok).ShowDialog<DialogChoice>(owner);
+        new MessageDialog(title, message, MessageButtons.Ok).ShowDialog<DialogChoice>(Owner);
 
     /// <inheritdoc />
     public Task<DialogChoice> ConfirmAsync(string title, string message, bool allowCancel) =>
         new MessageDialog(title, message, allowCancel ? MessageButtons.YesNoCancel : MessageButtons.YesNo)
-            .ShowDialog<DialogChoice>(owner);
+            .ShowDialog<DialogChoice>(Owner);
 
     /// <inheritdoc />
     public Task<int?> ChooseAsync(string title, string message, IReadOnlyList<string> options) =>
-        new ChoiceDialog(title, message, options).ShowDialog<int?>(owner);
+        new ChoiceDialog(title, message, options).ShowDialog<int?>(Owner);
 
     /// <inheritdoc />
     public async Task<string?> PickEventToOpenAsync()
     {
-        var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        var files = await Owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = Localizer.Get("Cmd_Open"),
             AllowMultiple = false,
@@ -66,7 +74,7 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     /// <inheritdoc />
     public async Task<string?> PickEventToSaveAsync(string suggestedName)
     {
-        var file = await owner.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        var file = await Owner.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = Localizer.Get("Cmd_SaveAs"),
             SuggestedFileName = suggestedName,
@@ -89,7 +97,7 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     /// <inheritdoc />
     public async Task<IReadOnlyList<string>> PickAudioFilesAsync()
     {
-        var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        var files = await Owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = Localizer.Get("Cmd_AddMusic"),
             AllowMultiple = true,
@@ -103,7 +111,7 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     {
         var pdf = new FilePickerFileType("PDF") { Patterns = ["*.pdf"] };
         var csv = new FilePickerFileType(Localizer.Get("File_TypeCsv")) { Patterns = ["*.csv"] };
-        var file = await owner.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        var file = await Owner.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
         {
             Title = Localizer.Get("Cmd_Export"),
             SuggestedFileName = suggestedName,
@@ -116,7 +124,7 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     /// <inheritdoc />
     public async Task<string?> PickSheetAsync()
     {
-        var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        var files = await Owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
         {
             Title = Localizer.Get("Cmd_ImportEntries"),
             AllowMultiple = false,
@@ -128,7 +136,7 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     /// <inheritdoc />
     public async Task<string?> PickFolderAsync(string title)
     {
-        var folders = await owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
+        var folders = await Owner.StorageProvider.OpenFolderPickerAsync(new FolderPickerOpenOptions
         {
             Title = title,
             AllowMultiple = false,

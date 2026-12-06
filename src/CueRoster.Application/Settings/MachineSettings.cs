@@ -49,6 +49,9 @@ public sealed record MachineSettings(
     /// <summary>Gets where this computer sends its show signals (lighting desks, mixers, timecode).</summary>
     public CueRoster.Application.Outputs.ShowOutputs Outputs { get; init; } = CueRoster.Application.Outputs.ShowOutputs.None;
 
+    /// <summary>Gets the sequence templates kept on this computer.</summary>
+    public IReadOnlyList<Teams.SequenceTemplate> SequenceTemplates { get; init; } = [];
+
     /// <summary>Gets the settings of a computer that has never saved any.</summary>
     public static MachineSettings Default { get; } =
         new(null, null, null, null, [], new Dictionary<EventId, ZoneId>());

@@ -1620,4 +1620,88 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
   <data name="Playback_EndAhead" xml:space="preserve">
     <value>The end in {0}</value>
   </data>
+  <data name="Sequence_UndoTip" xml:space="preserve">
+    <value>Undo (Ctrl+Z)</value>
+  </data>
+  <data name="Sequence_RedoTip" xml:space="preserve">
+    <value>Redo (Ctrl+Y)</value>
+  </data>
+  <data name="Sequence_Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="Sequence_ZoomTip" xml:space="preserve">
+    <value>Zoom in on the timeline; Ctrl + mouse wheel zooms around the pointer.</value>
+  </data>
+  <data name="Sequence_BeatTrack" xml:space="preserve">
+    <value>Beat of {0}:</value>
+  </data>
+  <data name="Sequence_Tempo" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Sequence_BpmTip" xml:space="preserve">
+    <value>Beats per minute of this track; 0 for none. The track at the play position is the one set.</value>
+  </data>
+  <data name="Sequence_Detect" xml:space="preserve">
+    <value>Find beat</value>
+  </data>
+  <data name="Sequence_DetectTip" xml:space="preserve">
+    <value>Finds the tempo and the beats from the music. Check it by listening: music with a free rhythm may need tapping.</value>
+  </data>
+  <data name="Sequence_NoTempo" xml:space="preserve">
+    <value>No clear beat was found in this track. Tap along while listening, or type the tempo.</value>
+  </data>
+  <data name="Sequence_Tap" xml:space="preserve">
+    <value>Tap</value>
+  </data>
+  <data name="Sequence_TapTip" xml:space="preserve">
+    <value>Click on the beat while listening: after a few taps the tempo is set, and the last tap is a beat.</value>
+  </data>
+  <data name="Sequence_BeatHere" xml:space="preserve">
+    <value>Beat here</value>
+  </data>
+  <data name="Sequence_BeatHereTip" xml:space="preserve">
+    <value>Moves the beats so one falls at the play position (the tempo stays).</value>
+  </data>
+  <data name="Sequence_Snap" xml:space="preserve">
+    <value>Snap cue points to beats</value>
+  </data>
+  <data name="Sequence_CopyFrom" xml:space="preserve">
+    <value>Copy from another entry …</value>
+  </data>
+  <data name="Sequence_CopyTip" xml:space="preserve">
+    <value>Copies the wait, fades and transitions by track position. Cue points and beats come along for tracks with the same music file.</value>
+  </data>
+  <data name="Sequence_UseTemplate" xml:space="preserve">
+    <value>Use a template …</value>
+  </data>
+  <data name="Sequence_TemplateTip" xml:space="preserve">
+    <value>Templates are kept on this computer: the wait, fades and transitions by track position. The entry's cue points are kept.</value>
+  </data>
+  <data name="Sequence_SaveTemplate" xml:space="preserve">
+    <value>Save as template …</value>
+  </data>
+  <data name="Sequence_RemoveTemplate" xml:space="preserve">
+    <value>Remove the template</value>
+  </data>
+  <data name="Sequence_Rehearse" xml:space="preserve">
+    <value>Rehearse</value>
+  </data>
+  <data name="Sequence_RehearseTip" xml:space="preserve">
+    <value>Plays the whole sequence on the headphones from the play position, with waits, pauses, stops and cue points, as the show will run it. Crossfades are heard as a cut.</value>
+  </data>
+  <data name="Sequence_RehearsalGoTip" xml:space="preserve">
+    <value>Go on after the stop</value>
+  </data>
+  <data name="Sequence_StopRehearsal" xml:space="preserve">
+    <value>End rehearsal</value>
+  </data>
+  <data name="Sequence_RehearsalToOutputs" xml:space="preserve">
+    <value>Send to outputs</value>
+  </data>
+  <data name="Sequence_RehearsalToOutputsTip" xml:space="preserve">
+    <value>The rehearsal's signals also go to the lighting desk and other outputs (marked as rehearsal), so the cues can be checked without the hall's speakers. Off by default: a desk in use would react.</value>
+  </data>
+  <data name="Sequence_RehearsalLog" xml:space="preserve">
+    <value>Rehearsal</value>
+  </data>
 </root>

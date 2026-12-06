@@ -45,6 +45,7 @@ public sealed partial class SequenceViewModel
             if (SetProperty(ref _playhead, value))
             {
                 OnPropertyChanged(nameof(PlayheadText));
+                RaiseBeats();
             }
         }
     }
@@ -136,13 +137,19 @@ public sealed partial class SequenceViewModel
 
     private Task Pick(double seconds)
     {
+        if (IsRehearsing)
+        {
+            JumpRehearsal(seconds);
+            return Task.CompletedTask;
+        }
+
         Playhead = seconds;
         return IsPreviewing ? Context.RunAsync(PreviewAsync) : Task.CompletedTask;
     }
 
     private Task AddCue(double seconds)
     {
-        if (Place(Guid.NewGuid(), seconds, Localizer.Format("Sequence_CueName", Cues.Count + 1)) is { } row)
+        if (Place(Guid.NewGuid(), Snapped(seconds), Localizer.Format("Sequence_CueName", Cues.Count + 1)) is { } row)
         {
             Cues.Add(row);
             SelectedCue = row;
@@ -155,7 +162,7 @@ public sealed partial class SequenceViewModel
     private Task MoveCue(CueMove move)
     {
         var old = Cues.FirstOrDefault(c => c.Id == move.Id);
-        if (old is not null && Place(old.Id, move.At, old.Name) is { } row)
+        if (old is not null && Place(old.Id, Snapped(move.At), old.Name, (CueKind)old.KindIndex, old.Value) is { } row)
         {
             Cues[Cues.IndexOf(old)] = row;
             SelectedCue = row;
@@ -170,7 +177,7 @@ public sealed partial class SequenceViewModel
     }
 
     /// <summary>A cue point at a time on the timeline; <see langword="null"/> in a wait or pause.</summary>
-    private CueRow? Place(Guid id, double seconds, string name)
+    private CueRow? Place(Guid id, double seconds, string name, CueKind kind = CueKind.General, string? value = null)
     {
         if (_entry is null || Layout.Locate(seconds) is not { } spot)
         {
@@ -179,7 +186,7 @@ public sealed partial class SequenceViewModel
 
         var track = _entry.Tracks[spot.TrackIndex];
         var at = TimeSpan.FromSeconds(Math.Round(spot.FileFraction * track.FileLength.TotalSeconds, 1));
-        return new CueRow(new CuePoint(id, track.Track, at, name), $"{spot.TrackIndex + 1}. {track.Title}", TimeSpan.FromSeconds(seconds), Changed);
+        return new CueRow(new CuePoint(id, track.Track, at, name, kind, value), $"{spot.TrackIndex + 1}. {track.Title}", TimeSpan.FromSeconds(seconds), Changed);
     }
 
     private void CuesChanged()
@@ -202,6 +209,8 @@ public sealed partial class SequenceViewModel
         {
             return;
         }
+
+        await StopRehearsalAsync().ConfigureAwait(true);
 
         // In a wait or pause, the next track plays from its start.
         var at = Playhead ?? 0;

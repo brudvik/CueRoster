@@ -11,6 +11,8 @@
              xmlns:loc="using:CueRoster.Desktop.Localization"
              xmlns:vm="using:CueRoster.Desktop.ViewModels"
              xmlns:ctl="using:CueRoster.Desktop.Controls"
+             xmlns:teams="using:CueRoster.Application.Teams"
+             xmlns:out="using:CueRoster.Desktop.ViewModels.Outputs"
              x:Class="CueRoster.Desktop.Views.SequencePage"
              x:DataType="vm:SequenceViewModel">
   <Border Classes="page" Margin="16">
@@ -29,8 +31,46 @@
           </StackPanel>
         </DockPanel>
 
-        <!-- Listen and add cue points -->
+        <!-- Start from what exists: another entry's sequence, or a template kept on this computer -->
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,12" ItemSpacing="8" LineSpacing="6">
+          <ComboBox ItemsSource="{Binding CopySources}" SelectedItem="{Binding SelectedCopySource}" MinWidth="240"
+                    PlaceholderText="{loc:Localize Sequence_CopyFrom}" ToolTip.Tip="{loc:Localize Sequence_CopyTip}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="vm:CopySource">
+                <TextBlock Text="{Binding Label}" />
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <ComboBox ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}" MinWidth="220"
+                    PlaceholderText="{loc:Localize Sequence_UseTemplate}" ToolTip.Tip="{loc:Localize Sequence_TemplateTip}">
+            <ComboBox.ItemTemplate>
+              <DataTemplate x:DataType="teams:SequenceTemplate">
+                <DockPanel MinWidth="200">
+                  <Button DockPanel.Dock="Right" Classes="transport" Width="26" Height="26" Margin="8,0,0,0"
+                          Command="{Binding $parent[UserControl].((vm:SequenceViewModel)DataContext).RemoveTemplateCommand}" CommandParameter="{Binding}"
+                          ToolTip.Tip="{loc:Localize Sequence_RemoveTemplate}">
+                    <Path Data="{StaticResource Icon.Remove}" Width="10" Height="10" />
+                  </Button>
+                  <TextBlock Text="{Binding Name}" VerticalAlignment="Center" />
+                </DockPanel>
+              </DataTemplate>
+            </ComboBox.ItemTemplate>
+          </ComboBox>
+          <Button Content="{loc:Localize Sequence_SaveTemplate}" Command="{Binding SaveTemplateCommand}" />
+        </WrapPanel>
+
+        <!-- Listen and add cue points; undo and zoom on the right -->
         <DockPanel DockPanel.Dock="Top" Margin="0,0,0,8">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" Spacing="6" VerticalAlignment="Center">
+            <Button Classes="transport" Width="40" Command="{Binding UndoCommand}" ToolTip.Tip="{loc:Localize Sequence_UndoTip}">
+              <Path Data="{StaticResource Icon.Undo}" />
+            </Button>
+            <Button Classes="transport" Width="40" Command="{Binding RedoCommand}" ToolTip.Tip="{loc:Localize Sequence_RedoTip}">
+              <Path Data="{StaticResource Icon.Redo}" />
+            </Button>
+            <TextBlock Classes="muted" Text="{loc:Localize Sequence_Zoom}" VerticalAlignment="Center" Margin="12,0,0,0" />
+            <Slider Minimum="1" Maximum="16" Value="{Binding Zoom}" Width="140" ToolTip.Tip="{loc:Localize Sequence_ZoomTip}" />
+          </StackPanel>
           <StackPanel Orientation="Horizontal" Spacing="6">
             <Button Classes="transport" Width="44" Command="{Binding PreviewCommand}" ToolTip.Tip="{loc:Localize Sequence_Preview}">
               <Path Data="{StaticResource Icon.Headphones}" />
@@ -46,24 +86,67 @@
                 <TextBlock Text="{loc:Localize Sequence_AddCue}" />
               </StackPanel>
             </Button>
+            <!-- Rehearsal: the whole run on the headphones, stops waiting for a rehearsal GO -->
+            <Button Content="{loc:Localize Sequence_Rehearse}" Command="{Binding RehearseCommand}" IsVisible="{Binding !IsRehearsing}"
+                    VerticalAlignment="Center" Margin="12,0,0,0" ToolTip.Tip="{loc:Localize Sequence_RehearseTip}" />
+            <Button Classes="go" Content="GO" Padding="18,4" Height="34" FontSize="15" HorizontalAlignment="Left" Command="{Binding RehearsalGoCommand}" IsVisible="{Binding IsRehearsalHeld}"
+                    VerticalAlignment="Center" Margin="12,0,0,0" FontWeight="Bold" ToolTip.Tip="{loc:Localize Sequence_RehearsalGoTip}" />
+            <Button Content="{loc:Localize Sequence_StopRehearsal}" Command="{Binding StopRehearsalCommand}" IsVisible="{Binding IsRehearsing}"
+                    VerticalAlignment="Center" Margin="6,0,0,0" />
+            <CheckBox Content="{loc:Localize Sequence_RehearsalToOutputs}" IsChecked="{Binding RehearsalToOutputs}" VerticalAlignment="Center"
+                      Margin="8,0,0,0" ToolTip.Tip="{loc:Localize Sequence_RehearsalToOutputsTip}" />
           </StackPanel>
         </DockPanel>
 
-        <!-- The timeline -->
+        <!-- The beat of the track at the play position: found, tapped or typed; cue points snap to it -->
+        <WrapPanel DockPanel.Dock="Top" Margin="0,0,0,8" ItemSpacing="6" LineSpacing="6">
+          <TextBlock Classes="ink" FontWeight="SemiBold" Text="{Binding BeatTrackTitle}" VerticalAlignment="Center" Margin="0,0,6,0" />
+          <NumericUpDown Value="{Binding Bpm}" Minimum="0" Maximum="250" Increment="0.5" FormatString="0.0" InnerRightContent="BPM" Width="175"
+                         ToolTip.Tip="{loc:Localize Sequence_BpmTip}" />
+          <Button Content="{loc:Localize Sequence_Detect}" Command="{Binding DetectTempoCommand}" IsEnabled="{Binding !IsDetecting}"
+                  ToolTip.Tip="{loc:Localize Sequence_DetectTip}" />
+          <Button Content="{loc:Localize Sequence_Tap}" Command="{Binding TapCommand}" ToolTip.Tip="{loc:Localize Sequence_TapTip}" />
+          <Button Content="{loc:Localize Sequence_BeatHere}" Command="{Binding BeatHereCommand}" IsEnabled="{Binding HasBeats}"
+                  ToolTip.Tip="{loc:Localize Sequence_BeatHereTip}" />
+          <CheckBox Content="{loc:Localize Sequence_Snap}" IsChecked="{Binding SnapToBeat}" Margin="8,0,0,0" />
+        </WrapPanel>
+
+        <!-- The timeline: wider than the window when zoomed in (Ctrl + wheel) -->
         <Border DockPanel.Dock="Top" Classes="card" Height="320" Padding="0,8">
-          <ctl:SequenceTimeline Layout="{Binding Layout}" Playhead="{Binding Playhead}"
+          <ScrollViewer HorizontalScrollBarVisibility="Auto" VerticalScrollBarVisibility="Disabled">
+          <ctl:SequenceTimeline Layout="{Binding Layout}" Playhead="{Binding Playhead}" Zoom="{Binding Zoom}"
+                                BeatBrush="{DynamicResource CueRoster.LineBrush}"
                                 PickCommand="{Binding PickCommand}" AddCueCommand="{Binding AddCueCommand}"
                                 SelectCueCommand="{Binding SelectCueCommand}" MoveCueCommand="{Binding MoveCueCommand}"
                                 TrackBrush="{DynamicResource CueRoster.PaneBrush}" WaveBrush="{DynamicResource CueRoster.AccentBrush}"
                                 WaitBrush="{DynamicResource CueRoster.ButtonBrush}" FadeBrush="{DynamicResource CueRoster.FadeBrush}"
                                 CueBrush="{DynamicResource CueRoster.WarningBrush}" PlayheadBrush="{DynamicResource CueRoster.InkBrush}"
                                 TextBrush="{DynamicResource CueRoster.MutedBrush}" />
+          </ScrollViewer>
         </Border>
 
         <!-- Settings: start and end, transitions, cue points -->
         <!-- No outer scrolling: the cue point list scrolls by itself, so the headings stay -->
         <Grid ColumnDefinitions="*,32,1.3*,32,1.4*" Margin="0,16,0,0" IsEnabled="{Binding IsSequence}">
-          <StackPanel Spacing="10">
+          <!-- While rehearsing: the signals as they pass, in place of start and end -->
+          <DockPanel IsVisible="{Binding IsRehearsing}" IsEnabled="True">
+            <TextBlock DockPanel.Dock="Top" Classes="ink" FontWeight="SemiBold" FontSize="15" Text="{loc:Localize Sequence_RehearsalLog}" Margin="0,0,0,10" />
+            <ListBox ItemsSource="{Binding RehearsalLog}" Background="Transparent">
+              <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="out:SignalLine">
+                  <StackPanel Spacing="1">
+                    <StackPanel Orientation="Horizontal" Spacing="8">
+                      <TextBlock Text="{Binding Time}" Classes="muted" FontFeatures="+tnum" />
+                      <TextBlock Text="{Binding What}" Classes="ink" FontWeight="SemiBold" />
+                    </StackPanel>
+                    <TextBlock Text="{Binding Detail}" Classes="muted" TextTrimming="CharacterEllipsis" />
+                  </StackPanel>
+                </DataTemplate>
+              </ListBox.ItemTemplate>
+            </ListBox>
+          </DockPanel>
+          <ScrollViewer IsVisible="{Binding !IsRehearsing}" VerticalScrollBarVisibility="Auto">
+          <StackPanel Spacing="10" Margin="0,0,8,0">
             <TextBlock Classes="ink" FontWeight="SemiBold" FontSize="15" Text="{loc:Localize Sequence_StartEnd}" />
             <TextBlock Classes="muted" Text="{loc:Localize Sequence_StartDelay}" TextWrapping="Wrap" />
             <NumericUpDown Value="{Binding StartDelay}" Minimum="0" Maximum="600" Increment="0.5" FormatString="0.0" InnerRightContent="s" />
@@ -77,6 +160,7 @@
               <ComboBoxItem Content="{loc:Localize Sequence_CurveEqualPower}" />
             </ComboBox>
           </StackPanel>
+          </ScrollViewer>
 
           <StackPanel Grid.Column="2" Spacing="10">
             <TextBlock Classes="ink" FontWeight="SemiBold" FontSize="15" Text="{loc:Localize Sequence_Transitions}" />

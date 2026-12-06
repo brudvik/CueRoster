@@ -1620,4 +1620,88 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
   <data name="Playback_EndAhead" xml:space="preserve">
     <value>Slutt om {0}</value>
   </data>
+  <data name="Sequence_UndoTip" xml:space="preserve">
+    <value>Angre (Ctrl+Z)</value>
+  </data>
+  <data name="Sequence_RedoTip" xml:space="preserve">
+    <value>Gjør om (Ctrl+Y)</value>
+  </data>
+  <data name="Sequence_Zoom" xml:space="preserve">
+    <value>Zoom</value>
+  </data>
+  <data name="Sequence_ZoomTip" xml:space="preserve">
+    <value>Zoom inn på tidslinjen; Ctrl + musehjul zoomer rundt pekeren.</value>
+  </data>
+  <data name="Sequence_BeatTrack" xml:space="preserve">
+    <value>Takt for {0}:</value>
+  </data>
+  <data name="Sequence_Tempo" xml:space="preserve">
+    <value>Tempo</value>
+  </data>
+  <data name="Sequence_BpmTip" xml:space="preserve">
+    <value>Slag per minutt for dette sporet; 0 for ingen. Det er sporet ved spilleposisjonen som stilles.</value>
+  </data>
+  <data name="Sequence_Detect" xml:space="preserve">
+    <value>Finn takt</value>
+  </data>
+  <data name="Sequence_DetectTip" xml:space="preserve">
+    <value>Finner tempo og taktslag fra musikken. Sjekk ved å lytte: musikk med fri rytme kan trenge tapping.</value>
+  </data>
+  <data name="Sequence_NoTempo" xml:space="preserve">
+    <value>Fant ingen tydelig takt i dette sporet. Tapp med mens du lytter, eller skriv inn tempoet.</value>
+  </data>
+  <data name="Sequence_Tap" xml:space="preserve">
+    <value>Tapp</value>
+  </data>
+  <data name="Sequence_TapTip" xml:space="preserve">
+    <value>Klikk i takt mens du lytter: etter noen tapp er tempoet satt, og siste tapp er et taktslag.</value>
+  </data>
+  <data name="Sequence_BeatHere" xml:space="preserve">
+    <value>Takt her</value>
+  </data>
+  <data name="Sequence_BeatHereTip" xml:space="preserve">
+    <value>Flytter taktslagene så ett faller på spilleposisjonen (tempoet beholdes).</value>
+  </data>
+  <data name="Sequence_Snap" xml:space="preserve">
+    <value>Fest cue-punkter til takten</value>
+  </data>
+  <data name="Sequence_CopyFrom" xml:space="preserve">
+    <value>Kopier fra et annet innslag …</value>
+  </data>
+  <data name="Sequence_CopyTip" xml:space="preserve">
+    <value>Kopierer ventetid, fader og overganger etter sporets plass. Cue-punkter og takt følger med for spor med samme musikkfil.</value>
+  </data>
+  <data name="Sequence_UseTemplate" xml:space="preserve">
+    <value>Bruk en mal …</value>
+  </data>
+  <data name="Sequence_TemplateTip" xml:space="preserve">
+    <value>Maler lagres på denne maskinen: ventetid, fader og overganger etter sporets plass. Innslagets cue-punkter beholdes.</value>
+  </data>
+  <data name="Sequence_SaveTemplate" xml:space="preserve">
+    <value>Lagre som mal …</value>
+  </data>
+  <data name="Sequence_RemoveTemplate" xml:space="preserve">
+    <value>Fjern malen</value>
+  </data>
+  <data name="Sequence_Rehearse" xml:space="preserve">
+    <value>Øv</value>
+  </data>
+  <data name="Sequence_RehearseTip" xml:space="preserve">
+    <value>Spiller hele sekvensen på hodetelefonene fra spilleposisjonen, med ventetid, pauser, stopp og cue-punkter, slik showet vil kjøre. Krysstoninger høres som et kutt.</value>
+  </data>
+  <data name="Sequence_RehearsalGoTip" xml:space="preserve">
+    <value>Fortsett etter stoppet</value>
+  </data>
+  <data name="Sequence_StopRehearsal" xml:space="preserve">
+    <value>Avslutt øving</value>
+  </data>
+  <data name="Sequence_RehearsalToOutputs" xml:space="preserve">
+    <value>Send til utgangene</value>
+  </data>
+  <data name="Sequence_RehearsalToOutputsTip" xml:space="preserve">
+    <value>Øvingens signaler går også til lysbordet og andre utganger (merket som øving), så cuene kan sjekkes uten salens høyttalere. Av som standard: et bord i bruk vil reagere.</value>
+  </data>
+  <data name="Sequence_RehearsalLog" xml:space="preserve">
+    <value>Øving</value>
+  </data>
 </root>

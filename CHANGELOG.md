@@ -294,6 +294,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The player reminds the operator 15 seconds before a sequence stops: "Stop
   in 0:08 – then GO" before a stop that waits for GO, and "The end in 0:08"
   before the end of its last track.
+- The Sequence window has undo and redo (Ctrl+Z, Ctrl+Y), zoom (a slider, or
+  Ctrl + mouse wheel around the pointer) with the view following the play
+  position, and a beat grid per track: found from the music, tapped along
+  while listening, or typed in. Beats show on the timeline and cue points
+  snap to them.
+- A sequence can be copied from another entry (timing by track position;
+  cue points and beats for tracks with the same music file), and its timing
+  kept as a template on this computer to use for other entries.
+- Rehearsal in the Sequence window: the whole run on the headphones from the
+  play position, with waits, pauses, stops (waiting for a rehearsal GO) and
+  cue points listed as they pass. Optionally the signals go to the show
+  outputs too, marked as rehearsal (off by default).
 
 ### Changed
 
@@ -350,6 +362,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- Moving a cue point on the timeline no longer drops its kind and value.
+- Messages from the Sequence and outputs windows show over that window, not
+  hidden behind it over the main window.
 - The level meters showed too little while a hall screen was open: each
   reading of the output's levels starts collecting again, so the two shared
   the music between them. Readings close together are now shared.

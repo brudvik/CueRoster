@@ -15,6 +15,11 @@ public sealed partial class MainViewModel
 
     private async Task OpenSequenceAsync()
     {
+        if (Sequence.UndoCommand is null)
+        {
+            Sequence.UseUndo(UndoCommand, RedoCommand);
+        }
+
         if (Teams.SelectedEntry is { } entry)
         {
             await Sequence.ShowEntryAsync(entry.View.Entry.Entry).ConfigureAwait(true);

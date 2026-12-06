@@ -28,11 +28,7 @@ public sealed partial class SequenceTimeline : Control
 
     static SequenceTimeline() =>
         AffectsRender<SequenceTimeline>(LayoutProperty, PlayheadProperty, TrackBrushProperty, WaveBrushProperty, WaitBrushProperty,
-            CueBrushProperty, PlayheadBrushProperty, TextBrushProperty, FadeBrushProperty);
-
-    /// <inheritdoc />
-    protected override Size MeasureOverride(Size availableSize) =>
-        new(double.IsInfinity(availableSize.Width) ? 800 : availableSize.Width, double.IsInfinity(availableSize.Height) ? 220 : availableSize.Height);
+            CueBrushProperty, PlayheadBrushProperty, TextBrushProperty, FadeBrushProperty, BeatBrushProperty);
 
     private double Scale => (Bounds.Width - (2 * Pad)) / Math.Max(1, Layout?.Length ?? 1);
 
@@ -89,6 +85,7 @@ public sealed partial class SequenceTimeline : Control
             }
         }
 
+        DrawBeats(context);
         foreach (var crossfade in layout.Segments.Where(s => s.Kind == TimelineKind.Crossfade))
         {
             DrawPill(context, $"⤫ {crossfade.Label}", (X(crossfade.From) + X(crossfade.To)) / 2, Row(1).Top - (RowGap / 2));

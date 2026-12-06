@@ -57,6 +57,9 @@ public sealed record SequenceLayout(IReadOnlyList<TimelineSegment> Segments, IRe
     /// <summary>An empty timeline.</summary>
     public static SequenceLayout Empty { get; } = new([], [], 0);
 
+    /// <summary>Gets the beats of tracks with a tempo, in seconds from GO, in time order.</summary>
+    public IReadOnlyList<double> Beats { get; init; } = [];
+
     /// <summary>Lays out <paramref name="entry"/>'s tracks with <paramref name="sequence"/>.</summary>
     /// <param name="entry">The entry and its tracks.</param>
     /// <param name="sequence">The sequence (a straight one when the entry has none).</param>
@@ -70,6 +73,7 @@ public sealed record SequenceLayout(IReadOnlyList<TimelineSegment> Segments, IRe
         ArgumentNullException.ThrowIfNull(peaks);
         var segments = new List<TimelineSegment>();
         var cues = new List<TimelineCue>();
+        var beats = new List<double>();
         var time = sequence.StartDelay.TotalSeconds;
         if (time > 0)
         {
@@ -107,6 +111,10 @@ public sealed record SequenceLayout(IReadOnlyList<TimelineSegment> Segments, IRe
             cues.AddRange(sequence.CuePointsOf(track.Track)
                 .Where(c => c.At >= track.Start && c.At <= track.Start + track.Duration)
                 .Select(c => new TimelineCue(c.Id, start + (c.At - track.Start).TotalSeconds, c.Name, c.Id == selectedCue)));
+            if (sequence.BeatsOf(track.Track) is { } grid)
+            {
+                beats.AddRange(BeatsIn(grid, track.Start, track.Start + track.Duration).Select(b => start + (b - track.Start).TotalSeconds));
+            }
         }
 
         if (sequence.FadeOut is { } fade && entry.Tracks.Count > 0)
@@ -114,7 +122,27 @@ public sealed record SequenceLayout(IReadOnlyList<TimelineSegment> Segments, IRe
             segments.Add(new TimelineSegment(TimelineKind.FadeOut, Math.Max(0, time - fade.TotalSeconds), time, entry.Tracks.Count - 1, Seconds(fade.TotalSeconds)));
         }
 
-        return new SequenceLayout(segments, cues, time);
+        return new SequenceLayout(segments, cues, time) { Beats = [.. beats.Order()] };
+    }
+
+    /// <summary>The beat nearest to <paramref name="seconds"/>, when one is within <paramref name="reach"/>; otherwise the time itself.</summary>
+    /// <param name="seconds">A time from GO.</param>
+    /// <param name="reach">How far a beat may be, in seconds.</param>
+    /// <returns>The time to use.</returns>
+    public double Snap(double seconds, double reach = 1)
+    {
+        var nearest = Beats.Count == 0 ? seconds : Beats.MinBy(b => Math.Abs(b - seconds));
+        return Math.Abs(nearest - seconds) <= reach ? nearest : seconds;
+    }
+
+    /// <summary>The beats of a grid between two positions in the file (at most one every 0.2 s, so at most a few thousand).</summary>
+    private static IEnumerable<TimeSpan> BeatsIn(BeatGrid grid, TimeSpan from, TimeSpan to)
+    {
+        var first = grid.Nearest(from) < from ? grid.Nearest(from) + grid.Interval : grid.Nearest(from);
+        for (var beat = first; beat <= to; beat += grid.Interval)
+        {
+            yield return beat;
+        }
     }
 
     /// <summary>
