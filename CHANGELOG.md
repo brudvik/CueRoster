@@ -182,6 +182,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
+- Icons from Microsoft's Fluent UI System Icons (MIT), the set Office and
+  Windows 11 use, in place of the hand-drawn ones.
 - Sound check (Home tab):
   - Plays the first 10 seconds of every track in the zone's program on the
     headphones, one after the other, so a wrong, silent or distorted file is

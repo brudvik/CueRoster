@@ -11,6 +11,14 @@ CueRoster includes or uses the following third-party software.
 - Used for: audio decoding and playback on Windows, Linux and macOS, through
   the wrapper in `native/cueroster_audio.c`
 
+## Fluent UI System Icons
+
+- Source: <https://github.com/microsoft/fluentui-system-icons>
+- Location: path data copied into `src/CueRoster.Desktop/Themes/Icons.axaml`
+  (each icon names its source)
+- Licence: MIT, Copyright (c) 2020 Microsoft Corporation
+- Used for: the icons in the ribbon, lists and dialogs
+
 ## NuGet packages
 
 Avalonia (MIT), Microsoft.Extensions.DependencyInjection (MIT), Velopack
