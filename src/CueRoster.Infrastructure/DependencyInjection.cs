@@ -2,6 +2,8 @@ using CueRoster.Application.Persistence;
 using CueRoster.Infrastructure.Documents;
 using CueRoster.Infrastructure.Import;
 using CueRoster.Infrastructure.Media;
+using CueRoster.Infrastructure.Reports;
+using CueRoster.Application.Reports;
 using CueRoster.Application.Import;
 using CueRoster.Infrastructure.Settings;
 using CueRoster.Application.Settings;
@@ -37,6 +39,7 @@ public static class DependencyInjection
         services.AddSingleton<IMediaStore>(_ => new FileMediaStore(mediaRoot ?? FileMediaStore.DefaultRoot));
         services.AddSingleton<IEventDocumentStore, ZipEventDocumentStore>();
         services.AddSingleton<IEntrySheetReader, EntrySheetReader>();
+        services.AddSingleton<IReportWriter, ReportWriter>();
         services.AddSingleton<IRecoveryStore>(_ =>
             new JsonRecoveryStore(recoveryRoot ?? JsonRecoveryStore.DefaultRoot));
         services.AddSingleton<IMachineSettingsStore>(_ =>

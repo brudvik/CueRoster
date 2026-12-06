@@ -178,6 +178,12 @@
   <data name="Cmd_EditTrack" xml:space="preserve">
     <value>Tittel og klipp</value>
   </data>
+  <data name="Cmd_Export" xml:space="preserve">
+    <value>Eksporter</value>
+  </data>
+  <data name="Cmd_ExportChangeLog" xml:space="preserve">
+    <value>Eksporter endringslogg</value>
+  </data>
   <data name="Cmd_FadeOut" xml:space="preserve">
     <value>Fade ut</value>
   </data>
@@ -219,6 +225,9 @@
   </data>
   <data name="Cmd_PlayTrack" xml:space="preserve">
     <value>Spill dette sporet</value>
+  </data>
+  <data name="Cmd_PrintProgram" xml:space="preserve">
+    <value>Skriv ut program</value>
   </data>
   <data name="Cmd_Redo" xml:space="preserve">
     <value>Gjør om</value>
@@ -403,6 +412,9 @@
   <data name="File_TypeAudio" xml:space="preserve">
     <value>Musikk (MP3, WAV, FLAC)</value>
   </data>
+  <data name="File_TypeCsv" xml:space="preserve">
+    <value>CSV for regneark</value>
+  </data>
   <data name="File_TypeEvent" xml:space="preserve">
     <value>CueRoster-event</value>
   </data>
@@ -435,6 +447,9 @@
   </data>
   <data name="Group_Program" xml:space="preserve">
     <value>Program</value>
+  </data>
+  <data name="Group_Reports" xml:space="preserve">
+    <value>Utskrift og eksport</value>
   </data>
   <data name="Group_Show" xml:space="preserve">
     <value>Avvikling</value>
@@ -560,6 +575,45 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   </data>
   <data name="Recovery_Title" xml:space="preserve">
     <value>Gjenopprette ulagrede endringer</value>
+  </data>
+  <data name="Report_Action" xml:space="preserve">
+    <value>Endring</value>
+  </data>
+  <data name="Report_Category" xml:space="preserve">
+    <value>Klasse</value>
+  </data>
+  <data name="Report_ChangeLog" xml:space="preserve">
+    <value>Endringslogg</value>
+  </data>
+  <data name="Report_Details" xml:space="preserve">
+    <value>Detaljer</value>
+  </data>
+  <data name="Report_Entry" xml:space="preserve">
+    <value>Innslag</value>
+  </data>
+  <data name="Report_Footer" xml:space="preserve">
+    <value>Skrevet ut {0} · CueRoster</value>
+  </data>
+  <data name="Report_MaxTime" xml:space="preserve">
+    <value>Maks tid</value>
+  </data>
+  <data name="Report_Music" xml:space="preserve">
+    <value>Musikk</value>
+  </data>
+  <data name="Report_Program" xml:space="preserve">
+    <value>Program</value>
+  </data>
+  <data name="Report_Team" xml:space="preserve">
+    <value>Lag</value>
+  </data>
+  <data name="Report_Time" xml:space="preserve">
+    <value>Tid</value>
+  </data>
+  <data name="Report_Who" xml:space="preserve">
+    <value>Hvem</value>
+  </data>
+  <data name="Report_Zone" xml:space="preserve">
+    <value>Sone</value>
   </data>
   <data name="Settings_DefaultDevice" xml:space="preserve">
     <value>Systemets standard</value>

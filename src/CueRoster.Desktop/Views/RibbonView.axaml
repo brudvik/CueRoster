@@ -157,6 +157,12 @@
           <ctl:RibbonGroup Header="{loc:Localize Group_Show}">
             <ctl:RibbonButton Icon="{StaticResource Icon.Cue}" Label="{loc:Localize Cmd_Cue}" Command="{Binding Program.CueCommand}" />
           </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Reports}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Print}" Label="{loc:Localize Cmd_PrintProgram}" Command="{Binding PrintProgramCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Log}" Label="{loc:Localize Cmd_ExportChangeLog}" Command="{Binding ExportChangeLogCommand}" />
+            </StackPanel>
+          </ctl:RibbonGroup>
         </StackPanel>
 
         <!-- View: pages and light/dark -->

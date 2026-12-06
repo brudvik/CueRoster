@@ -60,6 +60,12 @@ public interface IUserInteraction
     /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
     Task<string?> PickEventToSaveAsync(string suggestedName);
 
+    /// <summary>Asks where to save a report, as PDF or (when allowed) CSV.</summary>
+    /// <param name="suggestedName">The suggested file name without extension.</param>
+    /// <param name="allowCsv">Whether CSV is offered as well as PDF.</param>
+    /// <returns>The path (its extension tells the format), or <see langword="null"/> when cancelled.</returns>
+    Task<string?> PickReportToSaveAsync(string suggestedName, bool allowCsv);
+
     /// <summary>Asks for a registration list (.csv or .xlsx).</summary>
     /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
     Task<string?> PickSheetAsync();

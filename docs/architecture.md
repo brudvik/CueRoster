@@ -178,6 +178,15 @@ desktop imports the music with `ImportAudio` and then sends one
 `ImportEntries`, which tries every row on a copy of the event before changing
 the real one.
 
+### Reports
+
+A `Report` (`Application/Reports`) is a translated table: title, subtitle,
+columns, rows and footer. The desktop builds it, because only it knows the
+language; `ReportWriter` (`Infrastructure/Reports`) lays it out as PDF
+(`PdfReportWriter`, our own minimal PDF with the built-in Helvetica font in
+Windows-1252) or CSV (UTF-8 with BOM, semicolons, formula-like cells
+prefixed with an apostrophe against CSV injection).
+
 ## Audio
 
 Playback must never fail during a show, on any of three platforms, so the

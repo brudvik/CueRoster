@@ -128,6 +128,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   .xlsx files are read with the .NET libraries only, defensively (no DTDs,
   size limits, no formulas run).
 
+- Print and export (Program tab and the File page): the program of a zone as
+  a PDF for the speaker and judges (numbered entries, breaks in grey, entries
+  over their maximum time in red), and the change log as PDF or CSV. PDFs are
+  written without a library (A4, built-in Helvetica, Norwegian letters);
+  CSV opens directly in Norwegian Excel and cells that look like formulas are
+  neutralised.
+
 ### Changed
 
 - Choosing the zone that is already chosen keeps the place in its program.

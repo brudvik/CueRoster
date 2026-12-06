@@ -72,6 +72,21 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     }
 
     /// <inheritdoc />
+    public async Task<string?> PickReportToSaveAsync(string suggestedName, bool allowCsv)
+    {
+        var pdf = new FilePickerFileType("PDF") { Patterns = ["*.pdf"] };
+        var csv = new FilePickerFileType(Localizer.Get("File_TypeCsv")) { Patterns = ["*.csv"] };
+        var file = await owner.StorageProvider.SaveFilePickerAsync(new FilePickerSaveOptions
+        {
+            Title = Localizer.Get("Cmd_Export"),
+            SuggestedFileName = suggestedName,
+            DefaultExtension = "pdf",
+            FileTypeChoices = allowCsv ? [pdf, csv] : [pdf],
+        }).ConfigureAwait(true);
+        return file?.TryGetLocalPath();
+    }
+
+    /// <inheritdoc />
     public async Task<string?> PickSheetAsync()
     {
         var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
