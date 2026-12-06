@@ -49,6 +49,7 @@ internal sealed class TestHost
         Dispatcher = provider.GetRequiredService<IDispatcher>();
         Session = provider.GetRequiredService<IEventSession>();
         Player = provider.GetRequiredService<ShowPlayer>();
+        Preview = provider.GetRequiredService<PreviewPlayer>();
     }
 
     public FixedClock Clock { get; } = new(Start);
@@ -72,6 +73,8 @@ internal sealed class TestHost
     public FakeUpdater Updater { get; } = new();
 
     public ShowPlayer Player { get; }
+
+    public PreviewPlayer Preview { get; }
 
     public Task<T> Send<T>(ICommand<T> command) => Dispatcher.SendAsync(command);
 

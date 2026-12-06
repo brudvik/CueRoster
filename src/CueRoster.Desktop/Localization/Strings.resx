@@ -1684,7 +1684,7 @@ Check them on the Teams page (Title and clip lets you trim or replace).</value>
     <value>Rehearse</value>
   </data>
   <data name="Sequence_RehearseTip" xml:space="preserve">
-    <value>Plays the whole sequence on the headphones from the play position, with waits, pauses, stops and cue points, as the show will run it. Crossfades are heard as a cut.</value>
+    <value>Plays the whole sequence on the headphones from the play position, with waits, pauses, stops, fades, crossfades and cue points, as the show will run it.</value>
   </data>
   <data name="Sequence_RehearsalGoTip" xml:space="preserve">
     <value>Go on after the stop</value>

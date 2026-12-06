@@ -15,10 +15,15 @@ public sealed record PreviewTrack(EntryId Entry, TrackId Track) : ICommand<Unit>
 /// <param name="Track">The track.</param>
 /// <param name="From">Where to start in the file.</param>
 /// <param name="To">Where to stop in the file, or <see langword="null"/> for its end.</param>
-public sealed record PreviewSection(EntryId Entry, TrackId Track, TimeSpan From, TimeSpan? To) : ICommand<Unit>;
+/// <param name="Fade">Fades it in, and what played out (a rehearsal's crossfade); <see langword="null"/> cuts.</param>
+public sealed record PreviewSection(EntryId Entry, TrackId Track, TimeSpan From, TimeSpan? To, PreviewFade? Fade = null) : ICommand<Unit>;
 
 /// <summary>Stops the preview.</summary>
 public sealed record StopPreview : ICommand<Unit>;
+
+/// <summary>Fades out what the preview plays, as a rehearsal's end fade.</summary>
+/// <param name="Fade">The fade.</param>
+public sealed record FadeOutPreview(PreviewFade Fade) : ICommand<Unit>;
 
 /// <summary>Reads what the preview output plays.</summary>
 public sealed record GetPreviewStatus : IQuery<PreviewStatus>;
@@ -36,6 +41,7 @@ public sealed class PreviewHandler(IEventSession session, PreviewPlayer preview,
     ICommandHandler<PreviewTrack, Unit>,
     ICommandHandler<PreviewSection, Unit>,
     ICommandHandler<StopPreview, Unit>,
+    ICommandHandler<FadeOutPreview, Unit>,
     IQueryHandler<GetPreviewStatus, PreviewStatus>,
     ICommandHandler<SetPreviewDevice, Unit>
 {
@@ -80,7 +86,7 @@ public sealed class PreviewHandler(IEventSession session, PreviewPlayer preview,
         var track = entry.Tracks.FirstOrDefault(t => t.Id == command.Track)
             ?? throw new DomainException(DomainErrorCode.NotFound, $"Track {command.Track} was not found.");
         var from = TimeSpan.FromTicks(Math.Clamp(command.From.Ticks, 0, track.Asset.Duration.Ticks));
-        preview.Play(track.Asset, $"{evt.GetTeam(entry.TeamId).Name} · {track.Title}", from, command.To);
+        preview.Play(track.Asset, $"{evt.GetTeam(entry.TeamId).Name} · {track.Title}", from, command.To, command.Fade);
         return Task.FromResult(Unit.Value);
     }
 
@@ -88,6 +94,14 @@ public sealed class PreviewHandler(IEventSession session, PreviewPlayer preview,
     public Task<Unit> HandleAsync(StopPreview command, CancellationToken cancellationToken)
     {
         preview.Stop();
+        return Task.FromResult(Unit.Value);
+    }
+
+    /// <inheritdoc />
+    public Task<Unit> HandleAsync(FadeOutPreview command, CancellationToken cancellationToken)
+    {
+        ArgumentNullException.ThrowIfNull(command);
+        preview.FadeOut(command.Fade);
         return Task.FromResult(Unit.Value);
     }
 

@@ -1684,7 +1684,7 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Øv</value>
   </data>
   <data name="Sequence_RehearseTip" xml:space="preserve">
-    <value>Spiller hele sekvensen på hodetelefonene fra spilleposisjonen, med ventetid, pauser, stopp og cue-punkter, slik showet vil kjøre. Krysstoninger høres som et kutt.</value>
+    <value>Spiller hele sekvensen på hodetelefonene fra spilleposisjonen, med ventetid, pauser, stopp, toninger, krysstoninger og cue-punkter, slik showet vil kjøre.</value>
   </data>
   <data name="Sequence_RehearsalGoTip" xml:space="preserve">
     <value>Fortsett etter stoppet</value>

@@ -393,6 +393,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A rehearsal in the Sequence window fades as the show will: a crossfade
+  brings the next track in on the headphones while the last goes out, and the
+  fade in and end fade are heard too, with the sequence's curve. Before, a
+  crossfade was heard as a cut and fades not at all. The show and the preview
+  now share one implementation of curved fades.
 - Show outputs never hold up the music: every output (OSC, MIDI, timecode)
   gets the signals on a queue and thread of its own. Before, looking up an
   OSC receiver by name or a slow MIDI driver could stall playback for a

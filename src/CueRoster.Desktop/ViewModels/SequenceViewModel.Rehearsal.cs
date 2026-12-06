@@ -13,8 +13,8 @@ namespace CueRoster.Desktop.ViewModels;
 // the wait, each track, the pauses, the stops (waiting for a rehearsal GO)
 // and the cue points, listed as they pass. With "send to outputs" the cue
 // points also reach the lighting desk, so a technician can check the cues
-// without the hall's speakers. Driven by a clock on the timeline; a
-// crossfade is heard as a cut to the next track (the headphones play one).
+// without the hall's speakers. Driven by a clock on the timeline; fades and
+// crossfades are heard as in the show (SequenceViewModel.RehearsalFades.cs).
 public sealed partial class SequenceViewModel
 {
     private const int RehearsalLogLength = 60;
@@ -87,6 +87,7 @@ public sealed partial class SequenceViewModel
         IsRehearsing = true;
         IsRehearsalHeld = false;
         _rehearsalTrack = null;
+        _rehearsalFadingOut = false;
         _rehearsalLast = from - 0.001;
         if (from <= 0)
         {
@@ -102,6 +103,7 @@ public sealed partial class SequenceViewModel
     {
         IsRehearsalHeld = false;
         _rehearsalTrack = null;   // the track at the new place starts from there
+        _rehearsalFadingOut = false;
         _rehearsalLast = seconds - 0.001;
         RunFrom(seconds);
     }
@@ -187,11 +189,13 @@ public sealed partial class SequenceViewModel
         if (playing?.TrackIndex != _rehearsalTrack)
         {
             _rehearsalTrack = playing?.TrackIndex;
+            _rehearsalFadingOut = false;
             if (playing is { } p)
             {
                 var track = _entry.Tracks[p.TrackIndex];
                 var from = TimeSpan.FromSeconds(p.FileFraction * track.FileLength.TotalSeconds);
-                if (!await Context.RunAsync(() => Context.Send(new PreviewSection(entry, track.Track, from, track.Start + track.Duration))).ConfigureAwait(true))
+                var section = new PreviewSection(entry, track.Track, from, track.Start + track.Duration, RehearsalFadeIn(p.TrackIndex, at));
+                if (!await Context.RunAsync(() => Context.Send(section)).ConfigureAwait(true))
                 {
                     await StopRehearsalAsync().ConfigureAwait(true);   // no headphones set up: the message says so
                     return;
@@ -204,6 +208,8 @@ public sealed partial class SequenceViewModel
                 await Context.RunAsync(() => Context.Send(new StopPreview())).ConfigureAwait(true);   // a wait or a pause
             }
         }
+
+        await RehearsalFadeOutAsync(at).ConfigureAwait(true);
     }
 
     /// <summary>Lists a signal of the rehearsal, and sends it to the outputs when asked to.</summary>

@@ -2,6 +2,7 @@ using CueRoster.Application.Persistence;
 using CueRoster.Application.Session;
 using CueRoster.Domain;
 using CueRoster.Domain.Music;
+using CueRoster.Domain.Teams;
 
 namespace CueRoster.Application.Playback;
 
@@ -16,6 +17,11 @@ public sealed record PreviewStatus(bool IsPlaying, string? Title, TimeSpan Posit
     public static PreviewStatus Idle { get; } = new(false, null, TimeSpan.Zero, TimeSpan.Zero);
 }
 
+/// <summary>A fade for the preview: the music comes in over its length, and what played goes out over the same (a crossfade).</summary>
+/// <param name="Length">How long it takes.</param>
+/// <param name="Curve">The shape, as in the sequence.</param>
+public sealed record PreviewFade(TimeSpan Length, FadeCurve Curve);
+
 /// <summary>
 /// Plays music on a second sound output, such as headphones, so the person at
 /// the controls can check a track without the hall hearing it. Independent
@@ -29,7 +35,11 @@ public sealed class PreviewPlayer : IDisposable
 {
     private readonly IMediaStore _media;
     private readonly IAudioOutputFactory _outputs;
+    private readonly TimeProvider _clock;
+    private readonly CurvedFades _curves;
+    private readonly List<(IAudioClip Clip, DateTimeOffset Until)> _fading = [];
     private readonly object _gate = new();
+    private ITimer? _timer;
     private int? _device;
     private bool _configured;
     private IAudioOutput? _output;
@@ -42,11 +52,14 @@ public sealed class PreviewPlayer : IDisposable
     /// <param name="session">The open event.</param>
     /// <param name="media">Finds music files.</param>
     /// <param name="outputs">Opens the preview output.</param>
-    public PreviewPlayer(IEventSession session, IMediaStore media, IAudioOutputFactory outputs)
+    /// <param name="clock">Times fades.</param>
+    public PreviewPlayer(IEventSession session, IMediaStore media, IAudioOutputFactory outputs, TimeProvider clock)
     {
         ArgumentNullException.ThrowIfNull(session);
         _media = media;
         _outputs = outputs;
+        _clock = clock;
+        _curves = new CurvedFades(clock);
         CompetitionEvent? current = null;
         session.Changed += (_, _) =>
         {
@@ -90,9 +103,10 @@ public sealed class PreviewPlayer : IDisposable
     /// <param name="title">What to show.</param>
     /// <param name="start">Where to start.</param>
     /// <param name="end">Where to stop, or <see langword="null"/> for the end of the file.</param>
+    /// <param name="fade">Fades the music in, and what played out, as a rehearsal's crossfade; <see langword="null"/> cuts.</param>
     /// <exception cref="DomainException">No preview output is chosen.</exception>
     /// <exception cref="AudioException">The file or the output cannot be opened.</exception>
-    public void Play(AudioAsset asset, string title, TimeSpan start, TimeSpan? end)
+    public void Play(AudioAsset asset, string title, TimeSpan start, TimeSpan? end, PreviewFade? fade = null)
     {
         ArgumentNullException.ThrowIfNull(asset);
         lock (_gate)
@@ -104,12 +118,66 @@ public sealed class PreviewPlayer : IDisposable
 
             var path = _media.FindPath(asset.ContentHash)
                 ?? throw new AudioException($"The music file '{asset.FileName}' is missing on this computer.");
-            StopLocked();
+            var fading = fade is { Length.Ticks: > 0 } ? fade : null;
+            if (fading is null)
+            {
+                StopLocked();
+            }
+            else
+            {
+                FadeAway(fading);
+            }
+
             _output ??= _outputs.Open(_device);
             _clip = _output.Load(path);
             _clip.Seek(start);
+            if (fading is not null)
+            {
+                // Silent before it starts, so the first moment is not heard at full level.
+                _curves.Fade(_clip, 0f, 1f, fading.Length, fading.Curve);
+                RunTimer();
+            }
+
             _clip.Play();
             (_title, _start, _end) = (title, start, end ?? asset.Duration);
+        }
+    }
+
+    /// <summary>Fades out what plays, as a sequence's end fade; it stops at its end point as before.</summary>
+    /// <param name="fade">The fade.</param>
+    public void FadeOut(PreviewFade fade)
+    {
+        ArgumentNullException.ThrowIfNull(fade);
+        lock (_gate)
+        {
+            if (_clip is { } clip)
+            {
+                _curves.Fade(clip, 1f, 0f, fade.Length, fade.Curve);
+                RunTimer();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Steps curved fades on and releases music that has faded out. Called by
+    /// the player's own timer while a fade runs; a test can call it by hand.
+    /// </summary>
+    public void Tick()
+    {
+        lock (_gate)
+        {
+            var now = _clock.GetUtcNow();
+            _curves.Tick(now);
+            foreach (var done in _fading.Where(f => f.Until <= now).ToList())
+            {
+                Release(done.Clip);
+                _fading.Remove(done);
+            }
+
+            if (_curves.IsEmpty && _fading.Count == 0)
+            {
+                _timer?.Change(Timeout.InfiniteTimeSpan, Timeout.InfiniteTimeSpan);
+            }
         }
     }
 
@@ -144,14 +212,56 @@ public sealed class PreviewPlayer : IDisposable
         lock (_gate)
         {
             StopLocked();
+            _timer?.Dispose();
+            _timer = null;
             _output?.Dispose();
             _output = null;
         }
     }
 
+    /// <summary>The music playing goes out over the fade; it keeps playing until then.</summary>
+    private void FadeAway(PreviewFade fade)
+    {
+        if (_clip is { IsPlaying: true } clip)
+        {
+            _curves.Fade(clip, 1f, 0f, fade.Length, fade.Curve);
+            _fading.Add((clip, _clock.GetUtcNow() + fade.Length));
+        }
+        else if (_clip is { } stopped)
+        {
+            Release(stopped);
+        }
+
+        _clip = null;
+    }
+
+    private void RunTimer()
+    {
+        if (_timer is null)
+        {
+            _timer = _clock.CreateTimer(_ => Tick(), null, PlaybackTicker.Interval, PlaybackTicker.Interval);
+        }
+        else
+        {
+            _timer.Change(PlaybackTicker.Interval, PlaybackTicker.Interval);
+        }
+    }
+
+    private void Release(IAudioClip clip)
+    {
+        _curves.Drop(clip);
+        clip.Dispose();
+    }
+
     private void StopLocked()
     {
-        _clip?.Dispose();
+        if (_clip is { } clip)
+        {
+            Release(clip);
+        }
+
+        _fading.ForEach(f => Release(f.Clip));
+        _fading.Clear();
         _clip = null;
         _title = null;
     }

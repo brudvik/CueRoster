@@ -209,7 +209,7 @@ public sealed partial class ShowPlayer
         StopCurrent(TimeSpan.Zero);
         _fading.ForEach(f => f.Clip.Dispose());
         _fading.Clear();
-        _curves.Clear();
+        Curves.Clear();
         _pending = null;
         DropPreload();
     }
