@@ -9,19 +9,6 @@ using CueRoster.Desktop.ViewModels.Infrastructure;
 
 namespace CueRoster.Desktop.ViewModels;
 
-/// <summary>The pages that can fill the middle of the window.</summary>
-public enum Page
-{
-    /// <summary>The program (run order) of a zone.</summary>
-    Program,
-
-    /// <summary>Teams, entries and music.</summary>
-    Teams,
-
-    /// <summary>The change log.</summary>
-    ChangeLog,
-}
-
 /// <summary>
 /// The main window's view model: owns the parts of the window, keeps them in
 /// step with the open event, and holds the document commands (in
@@ -58,6 +45,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         Teams = new TeamsViewModel(context);
         Favorites = new FavoritesViewModel(context);
         ChangeLog = new ChangeLogViewModel(context);
+        Check = new CheckViewModel(context);
         Playback = new PlaybackViewModel(context);
         Settings = new SettingsViewModel(context, devices, applyTheme);
 
@@ -75,6 +63,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         ShowProgramCommand = new RelayCommand(() => ShowPage(Page.Program));
         ShowTeamsCommand = new RelayCommand(() => ShowPage(Page.Teams));
         ShowChangeLogCommand = new RelayCommand(() => ShowPage(Page.ChangeLog));
+        ShowCheckCommand = new RelayCommand(() => ShowPage(Page.Check));
         LightCommand = new RelayCommand(() => Theme(ThemeChoice.Light));
         DarkCommand = new RelayCommand(() => Theme(ThemeChoice.Dark));
         SystemThemeCommand = new RelayCommand(() => Theme(ThemeChoice.System));
@@ -94,6 +83,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets the change log page.</summary>
     public ChangeLogViewModel ChangeLog { get; }
+
+    /// <summary>Gets the check page.</summary>
+    public CheckViewModel Check { get; }
 
     /// <summary>Gets the playback panel.</summary>
     public PlaybackViewModel Playback { get; }
@@ -128,6 +120,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
                 OnPropertyChanged(nameof(IsProgramPage));
                 OnPropertyChanged(nameof(IsTeamsPage));
                 OnPropertyChanged(nameof(IsChangeLogPage));
+                OnPropertyChanged(nameof(IsCheckPage));
             }
         }
     }
@@ -140,6 +133,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets whether the change log page shows.</summary>
     public bool IsChangeLogPage => HasEvent && _page == Page.ChangeLog;
+
+    /// <summary>Gets whether the check page shows.</summary>
+    public bool IsCheckPage => HasEvent && _page == Page.Check;
 
     /// <summary>
     /// Gets or sets the selected ribbon tab (0 Home, 1 Event, 2 Teams, 3 Program, 4 View).
@@ -171,6 +167,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets the command that shows the change log.</summary>
     public RelayCommand ShowChangeLogCommand { get; }
+
+    /// <summary>Gets the command that shows the check page.</summary>
+    public RelayCommand ShowCheckCommand { get; }
 
     /// <summary>Gets the command that switches to light mode.</summary>
     public RelayCommand LightCommand { get; }
@@ -232,7 +231,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         foreach (var name in new[]
                  {
                      nameof(HasEvent), nameof(HasNoEvent), nameof(WindowTitle), nameof(StatusText), nameof(FileText),
-                     nameof(IsProgramPage), nameof(IsTeamsPage), nameof(IsChangeLogPage), nameof(OperatorName), nameof(EventName),
+                     nameof(IsProgramPage), nameof(IsTeamsPage), nameof(IsChangeLogPage), nameof(IsCheckPage), nameof(OperatorName), nameof(EventName),
                      nameof(IsSetupLocked),
                  })
         {
@@ -240,7 +239,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         }
 
         var open = _document.IsOpen;
-        foreach (PageViewModel page in new PageViewModel[] { Navigation, Program, Teams, Favorites, ChangeLog, Playback })
+        foreach (PageViewModel page in new PageViewModel[] { Navigation, Program, Teams, Favorites, ChangeLog, Check, Playback })
         {
             await page.RefreshAsync(open).ConfigureAwait(true);
         }

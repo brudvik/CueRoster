@@ -843,4 +843,62 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   <data name="Settings_ShareLiveStatus" xml:space="preserve">
     <value>Del salskjermen til denne PC-en på det lokale nettverket, så salskjermer på andre PC-er kan følge sonen</value>
   </data>
+  <data name="Page_Check" xml:space="preserve">
+    <value>Kontroll før stevnet</value>
+  </data>
+  <data name="Cmd_Check" xml:space="preserve">
+    <value>Kontroll</value>
+  </data>
+  <data name="Tip_Check" xml:space="preserve">
+    <value>Viser hva som bør rettes før stevnet: innslag uten musikk eller over makstiden, innslag som ikke er i et program, og musikk med stillhet i starten eller på slutten.</value>
+  </data>
+  <data name="Check_Hint" xml:space="preserve">
+    <value>Rett dette før dørene åpner. Stillhet kan trimmes her; litt av den beholdes, så en myk start aldri kuttes.</value>
+  </data>
+  <data name="Check_Clean" xml:space="preserve">
+    <value>Ingenting å rette. Lykke til med stevnet!</value>
+  </data>
+  <data name="Check_NoMusic" xml:space="preserve">
+    <value>Mangler musikk.</value>
+  </data>
+  <data name="Check_OverMax" xml:space="preserve">
+    <value>Musikken er {0} lengre enn makstiden.</value>
+  </data>
+  <data name="Check_NotScheduled" xml:space="preserve">
+    <value>Er ikke med i noe program.</value>
+  </data>
+  <data name="Check_EmptyZone" xml:space="preserve">
+    <value>Programmet har ingen innslag.</value>
+  </data>
+  <data name="Check_Silence" xml:space="preserve">
+    <value>{0} s stillhet i starten og {1} s på slutten.</value>
+  </data>
+  <data name="Check_TrimAsk" xml:space="preserve">
+    <value>Noe av musikken har stillhet før den starter eller etter at den slutter:
+
+{0}
+
+Vil du trimme bort stillheten? Litt av den beholdes.</value>
+  </data>
+  <data name="Check_OverMaxAfterAdd" xml:space="preserve">
+    <value>Musikken til dette innslaget er nå {0} lengre enn makstiden.</value>
+  </data>
+  <data name="Cmd_TrimSilence" xml:space="preserve">
+    <value>Trim stillhet</value>
+  </data>
+  <data name="Cmd_TrimAll" xml:space="preserve">
+    <value>Trim all stillhet</value>
+  </data>
+  <data name="Action_SetSchedule" xml:space="preserve">
+    <value>Planlagte tider endret</value>
+  </data>
+  <data name="Action_SetBreakDuration" xml:space="preserve">
+    <value>Pauselengde endret</value>
+  </data>
+  <data name="Action_SetAnnouncement" xml:space="preserve">
+    <value>Speakertekst endret</value>
+  </data>
+  <data name="Action_TrimSilence" xml:space="preserve">
+    <value>Stillhet trimmet</value>
+  </data>
 </root>

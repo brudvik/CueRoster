@@ -71,6 +71,8 @@
           </ctl:RibbonGroup>
           <ctl:RibbonGroup Header="{loc:Localize Group_ShowDay}">
             <StackPanel Orientation="Horizontal">
+            <ctl:RibbonButton Icon="{StaticResource Icon.Check}" Label="{loc:Localize Cmd_Check}" Command="{Binding ShowCheckCommand}"
+                              ToolTip.Tip="{loc:Localize Tip_Check}" />
             <ctl:RibbonButton Icon="{StaticResource Icon.Screen}" Label="{loc:Localize Cmd_HallScreen}" Command="{Binding OpenHallScreenCommand}"
                               ToolTip.Tip="{loc:Localize Tip_HallScreen}" />
             <Panel>
@@ -185,6 +187,7 @@
               <ctl:RibbonButton Icon="{StaticResource Icon.List}" Label="{loc:Localize Tab_Program}" Command="{Binding ShowProgramCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Team}" Label="{loc:Localize Tab_Teams}" Command="{Binding ShowTeamsCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Log}" Label="{loc:Localize Page_ChangeLog}" Command="{Binding ShowChangeLogCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Check}" Label="{loc:Localize Cmd_Check}" Command="{Binding ShowCheckCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Screen}" Label="{loc:Localize Cmd_HallScreen}" Command="{Binding OpenHallScreenCommand}" />
             </StackPanel>
           </ctl:RibbonGroup>

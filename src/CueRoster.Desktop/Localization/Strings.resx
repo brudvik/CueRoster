@@ -843,4 +843,62 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   <data name="Settings_ShareLiveStatus" xml:space="preserve">
     <value>Share this computer's hall screen on the local network, so hall screens on other computers can follow the zone</value>
   </data>
+  <data name="Page_Check" xml:space="preserve">
+    <value>Check before the show</value>
+  </data>
+  <data name="Cmd_Check" xml:space="preserve">
+    <value>Check</value>
+  </data>
+  <data name="Tip_Check" xml:space="preserve">
+    <value>Lists what to fix before the show: entries without music or over their maximum time, entries not in a program, and music with silence at the start or end.</value>
+  </data>
+  <data name="Check_Hint" xml:space="preserve">
+    <value>Fix these before the doors open. Silence can be trimmed here; a little of it is kept, so a soft start is never cut.</value>
+  </data>
+  <data name="Check_Clean" xml:space="preserve">
+    <value>Nothing to fix. Good luck with the show!</value>
+  </data>
+  <data name="Check_NoMusic" xml:space="preserve">
+    <value>No music yet.</value>
+  </data>
+  <data name="Check_OverMax" xml:space="preserve">
+    <value>The music is {0} longer than the maximum time.</value>
+  </data>
+  <data name="Check_NotScheduled" xml:space="preserve">
+    <value>Not in any program.</value>
+  </data>
+  <data name="Check_EmptyZone" xml:space="preserve">
+    <value>The program has no entries.</value>
+  </data>
+  <data name="Check_Silence" xml:space="preserve">
+    <value>{0} s of silence at the start and {1} s at the end.</value>
+  </data>
+  <data name="Check_TrimAsk" xml:space="preserve">
+    <value>Some of the music has silence before it starts or after it ends:
+
+{0}
+
+Trim the silence away? A little of it is kept.</value>
+  </data>
+  <data name="Check_OverMaxAfterAdd" xml:space="preserve">
+    <value>The music of this entry is now {0} longer than its maximum time.</value>
+  </data>
+  <data name="Cmd_TrimSilence" xml:space="preserve">
+    <value>Trim silence</value>
+  </data>
+  <data name="Cmd_TrimAll" xml:space="preserve">
+    <value>Trim all silence</value>
+  </data>
+  <data name="Action_SetSchedule" xml:space="preserve">
+    <value>Planned times changed</value>
+  </data>
+  <data name="Action_SetBreakDuration" xml:space="preserve">
+    <value>Break length changed</value>
+  </data>
+  <data name="Action_SetAnnouncement" xml:space="preserve">
+    <value>Speaker's text changed</value>
+  </data>
+  <data name="Action_TrimSilence" xml:space="preserve">
+    <value>Silence trimmed</value>
+  </data>
 </root>

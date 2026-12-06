@@ -68,6 +68,7 @@
         <views:ProgramPage DataContext="{Binding Program}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsProgramPage}" />
         <views:TeamsPage DataContext="{Binding Teams}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsTeamsPage}" />
         <views:ChangeLogPage DataContext="{Binding ChangeLog}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsChangeLogPage}" />
+        <views:CheckPage DataContext="{Binding Check}" IsVisible="{Binding $parent[Window].((vm:MainViewModel)DataContext).IsCheckPage}" />
 
         <!-- Welcome page when no event is open -->
         <Border Classes="page" MaxWidth="640" Margin="24" VerticalAlignment="Top" Padding="36,32"

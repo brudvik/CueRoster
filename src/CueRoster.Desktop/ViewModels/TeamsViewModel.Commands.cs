@@ -105,14 +105,17 @@ public sealed partial class TeamsViewModel
     private async Task AddTracksAsync()
     {
         var entry = _selectedEntry!.View.Entry.Entry;
+        var added = new List<Domain.TrackId>();
         foreach (var path in await Context.Ui.PickAudioFilesAsync().ConfigureAwait(true))
         {
             // Import copies the file into this computer's media store and
             // reads its length; the track is then attached by content hash.
             var asset = await Context.Send(new ImportAudio(path)).ConfigureAwait(true);
-            await Context.Send(new AttachTrack(entry, Path.GetFileNameWithoutExtension(path), asset, null))
-                .ConfigureAwait(true);
+            added.Add(await Context.Send(new AttachTrack(entry, Path.GetFileNameWithoutExtension(path), asset, null))
+                .ConfigureAwait(true));
         }
+
+        await CheckAddedMusicAsync(entry, added).ConfigureAwait(true);
     }
 
     private async Task EditTrackAsync()

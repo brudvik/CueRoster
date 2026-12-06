@@ -172,7 +172,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   and when the program ends. During the show the playback panel says how far
   behind or ahead of the plan the zone is, and the program shows the times
   now expected. Planned times can be changed while the setup is locked.
-- Silence at the start and end of a music file is measured with its loudness.
+- Music check: silence at the start and end of a music file is measured
+  with its loudness. When music is added, silence of a second or more at the
+  start (two at the end) is offered for trimming at once, keeping a little of
+  it, and an entry that is now over its maximum time is told.
+- Check page ("Check before the show", on the Home and View tabs): entries
+  without music or over their maximum time, entries not in a program, empty
+  zones, and music with silence, with a Trim button per track and "Trim all".
 - Presenter clicker: with the setting on, Page Down is GO and Page Up steps
   back, so the operator can stand by the floor with a wireless clicker.
   Arrow keys are left alone, so moving through a list never starts music.
