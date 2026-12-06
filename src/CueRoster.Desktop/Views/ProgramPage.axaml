@@ -32,7 +32,8 @@
                  DoubleTapped="OnLineDoubleTapped">
           <ListBox.ItemTemplate>
             <DataTemplate x:DataType="vm:ProgramLineViewModel">
-              <Grid ColumnDefinitions="Auto,36,*,Auto" Margin="0,4">
+              <!-- Right margin keeps the times clear of the overlay scroll bar -->
+              <Grid ColumnDefinitions="Auto,36,*,Auto" Margin="0,4,14,4">
                 <!-- Planned start, and the expected one when the show is behind or ahead (hidden without times) -->
                 <StackPanel VerticalAlignment="Top" Spacing="1" Width="50"
                             IsVisible="{Binding ClockText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}">
@@ -48,7 +49,8 @@
                 </Panel>
 
                 <StackPanel Grid.Column="2" Spacing="2">
-                  <StackPanel Orientation="Horizontal" Spacing="8">
+                  <!-- Wraps, so the badges never run into the times on a narrow window -->
+                  <WrapPanel ItemSpacing="8" LineSpacing="2">
                     <Path Data="{StaticResource Icon.Break}" IsVisible="{Binding IsBreak}" Width="16" Height="16"
                           Stretch="Uniform" Fill="{DynamicResource CueRoster.MutedBrush}" />
                     <TextBlock Text="{Binding Title}" Classes="ink" FontSize="15" FontWeight="SemiBold" />
@@ -59,7 +61,7 @@
                             Background="{DynamicResource CueRoster.AccentSoftBrush}" ToolTip.Tip="{loc:Localize Playback_SequenceTip}">
                       <TextBlock Text="{loc:Localize Playback_Sequence}" Foreground="{DynamicResource CueRoster.AccentBrush}" />
                     </Border>
-                  </StackPanel>
+                  </WrapPanel>
                   <TextBlock Text="{Binding Subtitle}" Classes="muted" />
                   <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasNoMusic}">
                     <TextBlock Text="{loc:Localize Program_NoMusic}" Classes="warning" FontSize="12" VerticalAlignment="Center" />

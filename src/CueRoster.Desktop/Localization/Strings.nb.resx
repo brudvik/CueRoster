@@ -20,7 +20,7 @@
     <value>Pause lagt til</value>
   </data>
   <data name="Action_AddEntry" xml:space="preserve">
-    <value>Innslag lagt til</value>
+    <value>Øvelse lagt til</value>
   </data>
   <data name="Action_AddFavorite" xml:space="preserve">
     <value>Favoritt lagt til</value>
@@ -29,13 +29,13 @@
     <value>Hall lagt til</value>
   </data>
   <data name="Action_AddZone" xml:space="preserve">
-    <value>Sone lagt til</value>
+    <value>Gulv lagt til</value>
   </data>
   <data name="Action_AttachTrack" xml:space="preserve">
     <value>Musikk lagt til</value>
   </data>
   <data name="Action_CreateEvent" xml:space="preserve">
-    <value>Event opprettet</value>
+    <value>Stevne opprettet</value>
   </data>
   <data name="Action_ImportEntries" xml:space="preserve">
     <value>Påmeldinger importert</value>
@@ -50,7 +50,7 @@
     <value>Rekkefølgen i programmet endret</value>
   </data>
   <data name="Action_MoveTrack" xml:space="preserve">
-    <value>Spor flyttet</value>
+    <value>Låt flyttet</value>
   </data>
   <data name="Action_Redo" xml:space="preserve">
     <value>Endring gjort om</value>
@@ -59,7 +59,7 @@
     <value>Lag påmeldt</value>
   </data>
   <data name="Action_RemoveEntry" xml:space="preserve">
-    <value>Innslag fjernet</value>
+    <value>Øvelse fjernet</value>
   </data>
   <data name="Action_RemoveFavorite" xml:space="preserve">
     <value>Favoritt fjernet</value>
@@ -74,16 +74,16 @@
     <value>Lag fjernet</value>
   </data>
   <data name="Action_RemoveTrack" xml:space="preserve">
-    <value>Spor fjernet</value>
+    <value>Låt fjernet</value>
   </data>
   <data name="Action_RemoveZone" xml:space="preserve">
-    <value>Sone fjernet</value>
+    <value>Gulv fjernet</value>
   </data>
   <data name="Action_RenameBreak" xml:space="preserve">
     <value>Pause endret</value>
   </data>
   <data name="Action_RenameEvent" xml:space="preserve">
-    <value>Event fikk nytt navn</value>
+    <value>Stevnet fikk nytt navn</value>
   </data>
   <data name="Action_RenameFavorite" xml:space="preserve">
     <value>Favoritt fikk nytt navn</value>
@@ -92,10 +92,10 @@
     <value>Hall fikk nytt navn</value>
   </data>
   <data name="Action_RenameTrack" xml:space="preserve">
-    <value>Spor fikk nytt navn</value>
+    <value>Låt fikk nytt navn</value>
   </data>
   <data name="Action_RenameZone" xml:space="preserve">
-    <value>Sone fikk nytt navn</value>
+    <value>Gulv fikk nytt navn</value>
   </data>
   <data name="Action_ScheduleEntry" xml:space="preserve">
     <value>Lagt i programmet</value>
@@ -107,7 +107,7 @@
     <value>Operatør endret</value>
   </data>
   <data name="Action_TrimTrack" xml:space="preserve">
-    <value>Spor klippet</value>
+    <value>Låt klippet</value>
   </data>
   <data name="Action_Undo" xml:space="preserve">
     <value>Endring angret</value>
@@ -116,7 +116,7 @@
     <value>Oppsettet låst opp</value>
   </data>
   <data name="Action_UpdateEntry" xml:space="preserve">
-    <value>Innslag endret</value>
+    <value>Øvelse endret</value>
   </data>
   <data name="Action_UpdateTeam" xml:space="preserve">
     <value>Lag endret</value>
@@ -134,13 +134,13 @@
     <value>Operatøren skrives i endringsloggen ved hver endring som gjøres på denne maskinen.</value>
   </data>
   <data name="ChangeLog_Hint" xml:space="preserve">
-    <value>Alle endringer i eventet, nyeste først: hvem, hvor og når.</value>
+    <value>Alle endringer i stevnet, nyeste først: hvem, hvor og når.</value>
   </data>
   <data name="Cmd_AddBreak" xml:space="preserve">
     <value>Ny pause</value>
   </data>
   <data name="Cmd_AddEntry" xml:space="preserve">
-    <value>Nytt innslag</value>
+    <value>Ny øvelse</value>
   </data>
   <data name="Cmd_AddFavorite" xml:space="preserve">
     <value>Ny favoritt</value>
@@ -158,7 +158,7 @@
     <value>Meld på lag</value>
   </data>
   <data name="Cmd_AddZone" xml:space="preserve">
-    <value>Ny sone</value>
+    <value>Nytt gulv</value>
   </data>
   <data name="Cmd_Back" xml:space="preserve">
     <value>Tilbake</value>
@@ -188,7 +188,7 @@
     <value>Eksporter endringslogg</value>
   </data>
   <data name="Cmd_FadeOut" xml:space="preserve">
-    <value>Fade ut</value>
+    <value>Ton ut</value>
   </data>
   <data name="Cmd_Go" xml:space="preserve">
     <value>GO</value>
@@ -224,7 +224,7 @@
     <value>Pause</value>
   </data>
   <data name="Cmd_PlayTrack" xml:space="preserve">
-    <value>Spill dette sporet</value>
+    <value>Spill denne låten</value>
   </data>
   <data name="Cmd_Preview" xml:space="preserve">
     <value>Forhåndslytt</value>
@@ -251,7 +251,7 @@
     <value>Lagre som</value>
   </data>
   <data name="Cmd_SaveZonePackage" xml:space="preserve">
-    <value>Lagre sonepakke</value>
+    <value>Lagre fil for ett gulv</value>
   </data>
   <data name="Cmd_Schedule" xml:space="preserve">
     <value>Legg i programmet</value>
@@ -278,28 +278,28 @@
     <value>Ta ut av programmet</value>
   </data>
   <data name="Confirm_RemoveEntry" xml:space="preserve">
-    <value>Fjerne innslaget «{0}» og musikken?</value>
+    <value>Fjerne øvelsen «{0}» og musikken?</value>
   </data>
   <data name="Confirm_RemoveFavorite" xml:space="preserve">
     <value>Fjerne favoritten «{0}»?</value>
   </data>
   <data name="Confirm_RemoveHall" xml:space="preserve">
-    <value>Fjerne hallen «{0}» med sonene og programmene deres?</value>
+    <value>Fjerne hallen «{0}» med gulvene og programmene deres?</value>
   </data>
   <data name="Confirm_RemoveTeam" xml:space="preserve">
-    <value>Fjerne laget «{0}» med innslag og musikk?</value>
+    <value>Fjerne laget «{0}» med øvelser og musikk?</value>
   </data>
   <data name="Confirm_RemoveTrack" xml:space="preserve">
-    <value>Fjerne sporet «{0}»?</value>
+    <value>Fjerne låten «{0}»?</value>
   </data>
   <data name="Confirm_RemoveZone" xml:space="preserve">
-    <value>Fjerne sonen «{0}» og programmet?</value>
+    <value>Fjerne gulvet «{0}» og programmet?</value>
   </data>
   <data name="Confirm_SaveChanges" xml:space="preserve">
     <value>Vil du lagre endringene i «{0}»?</value>
   </data>
   <data name="Confirm_Unlock" xml:space="preserve">
-    <value>Låse opp oppsettet? Da kan lag, innslag og musikk endres igjen. Opplåsingen logges.</value>
+    <value>Låse opp oppsettet? Da kan lag, øvelser og musikk endres igjen. Opplåsingen logges.</value>
   </data>
   <data name="Dialog_Cancel" xml:space="preserve">
     <value>Avbryt</value>
@@ -314,7 +314,7 @@
     <value>Ja</value>
   </data>
   <data name="Error_AlreadyScheduled" xml:space="preserve">
-    <value>Innslaget står allerede i et program.</value>
+    <value>Øvelsen står allerede i et program.</value>
   </data>
   <data name="Error_Audio" xml:space="preserve">
     <value>Musikken kunne ikke spilles: {0}</value>
@@ -326,7 +326,7 @@
     <value>Navnet er allerede i bruk her.</value>
   </data>
   <data name="Error_EntrySheet" xml:space="preserve">
-    <value>Listen kunne ikke leses. Første rad må navngi kolonnene, minst Lag og Innslag.</value>
+    <value>Listen kunne ikke leses. Første rad må navngi kolonnene, minst Lag og Øvelse.</value>
   </data>
   <data name="Error_File" xml:space="preserve">
     <value>Filen kunne ikke leses eller skrives: {0}</value>
@@ -356,7 +356,7 @@
     <value>Navnet er for langt (maks 200 tegn).</value>
   </data>
   <data name="Error_NoEvent" xml:space="preserve">
-    <value>Åpne eller opprett et event først.</value>
+    <value>Åpne eller opprett et stevne først.</value>
   </data>
   <data name="Error_NotFound" xml:space="preserve">
     <value>Den finnes ikke lenger; kanskje den er fjernet.</value>
@@ -368,7 +368,7 @@
     <value>Velg en utgang for forhåndslytting (hodetelefoner) i innstillingene på Fil-siden. Den må være en annen utgang enn den hallen hører.</value>
   </data>
   <data name="Error_SetupLocked" xml:space="preserve">
-    <value>Oppsettet er låst for eventet. Lås det opp på Hjem-fanen for å endre haller, soner, lag, innslag eller musikk.</value>
+    <value>Oppsettet er låst for stevnet. Lås det opp på Hjem-fanen for å endre haller, gulv, lag, øvelser eller musikk.</value>
   </data>
   <data name="Error_Title" xml:space="preserve">
     <value>Noe gikk galt</value>
@@ -377,7 +377,7 @@
     <value>En uventet feil oppstod.</value>
   </data>
   <data name="Favorites_Event" xml:space="preserve">
-    <value>Eventets favoritter</value>
+    <value>Stevnets favoritter</value>
   </data>
   <data name="Favorites_Machine" xml:space="preserve">
     <value>Denne maskinen</value>
@@ -392,7 +392,7 @@
     <value>Slutt ved (m:ss, tom = til slutten)</value>
   </data>
   <data name="Field_EventName" xml:space="preserve">
-    <value>Navn på eventet</value>
+    <value>Navn på stevnet</value>
   </data>
   <data name="Field_Label" xml:space="preserve">
     <value>Tekst</value>
@@ -413,7 +413,7 @@
     <value>Tittel</value>
   </data>
   <data name="File_DefaultName" xml:space="preserve">
-    <value>event</value>
+    <value>stevne</value>
   </data>
   <data name="File_MissingAudio" xml:space="preserve">
     <value>Lagret. {0} musikkfiler mangler på denne maskinen og ble ikke tatt med.</value>
@@ -428,7 +428,7 @@
     <value>CSV for regneark</value>
   </data>
   <data name="File_TypeEvent" xml:space="preserve">
-    <value>CueRoster-event</value>
+    <value>CueRoster-stevne</value>
   </data>
   <data name="File_TypeSheet" xml:space="preserve">
     <value>Påmeldingsliste</value>
@@ -437,10 +437,10 @@
     <value>Dokument</value>
   </data>
   <data name="Group_Entries" xml:space="preserve">
-    <value>Innslag</value>
+    <value>Øvelser</value>
   </data>
   <data name="Group_Event" xml:space="preserve">
-    <value>Event</value>
+    <value>Stevne</value>
   </data>
   <data name="Group_Favorites" xml:space="preserve">
     <value>Favoritter</value>
@@ -467,34 +467,34 @@
     <value>Avvikling</value>
   </data>
   <data name="Group_ShowDay" xml:space="preserve">
-    <value>Eventdag</value>
+    <value>Stevnedag</value>
   </data>
   <data name="Group_Teams" xml:space="preserve">
     <value>Lag</value>
   </data>
   <data name="Group_Venues" xml:space="preserve">
-    <value>Haller og soner</value>
+    <value>Haller og gulv</value>
   </data>
   <data name="Import_Confirm" xml:space="preserve">
-    <value>Fant {0} innslag fra {1} lag, med musikk til {2} av dem. {3} rader kunne ikke leses. Importere?</value>
+    <value>Listen har {0} øvelser fra {1} lag. Musikk funnet: {2}. Rader som ikke kunne leses: {3}. Importere?</value>
   </data>
   <data name="Import_Done" xml:space="preserve">
-    <value>La til {0} lag, {1} innslag og {2} musikkfiler. {3} innslag fantes fra før.</value>
+    <value>Lagt til: {0} lag, {1} øvelser og {2} musikkfiler. Fantes fra før: {3}.</value>
   </data>
   <data name="Import_MusicFolder" xml:space="preserve">
     <value>Velg mappen med musikkfilene (eller avbryt for å importere uten musikk)</value>
   </data>
   <data name="Import_NoRows" xml:space="preserve">
-    <value>Fant ingen innslag i listen.</value>
+    <value>Fant ingen øvelser i listen.</value>
   </data>
   <data name="Nav_Empty" xml:space="preserve">
-    <value>Ingen event er åpent.</value>
+    <value>Ikke noe stevne er åpent.</value>
   </data>
   <data name="Nav_Entries_Many" xml:space="preserve">
-    <value>{0} innslag</value>
+    <value>{0} øvelser</value>
   </data>
   <data name="Nav_Entries_One" xml:space="preserve">
-    <value>{0} innslag</value>
+    <value>{0} øvelse</value>
   </data>
   <data name="Nav_NoHalls" xml:space="preserve">
     <value>Legg til en hall, og så gulvene i den.</value>
@@ -503,19 +503,19 @@
     <value>Navigasjon</value>
   </data>
   <data name="Nav_Zones_Many" xml:space="preserve">
-    <value>{0} soner</value>
+    <value>{0} gulv</value>
   </data>
   <data name="Nav_Zones_One" xml:space="preserve">
-    <value>{0} sone</value>
+    <value>{0} gulv</value>
   </data>
   <data name="Open_ChooseZone" xml:space="preserve">
-    <value>Hvilken sone kjører denne maskinen?</value>
+    <value>Hvilket gulv kjører denne maskinen?</value>
   </data>
   <data name="Page_ChangeLog" xml:space="preserve">
     <value>Endringslogg</value>
   </data>
   <data name="Playback_ChooseZone" xml:space="preserve">
-    <value>Velg sone …</value>
+    <value>Velg gulv …</value>
   </data>
   <data name="Playback_EndOfProgram" xml:space="preserve">
     <value>Programmet er ferdig. Velg en linje for å starte igjen.</value>
@@ -524,7 +524,7 @@
     <value>Favoritt</value>
   </data>
   <data name="Playback_GoHint" xml:space="preserve">
-    <value>Start neste spor (mellomrom)</value>
+    <value>Start neste låt (mellomrom)</value>
   </data>
   <data name="Playback_Idle" xml:space="preserve">
     <value>Ingenting spilles</value>
@@ -542,10 +542,10 @@
     <value>spilt manuelt</value>
   </data>
   <data name="Playback_TrackOf" xml:space="preserve">
-    <value>spor {0} av {1}</value>
+    <value>låt {0} av {1}</value>
   </data>
   <data name="Playback_Zone" xml:space="preserve">
-    <value>Sone på denne maskinen</value>
+    <value>Gulv på denne maskinen</value>
   </data>
   <data name="Program_Break" xml:space="preserve">
     <value>Pause</value>
@@ -554,10 +554,10 @@
     <value>Pause</value>
   </data>
   <data name="Program_CueOtherZone" xml:space="preserve">
-    <value>Denne linjen er i en annen sone enn den denne maskinen spiller. Velg sonen i avspillingspanelet først.</value>
+    <value>Denne linjen er på et annet gulv enn det denne maskinen spiller. Velg gulvet i avspillingspanelet først.</value>
   </data>
   <data name="Program_Hint" xml:space="preserve">
-    <value>Dobbeltklikk en linje for å sette den som neste. Hvert spor kan også spilles manuelt.</value>
+    <value>Dobbeltklikk en linje for å sette den som neste. Hver låt kan også spilles for hånd.</value>
   </data>
   <data name="Program_Max" xml:space="preserve">
     <value>maks {0}</value>
@@ -569,7 +569,7 @@
     <value>Mangler musikk</value>
   </data>
   <data name="Program_NoZone" xml:space="preserve">
-    <value>Velg en sone i navigasjonsruten for å se programmet.</value>
+    <value>Velg et gulv i navigasjonsruten for å se programmet.</value>
   </data>
   <data name="Program_Over" xml:space="preserve">
     <value>{0} over maks</value>
@@ -598,7 +598,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Detaljer</value>
   </data>
   <data name="Report_Entry" xml:space="preserve">
-    <value>Innslag</value>
+    <value>Øvelse</value>
   </data>
   <data name="Report_Footer" xml:space="preserve">
     <value>Skrevet ut {0} · CueRoster</value>
@@ -622,7 +622,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Hvem</value>
   </data>
   <data name="Report_Zone" xml:space="preserve">
-    <value>Sone</value>
+    <value>Gulv</value>
   </data>
   <data name="Settings_DefaultDevice" xml:space="preserve">
     <value>Systemets standard</value>
@@ -631,7 +631,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Lydutgang</value>
   </data>
   <data name="Settings_Hint" xml:space="preserve">
-    <value>Disse hører til denne maskinen og lagres ikke i eventet.</value>
+    <value>Disse hører til denne maskinen og lagres ikke i stevnet.</value>
   </data>
   <data name="Settings_Language" xml:space="preserve">
     <value>Språk</value>
@@ -676,7 +676,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Versjon {0}</value>
   </data>
   <data name="Tab_Event" xml:space="preserve">
-    <value>Event</value>
+    <value>Stevne</value>
   </data>
   <data name="Tab_File" xml:space="preserve">
     <value>Fil</value>
@@ -694,13 +694,13 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Visning</value>
   </data>
   <data name="Teams_Entries" xml:space="preserve">
-    <value>Innslag</value>
+    <value>Øvelser</value>
   </data>
   <data name="Teams_Entries_Many" xml:space="preserve">
-    <value>{0} innslag</value>
+    <value>{0} øvelser</value>
   </data>
   <data name="Teams_Entries_One" xml:space="preserve">
-    <value>{0} innslag</value>
+    <value>{0} øvelse</value>
   </data>
   <data name="Teams_NotScheduled" xml:space="preserve">
     <value>Ikke i noe program</value>
@@ -721,13 +721,13 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Musikk</value>
   </data>
   <data name="Tip_ImportEntries" xml:space="preserve">
-    <value>Legger til lag og innslag fra en .csv- eller .xlsx-liste der første rad navngir kolonnene: Lag, Klubb, Innslag, Klasse, Maks tid, Musikkfil (norsk eller engelsk).</value>
+    <value>Legger til lag og øvelser fra en .csv- eller .xlsx-liste der første rad navngir kolonnene: Lag, Klubb, Øvelse, Klasse, Maks tid, Musikkfil, og om du vil Startnr og Gulv (norsk eller engelsk).</value>
   </data>
   <data name="Tip_Lock" xml:space="preserve">
-    <value>Låser haller, soner, lag, innslag og musikk for eventet. Programmet og favorittene kan fortsatt endres, og alt logges.</value>
+    <value>Låser haller, gulv, lag, øvelser og musikk for stevnet. Programmet og favorittene kan fortsatt endres, og alt logges.</value>
   </data>
   <data name="Tip_Preview" xml:space="preserve">
-    <value>Spiller sporet på forhåndslyttingsutgangen (hodetelefoner), så bare du hører det. Velg utgang i innstillingene.</value>
+    <value>Spiller låten på forhåndslyttingsutgangen (hodetelefoner), så bare du hører den. Velg utgang i innstillingene.</value>
   </data>
   <data name="Welcome_Body" xml:space="preserve">
     <value>Konkurransemusikken organisert og klar: hvert lag og hver låt på rett plass, og ett trykk på GO når laget står på gulvet.</value>
@@ -736,16 +736,16 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Velkommen til CueRoster</value>
   </data>
   <data name="Welcome_New" xml:space="preserve">
-    <value>Nytt event</value>
+    <value>Nytt stevne</value>
   </data>
   <data name="Welcome_Open" xml:space="preserve">
-    <value>Åpne event …</value>
+    <value>Åpne stevne …</value>
   </data>
   <data name="ZonePackage_Choose" xml:space="preserve">
-    <value>Hvilken sone er pakken for? Den får sonens program, innslagene der og musikken deres.</value>
+    <value>Hvilket gulv er filen for? Den får gulvets program, øvelsene der og musikken deres.</value>
   </data>
   <data name="ZonePackage_Saved" xml:space="preserve">
-    <value>Sonepakken for {0} er lagret.</value>
+    <value>Filen for {0} er lagret.</value>
   </data>
   <data name="Output_Lost" xml:space="preserve">
     <value>Lydutgangen «{0}» er ikke tilkoblet. Musikken er stoppet. Koble den til igjen, så tar CueRoster den i bruk av seg selv.</value>
@@ -814,7 +814,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>CueRoster – salskjerm</value>
   </data>
   <data name="Hall_ThisComputer" xml:space="preserve">
-    <value>Sonen denne PC-en spiller</value>
+    <value>Gulvet denne PC-en spiller</value>
   </data>
   <data name="Hall_Waiting" xml:space="preserve">
     <value>Venter på programmet …</value>
@@ -835,22 +835,22 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>F11 eller dobbeltklikk: fullskjerm</value>
   </data>
   <data name="Settings_ShareLiveStatus" xml:space="preserve">
-    <value>Del salskjermen til denne PC-en på det lokale nettverket, så salskjermer på andre PC-er kan følge sonen</value>
+    <value>Del salskjermen til denne PC-en på det lokale nettverket, så salskjermer på andre PC-er kan følge gulvet</value>
   </data>
   <data name="Page_Check" xml:space="preserve">
-    <value>Kontroll før eventet</value>
+    <value>Kontroll før stevnet</value>
   </data>
   <data name="Cmd_Check" xml:space="preserve">
     <value>Kontroll</value>
   </data>
   <data name="Tip_Check" xml:space="preserve">
-    <value>Viser hva som bør rettes før eventet: innslag uten musikk eller over makstiden, innslag som ikke er i et program, og musikk med stillhet i starten eller på slutten.</value>
+    <value>Viser hva som bør rettes før stevnet: øvelser uten musikk eller over makstiden, øvelser som ikke er i et program, og musikk med stillhet i starten eller på slutten.</value>
   </data>
   <data name="Check_Hint" xml:space="preserve">
-    <value>Rett dette før dørene åpner. Stillhet kan trimmes her; litt av den beholdes, så en myk start aldri kuttes.</value>
+    <value>Rett dette før dørene åpner. Stillhet kan fjernes her; litt av den beholdes, så en myk start aldri kuttes.</value>
   </data>
   <data name="Check_Clean" xml:space="preserve">
-    <value>Ingenting å rette. Lykke til med eventet!</value>
+    <value>Ingenting å rette. Lykke til med stevnet!</value>
   </data>
   <data name="Check_NoMusic" xml:space="preserve">
     <value>Mangler musikk.</value>
@@ -862,7 +862,7 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
     <value>Er ikke med i noe program.</value>
   </data>
   <data name="Check_EmptyZone" xml:space="preserve">
-    <value>Programmet har ingen innslag.</value>
+    <value>Programmet har ingen øvelser.</value>
   </data>
   <data name="Check_Silence" xml:space="preserve">
     <value>{0} s stillhet i starten og {1} s på slutten.</value>
@@ -872,16 +872,16 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
 
 {0}
 
-Vil du trimme bort stillheten? Litt av den beholdes.</value>
+Vil du fjerne stillheten? Litt av den beholdes.</value>
   </data>
   <data name="Check_OverMaxAfterAdd" xml:space="preserve">
-    <value>Musikken til dette innslaget er nå {0} lengre enn makstiden.</value>
+    <value>Musikken til denne øvelsen er nå {0} lengre enn makstiden.</value>
   </data>
   <data name="Cmd_TrimSilence" xml:space="preserve">
-    <value>Trim stillhet</value>
+    <value>Fjern stillhet</value>
   </data>
   <data name="Cmd_TrimAll" xml:space="preserve">
-    <value>Trim all stillhet</value>
+    <value>Fjern stillhet i alle</value>
   </data>
   <data name="Action_SetSchedule" xml:space="preserve">
     <value>Planlagte tider endret</value>
@@ -890,13 +890,13 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Pauselengde endret</value>
   </data>
   <data name="Action_SetAnnouncement" xml:space="preserve">
-    <value>Speakertekst endret</value>
+    <value>Tekst til speaker endret</value>
   </data>
   <data name="Action_TrimSilence" xml:space="preserve">
-    <value>Stillhet trimmet</value>
+    <value>Stillhet fjernet</value>
   </data>
   <data name="Cmd_Announcement" xml:space="preserve">
-    <value>Speakertekst</value>
+    <value>Tekst til speaker</value>
   </data>
   <data name="Field_Announcement" xml:space="preserve">
     <value>Det speakeren sier om {0}</value>
@@ -905,13 +905,13 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>For eksempel trener, tema for showet eller en hilsen</value>
   </data>
   <data name="Teams_HasAnnouncement" xml:space="preserve">
-    <value>speakertekst</value>
+    <value>tekst til speaker</value>
   </data>
   <data name="Cmd_SpeakerScript" xml:space="preserve">
     <value>Speakermanus</value>
   </data>
   <data name="Tip_SpeakerScript" xml:space="preserve">
-    <value>Lagrer programmet for sonen som vises som PDF til speakeren, med klubb, speakertekst og musikk under hvert lag.</value>
+    <value>Lagrer programmet for gulvet som vises som PDF til speakeren, med klubb, tekst til speaker og musikk under hvert lag.</value>
   </data>
   <data name="Report_SpeakerScript" xml:space="preserve">
     <value>Speakermanus</value>
@@ -932,10 +932,10 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>KLAR</value>
   </data>
   <data name="Playback_NoZoneTitle" xml:space="preserve">
-    <value>Hvilken sone spiller denne PC-en?</value>
+    <value>Hvilket gulv spiller denne PC-en?</value>
   </data>
   <data name="Playback_NoZoneText" xml:space="preserve">
-    <value>Velg sonen over. Da spiller GO programmet dens fra toppen.</value>
+    <value>Velg gulvet over. Da spiller GO programmet der fra toppen.</value>
   </data>
   <data name="Playback_ReadyTitle" xml:space="preserve">
     <value>Klar for neste lag</value>
@@ -1001,16 +1001,16 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Ingen favoritter ennå. Legg til pausemusikk eller en fanfare med +, så spilles den med ett klikk.</value>
   </data>
   <data name="Favorites_MachineEmpty" xml:space="preserve">
-    <value>Musikk du vil ha på denne PC-en på alle eventer, for eksempel en jingle.</value>
+    <value>Musikk du vil ha på denne PC-en på alle stevner, for eksempel en jingle.</value>
   </data>
   <data name="Program_NoZoneTitle" xml:space="preserve">
-    <value>Ingen sone valgt</value>
+    <value>Ikke noe gulv valgt</value>
   </data>
   <data name="ChangeLog_EmptyTitle" xml:space="preserve">
     <value>Ingen endringer ennå</value>
   </data>
   <data name="ChangeLog_Empty" xml:space="preserve">
-    <value>Hver endring av eventet listes her med hvem som gjorde den, så spørsmål etter eventet kan besvares.</value>
+    <value>Hver endring av stevnet listes her med hvem som gjorde den, så spørsmål etter stevnet kan besvares.</value>
   </data>
   <data name="Check_CleanTitle" xml:space="preserve">
     <value>Alt ser bra ut</value>
@@ -1025,16 +1025,16 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Importer påmeldingslisten fra Excel eller CSV, med musikkfiler koblet etter navn, eller legg til lagene ett og ett.</value>
   </data>
   <data name="Teams_ChooseTeam" xml:space="preserve">
-    <value>Velg et lag for å se innslagene</value>
+    <value>Velg et lag for å se øvelsene</value>
   </data>
   <data name="Teams_NoEntriesTitle" xml:space="preserve">
-    <value>Ingen innslag</value>
+    <value>Ingen øvelser</value>
   </data>
   <data name="Teams_NoEntries" xml:space="preserve">
-    <value>Et innslag er det laget fremfører, for eksempel et show eller en solo. Legg til et nedenfor.</value>
+    <value>En øvelse er det laget fremfører, for eksempel et show eller en solo. Legg til en nedenfor.</value>
   </data>
   <data name="Teams_ChooseEntry" xml:space="preserve">
-    <value>Velg et innslag for å se musikken</value>
+    <value>Velg en øvelse for å se musikken</value>
   </data>
   <data name="Teams_NoTracksTitle" xml:space="preserve">
     <value>Mangler musikk</value>
@@ -1064,7 +1064,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Lytt til de siste 5 sekundene før sluttpunktet</value>
   </data>
   <data name="Trim_Auto" xml:space="preserve">
-    <value>Trim stillhet</value>
+    <value>Fjern stillhet</value>
   </data>
   <data name="Trim_AutoHint" xml:space="preserve">
     <value>Flytter punktene forbi stillhet i starten og på slutten, og beholder litt av den.</value>
@@ -1076,7 +1076,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Tidsrapport</value>
   </data>
   <data name="Tip_TimeReport" xml:space="preserve">
-    <value>Lagrer hvor lenge musikken til hvert innslag faktisk spilte i sonen som vises, mot makstiden, som PDF eller CSV.</value>
+    <value>Lagrer hvor lenge musikken til hver øvelse faktisk spilte på gulvet som vises, mot makstiden, som PDF eller CSV.</value>
   </data>
   <data name="Report_TimeReport" xml:space="preserve">
     <value>Tidsrapport</value>
@@ -1094,7 +1094,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>ikke spilt</value>
   </data>
   <data name="Report_TimeReportNote" xml:space="preserve">
-    <value>Tider slik CueRoster spilte dem, fra eventets endringslogg; et spor som er spilt to ganger teller én gang (den siste).</value>
+    <value>Tider slik CueRoster spilte dem, fra stevnets endringslogg; en låt som er spilt to ganger teller én gang (den siste).</value>
   </data>
   <data name="Action_TrackPlayed" xml:space="preserve">
     <value>Musikk spilt</value>
@@ -1103,16 +1103,16 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Hurtigtaster</value>
   </data>
   <data name="Keys_Show" xml:space="preserve">
-    <value>Under eventet</value>
+    <value>Under stevnet</value>
   </data>
   <data name="Keys_Document" xml:space="preserve">
-    <value>Eventet</value>
+    <value>Stevnet</value>
   </data>
   <data name="Keys_Other" xml:space="preserve">
     <value>Annet</value>
   </data>
   <data name="Keys_Go" xml:space="preserve">
-    <value>GO: start neste spor i programmet</value>
+    <value>GO: start neste låt i programmet</value>
   </data>
   <data name="Keys_Fade" xml:space="preserve">
     <value>Ton ut det som spiller (trykk Esc to ganger)</value>
@@ -1136,13 +1136,13 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Dobbeltklikk</value>
   </data>
   <data name="Keys_DoubleClickText" xml:space="preserve">
-    <value>En programlinje: gjør den til neste for GO. Et lag, innslag eller spor: rediger det.</value>
+    <value>En programlinje: gjør den til neste for GO. Et lag, en øvelse eller en låt: åpne for redigering.</value>
   </data>
   <data name="Standby_Start" xml:space="preserve">
     <value>Vær reserve for en annen PC …</value>
   </data>
   <data name="Standby_Hint" xml:space="preserve">
-    <value>Følger PC-en som kjører en sone i dette eventet, så denne kan overta hvis den svikter. Den PC-en må dele på nettverket (Fil, Innstillinger), og denne må ha samme eventfil.</value>
+    <value>Følger PC-en som kjører et gulv i dette stevnet, så denne kan overta hvis den svikter. Den PC-en må dele på nettverket (Fil, Innstillinger), og denne må ha samme stevnefil.</value>
   </data>
   <data name="Standby_Title" xml:space="preserve">
     <value>Reserve</value>
@@ -1151,10 +1151,10 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Avslutt</value>
   </data>
   <data name="Standby_Searching" xml:space="preserve">
-    <value>Ser etter en PC som kjører dette eventet …</value>
+    <value>Ser etter en PC som kjører dette stevnet …</value>
   </data>
   <data name="Standby_SearchingHint" xml:space="preserve">
-    <value>Slå på deling på nettverket på PC-en som kjører sonen (Fil, Innstillinger). Begge må være på samme nettverk og ha samme eventfil.</value>
+    <value>Slå på deling på nettverket på PC-en som kjører gulvet (Fil, Innstillinger). Begge må være på samme nettverk og ha samme stevnefil.</value>
   </data>
   <data name="Standby_Status" xml:space="preserve">
     <value>Spiller: {0} · {1} · hørt for {2} s siden</value>
@@ -1169,7 +1169,7 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Overta: klar for neste</value>
   </data>
   <data name="Standby_Mismatch" xml:space="preserve">
-    <value>Eventet på denne PC-en stemmer ikke med den andre PC-en. Åpne samme eventfil (eller sonepakke) og prøv igjen.</value>
+    <value>Stevnet på denne PC-en stemmer ikke med den andre PC-en. Åpne samme stevnefil (eller fil for ett gulv) og prøv igjen.</value>
   </data>
   <data name="Settings_WarmUp" xml:space="preserve">
     <value>Utgang for oppvarming</value>
@@ -1178,13 +1178,13 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Ingen</value>
   </data>
   <data name="Settings_WarmUpHint" xml:space="preserve">
-    <value>Høyttalere i oppvarmingsområdet, der de neste lagene øver til sin egen musikk. Må være en annen enn eventets utgang.</value>
+    <value>Høyttalere i oppvarmingsområdet, der de neste lagene øver til sin egen musikk. Må være en annen enn stevnets utgang.</value>
   </data>
   <data name="Cmd_WarmUp" xml:space="preserve">
     <value>Oppvarming</value>
   </data>
   <data name="Tip_WarmUp" xml:space="preserve">
-    <value>Spiller sporet i oppvarmingsområdet (velg utgang under Fil, Innstillinger). Salskjermen viser hvem som varmer opp.</value>
+    <value>Spiller låten i oppvarmingsområdet (velg utgang under Fil, Innstillinger). Salskjermen viser hvem som varmer opp.</value>
   </data>
   <data name="Cmd_StopWarmUp" xml:space="preserve">
     <value>Stopp oppvarmingsmusikken</value>
@@ -1196,13 +1196,13 @@ Vil du trimme bort stillheten? Litt av den beholdes.</value>
     <value>Oppvarming: {0}</value>
   </data>
   <data name="Error_WarmUpOutputNeeded" xml:space="preserve">
-    <value>Velg en utgang for oppvarming under Fil, Innstillinger først. Den må være en annen enn eventets utgang.</value>
+    <value>Velg en utgang for oppvarming under Fil, Innstillinger først. Den må være en annen enn stevnets utgang.</value>
   </data>
   <data name="Settings_Updates" xml:space="preserve">
     <value>Se etter nye versjoner automatisk</value>
   </data>
   <data name="Settings_UpdatesHint" xml:space="preserve">
-    <value>Ett minutt etter oppstart og deretter én gang om dagen spør CueRoster prosjektets GitHub-releaser etter en ny versjon og laster den ned. Den tas i bruk ved neste oppstart; ingenting starter på nytt av seg selv. Ingenting om deg, denne PC-en eller eventet sendes.</value>
+    <value>Ett minutt etter oppstart og deretter én gang om dagen spør CueRoster prosjektets GitHub-releaser etter en ny versjon og laster den ned. Den tas i bruk ved neste oppstart; ingenting starter på nytt av seg selv. Ingenting om deg, denne PC-en eller stevnet sendes.</value>
   </data>
   <data name="Update_Title" xml:space="preserve">
     <value>Ny versjon</value>
@@ -1239,7 +1239,7 @@ Starte på nytt nå?</value>
     <value>Finn andre PC-er</value>
   </data>
   <data name="Hall_FindOthersHint" xml:space="preserve">
-    <value>Lytter på det lokale nettverket etter PC-er som deler sonen sin (Fil, Innstillinger). Windows kan spørre om CueRoster får bruke nettverket første gang.</value>
+    <value>Lytter på det lokale nettverket etter PC-er som deler gulvet sitt (Fil, Innstillinger). Windows kan spørre om CueRoster får bruke nettverket første gang.</value>
   </data>
   <data name="Hall_Searching" xml:space="preserve">
     <value>Leter … PC-er som deler, dukker opp i listen.</value>
@@ -1263,44 +1263,44 @@ Starte på nytt nå?</value>
     <value>Lydsjekk</value>
   </data>
   <data name="SoundCheck_Tip" xml:space="preserve">
-    <value>Spiller de første sekundene av hvert spor i sonen på hodetelefonene, ett etter ett, så feil, stille eller forvrengte filer oppdages før eventet.</value>
+    <value>Spiller de første sekundene av hver låt på gulvet på hodetelefonene, én etter én, så feil, stille eller forvrengte filer oppdages før stevnet.</value>
   </data>
   <data name="SoundCheck_Hint" xml:space="preserve">
-    <value>De første 10 sekundene av hvert spor, på hodetelefonene (forhåndslytting). Marker spor som høres feil ut; de markerte listes når du lukker.</value>
+    <value>De første 10 sekundene av hver låt, på hodetelefonene (forhåndslytting). Marker låter som høres feil ut; de markerte listes når du lukker.</value>
   </data>
   <data name="SoundCheck_Start" xml:space="preserve">
     <value>Start</value>
   </data>
   <data name="SoundCheck_Previous" xml:space="preserve">
-    <value>Forrige spor</value>
+    <value>Forrige låt</value>
   </data>
   <data name="SoundCheck_Next" xml:space="preserve">
-    <value>Neste spor</value>
+    <value>Neste låt</value>
   </data>
   <data name="SoundCheck_Flag" xml:space="preserve">
     <value>Marker</value>
   </data>
   <data name="SoundCheck_FlagHint" xml:space="preserve">
-    <value>Markerer sporet som spiller som et problem (klikk igjen for å fjerne)</value>
+    <value>Markerer låten som spiller som et problem (klikk igjen for å fjerne)</value>
   </data>
   <data name="SoundCheck_Progress" xml:space="preserve">
-    <value>Spor {0} av {1} · {2} markert</value>
+    <value>Låt {0} av {1} · {2} markert</value>
   </data>
   <data name="SoundCheck_EmptyTitle" xml:space="preserve">
     <value>Ingen musikk å sjekke</value>
   </data>
   <data name="SoundCheck_Empty" xml:space="preserve">
-    <value>Programmet i sonen har ingen innslag med musikk ennå.</value>
+    <value>Programmet på gulvet har ingen øvelser med musikk ennå.</value>
   </data>
   <data name="SoundCheck_NoZone" xml:space="preserve">
-    <value>Velg en sone i navigasjonen først.</value>
+    <value>Velg et gulv i navigasjonen først.</value>
   </data>
   <data name="SoundCheck_FlaggedSummary" xml:space="preserve">
-    <value>Du markerte disse sporene:
+    <value>Du markerte disse låtene:
 
 {0}
 
-Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
+Sjekk dem på Lag-siden (Tittel og klipp lar deg klippe eller bytte).</value>
   </data>
   <data name="Dialog_Close" xml:space="preserve">
     <value>Lukk</value>
@@ -1309,28 +1309,28 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Sekvens</value>
   </data>
   <data name="Tip_Sequence" xml:space="preserve">
-    <value>Sett opp sporene til innslaget som er valgt, på en tidslinje: ventetid etter GO, pause eller kryssfade mellom sporene, fade på slutten og cue points som sender signaler. Operatøren starter da hele innslaget med ett GO.</value>
+    <value>Sett opp låtene til øvelsen som er valgt, på en tidslinje: ventetid etter GO, pause eller kryssfade mellom låtene, uttoning på slutten og cue points som sender signaler. Operatøren starter da hele øvelsen med ett GO.</value>
   </data>
   <data name="Action_SetSequence" xml:space="preserve">
     <value>Sekvens endret</value>
   </data>
   <data name="Sequence_Summary" xml:space="preserve">
-    <value>{0} spor · {1} fra GO til slutt</value>
+    <value>Låter: {0} · {1} fra GO til slutt</value>
   </data>
   <data name="Sequence_CueName" xml:space="preserve">
     <value>Cue {0}</value>
   </data>
   <data name="Sequence_EmptyTitle" xml:space="preserve">
-    <value>Ingen innslag valgt</value>
+    <value>Ingen øvelse valgt</value>
   </data>
   <data name="Sequence_Empty" xml:space="preserve">
-    <value>Velg et innslag på Lag-siden og trykk Sekvens.</value>
+    <value>Velg en øvelse på Lag-siden og trykk Sekvens.</value>
   </data>
   <data name="Sequence_On" xml:space="preserve">
     <value>Kjøres som sekvens</value>
   </data>
   <data name="Sequence_Off" xml:space="preserve">
-    <value>Hvert spor trenger GO</value>
+    <value>Hver låt trenger GO</value>
   </data>
   <data name="Sequence_Hint" xml:space="preserve">
     <value>Klikk på tidslinjen for å sette posisjonen, dobbeltklikk for å legge til et cue point, dra et flagg for å flytte det. Endringer lagres av seg selv.</value>
@@ -1345,16 +1345,16 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Start og slutt</value>
   </data>
   <data name="Sequence_StartDelay" xml:space="preserve">
-    <value>Ventetid etter GO før første spor</value>
+    <value>Ventetid etter GO før første låt</value>
   </data>
   <data name="Sequence_FadeOut" xml:space="preserve">
-    <value>Fade ut på slutten av siste spor (0 = ingen)</value>
+    <value>Ton ut på slutten av siste låt (0 = ingen)</value>
   </data>
   <data name="Sequence_Transitions" xml:space="preserve">
     <value>Overganger</value>
   </data>
   <data name="Sequence_NoTransitions" xml:space="preserve">
-    <value>Innslaget har ett spor: ingen overganger.</value>
+    <value>Øvelsen har én låt: ingen overganger.</value>
   </data>
   <data name="Sequence_Pause" xml:space="preserve">
     <value>Pause</value>
@@ -1375,7 +1375,7 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Starter om</value>
   </data>
   <data name="Playback_NextTrackIn" xml:space="preserve">
-    <value>Neste spor om</value>
+    <value>Neste låt om</value>
   </data>
   <data name="Playback_GoNow" xml:space="preserve">
     <value>Trykk GO for å starte nå.</value>
@@ -1384,13 +1384,13 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>SEKVENS</value>
   </data>
   <data name="Playback_SequenceTip" xml:space="preserve">
-    <value>Innslaget kjøres som sekvens: spor, pauser, kryssfader og fade følger av seg selv.</value>
+    <value>Øvelsen kjøres som sekvens: låter, pauser, kryssfader og toning følger av seg selv.</value>
   </data>
   <data name="Sequence_Hold" xml:space="preserve">
     <value>Stopp – vent på GO</value>
   </data>
   <data name="Sequence_HoldTip" xml:space="preserve">
-    <value>Sekvensen stopper etter sporet før, for en tale, en premie eller en del uten musikk. Operatørens GO spiller videre til slutten eller neste stopp.</value>
+    <value>Sekvensen stopper etter låten før, for en tale, en premie eller en del uten musikk. Operatørens GO spiller videre til slutten eller neste stopp.</value>
   </data>
   <data name="Sequence_HoldText" xml:space="preserve">
     <value>Spiller videre når operatøren trykker GO.</value>
@@ -1405,19 +1405,19 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Trykk GO for å spille videre.</value>
   </data>
   <data name="Hall_TrackOf" xml:space="preserve">
-    <value>Spor {0} av {1}</value>
+    <value>Låt {0} av {1}</value>
   </data>
   <data name="Sequence_SummaryStops" xml:space="preserve">
     <value> · {0} stopp som venter på GO, ikke medregnet</value>
   </data>
   <data name="Sequence_FadeIn" xml:space="preserve">
-    <value>Fade inn på starten av første spor (0 = ingen)</value>
+    <value>Ton inn på starten av første låt (0 = ingen)</value>
   </data>
   <data name="Sequence_Curve" xml:space="preserve">
-    <value>Form på fadene</value>
+    <value>Form på toningen</value>
   </data>
   <data name="Sequence_CurveTip" xml:space="preserve">
-    <value>Lineær endrer volumet jevnt. Lik effekt holder lydstyrken jevn gjennom en kryssfade og holder en fade ut full lenger.</value>
+    <value>Lineær endrer volumet jevnt. Lik effekt holder lydstyrken jevn gjennom en kryssfade og holder en uttoning full lenger.</value>
   </data>
   <data name="Sequence_CurveLinear" xml:space="preserve">
     <value>Lineær</value>
@@ -1462,13 +1462,13 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Showutganger</value>
   </data>
   <data name="Outputs_Hint" xml:space="preserve">
-    <value>Settes opp for denne maskinen alene. Flere maskiner på samme nettverk sender hver til sine egne mottakere, og bare mens de spiller en sone; en maskin i reserve sender ingenting.</value>
+    <value>Settes opp for denne maskinen alene. Flere maskiner på samme nettverk sender hver til sine egne mottakere, og bare mens de spiller et gulv; en maskin i reserve sender ingenting.</value>
   </data>
   <data name="Outputs_Osc" xml:space="preserve">
     <value>OSC på nettverket</value>
   </data>
   <data name="Outputs_OscHint" xml:space="preserve">
-    <value>Sendes rett til hver mottakers adresse (aldri kringkastet). Hver melding har med sonen og maskinen, så et bord kan skille CueRoster-maskiner fra hverandre; et prefiks per mottaker gjør det samme.</value>
+    <value>Sendes rett til hver mottakers adresse (aldri kringkastet). Hver melding har med gulvet og maskinen, så et bord kan skille CueRoster-maskiner fra hverandre; et prefiks per mottaker gjør det samme.</value>
   </data>
   <data name="Outputs_AddOsc" xml:space="preserve">
     <value>Legg til OSC</value>
@@ -1492,7 +1492,7 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Sendes i tillegg når et cue-punkt har en verdi. {value}, {name}, {kind} og {zone} fylles inn. QLab: /cue/{value}/start.</value>
   </data>
   <data name="Outputs_AllSignals" xml:space="preserve">
-    <value>Også showets øyeblikk (GO, låtstart, fade, slutt)</value>
+    <value>Også showets øyeblikk (GO, låtstart, uttoning, slutt)</value>
   </data>
   <data name="Outputs_Test" xml:space="preserve">
     <value>Test</value>
@@ -1546,7 +1546,7 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Velg en utgang som ikke brukes til noe annet: tidskode på salens høyttalere er en høy summing.</value>
   </data>
   <data name="Outputs_HourPerEntry" xml:space="preserve">
-    <value>Hvert innslag får sin egen time (innslag 3 går fra 03:00:00:00)</value>
+    <value>Hver øvelse får sin egen time (øvelse 3 går fra 03:00:00:00)</value>
   </data>
   <data name="Outputs_Level" xml:space="preserve">
     <value>Nivå</value>
@@ -1573,13 +1573,13 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Cue-punkt</value>
   </data>
   <data name="Signal_FadeStarted" xml:space="preserve">
-    <value>Fade</value>
+    <value>Uttoning</value>
   </data>
   <data name="Signal_TrackEnded" xml:space="preserve">
     <value>Låtslutt</value>
   </data>
   <data name="Signal_EntryEnded" xml:space="preserve">
-    <value>Innslag slutt</value>
+    <value>Øvelse slutt</value>
   </data>
   <data name="Signal_Stopped" xml:space="preserve">
     <value>Stopp</value>
@@ -1627,7 +1627,7 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Tempo</value>
   </data>
   <data name="Sequence_BpmTip" xml:space="preserve">
-    <value>Slag per minutt for dette sporet; 0 for ingen. Det er sporet ved spilleposisjonen som stilles.</value>
+    <value>Slag per minutt for denne låten; 0 for ingen. Det er låten ved spilleposisjonen som stilles.</value>
   </data>
   <data name="Sequence_Detect" xml:space="preserve">
     <value>Finn takt</value>
@@ -1636,7 +1636,7 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Finner tempo og taktslag fra musikken. Sjekk ved å lytte: musikk med fri rytme kan trenge tapping.</value>
   </data>
   <data name="Sequence_NoTempo" xml:space="preserve">
-    <value>Fant ingen tydelig takt i dette sporet. Tapp med mens du lytter, eller skriv inn tempoet.</value>
+    <value>Fant ingen tydelig takt i denne låten. Tapp med mens du lytter, eller skriv inn tempoet.</value>
   </data>
   <data name="Sequence_Tap" xml:space="preserve">
     <value>Tapp</value>
@@ -1654,16 +1654,16 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Fest cue-punkter til takten</value>
   </data>
   <data name="Sequence_CopyFrom" xml:space="preserve">
-    <value>Kopier fra et annet innslag …</value>
+    <value>Kopier fra en annen øvelse …</value>
   </data>
   <data name="Sequence_CopyTip" xml:space="preserve">
-    <value>Kopierer ventetid, fader og overganger etter sporets plass. Cue-punkter og takt følger med for spor med samme musikkfil.</value>
+    <value>Kopierer ventetid, toning og overganger etter låtens plass. Cue-punkter og takt følger med for låter med samme musikkfil.</value>
   </data>
   <data name="Sequence_UseTemplate" xml:space="preserve">
     <value>Bruk en mal …</value>
   </data>
   <data name="Sequence_TemplateTip" xml:space="preserve">
-    <value>Maler lagres på denne maskinen: ventetid, fader og overganger etter sporets plass. Innslagets cue-punkter beholdes.</value>
+    <value>Maler lagres på denne maskinen: ventetid, toning og overganger etter låtens plass. Øvelsens cue-punkter beholdes.</value>
   </data>
   <data name="Sequence_SaveTemplate" xml:space="preserve">
     <value>Lagre som mal …</value>
@@ -1693,13 +1693,13 @@ Sjekk dem på Lag-siden (Tittel og klipp lar deg trimme eller bytte).</value>
     <value>Øving</value>
   </data>
   <data name="Welcome_NewHelp" xml:space="preserve">
-    <value>Sett opp haller, soner, lag og musikken deres for en konkurranse.</value>
+    <value>Sett opp haller, gulv, lag og musikken deres for et stevne.</value>
   </data>
   <data name="Welcome_OpenHelp" xml:space="preserve">
-    <value>Et event du har laget, eller et du har fått tilsendt fra arrangøren.</value>
+    <value>Et stevne du har laget, eller et du har fått tilsendt fra arrangøren.</value>
   </data>
   <data name="Welcome_WithoutEvent" xml:space="preserve">
-    <value>Også uten event</value>
+    <value>Også uten stevne</value>
   </data>
   <data name="Welcome_HallScreenHelp" xml:space="preserve">
     <value>Vis hvem som er på gulvet, fra en annen maskin på nettverket.</value>
@@ -1822,7 +1822,7 @@ Nei: hver låt venter på sitt eget GO.</value>
     <value>Ingenting å spille ennå</value>
   </data>
   <data name="Playback_EmptyText" xml:space="preserve">
-    <value>Programmet for denne sonen er tomt. Legg til innslag på Program-siden, så starter GO dem i rekkefølge.</value>
+    <value>Programmet for dette gulvet er tomt. Legg til øvelser på Program-siden, så starter GO dem i rekkefølge.</value>
   </data>
   <data name="Playback_EndedTitle" xml:space="preserve">
     <value>Programmet er ferdig</value>

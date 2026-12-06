@@ -721,7 +721,7 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
     <value>Music</value>
   </data>
   <data name="Tip_ImportEntries" xml:space="preserve">
-    <value>Adds teams and entries from a .csv or .xlsx list whose first row names the columns: Team, Club, Entry, Category, Max time, Music file (English or Norwegian).</value>
+    <value>Adds teams and entries from a .csv or .xlsx list whose first row names the columns: Team, Club, Entry, Category, Max time, Music file, and optionally Start number and Floor (English or Norwegian).</value>
   </data>
   <data name="Tip_Lock" xml:space="preserve">
     <value>Locks halls, zones, teams, entries and music for the show. The program and favorites can still be changed, and everything is logged.</value>

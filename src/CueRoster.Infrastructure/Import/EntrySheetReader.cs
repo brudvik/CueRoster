@@ -22,7 +22,7 @@ public sealed class EntrySheetReader : IEntrySheetReader
         ["entry"] = ["entry", "title", "innslag", "tittel", "program", "ovelse", "øvelse", "nummer"],
         ["category"] = ["category", "class", "kategori", "klasse", "divisjon"],
         ["max"] = ["maxtime", "max", "maxduration", "timelimit", "makstid", "maks", "tid", "maksimaltid"],
-        ["music"] = ["music", "musicfile", "file", "musikk", "musikkfil", "fil", "lydfil"],
+        ["music"] = ["music", "musicfile", "file", "song", "musikk", "musikkfil", "fil", "lydfil", "låt"],
         ["order"] = ["order", "runorder", "startorder", "startnumber", "startno", "startnr", "startnummer", "rekkefolge", "rekkefølge", "nr", "no"],
         ["zone"] = ["zone", "floor", "gulv", "sone", "bane", "arena"],
     };

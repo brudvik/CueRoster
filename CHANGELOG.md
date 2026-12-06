@@ -47,6 +47,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   zone's first plan offers a changeover of 2:00.
 - The category of an entry offers the categories already used, and still
   takes a new one.
+- The Norwegian text uses the words of the sport: stevne (event), gulv
+  (zone), øvelse (entry), låt (track), ton ut (fade out), tekst til speaker,
+  fil for ett gulv (zone package) and fjern stillhet (trim silence), with
+  grammar and gender to match.
+- An import list may call the music column Song (or Låt).
 
 - The pause button shows play, and is called Resume on the ribbon, while
   the music is paused, so the operator sees how to go on.
@@ -61,6 +66,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   event's date, or within three hours for an event with no date.
 - An empty program no longer points to a list that is not there, and empty
   states no longer repeat their heading in the text.
+- On a narrow window the NEXT and SEQUENCE badges in the program wrap
+  instead of running into the playing time.
 
 - The README and the release notes name the Linux download as it is
   published: `CueRosterApp.AppImage`.
