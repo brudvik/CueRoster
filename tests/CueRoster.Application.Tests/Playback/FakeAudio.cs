@@ -23,6 +23,8 @@ internal sealed class FakeAudio : IAudioOutputFactory, IAudioOutput
 
     public int OpenCount { get; private set; }
 
+    public int? LastDevice { get; private set; }
+
     /// <summary>The clips not yet disposed.</summary>
     public IEnumerable<FakeClip> Live => Clips.Where(c => !c.Disposed);
 
@@ -32,6 +34,7 @@ internal sealed class FakeAudio : IAudioOutputFactory, IAudioOutput
     public IAudioOutput Open(int? deviceIndex)
     {
         OpenCount++;
+        LastDevice = deviceIndex;
         return this;
     }
 

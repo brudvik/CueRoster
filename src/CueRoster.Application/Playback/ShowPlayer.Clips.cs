@@ -32,19 +32,37 @@ public sealed partial class ShowPlayer
         RaiseStateChanged();
     }
 
-    /// <summary>Plays a favorite; a playing track fades out. The program cursor does not move.</summary>
+    /// <summary>Plays a favorite of the event; a playing track fades out. The program cursor does not move.</summary>
     /// <param name="favoriteId">The event favorite.</param>
     public void PlayFavorite(FavoriteId favoriteId)
     {
+        Favorite favorite;
         lock (_gate)
         {
-            var favorite = _session.RequireCurrent().Favorites.FirstOrDefault(f => f.Id == favoriteId)
+            favorite = _session.RequireCurrent().Favorites.FirstOrDefault(f => f.Id == favoriteId)
                 ?? throw new DomainException(DomainErrorCode.NotFound, $"Favorite {favoriteId} was not found.");
-            var clip = Load(favorite.Asset);
+        }
+
+        PlayFavorite(favorite.Id, favorite.Title, favorite.Asset);
+    }
+
+    /// <summary>
+    /// Plays any favorite music, such as a favorite stored on this computer;
+    /// a playing track fades out. The program cursor does not move.
+    /// </summary>
+    /// <param name="id">The favorite's identity, shown in the status.</param>
+    /// <param name="title">The title shown.</param>
+    /// <param name="asset">The music.</param>
+    public void PlayFavorite(FavoriteId id, string title, AudioAsset asset)
+    {
+        ArgumentNullException.ThrowIfNull(asset);
+        lock (_gate)
+        {
+            var clip = Load(asset);
             StopCurrent(FavoriteCrossFade);
             clip.Play();
-            _now = new NowPlaying(clip, PlaybackSource.Favorite, favorite.Title, null, null, null, favorite.Id,
-                TimeSpan.Zero, favorite.Asset.Duration, TimeSpan.Zero, null);
+            _now = new NowPlaying(clip, PlaybackSource.Favorite, title, null, null, null, id,
+                TimeSpan.Zero, asset.Duration, TimeSpan.Zero, null);
         }
 
         RaiseStateChanged();

@@ -1,0 +1,139 @@
+using System.Text.Json;
+using CueRoster.Application.Settings;
+using CueRoster.Domain;
+using CueRoster.Domain.Music;
+
+namespace CueRoster.Infrastructure.Settings;
+
+/// <summary>
+/// Keeps <see cref="MachineSettings"/> in a small JSON file in the user's
+/// local application data, next to the media store.
+/// </summary>
+/// <remarks>
+/// The file has its own plain records (<see cref="SettingsFile"/>) so the
+/// format does not change when domain types do. A damaged file is set aside
+/// as <c>settings.json.bad</c> and defaults are used: losing a language
+/// choice must never stop the app from starting on the day of a show.
+/// </remarks>
+/// <param name="path">The settings file.</param>
+public sealed class JsonMachineSettingsStore(string path) : IMachineSettingsStore
+{
+    private static readonly JsonSerializerOptions Json = new() { WriteIndented = true };
+    private readonly object _gate = new();
+
+    /// <summary>Gets the standard location: LocalApplicationData/CueRoster/settings.json.</summary>
+    public static string DefaultPath { get; } = Path.Combine(
+        Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "CueRoster", "settings.json");
+
+    /// <inheritdoc />
+    public MachineSettings Load()
+    {
+        lock (_gate)
+        {
+            if (!File.Exists(path))
+            {
+                return MachineSettings.Default;
+            }
+
+            try
+            {
+                var file = JsonSerializer.Deserialize<SettingsFile>(File.ReadAllText(path), Json);
+                return file is null ? MachineSettings.Default : ToSettings(file);
+            }
+            catch (Exception ex) when (ex is JsonException or DomainException or IOException)
+            {
+                SetAside();
+                return MachineSettings.Default;
+            }
+        }
+    }
+
+    /// <inheritdoc />
+    public void Save(MachineSettings settings)
+    {
+        ArgumentNullException.ThrowIfNull(settings);
+        lock (_gate)
+        {
+            Directory.CreateDirectory(Path.GetDirectoryName(Path.GetFullPath(path))!);
+            var temp = path + ".tmp";
+            File.WriteAllText(temp, JsonSerializer.Serialize(ToFile(settings), Json));
+            File.Move(temp, path, overwrite: true);
+        }
+    }
+
+    private void SetAside()
+    {
+        try
+        {
+            File.Move(path, path + ".bad", overwrite: true);
+        }
+        catch (IOException)
+        {
+            // If even that fails, the defaults are still used; nothing more to do.
+        }
+    }
+
+    private static MachineSettings ToSettings(SettingsFile file) =>
+        new(
+            file.Language,
+            file.Theme,
+            file.AudioDevice,
+            file.OperatorName,
+            (file.Favorites ?? [])
+                .Select(f => new MachineFavorite(
+                    new FavoriteId(f.Id), f.Title, new AudioAsset(f.ContentHash, f.FileName, TimeSpan.FromMilliseconds(f.DurationMs))))
+                .ToList(),
+            (file.ZoneByEvent ?? []).ToDictionary(z => new EventId(z.Key), z => new ZoneId(z.Value)));
+
+    private static SettingsFile ToFile(MachineSettings settings) =>
+        new()
+        {
+            Language = settings.Language,
+            Theme = settings.Theme,
+            AudioDevice = settings.AudioDevice,
+            OperatorName = settings.OperatorName,
+            Favorites = settings.Favorites
+                .Select(f => new FavoriteRecord
+                {
+                    Id = f.Id.Value,
+                    Title = f.Title,
+                    ContentHash = f.Asset.ContentHash,
+                    FileName = f.Asset.FileName,
+                    DurationMs = (long)f.Asset.Duration.TotalMilliseconds,
+                })
+                .ToList(),
+            ZoneByEvent = settings.ZoneByEvent.ToDictionary(z => z.Key.Value, z => z.Value.Value),
+        };
+
+    /// <summary>The settings file as stored.</summary>
+    internal sealed class SettingsFile
+    {
+        public int Version { get; set; } = 1;
+
+        public string? Language { get; set; }
+
+        public string? Theme { get; set; }
+
+        public string? AudioDevice { get; set; }
+
+        public string? OperatorName { get; set; }
+
+        public List<FavoriteRecord>? Favorites { get; set; }
+
+        public Dictionary<Guid, Guid>? ZoneByEvent { get; set; }
+    }
+
+    /// <summary>A machine favorite as stored.</summary>
+    internal sealed class FavoriteRecord
+    {
+        public Guid Id { get; set; }
+
+        public string Title { get; set; } = string.Empty;
+
+        public string ContentHash { get; set; } = string.Empty;
+
+        public string FileName { get; set; } = string.Empty;
+
+        public long DurationMs { get; set; }
+    }
+}

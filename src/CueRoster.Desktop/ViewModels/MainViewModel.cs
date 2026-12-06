@@ -1,5 +1,7 @@
 using Avalonia.Threading;
+using CueRoster.Application.Playback;
 using CueRoster.Application.Queries;
+using CueRoster.Application.Settings;
 using CueRoster.Application.Session;
 using CueRoster.Desktop.Localization;
 using CueRoster.Desktop.ViewModels.Infrastructure;
@@ -29,7 +31,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     private readonly UiContext _context;
     private readonly IEventSession _session;
     private readonly Action<ThemeChoice> _applyTheme;
-    private DocumentState _document = new(false, null, null, null, false, string.Empty, null);
+    private DocumentState _document = new(false, null, null, null, null, false, string.Empty, null);
     private Page _page = Page.Program;
     private int _ribbonTab;
     private bool _refreshQueued;
@@ -41,7 +43,8 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     /// when to refresh; all data is read through queries.
     /// </param>
     /// <param name="applyTheme">Switches light and dark mode.</param>
-    public MainViewModel(UiContext context, IEventSession session, Action<ThemeChoice> applyTheme)
+    /// <param name="devices">Lists the sound outputs for the settings.</param>
+    public MainViewModel(UiContext context, IEventSession session, Action<ThemeChoice> applyTheme, IAudioDevices devices)
     {
         ArgumentNullException.ThrowIfNull(session);
         _context = context;
@@ -53,6 +56,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         Favorites = new FavoritesViewModel(context);
         ChangeLog = new ChangeLogViewModel(context);
         Playback = new PlaybackViewModel(context);
+        Settings = new SettingsViewModel(context, devices, applyTheme);
 
         Navigation.ZoneChosen += async (_, zone) =>
         {
@@ -88,6 +92,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
     /// <summary>Gets the playback panel.</summary>
     public PlaybackViewModel Playback { get; }
+
+    /// <summary>Gets this computer's settings (on the File page).</summary>
+    public SettingsViewModel Settings { get; }
 
     /// <summary>Gets whether an event is open.</summary>
     public bool HasEvent => _document.IsOpen;
@@ -226,20 +233,10 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
 
         if (open && !wasOpen)
         {
-            await ShowFirstZoneAsync().ConfigureAwait(true);
+            await PrepareMachineAsync().ConfigureAwait(true);
         }
 
         RaiseDocumentCanExecute();
-    }
-
-    /// <summary>After opening, show the zone this computer plays, or the first zone.</summary>
-    private async Task ShowFirstZoneAsync()
-    {
-        var zone = (await _context.Query(new GetPlaybackStatus()).ConfigureAwait(true)).Zone;
-        if (zone is { } z)
-        {
-            Navigation.SelectZone(z);
-        }
     }
 
     private Task ShowPage(Page page)
@@ -248,9 +245,11 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         return Task.CompletedTask;
     }
 
-    private Task Theme(ThemeChoice choice)
+    private async Task Theme(ThemeChoice choice)
     {
         _applyTheme(choice);
-        return Task.CompletedTask;
+        var value = choice switch { ThemeChoice.Light => "light", ThemeChoice.Dark => "dark", _ => null };
+        Settings.ShowTheme(value);
+        await _context.RunAsync(() => _context.Send(new SetThemePreference(value))).ConfigureAwait(true);
     }
 }

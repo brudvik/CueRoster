@@ -33,6 +33,8 @@ internal sealed class TestHost
             .AddSingleton<TimeProvider>(Clock)
             .AddSingleton<IMediaStore>(Media)
             .AddSingleton<IAudioOutputFactory>(Sound)
+            .AddSingleton<IAudioDevices>(new FakeDevices())
+            .AddSingleton<CueRoster.Application.Settings.IMachineSettingsStore>(Settings)
             .AddCueRosterApplication()
             .BuildServiceProvider();
 
@@ -50,6 +52,8 @@ internal sealed class TestHost
     public FakeMediaStore Media { get; } = new();
 
     public FakeAudio Sound { get; } = new();
+
+    public MemorySettingsStore Settings { get; } = new();
 
     public ShowPlayer Player { get; }
 

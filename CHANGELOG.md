@@ -73,6 +73,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Queries for teams, favorites and the document state; `CloseEvent` command.
 - Light, dark or system mode from the View tab.
 
+- Settings for this computer (language, light or dark, sound output, the
+  operator's name), kept in `settings.json` in the local application data and
+  never in the event. A damaged settings file is set aside and defaults used.
+  The sound output is stored by name, so it survives devices being plugged in
+  in a different order, and falls back to the system default when unplugged.
+- Settings section on the File page; a new language is used from the next start.
+- Favorites for this computer ("This computer"), listed under the event's
+  favorites and available whatever event is open.
+- Zone choice on open: an event with several zones asks which zone this
+  computer runs; the answer is remembered per event on this computer.
+
 ### Changed
 
 - The default operator name is the computer's user account instead of

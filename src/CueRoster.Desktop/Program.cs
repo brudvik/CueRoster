@@ -1,6 +1,7 @@
 ﻿using System.Globalization;
 using Avalonia;
 using CueRoster.Desktop.Localization;
+using CueRoster.Infrastructure.Settings;
 
 namespace CueRoster.Desktop;
 
@@ -20,8 +21,11 @@ internal static class Program
     public static void Main(string[] args)
     {
         // The language must be known before any window or XAML text is created.
+        // Order: the command line, then this computer's saved choice, then the
+        // operating system's language.
         var options = StartupOptions.Parse(args);
-        Localizer.SetLanguage(options.Language ?? CultureInfo.CurrentUICulture.Name);
+        var saved = new JsonMachineSettingsStore(JsonMachineSettingsStore.DefaultPath).Load();
+        Localizer.SetLanguage(options.Language ?? saved.Language ?? CultureInfo.CurrentUICulture.Name);
 
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }

@@ -29,6 +29,10 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
             .ShowDialog<DialogChoice>(owner);
 
     /// <inheritdoc />
+    public Task<int?> ChooseAsync(string title, string message, IReadOnlyList<string> options) =>
+        new ChoiceDialog(title, message, options).ShowDialog<int?>(owner);
+
+    /// <inheritdoc />
     public async Task<string?> PickEventToOpenAsync()
     {
         var files = await owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions

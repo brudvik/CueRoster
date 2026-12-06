@@ -182,6 +182,17 @@ not an index, so it stays put when volunteers reorder the program.
 - Playback commands (`Go`, `StepBack`, `PlayFavorite`, ...) are commands
   without `IEventChange`: they change what is heard, not the event.
 
+## This computer's settings
+
+Some choices belong to a computer, not to an event: language, light or dark,
+sound output, the operator's name, favorites kept on this computer, and which
+zone it ran in each event. They live in `MachineSettings`
+(`Application/Settings`), behind `IMachineSettingsStore`, kept as JSON in the
+local application data by `JsonMachineSettingsStore`. Settings commands are not
+`IEventChange`: they never reach the change log and never mark the event as
+changed. A damaged file must never stop the app on the day of a show, so it is
+set aside and defaults are used.
+
 ## Desktop
 
 **MVVM without a library.** View models derive from our own `ViewModelBase`

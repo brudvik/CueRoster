@@ -3,6 +3,7 @@ using CueRoster.Application.Favorites;
 using CueRoster.Application.Music;
 using CueRoster.Application.Playback;
 using CueRoster.Application.Queries;
+using CueRoster.Application.Settings;
 using CueRoster.Desktop.Localization;
 using CueRoster.Desktop.ViewModels.Infrastructure;
 using CueRoster.Domain;
@@ -13,16 +14,22 @@ namespace CueRoster.Desktop.ViewModels;
 public sealed class FavoriteItem
 {
     /// <summary>Creates the item.</summary>
-    /// <param name="view">The favorite.</param>
+    /// <param name="favorite">The favorite.</param>
+    /// <param name="title">Its title.</param>
+    /// <param name="duration">Its playing time.</param>
+    /// <param name="isMachine">Whether it is stored on this computer rather than in the event.</param>
     /// <param name="play">Plays it.</param>
-    public FavoriteItem(FavoriteView view, Func<Task> play)
+    public FavoriteItem(FavoriteId favorite, string title, TimeSpan duration, bool isMachine, Func<Task> play)
     {
-        ArgumentNullException.ThrowIfNull(view);
-        Favorite = view.Favorite;
-        Title = view.Title;
-        DurationText = TimeText.Format(view.Duration);
+        Favorite = favorite;
+        Title = title;
+        IsMachine = isMachine;
+        DurationText = TimeText.Format(duration);
         PlayCommand = new RelayCommand(play);
     }
+
+    /// <summary>Gets whether the favorite is stored on this computer (not in the event).</summary>
+    public bool IsMachine { get; }
 
     /// <summary>Gets the favorite.</summary>
     public FavoriteId Favorite { get; }
@@ -38,8 +45,9 @@ public sealed class FavoriteItem
 }
 
 /// <summary>
-/// The favorites list in the playback panel: music always one click away,
-/// such as break music. Playing a favorite keeps the place in the program.
+/// The favorites lists in the playback panel: the event's favorites (shared
+/// with everyone who opens the event) and this computer's own. Playing a
+/// favorite keeps the place in the program.
 /// </summary>
 public sealed class FavoritesViewModel : PageViewModel
 {
@@ -51,13 +59,17 @@ public sealed class FavoritesViewModel : PageViewModel
     public FavoritesViewModel(UiContext context)
         : base(context)
     {
-        AddCommand = Command(AddAsync, () => _hasEvent);
+        AddCommand = Command(() => AddAsync(machine: false), () => _hasEvent);
+        AddMachineCommand = Command(() => AddAsync(machine: true));
         RenameCommand = Command(RenameAsync, () => _selected is not null);
         RemoveCommand = Command(RemoveAsync, () => _selected is not null);
     }
 
-    /// <summary>Gets the favorites.</summary>
+    /// <summary>Gets the event's favorites.</summary>
     public ObservableCollection<FavoriteItem> Items { get; } = [];
+
+    /// <summary>Gets this computer's favorites.</summary>
+    public ObservableCollection<FavoriteItem> MachineItems { get; } = [];
 
     /// <summary>Gets or sets the selected favorite.</summary>
     public FavoriteItem? Selected
@@ -73,8 +85,11 @@ public sealed class FavoritesViewModel : PageViewModel
         }
     }
 
-    /// <summary>Gets the command that imports music files as favorites.</summary>
+    /// <summary>Gets the command that imports music files as favorites of the event.</summary>
     public RelayCommand AddCommand { get; }
+
+    /// <summary>Gets the command that imports music files as favorites of this computer.</summary>
+    public RelayCommand AddMachineCommand { get; }
 
     /// <summary>Gets the command that renames the selected favorite.</summary>
     public RelayCommand RenameCommand { get; }
@@ -88,26 +103,44 @@ public sealed class FavoritesViewModel : PageViewModel
         _hasEvent = hasEvent;
         var keep = _selected?.Favorite;
         Items.Clear();
+        MachineItems.Clear();
         if (hasEvent)
         {
             foreach (var favorite in await Context.Query(new GetFavorites()).ConfigureAwait(true))
             {
                 var id = favorite.Favorite;
-                Items.Add(new FavoriteItem(favorite, () => Context.RunAsync(() => Context.Send(new PlayFavorite(id)))));
+                Items.Add(new FavoriteItem(id, favorite.Title, favorite.Duration, isMachine: false,
+                    () => Context.RunAsync(() => Context.Send(new PlayFavorite(id)))));
             }
         }
 
-        Selected = Items.FirstOrDefault(i => i.Favorite == keep);
+        // Machine favorites need an open event only to be played (the player
+        // follows the session); they are listed always.
+        foreach (var favorite in (await Context.Query(new GetMachineSettings()).ConfigureAwait(true)).Favorites)
+        {
+            var id = favorite.Id;
+            MachineItems.Add(new FavoriteItem(id, favorite.Title, favorite.Asset.Duration, isMachine: true,
+                () => Context.RunAsync(() => Context.Send(new PlayMachineFavorite(id)))));
+        }
+
+        Selected = Items.Concat(MachineItems).FirstOrDefault(i => i.Favorite == keep);
         AddCommand.RaiseCanExecuteChanged();
     }
 
-    private async Task AddAsync()
+    private async Task AddAsync(bool machine)
     {
         foreach (var path in await Context.Ui.PickAudioFilesAsync().ConfigureAwait(true))
         {
             var asset = await Context.Send(new ImportAudio(path)).ConfigureAwait(true);
-            await Context.Send(new AddFavorite(Path.GetFileNameWithoutExtension(path), asset)).ConfigureAwait(true);
+            var title = Path.GetFileNameWithoutExtension(path);
+            _ = machine
+                ? await Context.Send(new AddMachineFavorite(title, asset)).ConfigureAwait(true)
+                : await Context.Send(new AddFavorite(title, asset)).ConfigureAwait(true);
         }
+
+        // Machine favorites are not part of the event, so the session does
+        // not announce them; refresh here.
+        await RefreshAsync(_hasEvent).ConfigureAwait(true);
     }
 
     private async Task RenameAsync()
@@ -117,7 +150,10 @@ public sealed class FavoritesViewModel : PageViewModel
             Localizer.Get("Cmd_Rename"), new InputField(Localizer.Get("Field_Title"), item.Title)).ConfigureAwait(true);
         if (values is not null)
         {
-            await Context.Send(new RenameFavorite(item.Favorite, values[0])).ConfigureAwait(true);
+            _ = item.IsMachine
+                ? await Context.Send(new RenameMachineFavorite(item.Favorite, values[0])).ConfigureAwait(true)
+                : await Context.Send(new RenameFavorite(item.Favorite, values[0])).ConfigureAwait(true);
+            await RefreshAsync(_hasEvent).ConfigureAwait(true);
         }
     }
 
@@ -128,7 +164,10 @@ public sealed class FavoritesViewModel : PageViewModel
                 Localizer.Get("Cmd_Remove"), Localizer.Format("Confirm_RemoveFavorite", item.Title), allowCancel: false)
             .ConfigureAwait(true) == DialogChoice.Yes)
         {
-            await Context.Send(new RemoveFavorite(item.Favorite)).ConfigureAwait(true);
+            _ = item.IsMachine
+                ? await Context.Send(new RemoveMachineFavorite(item.Favorite)).ConfigureAwait(true)
+                : await Context.Send(new RemoveFavorite(item.Favorite)).ConfigureAwait(true);
+            await RefreshAsync(_hasEvent).ConfigureAwait(true);
         }
     }
 }

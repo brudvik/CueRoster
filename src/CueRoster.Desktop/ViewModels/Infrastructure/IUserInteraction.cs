@@ -44,6 +44,13 @@ public interface IUserInteraction
     /// <returns>The choice.</returns>
     Task<DialogChoice> ConfirmAsync(string title, string message, bool allowCancel);
 
+    /// <summary>Asks the user to pick one of several options.</summary>
+    /// <param name="title">The dialog title.</param>
+    /// <param name="message">What to choose.</param>
+    /// <param name="options">The translated options.</param>
+    /// <returns>The index chosen, or <see langword="null"/> when cancelled.</returns>
+    Task<int?> ChooseAsync(string title, string message, IReadOnlyList<string> options);
+
     /// <summary>Asks for a <c>.cueroster</c> file to open.</summary>
     /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
     Task<string?> PickEventToOpenAsync();

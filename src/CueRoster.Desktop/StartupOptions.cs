@@ -25,9 +25,9 @@ public enum ThemeChoice
 /// double-click. Unknown arguments are ignored.
 /// </remarks>
 /// <param name="Language">The UI culture name, or <see langword="null"/> to follow the operating system.</param>
-/// <param name="Theme">The colour mode.</param>
+/// <param name="Theme">The colour mode, or <see langword="null"/> when not given (then the saved setting applies).</param>
 /// <param name="FilePath">An event file to open, or <see langword="null"/>.</param>
-public sealed record StartupOptions(string? Language, ThemeChoice Theme, string? FilePath = null)
+public sealed record StartupOptions(string? Language, ThemeChoice? Theme, string? FilePath = null)
 {
     /// <summary>Parses <c>--lang &lt;en|nb&gt;</c> and <c>--theme &lt;system|light|dark&gt;</c>.</summary>
     /// <param name="args">The command-line arguments.</param>
@@ -37,7 +37,7 @@ public sealed record StartupOptions(string? Language, ThemeChoice Theme, string?
         ArgumentNullException.ThrowIfNull(args);
 
         string? language = null;
-        var theme = ThemeChoice.System;
+        ThemeChoice? theme = null;
         var file = args.FirstOrDefault(a => a.EndsWith(".cueroster", StringComparison.OrdinalIgnoreCase));
 
         for (var i = 0; i < args.Count - 1; i++)

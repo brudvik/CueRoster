@@ -1,5 +1,6 @@
 using CueRoster.Application.Events;
 using CueRoster.Application.Persistence;
+using CueRoster.Application.Settings;
 using CueRoster.Desktop.Localization;
 using CueRoster.Desktop.ViewModels.Infrastructure;
 
@@ -14,7 +15,15 @@ public sealed partial class MainViewModel
     public bool IsBackstageOpen
     {
         get => _isBackstageOpen;
-        set => SetProperty(ref _isBackstageOpen, value);
+        set
+        {
+            // Settings list the sound outputs, which takes a moment, so they
+            // are read when the File page opens rather than after every change.
+            if (SetProperty(ref _isBackstageOpen, value) && value)
+            {
+                _ = _context.RunAsync(() => Settings.RefreshAsync(HasEvent));
+            }
+        }
     }
 
     /// <summary>Gets where the event is saved, or that it has not been saved yet.</summary>
@@ -172,6 +181,7 @@ public sealed partial class MainViewModel
         if (values is not null)
         {
             await _context.Send(new SetOperator(values[0], _document.OperatorZone)).ConfigureAwait(true);
+            await _context.Send(new SetOperatorNamePreference(values[0])).ConfigureAwait(true);
         }
     }
 

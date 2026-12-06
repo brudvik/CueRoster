@@ -6,6 +6,7 @@ using CueRoster.Application;
 using CueRoster.Application.Messaging;
 using CueRoster.Application.Playback;
 using CueRoster.Application.Session;
+using CueRoster.Application.Settings;
 using CueRoster.Audio;
 using CueRoster.Desktop.Dialogs;
 using CueRoster.Desktop.ViewModels;
@@ -41,14 +42,20 @@ public sealed partial class App : Avalonia.Application
         if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
         {
             var options = StartupOptions.Parse(desktop.Args ?? []);
-            ApplyTheme(options.Theme);
+            var settings = _services.GetRequiredService<IMachineSettingsStore>().Load();
+            ApplyTheme(options.Theme ?? SettingsViewModel.ToThemeChoice(settings.Theme));
 
             var window = new MainWindow();
             var context = new UiContext(_services.GetRequiredService<IDispatcher>(), new WindowInteraction(window));
-            var viewModel = new MainViewModel(context, _services.GetRequiredService<IEventSession>(), ApplyTheme);
+            var viewModel = new MainViewModel(
+                context, _services.GetRequiredService<IEventSession>(), ApplyTheme, _services.GetRequiredService<IAudioDevices>());
             window.DataContext = viewModel;
             window.Opened += async (_, _) => await viewModel.InitializeAsync(options.FilePath).ConfigureAwait(true);
             desktop.MainWindow = window;
+
+            // The saved sound output (by name; the default if it is unplugged).
+            var player = _services.GetRequiredService<ShowPlayer>();
+            player.SelectDevice(MachineSettingsHandler.ResolveDevice(_services.GetRequiredService<IAudioDevices>(), settings.AudioDevice));
 
             // End points are checked on a timer thread, independent of the UI.
             _services.GetRequiredService<PlaybackTicker>().Start();

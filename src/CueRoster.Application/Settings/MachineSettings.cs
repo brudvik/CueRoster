@@ -1,0 +1,50 @@
+using CueRoster.Domain;
+using CueRoster.Domain.Music;
+
+namespace CueRoster.Application.Settings;
+
+/// <summary>
+/// Settings that belong to this computer, not to an event: language, mode,
+/// sound output, the operator's name, the machine's own favorites and which
+/// zone this computer ran in each event. Stored locally, never in a
+/// <c>.cueroster</c> file and never in the change log.
+/// </summary>
+/// <param name="Language">"en", "nb" or <see langword="null"/> to follow the operating system.</param>
+/// <param name="Theme">"light", "dark" or <see langword="null"/> to follow the operating system.</param>
+/// <param name="AudioDevice">
+/// The sound output's name, or <see langword="null"/> for the system default.
+/// Stored by name because device numbers change when devices are plugged in.
+/// </param>
+/// <param name="OperatorName">The name last used at the controls, offered again next time.</param>
+/// <param name="Favorites">Music always at hand on this computer, whatever event is open.</param>
+/// <param name="ZoneByEvent">The zone this computer ran, per event, so reopening an event picks it again.</param>
+public sealed record MachineSettings(
+    string? Language,
+    string? Theme,
+    string? AudioDevice,
+    string? OperatorName,
+    IReadOnlyList<MachineFavorite> Favorites,
+    IReadOnlyDictionary<EventId, ZoneId> ZoneByEvent)
+{
+    /// <summary>Gets the settings of a computer that has never saved any.</summary>
+    public static MachineSettings Default { get; } =
+        new(null, null, null, null, [], new Dictionary<EventId, ZoneId>());
+}
+
+/// <summary>A favorite stored on this computer.</summary>
+/// <param name="Id">The favorite's identity.</param>
+/// <param name="Title">The title shown.</param>
+/// <param name="Asset">The music, kept in this computer's media store.</param>
+public sealed record MachineFavorite(FavoriteId Id, string Title, AudioAsset Asset);
+
+/// <summary>Reads and writes <see cref="MachineSettings"/>.</summary>
+public interface IMachineSettingsStore
+{
+    /// <summary>Reads the settings; returns <see cref="MachineSettings.Default"/> when none are saved or the file is damaged.</summary>
+    /// <returns>The settings.</returns>
+    MachineSettings Load();
+
+    /// <summary>Writes the settings.</summary>
+    /// <param name="settings">The settings to keep.</param>
+    void Save(MachineSettings settings);
+}

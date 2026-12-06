@@ -55,6 +55,25 @@
         </StackPanel>
 
         <TextBlock Classes="muted" Text="{loc:Localize Nav_Empty}" IsVisible="{Binding HasNoEvent}" />
+
+        <!-- This computer's settings -->
+        <StackPanel Spacing="12" Margin="0,18,0,0" DataContext="{Binding Settings}" x:DataType="vm:SettingsViewModel">
+          <TextBlock Classes="heading" Text="{loc:Localize Settings_Title}" />
+          <TextBlock Classes="muted" Text="{loc:Localize Settings_Hint}" TextWrapping="Wrap" />
+          <Grid ColumnDefinitions="160,*" RowDefinitions="Auto,Auto,Auto,Auto" RowSpacing="10">
+            <TextBlock Classes="ink" Text="{loc:Localize Settings_Language}" VerticalAlignment="Center" />
+            <ComboBox Grid.Column="1" ItemsSource="{Binding Languages}" SelectedItem="{Binding Language}"
+                      HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
+            <TextBlock Grid.Row="1" Grid.Column="1" Classes="muted" Text="{loc:Localize Settings_Restart}"
+                       IsVisible="{Binding RestartNeeded}" />
+            <TextBlock Grid.Row="2" Classes="ink" Text="{loc:Localize Settings_Theme}" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="2" Grid.Column="1" ItemsSource="{Binding Themes}" SelectedItem="{Binding Theme}"
+                      HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
+            <TextBlock Grid.Row="3" Classes="ink" Text="{loc:Localize Settings_Device}" VerticalAlignment="Center" />
+            <ComboBox Grid.Row="3" Grid.Column="1" ItemsSource="{Binding Devices}" SelectedItem="{Binding Device}"
+                      HorizontalAlignment="Stretch" DisplayMemberBinding="{Binding Label, x:DataType=vm:SettingChoice}" />
+          </Grid>
+        </StackPanel>
       </StackPanel>
     </ScrollViewer>
   </DockPanel>

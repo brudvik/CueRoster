@@ -1,4 +1,6 @@
 using CueRoster.Application.Messaging;
+using CueRoster.Application.Session;
+using CueRoster.Application.Settings;
 using CueRoster.Domain;
 
 namespace CueRoster.Application.Playback;
@@ -28,6 +30,10 @@ public sealed record PlayTrack(EntryId Entry, TrackId Track) : ICommand<Unit>;
 /// <summary>Plays a favorite, for example break music.</summary>
 /// <param name="Favorite">The favorite.</param>
 public sealed record PlayFavorite(FavoriteId Favorite) : ICommand<Unit>;
+
+/// <summary>Plays a favorite stored on this computer.</summary>
+/// <param name="Favorite">The machine favorite.</param>
+public sealed record PlayMachineFavorite(FavoriteId Favorite) : ICommand<Unit>;
 
 /// <summary>Pauses or resumes what plays.</summary>
 public sealed record TogglePause : ICommand<Unit>;
@@ -153,14 +159,43 @@ public sealed class StopPlaybackHandler(ShowPlayer player) : PlaybackHandler<Sto
     }
 }
 
-/// <summary>Handles <see cref="SelectPlaybackZone"/>.</summary>
+/// <summary>
+/// Handles <see cref="SelectPlaybackZone"/>, and remembers the zone for this
+/// event on this computer, so reopening the event picks it again.
+/// </summary>
 /// <param name="player">The player.</param>
-public sealed class SelectPlaybackZoneHandler(ShowPlayer player) : PlaybackHandler<SelectPlaybackZone, Unit>(player)
+/// <param name="session">The open event.</param>
+/// <param name="settings">This computer's settings.</param>
+public sealed class SelectPlaybackZoneHandler(ShowPlayer player, IEventSession session, IMachineSettingsStore settings)
+    : PlaybackHandler<SelectPlaybackZone, Unit>(player)
 {
     /// <inheritdoc />
     protected override Unit Execute(ShowPlayer player, SelectPlaybackZone command)
     {
         player.SelectZone(command.Zone);
+        if (command.Zone is { } zone && session.Current is { } evt)
+        {
+            var current = settings.Load();
+            var zones = new Dictionary<EventId, ZoneId>(current.ZoneByEvent) { [evt.Id] = zone };
+            settings.Save(current with { ZoneByEvent = zones });
+        }
+
+        return Unit.Value;
+    }
+}
+
+/// <summary>Handles <see cref="PlayMachineFavorite"/>.</summary>
+/// <param name="player">The player.</param>
+/// <param name="settings">Where machine favorites are kept.</param>
+public sealed class PlayMachineFavoriteHandler(ShowPlayer player, IMachineSettingsStore settings)
+    : PlaybackHandler<PlayMachineFavorite, Unit>(player)
+{
+    /// <inheritdoc />
+    protected override Unit Execute(ShowPlayer player, PlayMachineFavorite command)
+    {
+        var favorite = settings.Load().Favorites.FirstOrDefault(f => f.Id == command.Favorite)
+            ?? throw new DomainException(DomainErrorCode.NotFound, $"Favorite {command.Favorite} was not found.");
+        player.PlayFavorite(favorite.Id, favorite.Title, favorite.Asset);
         return Unit.Value;
     }
 }

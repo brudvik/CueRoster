@@ -12,6 +12,7 @@ public sealed record GetDocumentState : IQuery<DocumentState>;
 
 /// <summary>The open document, as the shell shows it.</summary>
 /// <param name="IsOpen">Whether an event is open.</param>
+/// <param name="Event">The event's identity, or <see langword="null"/>.</param>
 /// <param name="Name">The event's name, or <see langword="null"/>.</param>
 /// <param name="Date">The event's date, if set.</param>
 /// <param name="FilePath">Where it is saved, or <see langword="null"/> when never saved.</param>
@@ -20,6 +21,7 @@ public sealed record GetDocumentState : IQuery<DocumentState>;
 /// <param name="OperatorZone">The zone this computer runs, if chosen.</param>
 public sealed record DocumentState(
     bool IsOpen,
+    EventId? Event,
     string? Name,
     DateOnly? Date,
     string? FilePath,
@@ -37,6 +39,6 @@ public sealed class GetDocumentStateHandler(IEventSession session) : IQueryHandl
         var evt = session.Current;
         var who = session.CurrentOperator;
         return Task.FromResult(new DocumentState(
-            evt is not null, evt?.Name, evt?.Date, session.FilePath, session.HasUnsavedChanges, who.Name, who.Zone));
+            evt is not null, evt?.Id, evt?.Name, evt?.Date, session.FilePath, session.HasUnsavedChanges, who.Name, who.Zone));
     }
 }
