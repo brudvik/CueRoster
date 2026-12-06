@@ -12,9 +12,14 @@ internal static class TestSound
     /// <param name="path">Where to write the file.</param>
     /// <param name="duration">How long the tone lasts.</param>
     /// <param name="sampleRate">Samples per second.</param>
-    public static void WriteWav(string path, TimeSpan duration, int sampleRate = 44100)
+    /// <param name="silenceBefore">Silence before the tone.</param>
+    /// <param name="silenceAfter">Silence after the tone.</param>
+    public static void WriteWav(string path, TimeSpan duration, int sampleRate = 44100,
+        TimeSpan silenceBefore = default, TimeSpan silenceAfter = default)
     {
-        var samples = (int)(duration.TotalSeconds * sampleRate);
+        var before = (int)(silenceBefore.TotalSeconds * sampleRate);
+        var tone = (int)(duration.TotalSeconds * sampleRate);
+        var samples = before + tone + (int)(silenceAfter.TotalSeconds * sampleRate);
         const short channels = 1;
         const short bitsPerSample = 16;
         var dataBytes = samples * channels * bitsPerSample / 8;
@@ -36,7 +41,8 @@ internal static class TestSound
 
         for (var i = 0; i < samples; i++)
         {
-            writer.Write((short)(Math.Sin(2 * Math.PI * 440 * i / sampleRate) * short.MaxValue * 0.25));
+            var playing = i >= before && i < before + tone;
+            writer.Write(playing ? (short)(Math.Sin(2 * Math.PI * 440 * i / sampleRate) * short.MaxValue * 0.25) : (short)0);
         }
     }
 }

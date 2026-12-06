@@ -17,7 +17,8 @@ public enum DialogChoice
 /// <param name="Label">The translated label shown above the field.</param>
 /// <param name="Value">The starting value.</param>
 /// <param name="Hint">Optional translated hint shown inside the empty field, such as "m:ss".</param>
-public sealed record InputField(string Label, string Value = "", string? Hint = null);
+/// <param name="Multiline">Whether the field takes several lines of text (Enter starts a new line).</param>
+public sealed record InputField(string Label, string Value = "", string? Hint = null, bool Multiline = false);
 
 /// <summary>
 /// Dialogs and file pickers. View models ask through this interface, so they

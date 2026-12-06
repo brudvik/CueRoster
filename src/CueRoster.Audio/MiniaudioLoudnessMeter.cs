@@ -23,8 +23,13 @@ public sealed class MiniaudioLoudnessMeter : ILoudnessMeter
         {
             return FfmpegFallback.Read(path, file =>
             {
-                NativeMethods.Check(NativeMethods.MeasureLoudness(file, out var lufs, out var peak), "Measuring loudness");
-                return Loudness.Create(lufs, peak);
+                NativeMethods.Check(
+                    NativeMethods.MeasureLoudness(file, out var lufs, out var peak, out var lead, out var tail), "Measuring loudness");
+                return Loudness.Create(lufs, peak) with
+                {
+                    LeadingSilence = TimeSpan.FromMilliseconds(lead),
+                    TrailingSilence = TimeSpan.FromMilliseconds(tail),
+                };
             });
         }
         catch (Exception ex) when (ex is AudioException or DomainException)

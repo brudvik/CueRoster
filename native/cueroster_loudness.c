@@ -43,8 +43,15 @@ typedef struct cra_meter
     double* blocks;                 /* mean energy of each 400 ms block */
     size_t block_count, block_capacity;
     double peak;
+    ma_uint64 frames;               /* frames fed so far */
+    ma_uint64 first_sound;          /* first frame above the silence level */
+    ma_uint64 last_sound;           /* last frame above it */
+    int heard;                      /* whether any frame was above it */
     int failed;
 } cra_meter;
+
+/* About -60 dBFS: quieter than this counts as silence at the start or end. */
+#define CRA_LN_SILENCE 0.001
 
 /* Filter coefficients for any sample rate, as derived in libebur128. */
 static void cra_meter_init(cra_meter* m, ma_uint32 channels, ma_uint32 rate)
@@ -90,12 +97,20 @@ static double cra_biquad_run(cra_biquad* f, ma_uint32 c, double x)
 static void cra_meter_frame(cra_meter* m, const float* frame, ma_uint32 channels)
 {
     ma_uint32 c;
+    int audible = 0;
     for (c = 0; c < m->channels && c < channels; c++) {
         double x = frame[c];
         double y = cra_biquad_run(&m->highpass, c, cra_biquad_run(&m->shelf, c, x));
         if (fabs(x) > m->peak) m->peak = fabs(x);
+        if (fabs(x) > CRA_LN_SILENCE) audible = 1;
         m->step_sum += m->weight[c] * y * y;
     }
+
+    if (audible) {
+        if (!m->heard) { m->first_sound = m->frames; m->heard = 1; }
+        m->last_sound = m->frames;
+    }
+    m->frames++;
 
     if (++m->in_step < m->step_frames) return;
     m->recent[m->steps % 4] = m->step_sum / (double)m->step_frames;
@@ -193,14 +208,19 @@ static ma_result cra_measure_os(const char* path_utf8, cra_meter* m)
 }
 
 /*
- * Measures a file's integrated loudness in LUFS and its sample peak
- * (1.0 = full scale). Fails with MA_INVALID_FILE for silence.
+ * Measures a file's integrated loudness in LUFS, its sample peak (1.0 = full
+ * scale) and how many milliseconds are silent before the music starts and
+ * after it ends. Fails with MA_INVALID_FILE for silence.
  */
-CRA_API int cra_measure_loudness(const char* path_utf8, double* out_lufs, double* out_peak)
+CRA_API int cra_measure_loudness(const char* path_utf8, double* out_lufs, double* out_peak,
+                                 ma_uint64* out_lead_ms, ma_uint64* out_tail_ms)
 {
     cra_meter meter;
     ma_result result;
-    if (path_utf8 == NULL || out_lufs == NULL || out_peak == NULL) return MA_INVALID_ARGS;
+    ma_uint64 rate;
+    if (path_utf8 == NULL || out_lufs == NULL || out_peak == NULL || out_lead_ms == NULL || out_tail_ms == NULL) {
+        return MA_INVALID_ARGS;
+    }
 
     result = cra_measure_decoder(path_utf8, &meter);
     if (result != MA_SUCCESS && result != MA_INVALID_ARGS) result = cra_measure_os(path_utf8, &meter);
@@ -208,6 +228,9 @@ CRA_API int cra_measure_loudness(const char* path_utf8, double* out_lufs, double
 
     result = meter.failed ? MA_OUT_OF_MEMORY : cra_meter_result(&meter, out_lufs);
     *out_peak = meter.peak;
+    rate = meter.step_frames * 10;
+    *out_lead_ms = rate > 0 && meter.heard ? meter.first_sound * 1000 / rate : 0;
+    *out_tail_ms = rate > 0 && meter.heard ? (meter.frames - 1 - meter.last_sound) * 1000 / rate : 0;
     free(meter.blocks);
     return result;
 }

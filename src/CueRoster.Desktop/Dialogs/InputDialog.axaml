@@ -7,6 +7,7 @@
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
         xmlns:loc="using:CueRoster.Desktop.Localization"
         xmlns:dlg="using:CueRoster.Desktop.Dialogs"
+        xmlns:ctl="using:CueRoster.Desktop.Controls"
         x:Class="CueRoster.Desktop.Dialogs.InputDialog"
         x:DataType="dlg:InputDialog"
         Width="420" SizeToContent="Height" CanResize="False"
@@ -23,7 +24,8 @@
         <DataTemplate x:DataType="dlg:InputFieldEditor">
           <StackPanel Spacing="4">
             <TextBlock Text="{Binding Label}" Classes="ink" />
-            <TextBox Text="{Binding Value}" PlaceholderText="{Binding Hint}" />
+            <TextBox Text="{Binding Value}" PlaceholderText="{Binding Hint}" AcceptsReturn="{Binding Multiline}"
+                     TextWrapping="Wrap" MinHeight="{Binding Multiline, Converter={x:Static ctl:UiConverters.TallWhenTrue}}" />
           </StackPanel>
         </DataTemplate>
       </ItemsControl.ItemTemplate>

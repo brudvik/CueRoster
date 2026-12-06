@@ -35,6 +35,9 @@ public sealed class ProgramItem
     /// <summary>Gets the text of a break, for example "Lunch"; set only for breaks.</summary>
     public string? Label { get; internal set; }
 
+    /// <summary>Gets how long a break lasts, for planning times; <see langword="null"/> when not given (and for entries).</summary>
+    public TimeSpan? Duration { get; internal set; }
+
     /// <summary>Creates a line that plays an entry.</summary>
     internal static ProgramItem ForEntry(ProgramItemId id, EntryId entryId) =>
         new(id, ProgramItemKind.Entry, entryId, label: null);

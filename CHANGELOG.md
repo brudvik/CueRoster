@@ -166,6 +166,13 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   was cut off is GO's next cue again. Until then the operator can choose to
   play on the system's default output; CueRoster switches back once the
   chosen output returns and nothing is playing.
+- Planned times: each zone can have a start time and a changeover between
+  entries, and breaks a length. The program shows when every line is planned
+  to start (an entry takes its maximum time, or its music when it has none)
+  and when the program ends. During the show the playback panel says how far
+  behind or ahead of the plan the zone is, and the program shows the times
+  now expected. Planned times can be changed while the setup is locked.
+- Silence at the start and end of a music file is measured with its loudness.
 
 ### Changed
 

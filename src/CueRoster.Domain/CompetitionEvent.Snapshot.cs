@@ -31,7 +31,8 @@ public sealed partial class CompetitionEvent
                             entry.MaxDuration,
                             entry.Tracks.Select(track => new TrackSnapshot(
                                     track.Id.Value, track.Title, ToSnapshot(track.Asset), track.Start, track.End))
-                                .ToList()))
+                                .ToList(),
+                            entry.Announcement))
                         .ToList()))
                 .ToList(),
             // Run orders follow the display order of zones, so the file reads naturally.
@@ -39,8 +40,10 @@ public sealed partial class CompetitionEvent
                 .Select(runOrder => new RunOrderSnapshot(
                     runOrder.ZoneId.Value,
                     runOrder.Items.Select(item => new ProgramItemSnapshot(
-                            item.Id.Value, item.Kind, item.EntryId?.Value, item.Label))
-                        .ToList()))
+                            item.Id.Value, item.Kind, item.EntryId?.Value, item.Label, item.Duration))
+                        .ToList(),
+                    runOrder.StartTime,
+                    runOrder.Changeover))
                 .ToList(),
             _favorites.Select(favorite => new FavoriteSnapshot(
                     favorite.Id.Value, favorite.Title, ToSnapshot(favorite.Asset)))
@@ -58,5 +61,6 @@ public sealed partial class CompetitionEvent
             .ToHashSet(StringComparer.Ordinal);
 
     private static AudioAssetSnapshot ToSnapshot(AudioAsset asset) =>
-        new(asset.ContentHash, asset.FileName, asset.Duration, asset.Loudness?.Integrated, asset.Loudness?.Peak);
+        new(asset.ContentHash, asset.FileName, asset.Duration, asset.Loudness?.Integrated, asset.Loudness?.Peak,
+            asset.Loudness?.LeadingSilence, asset.Loudness?.TrailingSilence);
 }

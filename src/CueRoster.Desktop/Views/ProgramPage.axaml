@@ -17,6 +17,7 @@
       <DockPanel>
         <StackPanel DockPanel.Dock="Top" Spacing="2" Margin="0,0,0,14" IsVisible="{Binding HasZone}">
           <TextBlock Classes="heading" Text="{Binding Heading}" />
+          <TextBlock Classes="muted" Text="{Binding ScheduleText}" FontFeatures="+tnum" />
           <TextBlock Classes="muted" Text="{loc:Localize Program_Hint}" TextWrapping="Wrap" />
         </StackPanel>
         <TextBlock DockPanel.Dock="Top" Classes="muted" Text="{loc:Localize Program_NoZone}"
@@ -28,15 +29,21 @@
                  DoubleTapped="OnLineDoubleTapped">
           <ListBox.ItemTemplate>
             <DataTemplate x:DataType="vm:ProgramLineViewModel">
-              <Grid ColumnDefinitions="36,*,Auto" Margin="0,4">
+              <Grid ColumnDefinitions="50,36,*,Auto" Margin="0,4">
+                <!-- Planned start, and the expected one when the show is behind or ahead -->
+                <StackPanel VerticalAlignment="Top" Spacing="1">
+                  <TextBlock Text="{Binding ClockText}" Classes="ink" FontSize="13" FontFeatures="+tnum" />
+                  <TextBlock Text="{Binding ExpectedText}" Classes="warning" FontSize="11" FontFeatures="+tnum" />
+                </StackPanel>
+
                 <!-- Number, or a play icon on the line playing -->
-                <Panel VerticalAlignment="Top">
+                <Panel Grid.Column="1" VerticalAlignment="Top">
                   <TextBlock Text="{Binding Number}" Classes="muted" FontSize="14" IsVisible="{Binding !IsCurrent}" />
                   <Path Data="{StaticResource Icon.Go}" IsVisible="{Binding IsCurrent}" Width="14" Height="14"
                         Stretch="Uniform" Fill="{DynamicResource CueRoster.AccentBrush}" HorizontalAlignment="Left" />
                 </Panel>
 
-                <StackPanel Grid.Column="1" Spacing="2">
+                <StackPanel Grid.Column="2" Spacing="2">
                   <StackPanel Orientation="Horizontal" Spacing="8">
                     <Path Data="{StaticResource Icon.Break}" IsVisible="{Binding IsBreak}" Width="16" Height="16"
                           Stretch="Uniform" Fill="{DynamicResource CueRoster.MutedBrush}" />
@@ -66,7 +73,7 @@
                   </ItemsControl>
                 </StackPanel>
 
-                <StackPanel Grid.Column="2" HorizontalAlignment="Right" Spacing="2">
+                <StackPanel Grid.Column="3" HorizontalAlignment="Right" Spacing="2">
                   <TextBlock Text="{Binding DurationText}" Classes="ink" FontSize="15" HorizontalAlignment="Right"
                              FontFeatures="+tnum" />
                   <TextBlock Text="{Binding MaxText}" Classes="muted" HorizontalAlignment="Right" />

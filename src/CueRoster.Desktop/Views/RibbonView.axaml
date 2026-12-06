@@ -156,6 +156,12 @@
               </StackPanel>
             </StackPanel>
           </ctl:RibbonGroup>
+          <ctl:RibbonGroup Header="{loc:Localize Group_Schedule}">
+            <StackPanel Orientation="Horizontal">
+              <ctl:RibbonButton Icon="{StaticResource Icon.Clock}" Label="{loc:Localize Cmd_SetSchedule}" Command="{Binding Program.SetScheduleCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Break}" Label="{loc:Localize Cmd_BreakLength}" Command="{Binding Program.SetBreakLengthCommand}" />
+            </StackPanel>
+          </ctl:RibbonGroup>
           <ctl:RibbonGroup Header="{loc:Localize Group_Show}">
             <ctl:RibbonButton Icon="{StaticResource Icon.Cue}" Label="{loc:Localize Cmd_Cue}" Command="{Binding Program.CueCommand}" />
           </ctl:RibbonGroup>

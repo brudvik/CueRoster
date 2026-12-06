@@ -74,6 +74,7 @@ public sealed partial class PlaybackViewModel
         {
             Apply(null);
             NextText = string.Empty;
+            DelayText = string.Empty;
             return;
         }
 
@@ -86,7 +87,10 @@ public sealed partial class PlaybackViewModel
             _lastCurrentItem = status.CurrentItem;
             NextText = await DescribeNextAsync(status).ConfigureAwait(true);
             CueChanged?.Invoke(this, status);
+            RefreshScheduleSoon();
         }
+
+        await PollScheduleAsync(status).ConfigureAwait(true);
     }
 
     private void Apply(PlaybackStatus? status)

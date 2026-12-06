@@ -765,4 +765,46 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   <data name="Cmd_UseFallbackOutput" xml:space="preserve">
     <value>Play on the default output</value>
   </data>
+  <data name="Group_Schedule" xml:space="preserve">
+    <value>Schedule</value>
+  </data>
+  <data name="Cmd_SetSchedule" xml:space="preserve">
+    <value>Start time</value>
+  </data>
+  <data name="Cmd_BreakLength" xml:space="preserve">
+    <value>Break length</value>
+  </data>
+  <data name="Field_StartTime" xml:space="preserve">
+    <value>The program starts at (hh:mm)</value>
+  </data>
+  <data name="Field_Changeover" xml:space="preserve">
+    <value>Changeover between entries (m:ss)</value>
+  </data>
+  <data name="Field_BreakMinutes" xml:space="preserve">
+    <value>Length of the break in minutes (empty for none)</value>
+  </data>
+  <data name="Error_InvalidClock" xml:space="preserve">
+    <value>Write the start as hh:mm, for example 10:00, and the changeover as m:ss, for example 1:30.</value>
+  </data>
+  <data name="Error_InvalidMinutes" xml:space="preserve">
+    <value>Write the length as whole minutes, for example 15.</value>
+  </data>
+  <data name="Program_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Program_ScheduleLine" xml:space="preserve">
+    <value>Starts {0} · changeover {1} · ends about {2}</value>
+  </data>
+  <data name="Program_NoSchedule" xml:space="preserve">
+    <value>No times planned. Set a start time on the Program tab to see when each team is on.</value>
+  </data>
+  <data name="Schedule_OnTime" xml:space="preserve">
+    <value>On schedule</value>
+  </data>
+  <data name="Schedule_Behind" xml:space="preserve">
+    <value>{0} min behind schedule</value>
+  </data>
+  <data name="Schedule_Ahead" xml:space="preserve">
+    <value>{0} min ahead of schedule</value>
+  </data>
 </root>

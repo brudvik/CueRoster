@@ -38,6 +38,9 @@ public sealed class Entry
     /// <summary>Gets the maximum allowed time, or <see langword="null"/> when none is given.</summary>
     public TimeSpan? MaxDuration { get; internal set; }
 
+    /// <summary>Gets what the speaker says when the entry is announced, or <see langword="null"/> when nothing is written.</summary>
+    public string? Announcement { get; internal set; }
+
     /// <summary>Gets the tracks in playing order.</summary>
     public IReadOnlyList<Track> Tracks => _tracks.AsReadOnly();
 

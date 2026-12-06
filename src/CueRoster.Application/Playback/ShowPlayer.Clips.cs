@@ -163,7 +163,7 @@ public sealed partial class ShowPlayer
             if (_now is not { } p)
             {
                 return PlaybackStatus.Idle(zone, _currentItem, nextItem, nextTrack)
-                    with { Output = CurrentOutputState, OutputName = _deviceName };
+                    with { Output = CurrentOutputState, OutputName = _deviceName, CurrentStartedAt = _currentStartedAt };
             }
 
             var length = p.End - p.Start;
@@ -171,7 +171,7 @@ public sealed partial class ShowPlayer
             var state = p.Clip.IsPlaying ? PlaybackState.Playing : PlaybackState.Paused;
             return new PlaybackStatus(state, p.Source, p.Title, p.Detail, p.Entry, p.Track, p.Favorite,
                 _currentItem, elapsed, length, p.EntryOffset + elapsed, p.MaxDuration, nextItem, nextTrack, zone,
-                CurrentOutputState, _deviceName);
+                CurrentOutputState, _deviceName, _currentStartedAt);
         }
     }
 

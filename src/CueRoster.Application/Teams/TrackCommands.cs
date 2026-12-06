@@ -28,6 +28,11 @@ public sealed record RenameTrack(EntryId Entry, TrackId Track, string Title) : I
 public sealed record TrimTrack(EntryId Entry, TrackId Track, TimeSpan Start, TimeSpan? End)
     : ICommand<Unit>, ISetupChange;
 
+/// <summary>Trims noticeable silence at the start and end of a track. Returns whether anything was trimmed.</summary>
+/// <param name="Entry">The entry the track belongs to.</param>
+/// <param name="Track">The track.</param>
+public sealed record TrimSilence(EntryId Entry, TrackId Track) : ICommand<bool>, ISetupChange;
+
 /// <summary>Moves a track within its entry.</summary>
 /// <param name="Entry">The entry the track belongs to.</param>
 /// <param name="Track">The track.</param>
@@ -70,6 +75,15 @@ public sealed class TrimTrackHandler(IEventSession session) : EventCommandHandle
         evt.TrimTrack(command.Entry, command.Track, command.Start, command.End);
         return Unit.Value;
     }
+}
+
+/// <summary>Handles <see cref="TrimSilence"/>.</summary>
+/// <param name="session">The session holding the open event.</param>
+public sealed class TrimSilenceHandler(IEventSession session) : EventCommandHandler<TrimSilence, bool>(session)
+{
+    /// <inheritdoc />
+    protected override bool Execute(CompetitionEvent evt, TrimSilence command) =>
+        evt.TrimSilence(command.Entry, command.Track);
 }
 
 /// <summary>Handles <see cref="MoveTrack"/>.</summary>

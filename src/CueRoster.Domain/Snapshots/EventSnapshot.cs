@@ -61,8 +61,10 @@ public sealed record TeamSnapshot(Guid Id, string Name, string? Club, IReadOnlyL
 /// <param name="Category">The category, if any.</param>
 /// <param name="MaxDuration">The maximum time, if any.</param>
 /// <param name="Tracks">The tracks in playing order.</param>
+/// <param name="Announcement">What the speaker says, if written (missing in older files).</param>
 public sealed record EntrySnapshot(
-    Guid Id, string Title, string? Category, TimeSpan? MaxDuration, IReadOnlyList<TrackSnapshot> Tracks);
+    Guid Id, string Title, string? Category, TimeSpan? MaxDuration, IReadOnlyList<TrackSnapshot> Tracks,
+    string? Announcement = null);
 
 /// <summary>A track as plain data.</summary>
 /// <param name="Id">The track identifier.</param>
@@ -78,20 +80,27 @@ public sealed record TrackSnapshot(Guid Id, string Title, AudioAssetSnapshot Ass
 /// <param name="Duration">The playing time of the whole file.</param>
 /// <param name="Loudness">Integrated loudness in LUFS, if measured (missing in older files).</param>
 /// <param name="Peak">Sample peak (1.0 = full scale), if measured.</param>
+/// <param name="LeadingSilence">Silence before the music starts, if measured.</param>
+/// <param name="TrailingSilence">Silence after the music ends, if measured.</param>
 public sealed record AudioAssetSnapshot(
-    string ContentHash, string FileName, TimeSpan Duration, double? Loudness = null, double? Peak = null);
+    string ContentHash, string FileName, TimeSpan Duration, double? Loudness = null, double? Peak = null,
+    TimeSpan? LeadingSilence = null, TimeSpan? TrailingSilence = null);
 
 /// <summary>A zone's run order as plain data.</summary>
 /// <param name="ZoneId">The zone.</param>
 /// <param name="Items">The lines in playing order.</param>
-public sealed record RunOrderSnapshot(Guid ZoneId, IReadOnlyList<ProgramItemSnapshot> Items);
+/// <param name="StartTime">When the program starts, if planned (missing in older files).</param>
+/// <param name="Changeover">The time planned between entries, if set.</param>
+public sealed record RunOrderSnapshot(
+    Guid ZoneId, IReadOnlyList<ProgramItemSnapshot> Items, TimeOnly? StartTime = null, TimeSpan? Changeover = null);
 
 /// <summary>A run-order line as plain data.</summary>
 /// <param name="Id">The line identifier.</param>
 /// <param name="Kind">Entry or break.</param>
 /// <param name="EntryId">The scheduled entry, for entry lines.</param>
 /// <param name="Label">The text, for breaks.</param>
-public sealed record ProgramItemSnapshot(Guid Id, ProgramItemKind Kind, Guid? EntryId, string? Label);
+/// <param name="Duration">How long a break lasts, if given.</param>
+public sealed record ProgramItemSnapshot(Guid Id, ProgramItemKind Kind, Guid? EntryId, string? Label, TimeSpan? Duration = null);
 
 /// <summary>A favorite as plain data.</summary>
 /// <param name="Id">The favorite identifier.</param>

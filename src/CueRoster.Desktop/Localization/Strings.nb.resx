@@ -765,4 +765,46 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   <data name="Cmd_UseFallbackOutput" xml:space="preserve">
     <value>Spill på standardutgangen</value>
   </data>
+  <data name="Group_Schedule" xml:space="preserve">
+    <value>Tidsplan</value>
+  </data>
+  <data name="Cmd_SetSchedule" xml:space="preserve">
+    <value>Starttid</value>
+  </data>
+  <data name="Cmd_BreakLength" xml:space="preserve">
+    <value>Pauselengde</value>
+  </data>
+  <data name="Field_StartTime" xml:space="preserve">
+    <value>Programmet starter (tt:mm)</value>
+  </data>
+  <data name="Field_Changeover" xml:space="preserve">
+    <value>Skifte mellom innslag (m:ss)</value>
+  </data>
+  <data name="Field_BreakMinutes" xml:space="preserve">
+    <value>Lengde på pausen i minutter (tomt for ingen)</value>
+  </data>
+  <data name="Error_InvalidClock" xml:space="preserve">
+    <value>Skriv starten som tt:mm, for eksempel 10:00, og skiftet som m:ss, for eksempel 1:30.</value>
+  </data>
+  <data name="Error_InvalidMinutes" xml:space="preserve">
+    <value>Skriv lengden i hele minutter, for eksempel 15.</value>
+  </data>
+  <data name="Program_Minutes" xml:space="preserve">
+    <value>{0} min</value>
+  </data>
+  <data name="Program_ScheduleLine" xml:space="preserve">
+    <value>Starter {0} · skifte {1} · slutt ca. {2}</value>
+  </data>
+  <data name="Program_NoSchedule" xml:space="preserve">
+    <value>Ingen tider planlagt. Sett en starttid på fanen Program for å se når hvert lag er på.</value>
+  </data>
+  <data name="Schedule_OnTime" xml:space="preserve">
+    <value>I rute</value>
+  </data>
+  <data name="Schedule_Behind" xml:space="preserve">
+    <value>{0} min etter skjema</value>
+  </data>
+  <data name="Schedule_Ahead" xml:space="preserve">
+    <value>{0} min foran skjema</value>
+  </data>
 </root>

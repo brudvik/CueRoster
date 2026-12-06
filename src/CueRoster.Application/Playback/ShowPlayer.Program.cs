@@ -36,6 +36,13 @@ public sealed partial class ShowPlayer
                 StartTrack(evt, entry, track, PlaybackSource.Program);
             }
 
+            // The line started when its first track did: the second track of
+            // the same entry does not restart its clock (the schedule uses it).
+            if (cue.Item != _currentItem)
+            {
+                _currentStartedAt = _clock.GetLocalNow();
+            }
+
             _currentItem = cue.Item;
             _cursor = CueCursor.AfterPlayed(cues, index);
             PreloadCue(cues, index + 1);

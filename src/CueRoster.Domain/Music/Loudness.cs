@@ -20,6 +20,12 @@ public sealed record Loudness(double Integrated, double Peak)
     /// <summary>The most a quiet track is raised, in dB.</summary>
     public const double MaxBoostDb = 10.0;
 
+    /// <summary>Gets how long the file is silent before the music starts, if measured.</summary>
+    public TimeSpan? LeadingSilence { get; init; }
+
+    /// <summary>Gets how long the file is silent after the music ends, if measured.</summary>
+    public TimeSpan? TrailingSilence { get; init; }
+
     /// <summary>Gets a valid measurement, or throws.</summary>
     /// <param name="integrated">Loudness in LUFS.</param>
     /// <param name="peak">Sample peak.</param>

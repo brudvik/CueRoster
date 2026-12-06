@@ -94,6 +94,18 @@ public sealed class LoudnessMeterTests : IDisposable
     }
 
     [Fact]
+    public void Silence_before_and_after_the_music_is_measured()
+    {
+        var path = _temp.Combine("late start.wav");
+        TestSound.WriteWav(path, TimeSpan.FromSeconds(2), silenceBefore: TimeSpan.FromSeconds(1.5), silenceAfter: TimeSpan.FromSeconds(2.5));
+
+        var loudness = new MiniaudioLoudnessMeter().Measure(path)!;
+
+        Assert.InRange(loudness.LeadingSilence!.Value.TotalSeconds, 1.45, 1.55);
+        Assert.InRange(loudness.TrailingSilence!.Value.TotalSeconds, 2.45, 2.55);
+    }
+
+    [Fact]
     public void A_file_that_is_not_audio_gives_nothing()
     {
         var path = _temp.Combine("notes.mp3");

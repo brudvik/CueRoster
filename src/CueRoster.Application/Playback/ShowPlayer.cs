@@ -37,6 +37,7 @@ public sealed partial class ShowPlayer : IDisposable
     private ZoneId? _selectedZone;
     private CueCursor _cursor = CueCursor.Start;
     private ProgramItemId? _currentItem;
+    private DateTimeOffset? _currentStartedAt;
     private bool _disposed;
 
     /// <summary>Creates the player. It opens the sound device when one is chosen or something is first played.</summary>
@@ -144,6 +145,7 @@ public sealed partial class ShowPlayer : IDisposable
     {
         _cursor = CueCursor.Start;
         _currentItem = null;
+        _currentStartedAt = null;
         DropPreload();
     }
 

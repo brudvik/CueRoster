@@ -98,7 +98,10 @@ public sealed partial class CompetitionEvent
                     team.Id,
                     Guard.Name(storedEntry.Title, "Entry"),
                     Guard.OptionalName(storedEntry.Category, "Category"),
-                    ValidMaxDuration(storedEntry.MaxDuration));
+                    ValidMaxDuration(storedEntry.MaxDuration))
+                {
+                    Announcement = Guard.OptionalText(storedEntry.Announcement, "Announcement"),
+                };
                 team.AddEntry(entry);
 
                 foreach (var storedTrack in Stored(storedEntry.Tracks))
@@ -122,6 +125,7 @@ public sealed partial class CompetitionEvent
         foreach (var stored in runOrders)
         {
             var zoneId = new ZoneId(stored.ZoneId);
+            SetSchedule(zoneId, stored.StartTime, stored.Changeover ?? TimeSpan.Zero);
             foreach (var item in Stored(stored.Items))
             {
                 Unique(ids, item.Id);
@@ -141,7 +145,9 @@ public sealed partial class CompetitionEvent
                 }
                 else
                 {
-                    GetRunOrder(zoneId).Insert(ProgramItem.ForBreak(itemId, Guard.Name(item.Label, "Break")), index: null);
+                    var line = ProgramItem.ForBreak(itemId, Guard.Name(item.Label, "Break"));
+                    line.Duration = ValidBreak(item.Duration);
+                    GetRunOrder(zoneId).Insert(line, index: null);
                 }
             }
         }
@@ -168,6 +174,16 @@ public sealed partial class CompetitionEvent
             ? throw new DomainException("A stored track or favorite has no music.")
             : new(stored.ContentHash, stored.FileName, stored.Duration)
         {
-            Loudness = stored is { Loudness: { } lufs, Peak: { } peak } ? Music.Loudness.Create(lufs, peak) : null,
+            Loudness = stored is { Loudness: { } lufs, Peak: { } peak }
+                ? Music.Loudness.Create(lufs, peak) with
+                {
+                    LeadingSilence = Silence(stored.LeadingSilence, stored.Duration),
+                    TrailingSilence = Silence(stored.TrailingSilence, stored.Duration),
+                }
+                : null,
         };
+
+    // Silence is a hint, not a rule: a value that cannot be right is dropped.
+    private static TimeSpan? Silence(TimeSpan? value, TimeSpan duration) =>
+        value is { } v && v >= TimeSpan.Zero && v <= duration ? v : null;
 }

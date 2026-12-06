@@ -12,6 +12,8 @@ public sealed class ProgramLineViewModel : ViewModelBase
     private bool _isNext;
     private bool _isCurrent;
     private int _nextTrack = -1;
+    private string _clockText = string.Empty;
+    private string _expectedText = string.Empty;
 
     /// <summary>Creates the line from the run-order query.</summary>
     /// <param name="line">The line.</param>
@@ -39,7 +41,10 @@ public sealed class ProgramLineViewModel : ViewModelBase
         {
             IsBreak = true;
             Title = line.BreakLabel ?? string.Empty;
-            Subtitle = Localizer.Get("Program_Break");
+            Subtitle = line.BreakDuration is { } length
+                ? $"{Localizer.Get("Program_Break")} · {Localizer.Format("Program_Minutes", (int)Math.Round(length.TotalMinutes))}"
+                : Localizer.Get("Program_Break");
+            BreakDuration = line.BreakDuration;
             DurationText = MaxText = OverText = string.Empty;
             Tracks = [];
         }
@@ -56,6 +61,33 @@ public sealed class ProgramLineViewModel : ViewModelBase
 
     /// <summary>Gets whether this is a break.</summary>
     public bool IsBreak { get; }
+
+    /// <summary>Gets how long a break lasts, if given.</summary>
+    public TimeSpan? BreakDuration { get; }
+
+    /// <summary>Gets the planned start, such as "10:04"; empty when times are not planned.</summary>
+    public string ClockText
+    {
+        get => _clockText;
+        private set => SetProperty(ref _clockText, value);
+    }
+
+    /// <summary>Gets the start expected now, such as "≈ 10:12", when it differs from the plan; otherwise empty.</summary>
+    public string ExpectedText
+    {
+        get => _expectedText;
+        private set => SetProperty(ref _expectedText, value);
+    }
+
+    /// <summary>Shows the line's planned and expected start.</summary>
+    /// <param name="times">The times, or <see langword="null"/> when none are planned.</param>
+    public void ShowTimes(ScheduledLine? times)
+    {
+        ClockText = times?.Planned is { } planned ? TimeText.FormatClock(planned) : string.Empty;
+        ExpectedText = times is { Planned: { } p, Expected: { } e } && Math.Abs((e - p).TotalMinutes) >= 1
+            ? $"≈ {TimeText.FormatClock(e)}"
+            : string.Empty;
+    }
 
     /// <summary>Gets whether this entry has no music yet.</summary>
     public bool HasNoMusic { get; }

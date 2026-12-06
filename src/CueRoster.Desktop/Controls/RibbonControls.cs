@@ -68,4 +68,8 @@ public static class UiConverters
     /// <summary>Semi-bold when true, normal otherwise; used for halls and the next track.</summary>
     public static readonly IValueConverter BoldWhenTrue =
         new FuncValueConverter<bool, FontWeight>(bold => bold ? FontWeight.SemiBold : FontWeight.Normal);
+
+    /// <summary>A height that fits a few lines of text when true; used for multi-line input fields.</summary>
+    public static readonly IValueConverter TallWhenTrue =
+        new FuncValueConverter<bool, double>(tall => tall ? 96 : 0);
 }

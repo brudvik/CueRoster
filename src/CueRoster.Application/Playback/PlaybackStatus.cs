@@ -62,6 +62,7 @@ public enum PlaybackSource
 /// <param name="Zone">The zone whose program GO plays.</param>
 /// <param name="Output">Whether the chosen sound device can be heard.</param>
 /// <param name="OutputName">The chosen device's name, or <see langword="null"/> for the system default.</param>
+/// <param name="CurrentStartedAt">When <paramref name="CurrentItem"/> was started by GO (local time).</param>
 public sealed record PlaybackStatus(
     PlaybackState State,
     PlaybackSource? Source,
@@ -79,7 +80,8 @@ public sealed record PlaybackStatus(
     int NextTrackIndex,
     ZoneId? Zone,
     OutputState Output = OutputState.Ready,
-    string? OutputName = null)
+    string? OutputName = null,
+    DateTimeOffset? CurrentStartedAt = null)
 {
     /// <summary>Time left of the current track.</summary>
     public TimeSpan Remaining => Length > Elapsed ? Length - Elapsed : TimeSpan.Zero;

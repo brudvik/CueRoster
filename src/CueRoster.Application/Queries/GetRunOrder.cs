@@ -22,7 +22,8 @@ public sealed record RunOrderView(ZoneId Zone, string ZoneName, string HallName,
 /// <param name="Kind">Entry or break.</param>
 /// <param name="BreakLabel">The text of a break; <see langword="null"/> for entries.</param>
 /// <param name="Entry">The entry details; <see langword="null"/> for breaks.</param>
-public sealed record RunOrderLine(ProgramItemId Item, ProgramItemKind Kind, string? BreakLabel, EntryView? Entry);
+/// <param name="BreakDuration">How long a break lasts, if given.</param>
+public sealed record RunOrderLine(ProgramItemId Item, ProgramItemKind Kind, string? BreakLabel, EntryView? Entry, TimeSpan? BreakDuration = null);
 
 /// <summary>An entry as shown in a run order.</summary>
 /// <param name="Entry">The entry's identifier.</param>
@@ -34,6 +35,8 @@ public sealed record RunOrderLine(ProgramItemId Item, ProgramItemKind Kind, stri
 /// <param name="TotalDuration">The total playing time of the tracks.</param>
 /// <param name="Overrun">How much the tracks exceed the maximum time, if they do.</param>
 /// <param name="Tracks">The tracks in playing order.</param>
+/// <param name="Club">The team's club, if any.</param>
+/// <param name="Announcement">What the speaker says, if written.</param>
 public sealed record EntryView(
     EntryId Entry,
     TeamId Team,
@@ -43,7 +46,9 @@ public sealed record EntryView(
     TimeSpan? MaxDuration,
     TimeSpan TotalDuration,
     TimeSpan? Overrun,
-    IReadOnlyList<TrackView> Tracks);
+    IReadOnlyList<TrackView> Tracks,
+    string? Club = null,
+    string? Announcement = null);
 
 /// <summary>A track as shown in a run order.</summary>
 /// <param name="Track">The track's identifier.</param>
@@ -66,7 +71,7 @@ public sealed class GetRunOrderHandler(IEventSession session) : EventQueryHandle
         var lines = evt.GetRunOrder(query.Zone).Items
             .Select(item => item.Kind == ProgramItemKind.Entry
                 ? new RunOrderLine(item.Id, item.Kind, null, ToView(evt, evt.GetEntry(item.EntryId!.Value)))
-                : new RunOrderLine(item.Id, item.Kind, item.Label, null))
+                : new RunOrderLine(item.Id, item.Kind, item.Label, null, item.Duration))
             .ToList();
 
         return new RunOrderView(zone.Id, zone.Name, evt.GetHall(zone.HallId).Name, lines);
@@ -87,5 +92,7 @@ public sealed class GetRunOrderHandler(IEventSession session) : EventQueryHandle
                 .Select(track => new TrackView(
                     track.Id, track.Title, track.Asset.FileName, track.Asset.ContentHash,
                     track.Start, track.EffectiveDuration))
-                .ToList());
+                .ToList(),
+            evt.GetTeam(entry.TeamId).Club,
+            entry.Announcement);
 }

@@ -39,6 +39,27 @@ public static class Guard
     public static string? OptionalName(string? value, string what) =>
         string.IsNullOrWhiteSpace(value) ? null : Name(value, what);
 
+    /// <summary>The longest free text allowed, such as an announcement for the speaker.</summary>
+    public const int MaxTextLength = 2000;
+
+    /// <summary>Validates an optional free text, which may span lines: trims it and turns blank into <see langword="null"/>.</summary>
+    /// <param name="value">The text as entered.</param>
+    /// <param name="what">What the text is, for the developer message.</param>
+    /// <returns>The trimmed text, or <see langword="null"/> when blank.</returns>
+    /// <exception cref="DomainException">The text is longer than <see cref="MaxTextLength"/>.</exception>
+    public static string? OptionalText(string? value, string what)
+    {
+        var trimmed = value?.Trim();
+        if (string.IsNullOrEmpty(trimmed))
+        {
+            return null;
+        }
+
+        return trimmed.Length <= MaxTextLength
+            ? trimmed
+            : throw new DomainException(DomainErrorCode.NameTooLong, $"{what} is longer than {MaxTextLength} characters.");
+    }
+
     /// <summary>Throws when <paramref name="name"/> is already used by another item.</summary>
     /// <param name="existingNames">Names of the other items in the same place.</param>
     /// <param name="name">The new name, already normalised.</param>

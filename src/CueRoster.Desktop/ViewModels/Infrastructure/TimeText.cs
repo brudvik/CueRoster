@@ -28,6 +28,39 @@ public static class TimeText
     /// <returns>The text, or an empty string.</returns>
     public static string Format(TimeSpan? time) => time is { } t ? Format(t) : string.Empty;
 
+    /// <summary>Formats a time of day as <c>HH:mm</c>, as on a printed program.</summary>
+    /// <param name="time">The time of day.</param>
+    /// <returns>The text.</returns>
+    public static string FormatClock(TimeOnly time) => time.ToString("HH:mm", CultureInfo.InvariantCulture);
+
+    /// <summary>Reads a time of day: <c>10:00</c>, <c>10.00</c>, <c>1000</c> or <c>10</c>. Empty text means "none".</summary>
+    /// <param name="text">The text typed by the user.</param>
+    /// <param name="time">The time read, or <see langword="null"/> for empty text.</param>
+    /// <returns><see langword="false"/> when the text is not a time of day.</returns>
+    public static bool TryParseClock(string? text, out TimeOnly? time)
+    {
+        time = null;
+        if (string.IsNullOrWhiteSpace(text))
+        {
+            return true;
+        }
+
+        var digits = text.Trim().Replace('.', ':');
+        if (!digits.Contains(':', StringComparison.Ordinal))
+        {
+            // "10" is 10:00; "1030" and "930" are 10:30 and 9:30.
+            digits = digits.Length <= 2 ? $"{digits}:00" : $"{digits[..^2]}:{digits[^2..]}";
+        }
+
+        if (!TimeOnly.TryParseExact(digits, ["H:mm", "HH:mm"], CultureInfo.InvariantCulture, DateTimeStyles.None, out var parsed))
+        {
+            return false;
+        }
+
+        time = parsed;
+        return true;
+    }
+
     /// <summary>
     /// Reads <c>m:ss</c>, <c>m:ss.f</c> or plain seconds. Empty text means "no time".
     /// </summary>

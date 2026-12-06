@@ -24,6 +24,9 @@ public enum ValidationIssueKind
 
     /// <summary>A zone's run order has no entries.</summary>
     ZoneWithoutEntries,
+
+    /// <summary>A track plays noticeable silence before or after its music; it can be trimmed.</summary>
+    TrackWithSilence,
 }
 
 /// <summary>One problem found by validation.</summary>
@@ -32,8 +35,11 @@ public enum ValidationIssueKind
 /// <param name="Zone">The zone concerned, if any.</param>
 /// <param name="Subject">A short name of what is concerned, such as "Nordlys Drill – Squad", for display.</param>
 /// <param name="Overrun">How much an entry is over its maximum time, for <see cref="ValidationIssueKind.EntryOverMaxDuration"/>.</param>
+/// <param name="Track">The track concerned, for <see cref="ValidationIssueKind.TrackWithSilence"/>.</param>
+/// <param name="Silence">The silence at the start and at the end, for <see cref="ValidationIssueKind.TrackWithSilence"/>.</param>
 public sealed record ValidationIssue(
-    ValidationIssueKind Kind, EntryId? Entry, ZoneId? Zone, string Subject, TimeSpan? Overrun);
+    ValidationIssueKind Kind, EntryId? Entry, ZoneId? Zone, string Subject, TimeSpan? Overrun,
+    TrackId? Track = null, (TimeSpan Start, TimeSpan End)? Silence = null);
 
 /// <summary>Handles <see cref="GetValidationIssues"/>.</summary>
 /// <param name="session">The session holding the open event.</param>
@@ -60,6 +66,12 @@ public sealed class GetValidationIssuesHandler(IEventSession session)
                 if (entry.Overrun is { } overrun)
                 {
                     issues.Add(new(ValidationIssueKind.EntryOverMaxDuration, entry.Id, zone, subject, overrun));
+                }
+
+                foreach (var track in entry.Tracks.Where(t => t.SuggestSilenceTrim() is not null))
+                {
+                    issues.Add(new(ValidationIssueKind.TrackWithSilence, entry.Id, zone, $"{subject} · {track.Title}", null,
+                        track.Id, (track.SilentStart, track.SilentEnd)));
                 }
 
                 if (zone is null)

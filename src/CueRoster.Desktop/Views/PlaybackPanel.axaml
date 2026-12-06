@@ -65,6 +65,9 @@
                      TextTrimming="CharacterEllipsis" MaxWidth="280" />
         </StackPanel>
       </Button>
+      <!-- How far behind the planned times the zone is (only when times are planned) -->
+      <TextBlock Text="{Binding DelayText}" HorizontalAlignment="Center" FontSize="13" Classes="muted"
+                 Classes.warning="{Binding IsBehind}" IsVisible="{Binding DelayText, Converter={x:Static StringConverters.IsNotNullOrEmpty}}" />
 
       <UniformGrid Columns="5" ColumnSpacing="6">
         <Button Classes="transport" Command="{Binding BackCommand}" ToolTip.Tip="{loc:Localize Cmd_Back}">

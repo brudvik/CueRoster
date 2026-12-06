@@ -16,6 +16,9 @@ public sealed class InputFieldEditor(InputField field)
     /// <summary>Gets the hint shown in the empty field.</summary>
     public string? Hint { get; } = field.Hint;
 
+    /// <summary>Gets whether the field takes several lines.</summary>
+    public bool Multiline { get; } = field.Multiline;
+
     /// <summary>Gets or sets the text typed.</summary>
     public string Value { get; set; } = field.Value;
 }

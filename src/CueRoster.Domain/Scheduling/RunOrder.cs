@@ -18,6 +18,15 @@ public sealed class RunOrder
     /// <summary>Gets the zone this run order belongs to.</summary>
     public ZoneId ZoneId { get; }
 
+    /// <summary>Gets the time of day the program starts, or <see langword="null"/> when not planned.</summary>
+    public TimeOnly? StartTime { get; internal set; }
+
+    /// <summary>
+    /// Gets the time planned between two entries, for the next team to march
+    /// on and the last to leave; added after every entry when times are planned.
+    /// </summary>
+    public TimeSpan Changeover { get; internal set; }
+
     /// <summary>Gets the lines in playing order.</summary>
     public IReadOnlyList<ProgramItem> Items => _items.AsReadOnly();
 

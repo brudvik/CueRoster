@@ -17,9 +17,10 @@ public sealed record UnscheduledEntry(EntryId Entry, string Text, string Duratio
 
 /// <summary>
 /// The program page: the run order of one zone, like a page in a document,
-/// with the entries not yet scheduled beside it.
+/// with the entries not yet scheduled beside it. Planned times are in
+/// <c>ProgramViewModel.Schedule.cs</c>.
 /// </summary>
-public sealed class ProgramViewModel : PageViewModel
+public sealed partial class ProgramViewModel : PageViewModel
 {
     private ZoneId? _zone;
     private string _heading = string.Empty;
@@ -38,6 +39,7 @@ public sealed class ProgramViewModel : PageViewModel
         MoveDownCommand = Command(() => MoveAsync(+1), () => _selectedLine is not null && IndexOfSelected < Lines.Count - 1);
         RemoveCommand = Command(RemoveAsync, () => _selectedLine is not null);
         CueCommand = Command(CueAsync, () => _selectedLine is not null);
+        CreateScheduleCommands();
     }
 
     /// <summary>Gets the lines of the program.</summary>
@@ -133,6 +135,7 @@ public sealed class ProgramViewModel : PageViewModel
         else
         {
             await LoadAsync().ConfigureAwait(true);
+            await RefreshScheduleAsync().ConfigureAwait(true);
         }
 
         OnPropertyChanged(nameof(HasZone));
@@ -227,7 +230,11 @@ public sealed class ProgramViewModel : PageViewModel
 
     private void RaiseCanExecute()
     {
-        foreach (var command in new[] { ScheduleCommand, AddBreakCommand, MoveUpCommand, MoveDownCommand, RemoveCommand, CueCommand })
+        foreach (var command in new[]
+                 {
+                     ScheduleCommand, AddBreakCommand, MoveUpCommand, MoveDownCommand, RemoveCommand, CueCommand,
+                     SetScheduleCommand, SetBreakLengthCommand,
+                 })
         {
             command.RaiseCanExecuteChanged();
         }

@@ -68,7 +68,7 @@ internal static partial class NativeMethods
     public static partial int ProbeLength(string path, out ulong lengthMs);
 
     [LibraryImport(Library, EntryPoint = "cra_measure_loudness", StringMarshalling = StringMarshalling.Utf8)]
-    public static partial int MeasureLoudness(string path, out double lufs, out double peak);
+    public static partial int MeasureLoudness(string path, out double lufs, out double peak, out ulong leadMs, out ulong tailMs);
 
     /// <summary>Throws an <see cref="Application.Playback.AudioException"/> when a native call failed.</summary>
     /// <param name="result">The value the native function returned.</param>

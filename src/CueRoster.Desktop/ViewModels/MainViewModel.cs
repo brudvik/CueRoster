@@ -64,6 +64,7 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
             await Program.ShowZoneAsync(zone).ConfigureAwait(true);
         };
         Playback.CueChanged += (_, status) => Program.ShowStatus(status);
+        Playback.ScheduleRefreshed += async (_, _) => await Program.RefreshScheduleAsync().ConfigureAwait(true);
         _session.Changed += OnSessionChanged;
 
         InitializeDocumentCommands();
