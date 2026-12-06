@@ -18,8 +18,11 @@ public sealed class MiniaudioProbe : IAudioProbe
     public TimeSpan GetDuration(string path)
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
-        NativeMethods.Check(NativeMethods.ProbeLength(path, out var lengthMs), $"Reading '{Path.GetFileName(path)}'");
-        return TimeSpan.FromMilliseconds(lengthMs);
+        return FfmpegFallback.Read(path, file =>
+        {
+            NativeMethods.Check(NativeMethods.ProbeLength(file, out var lengthMs), $"Reading '{Path.GetFileName(path)}'");
+            return TimeSpan.FromMilliseconds(lengthMs);
+        });
     }
 }
 

@@ -16,6 +16,7 @@
 #define MINIAUDIO_IMPLEMENTATION
 #define MA_NO_ENCODING        /* playback only: no recording or encoding needed */
 #include "miniaudio/miniaudio.h"
+#include "cueroster_osdecode.h"   /* AAC (.m4a) through the operating system */
 
 #include <stdlib.h>
 #include <string.h>
@@ -31,7 +32,14 @@
 #define CRA_MAX_DEVICES  64
 
 typedef struct cra_engine { ma_engine engine; } cra_engine;
-typedef struct cra_sound  { ma_sound sound; ma_uint32 sample_rate; } cra_sound;
+/* A sound streams from disk, or plays from `buffer` when the OS decoded it. */
+typedef struct cra_sound
+{
+    ma_sound sound;
+    ma_uint32 sample_rate;
+    ma_audio_buffer buffer;
+    cra_pcm pcm;
+} cra_sound;
 
 /* ---- helpers ------------------------------------------------------------ */
 
@@ -171,6 +179,9 @@ CRA_API int cra_sound_load(cra_engine* engine, const char* path_utf8, cra_sound*
 #else
     result = ma_sound_init_from_file(&engine->engine, path_utf8, flags, NULL, NULL, &sound->sound);
 #endif
+    /* Not a format miniaudio knows (such as AAC): try the OS decoders. */
+    if (result != MA_SUCCESS)
+        result = cra_os_sound_init(&engine->engine, path_utf8, flags, &sound->sound, &sound->buffer, &sound->pcm);
     if (result != MA_SUCCESS) { free(sound); return result; }
 
     result = ma_sound_get_data_format(&sound->sound, NULL, NULL, &sound->sample_rate, NULL, 0);
@@ -185,6 +196,10 @@ CRA_API void cra_sound_destroy(cra_sound* sound)
 {
     if (sound == NULL) return;
     ma_sound_uninit(&sound->sound);
+    if (sound->pcm.frames != NULL) {
+        ma_audio_buffer_uninit(&sound->buffer);
+        cra_pcm_free(&sound->pcm);
+    }
     free(sound);
 }
 
@@ -265,7 +280,7 @@ CRA_API int cra_probe_length(const char* path_utf8, ma_uint64* out_ms)
 #else
     result = ma_decoder_init_file(path_utf8, NULL, &decoder);
 #endif
-    if (result != MA_SUCCESS) return result;
+    if (result != MA_SUCCESS) return cra_os_length(path_utf8, out_ms);
 
     result = ma_decoder_get_length_in_pcm_frames(&decoder, &frames);
     if (result == MA_SUCCESS) *out_ms = cra_frames_to_ms(frames, decoder.outputSampleRate);

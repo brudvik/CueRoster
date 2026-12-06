@@ -1,7 +1,8 @@
 #!/usr/bin/env sh
 # Builds the native audio library for Linux or macOS.
 #
-# Compiles native/cueroster_audio.c (which includes miniaudio) and places the
+# Compiles native/cueroster_audio.c (which includes miniaudio) and
+# native/cueroster_osdecode.c (AAC through the OS) and places the
 # result where the CueRoster.Audio project picks it up:
 #   Linux:  src/CueRoster.Audio/runtimes/linux-<arch>/native/libcueroster_audio.so
 #   macOS:  src/CueRoster.Audio/runtimes/osx/native/libcueroster_audio.dylib
@@ -13,7 +14,7 @@ set -eu
 
 here="$(cd "$(dirname "$0")" && pwd)"
 root="$(dirname "$here")"
-src="$here/cueroster_audio.c"
+src="$here/cueroster_audio.c $here/cueroster_osdecode.c"
 
 case "$(uname -s)" in
   Darwin)
@@ -21,7 +22,7 @@ case "$(uname -s)" in
     mkdir -p "$out"
     cc -O2 -Wall -dynamiclib -arch arm64 -arch x86_64 -mmacosx-version-min=11.0 \
       -framework CoreFoundation -framework CoreAudio -framework AudioToolbox \
-      -o "$out/libcueroster_audio.dylib" "$src"
+      -o "$out/libcueroster_audio.dylib" $src
     echo "Built $out/libcueroster_audio.dylib"
     ;;
   Linux)
@@ -32,7 +33,7 @@ case "$(uname -s)" in
     esac
     out="$root/src/CueRoster.Audio/runtimes/linux-$arch/native"
     mkdir -p "$out"
-    cc -O2 -Wall -shared -fPIC -o "$out/libcueroster_audio.so" "$src" -ldl -lpthread -lm
+    cc -O2 -Wall -shared -fPIC -o "$out/libcueroster_audio.so" $src -ldl -lpthread -lm
     echo "Built $out/libcueroster_audio.so"
     ;;
   *)

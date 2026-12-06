@@ -3,7 +3,8 @@
     Builds the native audio library (cueroster_audio.dll) for Windows.
 
 .DESCRIPTION
-    Compiles native/cueroster_audio.c (which includes miniaudio) with the
+    Compiles native/cueroster_audio.c (which includes miniaudio) and
+    native/cueroster_osdecode.c (AAC through the OS) with the
     Microsoft C compiler and places the result where the CueRoster.Audio
     project picks it up: src/CueRoster.Audio/runtimes/win-<arch>/native/.
 
@@ -21,7 +22,8 @@ param(
 
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
-$source = Join-Path $PSScriptRoot 'cueroster_audio.c'
+$sources = (Join-Path $PSScriptRoot 'cueroster_audio.c'), (Join-Path $PSScriptRoot 'cueroster_osdecode.c')
+$sourceArgs = ($sources | ForEach-Object { "`"$_`"" }) -join ' '
 $outDir = Join-Path $root "src/CueRoster.Audio/runtimes/win-$Arch/native"
 New-Item -ItemType Directory -Force $outDir | Out-Null
 
@@ -39,7 +41,7 @@ New-Item -ItemType Directory -Force $objDir | Out-Null
 $env:PATH = "$(Split-Path -Parent $vswhere);$env:PATH"
 
 # /O2 optimise, /MT static runtime (no VC++ redistributable needed), /LD build a DLL.
-$compile = "cl /nologo /O2 /MT /W3 /LD `"$source`" /Fo`"$objDir\\`" /Fe`"$outDir\cueroster_audio.dll`" /link /NOIMPLIB /NOEXP"
+$compile = "cl /nologo /O2 /MT /W3 /LD $sourceArgs /Fo`"$objDir\\`" /Fe`"$outDir\cueroster_audio.dll`" /link /NOIMPLIB /NOEXP"
 
 # Windows PowerShell treats anything on a native tool's stderr as an error;
 # the compiler's exit code is what decides success here.

@@ -99,6 +99,12 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   setup change is refused while the setup is locked.
 - The program line that is playing cannot be removed.
 
+- AAC music (.m4a, .aac): decoded with the operating system's own decoder
+  (Media Foundation on Windows, Audio Toolbox on macOS) into memory, so no
+  third-party codec is shipped and playback never waits on the disk. On Linux
+  the file is converted to FLAC with ffmpeg, if installed, and cached per
+  computer. The original file is what the event keeps.
+
 ### Changed
 
 - The default operator name is the computer's user account instead of

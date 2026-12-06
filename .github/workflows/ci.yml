@@ -34,6 +34,12 @@ jobs:
         if: runner.os != 'Windows'
         run: sh native/build.sh
 
+      # Linux has no AAC decoder of its own; CueRoster converts .m4a with
+      # ffmpeg when it is installed, so install it to test that path.
+      - name: Install ffmpeg (Linux)
+        if: runner.os == 'Linux'
+        run: command -v ffmpeg || (sudo apt-get update && sudo apt-get install -y ffmpeg)
+
       - name: Restore
         run: dotnet restore CueRoster.slnx
 

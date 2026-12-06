@@ -1,6 +1,9 @@
 namespace CueRoster.Audio.Tests;
 
-/// <summary>Writes small, real audio files for tests, so no binary fixtures are needed in the repository.</summary>
+/// <summary>
+/// Writes small, real audio files for tests. Only AAC cannot be written here
+/// (it needs an encoder), so <c>Fixtures/tone.m4a</c> is the one binary fixture.
+/// </summary>
 internal static class TestSound
 {
     /// <summary>

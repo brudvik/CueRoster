@@ -12,8 +12,10 @@ namespace CueRoster.Desktop.Dialogs;
 /// <param name="owner">The window dialogs belong to.</param>
 public sealed class WindowInteraction(Window owner) : IUserInteraction
 {
-    // Formats miniaudio decodes without extra libraries.
-    private static readonly string[] AudioPatterns = ["*.mp3", "*.wav", "*.flac", "*.MP3", "*.WAV", "*.FLAC"];
+    // mp3, wav and flac are decoded by miniaudio; m4a and aac (AAC) by the
+    // operating system, or by ffmpeg on Linux.
+    private static readonly string[] AudioPatterns =
+        ["*.mp3", "*.wav", "*.flac", "*.m4a", "*.aac", "*.MP3", "*.WAV", "*.FLAC", "*.M4A", "*.AAC"];
 
     /// <inheritdoc />
     public Task<IReadOnlyList<string>?> PromptAsync(string title, params InputField[] fields) =>

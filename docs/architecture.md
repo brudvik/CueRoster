@@ -187,6 +187,16 @@ native/miniaudio/miniaudio.h    miniaudio 0.11.26 (public domain / MIT-0)
 - **Import.** `ImportAudio` copies a file into the media store and probes the
   stored copy's length, giving an `AudioAsset` to attach to an entry.
 
+### AAC (.m4a)
+
+miniaudio decodes mp3, wav and flac. AAC goes through the operating system:
+`native/cueroster_osdecode.c` uses Media Foundation on Windows and Audio
+Toolbox on macOS, decoding the whole file to 16-bit PCM and playing it from a
+memory buffer (`cra_sound_load` falls back to it when miniaudio cannot open a
+file; `cra_probe_length` likewise). Linux has no AAC decoder, so
+`FfmpegFallback` converts the file to a cached FLAC copy with ffmpeg, when
+installed, and retries. Event files always keep the original.
+
 ## The show
 
 `ShowPlayer` (Application/Playback) runs one zone's music. The program is

@@ -28,8 +28,11 @@ internal sealed class MiniaudioOutput(EngineHandle engine) : IAudioOutput
     {
         ArgumentException.ThrowIfNullOrWhiteSpace(path);
         ObjectDisposedException.ThrowIf(engine.IsClosed, this);
-        NativeMethods.Check(NativeMethods.SoundLoad(engine, path, out var sound), $"Loading '{Path.GetFileName(path)}'");
-        return new MiniaudioClip(new SoundHandle(sound));
+        return FfmpegFallback.Read(path, file =>
+        {
+            NativeMethods.Check(NativeMethods.SoundLoad(engine, file, out var sound), $"Loading '{Path.GetFileName(path)}'");
+            return new MiniaudioClip(new SoundHandle(sound));
+        });
     }
 
     /// <summary>Stops everything on this device and releases it.</summary>
