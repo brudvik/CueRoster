@@ -104,14 +104,22 @@ public sealed partial class MainWindow : Window
     }
 
     /// <summary>
-    /// F1 shows the keys; Ctrl+1 to Ctrl+9 play favorites. Favorites need Ctrl:
-    /// a stray digit must never fade a team's music out for break music.
+    /// F1 shows the keys; F5 switches between preparing and running the show
+    /// (the key that starts a slide show); Ctrl+1 to Ctrl+9 play favorites.
+    /// Favorites need Ctrl: a stray digit must never fade a team's music out
+    /// for break music.
     /// </summary>
     private static bool TryHandleOtherKeys(MainViewModel vm, KeyEventArgs e)
     {
         if (e.Key == Key.F1 && e.KeyModifiers == KeyModifiers.None)
         {
             vm.ShowShortcutsCommand.TryExecute();
+            return true;
+        }
+
+        if (e.Key == Key.F5 && e.KeyModifiers == KeyModifiers.None && vm.HasEvent)
+        {
+            (vm.Mode.IsShowMode ? vm.PrepareModeCommand : vm.ShowModeCommand).TryExecute();
             return true;
         }
 

@@ -33,7 +33,12 @@ public sealed partial class ProgramPage : UserControl
         }
     }
 
-    /// <summary>The entry of the line under the pointer, in the program or in the list of entries not in one.</summary>
-    private static Domain.EntryId? DropTarget(DragEventArgs e) =>
-        AudioDrop.Target<ProgramLineViewModel>(e)?.Entry ?? AudioDrop.Target<UnscheduledEntry>(e)?.Entry;
+    /// <summary>
+    /// The entry of the line under the pointer, in the program or in the list
+    /// of entries not in one. None while running the show, which never edits.
+    /// </summary>
+    private Domain.EntryId? DropTarget(DragEventArgs e) =>
+        ViewModel?.Mode.IsShowMode == true
+            ? null
+            : AudioDrop.Target<ProgramLineViewModel>(e)?.Entry ?? AudioDrop.Target<UnscheduledEntry>(e)?.Entry;
 }

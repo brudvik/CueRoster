@@ -1969,4 +1969,28 @@ No: each track waits for its own GO.</value>
   <data name="Sequence_HintSimple" xml:space="preserve">
     <value>Click the timeline to set the position. Changes are saved by themselves.</value>
   </data>
+  <data name="Mode_Prepare" xml:space="preserve">
+    <value>Prepare</value>
+  </data>
+  <data name="Mode_Show" xml:space="preserve">
+    <value>Run the show</value>
+  </data>
+  <data name="Tip_ModePrepare" xml:space="preserve">
+    <value>Every tool for setting up the event: teams, music, programs and settings.</value>
+  </data>
+  <data name="Tip_ModeShow" xml:space="preserve">
+    <value>Only what the show needs: the program of the floor this computer plays, the next team in large type, GO, the playback buttons and the favorites. Nothing can be edited by mistake.</value>
+  </data>
+  <data name="Show_Next" xml:space="preserve">
+    <value>NEXT</value>
+  </data>
+  <data name="Show_Now" xml:space="preserve">
+    <value>Now:</value>
+  </data>
+  <data name="Show_NoNext" xml:space="preserve">
+    <value>Nothing more in the program. Double-click a line to play it again.</value>
+  </data>
+  <data name="Keys_Mode" xml:space="preserve">
+    <value>Prepare or run the show</value>
+  </data>
 </root>

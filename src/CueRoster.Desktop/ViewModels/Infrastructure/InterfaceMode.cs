@@ -8,6 +8,7 @@ namespace CueRoster.Desktop.ViewModels.Infrastructure;
 public sealed class InterfaceMode : ViewModelBase
 {
     private bool _showAdvanced;
+    private bool _isShowMode;
 
     /// <summary>
     /// Gets or sets whether the advanced features are shown: show outputs,
@@ -19,4 +20,24 @@ public sealed class InterfaceMode : ViewModelBase
         get => _showAdvanced;
         set => SetProperty(ref _showAdvanced, value);
     }
+
+    /// <summary>
+    /// Gets or sets whether the window runs the show: the ribbon, the
+    /// navigation and everything that edits are hidden, leaving the program,
+    /// GO, the playback buttons and the favorites. Off means preparing.
+    /// </summary>
+    public bool IsShowMode
+    {
+        get => _isShowMode;
+        set
+        {
+            if (SetProperty(ref _isShowMode, value))
+            {
+                OnPropertyChanged(nameof(IsPrepareMode));
+            }
+        }
+    }
+
+    /// <summary>Gets whether the window is in the preparing mode, with every editing tool.</summary>
+    public bool IsPrepareMode => !_isShowMode;
 }

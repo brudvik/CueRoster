@@ -4,6 +4,8 @@
   icon. Each track has its own play button for playing it by hand. To the
   right, entries not yet in any program, ready to add. An entry without
   music has a button for adding it, and music files can be dropped on it.
+  Running the show adds the next team in large type on top and hides
+  everything that edits.
 -->
 <UserControl xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -25,8 +27,36 @@
         </StackPanel>
         <ctl:EmptyState DockPanel.Dock="Top" IsVisible="{Binding !HasZone}" Icon="{StaticResource Icon.Zone}"
                         Title="{loc:Localize Program_NoZoneTitle}" Text="{loc:Localize Program_NoZone}" Margin="0,40,0,0" />
-        <!-- An empty program shows the first steps rather than a bare "empty" -->
-        <views:GettingStartedPanel DockPanel.Dock="Top" IsVisible="{Binding IsEmpty}" Margin="0,8,0,0" />
+        <!-- An empty program shows the first steps rather than a bare "empty" (not while running the show) -->
+        <views:GettingStartedPanel DockPanel.Dock="Top" Margin="0,8,0,0">
+          <views:GettingStartedPanel.IsVisible>
+            <MultiBinding Converter="{x:Static BoolConverters.And}">
+              <Binding Path="IsEmpty" />
+              <Binding Path="Mode.IsPrepareMode" />
+            </MultiBinding>
+          </views:GettingStartedPanel.IsVisible>
+        </views:GettingStartedPanel>
+
+        <!-- Running the show: the next team large, and what plays now, readable from a step away -->
+        <Border DockPanel.Dock="Top" Classes="card" Margin="0,0,0,14" Padding="18,14" BorderThickness="2"
+                BorderBrush="{DynamicResource CueRoster.AccentBrush}" IsVisible="{Binding Mode.IsShowMode}">
+          <DockPanel>
+            <StackPanel DockPanel.Dock="Right" VerticalAlignment="Bottom" IsVisible="{Binding HasNextLine}" Margin="16,0,0,0">
+              <TextBlock Classes="muted" Text="{Binding NextLine.ClockText}" FontSize="16" HorizontalAlignment="Right" FontFeatures="+tnum" />
+              <TextBlock Classes="ink" Text="{Binding NextLine.DurationText}" FontSize="26" HorizontalAlignment="Right" FontFeatures="+tnum" />
+            </StackPanel>
+            <StackPanel Spacing="2">
+              <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasCurrentLine}" Margin="0,0,0,6">
+                <TextBlock Classes="muted" Text="{loc:Localize Show_Now}" />
+                <TextBlock Classes="ink" Text="{Binding CurrentLine.Title}" FontWeight="SemiBold" />
+              </StackPanel>
+              <TextBlock Text="{loc:Localize Show_Next}" FontWeight="SemiBold" Foreground="{DynamicResource CueRoster.AccentBrush}" />
+              <TextBlock Classes="ink" Text="{Binding NextLine.Title}" FontSize="34" FontWeight="Bold" TextWrapping="Wrap" IsVisible="{Binding HasNextLine}" />
+              <TextBlock Classes="muted" Text="{Binding NextLine.Subtitle}" FontSize="16" IsVisible="{Binding HasNextLine}" />
+              <TextBlock Classes="muted" Text="{loc:Localize Show_NoNext}" FontSize="16" IsVisible="{Binding !HasNextLine}" TextWrapping="Wrap" />
+            </StackPanel>
+          </DockPanel>
+        </Border>
 
         <ListBox ItemsSource="{Binding Lines}" SelectedItem="{Binding SelectedLine}" Background="Transparent"
                  DoubleTapped="OnLineDoubleTapped">
@@ -66,7 +96,8 @@
                   <StackPanel Orientation="Horizontal" Spacing="8" IsVisible="{Binding HasNoMusic}">
                     <TextBlock Text="{loc:Localize Program_NoMusic}" Classes="warning" FontSize="12" VerticalAlignment="Center" />
                     <Button Classes="fix" Content="{loc:Localize Cmd_AddMusic}" CommandParameter="{Binding Entry}"
-                            Command="{Binding $parent[UserControl].((vm:ProgramViewModel)DataContext).AddMusicCommand}" />
+                            Command="{Binding $parent[UserControl].((vm:ProgramViewModel)DataContext).AddMusicCommand}"
+                            IsVisible="{Binding $parent[UserControl].((vm:ProgramViewModel)DataContext).Mode.IsPrepareMode}" />
                   </StackPanel>
                   <ItemsControl ItemsSource="{Binding Tracks}" Margin="0,2,0,0">
                     <ItemsControl.ItemTemplate>
@@ -99,8 +130,14 @@
       </DockPanel>
     </Border>
 
-    <!-- Entries not in any program: only while there are some (nothing to tidy away otherwise) -->
-    <DockPanel Grid.Column="1" Margin="16,0,0,0" Width="260" IsVisible="{Binding !!Unscheduled.Count}">
+    <!-- Entries not in any program: only while there are some (nothing to tidy away otherwise), and only while preparing -->
+    <DockPanel Grid.Column="1" Margin="16,0,0,0" Width="260">
+      <DockPanel.IsVisible>
+        <MultiBinding Converter="{x:Static BoolConverters.And}">
+          <Binding Path="!!Unscheduled.Count" />
+          <Binding Path="Mode.IsPrepareMode" />
+        </MultiBinding>
+      </DockPanel.IsVisible>
       <TextBlock DockPanel.Dock="Top" Classes="section" Text="{loc:Localize Program_Unscheduled}" />
       <!-- Docked from the bottom up: "add all" sits under "add" -->
       <Button DockPanel.Dock="Bottom" Classes="add" Command="{Binding ScheduleAllCommand}" Margin="0,4,0,0"

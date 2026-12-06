@@ -244,6 +244,11 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
         }
 
         var open = _document.IsOpen;
+        if (!open)
+        {
+            Mode.IsShowMode = false; // the next event opens ready to prepare
+        }
+
         foreach (PageViewModel page in new PageViewModel[] { Navigation, Program, Teams, Favorites, ChangeLog, Check, Sequence, Playback })
         {
             await page.RefreshAsync(open).ConfigureAwait(true);

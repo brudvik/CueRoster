@@ -58,6 +58,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   show outputs set up keeps them in view after the update.
 - "Equal loudness (EBU R128)" is now "Play all music equally loud", with the
   details in its tooltip.
+- **Prepare** and **Run the show**: a switch at the top right (or F5).
+  Running the show hides the ribbon, the navigation and everything that
+  edits, shows the program of the zone this computer plays with the next
+  team in large type, and keeps GO, the playback buttons and the favorites.
 
 - The pause button shows play, and is called Resume on the ribbon, while
   the music is paused, so the operator sees how to go on.

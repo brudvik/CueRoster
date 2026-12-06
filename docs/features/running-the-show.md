@@ -8,6 +8,21 @@ have a key.
 
 ![Playing a sequence](../images/main-playing.png)
 
+## Run the show mode
+
+The switch at the top right of the window, or **F5**, changes from
+**Prepare** to **Run the show**. The ribbon, the navigation pane and every
+button that edits are hidden, so nothing can be changed by mistake. What is
+left:
+
+- the program of the zone this computer plays, with the **next** team in
+  large type on top, its planned time and length, and what plays now;
+- the right-hand panel: GO, the playback buttons, sound and the favorites.
+
+Double-clicking a line still makes it next for GO. Press **Prepare** (or
+F5) to go back. Closing the event goes back to Prepare, so the next event
+opens ready to set up.
+
 ## GO
 
 The big **GO** button (or the **space bar**) starts the next cue of the

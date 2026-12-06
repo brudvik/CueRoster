@@ -14,12 +14,28 @@
   <DockPanel>
     <!-- Frame with the File button and the tabs -->
     <Border DockPanel.Dock="Top" Background="{DynamicResource CueRoster.FrameBrush}" Padding="8,6,8,0">
+      <DockPanel>
+      <!-- Preparing or running the show; running hides the tabs and the ribbon -->
+      <Border DockPanel.Dock="Right" IsVisible="{Binding HasEvent}" VerticalAlignment="Center" Margin="0,0,0,6" Padding="2"
+              CornerRadius="8" BorderThickness="1" BorderBrush="{DynamicResource CueRoster.FrameMutedBrush}">
+        <StackPanel Orientation="Horizontal" Spacing="2">
+          <Button Theme="{StaticResource ModeSwitchButton}" Focusable="False" Classes.selected="{Binding Mode.IsPrepareMode}"
+                  Content="{loc:Localize Mode_Prepare}" Command="{Binding PrepareModeCommand}" ToolTip.Tip="{loc:Localize Tip_ModePrepare}" />
+          <Button Theme="{StaticResource ModeSwitchButton}" Focusable="False" Classes.selected="{Binding Mode.IsShowMode}"
+                  Content="{loc:Localize Mode_Show}" Command="{Binding ShowModeCommand}" ToolTip.Tip="{loc:Localize Tip_ModeShow}" />
+        </StackPanel>
+      </Border>
       <StackPanel Orientation="Horizontal" Spacing="2">
         <Button Content="{loc:Localize Tab_File}" Command="{Binding OpenBackstageCommand}"
                 Background="Transparent" Foreground="{DynamicResource CueRoster.FrameForegroundBrush}"
                 Padding="14,7" FontWeight="SemiBold" Margin="0,0,6,0" />
-        <ListBox SelectedIndex="{Binding RibbonTab}" ItemContainerTheme="{StaticResource RibbonTabItem}"
-                 Background="Transparent" IsVisible="{Binding HasEvent}">
+        <ListBox SelectedIndex="{Binding RibbonTab}" ItemContainerTheme="{StaticResource RibbonTabItem}" Background="Transparent">
+          <ListBox.IsVisible>
+            <MultiBinding Converter="{x:Static BoolConverters.And}">
+              <Binding Path="HasEvent" />
+              <Binding Path="Mode.IsPrepareMode" />
+            </MultiBinding>
+          </ListBox.IsVisible>
           <ListBox.ItemsPanel>
             <ItemsPanelTemplate>
               <StackPanel Orientation="Horizontal" Spacing="2" />
@@ -32,12 +48,19 @@
           <ListBoxItem Content="{loc:Localize Tab_View}" />
         </ListBox>
       </StackPanel>
+      </DockPanel>
     </Border>
 
     <!-- Ribbon body -->
     <!-- Without an event there is nothing to show: the start page has the way in -->
-    <Border Height="96" Background="{DynamicResource CueRoster.RibbonBrush}" Padding="6,0" IsVisible="{Binding HasEvent}"
+    <Border Height="96" Background="{DynamicResource CueRoster.RibbonBrush}" Padding="6,0"
             BorderBrush="{DynamicResource CueRoster.LineBrush}" BorderThickness="0,0,0,1">
+      <Border.IsVisible>
+        <MultiBinding Converter="{x:Static BoolConverters.And}">
+          <Binding Path="HasEvent" />
+          <Binding Path="Mode.IsPrepareMode" />
+        </MultiBinding>
+      </Border.IsVisible>
       <Panel IsVisible="{Binding HasEvent}">
         <!-- Home: the show -->
         <StackPanel Orientation="Horizontal"

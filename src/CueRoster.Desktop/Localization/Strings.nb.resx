@@ -1969,4 +1969,28 @@ Nei: hver låt venter på sitt eget GO.</value>
   <data name="Sequence_HintSimple" xml:space="preserve">
     <value>Klikk på tidslinjen for å sette posisjonen. Endringer lagres av seg selv.</value>
   </data>
+  <data name="Mode_Prepare" xml:space="preserve">
+    <value>Forberede</value>
+  </data>
+  <data name="Mode_Show" xml:space="preserve">
+    <value>Kjør show</value>
+  </data>
+  <data name="Tip_ModePrepare" xml:space="preserve">
+    <value>Alle verktøyene for å sette opp stevnet: lag, musikk, program og innstillinger.</value>
+  </data>
+  <data name="Tip_ModeShow" xml:space="preserve">
+    <value>Bare det showet trenger: programmet for gulvet denne PC-en spiller, neste lag i stor skrift, GO, avspillingsknappene og favorittene. Ingenting kan endres ved et uhell.</value>
+  </data>
+  <data name="Show_Next" xml:space="preserve">
+    <value>NESTE</value>
+  </data>
+  <data name="Show_Now" xml:space="preserve">
+    <value>Nå:</value>
+  </data>
+  <data name="Show_NoNext" xml:space="preserve">
+    <value>Ikke mer i programmet. Dobbeltklikk en linje for å spille den igjen.</value>
+  </data>
+  <data name="Keys_Mode" xml:space="preserve">
+    <value>Forberede eller kjør show</value>
+  </data>
 </root>

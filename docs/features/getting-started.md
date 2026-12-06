@@ -56,6 +56,9 @@ finds their way:
   standby ([running the show](running-the-show.md)).
 - The **status bar** tells you whether everything is saved, whether the
   setup is locked, the most useful keys and the version.
+- The switch at the top right chooses between **Prepare**, with every tool,
+  and **Run the show**, with only what the operator needs
+  ([running the show](running-the-show.md#run-the-show-mode)).
 
 ### The ribbon tabs
 
@@ -137,6 +140,7 @@ Press **F1** at any time for the overview. The most important keys:
 | Page Down / Page Up | GO and back from a presenter clicker (turn on in the settings) |
 | Ctrl+Z / Ctrl+Y | Undo / redo |
 | Ctrl+S | Save |
+| F5 | Switch between Prepare and Run the show |
 | F11 | Full screen on the hall screen |
 | Double-click | A program line: make it next for GO. A team, entry or track: edit it. |
 

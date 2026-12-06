@@ -58,7 +58,9 @@
     </StackPanel.Resources>
 
     <DockPanel>
-      <Button DockPanel.Dock="Right" Command="{Binding AddCommand}" Padding="6,2" ToolTip.Tip="{loc:Localize Cmd_AddFavorite}">
+      <!-- Adding favorites is preparation: hidden while running the show -->
+      <Button DockPanel.Dock="Right" Command="{Binding AddCommand}" Padding="6,2" ToolTip.Tip="{loc:Localize Cmd_AddFavorite}"
+              IsVisible="{Binding Mode.IsPrepareMode}">
         <Path Data="{StaticResource Icon.Add}" Width="12" Height="12" Stretch="Uniform" Fill="{DynamicResource CueRoster.InkBrush}" />
       </Button>
       <TextBlock Classes="section" Text="{loc:Localize Favorites_Event}" VerticalAlignment="Center" Margin="0" />
@@ -70,7 +72,7 @@
 
     <DockPanel Margin="0,8,0,0">
       <Button DockPanel.Dock="Right" Command="{Binding AddMachineCommand}" Padding="6,2"
-              ToolTip.Tip="{loc:Localize Cmd_AddMachineFavorite}">
+              ToolTip.Tip="{loc:Localize Cmd_AddMachineFavorite}" IsVisible="{Binding Mode.IsPrepareMode}">
         <Path Data="{StaticResource Icon.Add}" Width="12" Height="12" Stretch="Uniform" Fill="{DynamicResource CueRoster.InkBrush}" />
       </Button>
       <TextBlock Classes="section" Text="{loc:Localize Favorites_Machine}" VerticalAlignment="Center" Margin="0" />

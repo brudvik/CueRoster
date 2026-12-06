@@ -95,4 +95,29 @@
       <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
   </ControlTheme>
+
+  <!-- The Prepare / Run the show switch in the frame: two halves, the chosen one lit like a selected tab -->
+  <!-- The background is set on the template's own border: the app-wide Button style sets Background and would win -->
+  <ControlTheme x:Key="ModeSwitchButton" TargetType="Button">
+    <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameMutedBrush}" />
+    <Setter Property="Padding" Value="14,5" />
+    <Setter Property="Cursor" Value="Hand" />
+    <Setter Property="Template">
+      <ControlTemplate>
+        <Border Name="PART_Back" Background="Transparent" CornerRadius="6" Padding="{TemplateBinding Padding}">
+          <ContentPresenter Content="{TemplateBinding Content}" Foreground="{TemplateBinding Foreground}" />
+        </Border>
+      </ControlTemplate>
+    </Setter>
+    <Style Selector="^:pointerover">
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.FrameForegroundBrush}" />
+    </Style>
+    <Style Selector="^.selected">
+      <Setter Property="Foreground" Value="{DynamicResource CueRoster.AccentBrush}" />
+      <Setter Property="FontWeight" Value="SemiBold" />
+    </Style>
+    <Style Selector="^.selected /template/ Border#PART_Back">
+      <Setter Property="Background" Value="{DynamicResource CueRoster.RibbonBrush}" />
+    </Style>
+  </ControlTheme>
 </ResourceDictionary>

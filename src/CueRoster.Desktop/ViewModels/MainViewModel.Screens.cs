@@ -42,6 +42,7 @@ public sealed partial class MainViewModel
         new("Ctrl+Y", Localizer.Get("Cmd_Redo")),
         new(Localizer.Get("Keys_Other"), string.Empty, IsHeading: true),
         new("F1", Localizer.Get("Keys_Help")),
+        new("F5", Localizer.Get("Keys_Mode")),
         new("F11", Localizer.Get("Keys_HallFullScreen")),
         new(Localizer.Get("Keys_DoubleClick"), Localizer.Get("Keys_DoubleClickText")),
     ];

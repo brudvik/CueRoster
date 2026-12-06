@@ -2,7 +2,9 @@
   Main window, laid out like Microsoft Word so it feels familiar: the ribbon
   on top, the navigation pane on the left, the current page on a grey desk in
   the middle, the playback panel on the right and a status bar at the
-  bottom. The File page (backstage) covers everything when open.
+  bottom. The File page (backstage) covers everything when open. Running
+  the show hides the ribbon and the navigation, leaving the program and
+  the playback panel.
 
   All text comes from the resource files ({loc:Localize}) and all colours
   from Themes/BrandResources.axaml ({DynamicResource}), so the window works
@@ -57,7 +59,14 @@
       </Border>
 
       <!-- Navigation pane -->
-      <Border DockPanel.Dock="Left" Width="250" Classes="pane" BorderThickness="0,0,1,0" IsVisible="{Binding HasEvent}">
+      <!-- Hidden while running the show: the program shown is the zone this computer plays -->
+      <Border DockPanel.Dock="Left" Width="250" Classes="pane" BorderThickness="0,0,1,0">
+        <Border.IsVisible>
+          <MultiBinding Converter="{x:Static BoolConverters.And}">
+            <Binding Path="HasEvent" />
+            <Binding Path="Mode.IsPrepareMode" />
+          </MultiBinding>
+        </Border.IsVisible>
         <views:NavigationPane DataContext="{Binding Navigation}" />
       </Border>
 

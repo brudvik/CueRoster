@@ -170,6 +170,8 @@ public sealed partial class ProgramViewModel : PageViewModel
             line.IsCurrent = sameZone && line.Item == status.CurrentItem;
             line.SetNextTrack(line.IsNext ? status.NextTrackIndex : -1);
         }
+
+        UpdateShowLines();
     }
 
     private async Task LoadAsync()
