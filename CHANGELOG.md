@@ -376,6 +376,11 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
+- A sequence's fade in and the incoming track of a crossfade played silent:
+  the volume was set to zero and faded "to the volume", but the sound engine
+  multiplies the volume by the fade level. Fades now work on the fade level
+  alone (0 to 1), and each step of a curved fade names its own start, since
+  the engine applies a fade a moment later on its own thread.
 - Sound output names could carry the end of another device's name (after a
   hidden null character), so a chosen output was found only while the
   devices were listed in the same order. Names now end where they should,

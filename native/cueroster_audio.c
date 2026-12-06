@@ -259,11 +259,11 @@ CRA_API int cra_sound_set_volume(cra_sound* sound, float volume)
     return MA_SUCCESS;
 }
 
-/* Fades from the current volume to `volume` over `duration_ms`. */
-CRA_API int cra_sound_fade(cra_sound* sound, float volume, ma_uint64 duration_ms)
+/* Fades from `from` (the current fade level when negative) to `volume`; the level multiplies the volume. */
+CRA_API int cra_sound_fade(cra_sound* sound, float from, float volume, ma_uint64 duration_ms)
 {
     if (sound == NULL) return CRA_INVALID_ARGS;
-    ma_sound_set_fade_in_milliseconds(&sound->sound, -1.0f, volume, duration_ms);
+    ma_sound_set_fade_in_milliseconds(&sound->sound, from, volume, duration_ms);
     return MA_SUCCESS;
 }
 

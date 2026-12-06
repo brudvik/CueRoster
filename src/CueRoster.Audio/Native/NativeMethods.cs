@@ -74,7 +74,7 @@ internal static partial class NativeMethods
     public static partial int SoundSetVolume(SoundHandle sound, float volume);
 
     [LibraryImport(Library, EntryPoint = "cra_sound_fade")]
-    public static partial int SoundFade(SoundHandle sound, float volume, ulong durationMs);
+    public static partial int SoundFade(SoundHandle sound, float from, float volume, ulong durationMs);
 
     [LibraryImport(Library, EntryPoint = "cra_probe_length", StringMarshalling = StringMarshalling.Utf8)]
     public static partial int ProbeLength(string path, out ulong lengthMs);

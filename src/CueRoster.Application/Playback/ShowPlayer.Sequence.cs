@@ -78,9 +78,8 @@ public sealed partial class ShowPlayer
             return;
         }
 
-        var volume = VolumeFor(started.Asset);
-        started.Clip.SetVolume(0f);
-        Fade(started.Clip, 0f, volume, fade, sequence.Curve);
+        // The volume stays at the loudness level: the fade level (0 to 1) multiplies it.
+        Fade(started.Clip, 0f, 1f, fade, sequence.Curve);
     }
 
     /// <summary>
@@ -207,7 +206,7 @@ public sealed partial class ShowPlayer
         }
 
         _endFadeStarted = true;
-        Fade(playing.Clip, VolumeFor(playing.Asset), 0f, left, sequence.Curve);
+        Fade(playing.Clip, 1f, 0f, left, sequence.Curve);
         Emit(ShowSignalKind.FadeStarted, cue.Item, cue.Entry, cue.Track, duration: left);
         return true;
     }

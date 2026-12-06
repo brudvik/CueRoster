@@ -125,6 +125,19 @@ public sealed class SequencePlaybackTests
     }
 
     [Fact]
+    public async Task A_fade_in_leaves_the_volume_alone_and_fades_the_level_from_silence_to_full()
+    {
+        // Regression: the volume was set to 0 and faded "to the volume", but
+        // the engine multiplies volume and fade level, so the track stayed silent.
+        await SetUp((_, _) => EntrySequence.Straight with { FadeIn = TimeSpan.FromSeconds(2) });
+
+        await _host.Send(new Go());
+
+        var intro = _host.Sound.Playing;
+        Assert.Equal((1f, 0f, 1f), (intro.Volume, intro.FadeStart, intro.FadeTarget));
+    }
+
+    [Fact]
     public async Task The_first_track_fades_in_and_an_equal_power_crossfade_follows_a_curve()
     {
         await SetUp((_, show) => EntrySequence.Straight with
@@ -136,12 +149,13 @@ public sealed class SequencePlaybackTests
 
         await _host.Send(new Go());
         var intro = _host.Sound.Playing;
-        Assert.Equal(0f, intro.Volume);                    // starts silent ...
+        Assert.Equal(1f, intro.Volume);                    // the volume stays (the fade level multiplies it) ...
+        Assert.Equal(0f, intro.FadeStart);                 // ... the fade starts silent ...
         Assert.InRange(intro.FadeTarget!.Value, 0.01f, 0.1f);   // ... and rises along the curve (sin), first step small
 
         At(TimeSpan.FromSeconds(26));                      // the crossfade begins: 4 s before the end
         var show = _host.Sound.Live.Single(c => c != intro);
-        Assert.Equal(0f, show.Volume);
+        Assert.Equal((1f, 0f), (show.Volume, show.FadeStart));
         Wait(TimeSpan.FromSeconds(2));                     // halfway
         Assert.InRange(intro.FadeTarget!.Value, 0.65f, 0.75f);  // cos(45°) ≈ 0.71, not the linear 0.5
         Assert.InRange(show.FadeTarget!.Value, 0.65f, 0.75f);

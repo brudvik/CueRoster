@@ -106,10 +106,20 @@ public interface IAudioClip : IDisposable
     /// <param name="volume">The volume factor.</param>
     void SetVolume(float volume);
 
-    /// <summary>Changes the volume gradually, for example to fade out.</summary>
-    /// <param name="volume">The volume to end at; 0 is silent.</param>
+    /// <summary>
+    /// Changes the fade level gradually from where it is, for example to fade
+    /// out. The fade level (1 to start with) multiplies the volume, so fades
+    /// work from 0 to 1 whatever the volume set for loudness.
+    /// </summary>
+    /// <param name="volume">The fade level to end at; 0 is silent, 1 the full volume.</param>
     /// <param name="duration">How long the fade takes.</param>
     void FadeTo(float volume, TimeSpan duration);
+
+    /// <summary>Changes the fade level gradually from <paramref name="from"/>, for example 0 to fade in.</summary>
+    /// <param name="from">The fade level to start at, at once.</param>
+    /// <param name="volume">The fade level to end at.</param>
+    /// <param name="duration">How long the fade takes.</param>
+    void FadeFrom(float from, float volume, TimeSpan duration);
 }
 
 /// <summary>Thrown when an audio operation fails, for example an unreadable file or missing device.</summary>

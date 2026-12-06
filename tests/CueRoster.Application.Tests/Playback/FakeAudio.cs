@@ -94,6 +94,9 @@ internal sealed class FakeClip(string path) : IAudioClip
 
     public float? FadeTarget { get; private set; }
 
+    /// <summary>Where the last fade that set its own start began (as miniaudio, the level multiplies Volume).</summary>
+    public float? FadeStart { get; private set; }
+
     public bool Disposed { get; private set; }
 
     public void Play() => IsPlaying = true;
@@ -105,6 +108,8 @@ internal sealed class FakeClip(string path) : IAudioClip
     public void SetVolume(float volume) => Volume = volume;
 
     public void FadeTo(float volume, TimeSpan duration) => FadeTarget = volume;
+
+    public void FadeFrom(float from, float volume, TimeSpan duration) => (FadeStart, FadeTarget) = (from, volume);
 
     public void Dispose()
     {

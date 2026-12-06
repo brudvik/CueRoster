@@ -15,7 +15,16 @@ public sealed partial class ShowPlayer
         _curves.RemoveAll(c => ReferenceEquals(c.Clip, clip));
         if (curve == FadeCurve.Linear || duration <= PlaybackTicker.Interval)
         {
-            clip.FadeTo(to, duration > TimeSpan.Zero ? duration : TimeSpan.FromMilliseconds(1));
+            var length = duration > TimeSpan.Zero ? duration : TimeSpan.FromMilliseconds(1);
+            if (to > from)
+            {
+                clip.FadeFrom(from, to, length);   // a fade in starts at its own level, not where the last one ended
+            }
+            else
+            {
+                clip.FadeTo(to, length);           // a fade out goes on from where it is, without a jump
+            }
+
             return;
         }
 
@@ -44,15 +53,19 @@ public sealed partial class ShowPlayer
 
     private static void Step(CurvedFade fade, DateTimeOffset now)
     {
+        // Every step names its own start: miniaudio applies a fade on the audio
+        // thread, so "from where it is" could still mean before the last step.
         var step = PlaybackTicker.Interval;
-        var progress = Math.Min(1, (now - fade.Start + step) / fade.Duration);
-
-        // Equal power: the sum of the squares of two crossfading volumes stays 1.
-        var gain = fade.To < fade.From
-            ? fade.To + ((fade.From - fade.To) * Math.Cos(progress * Math.PI / 2))
-            : fade.From + ((fade.To - fade.From) * Math.Sin(progress * Math.PI / 2));
-        fade.Clip.FadeTo((float)gain, step);
+        var from = Gain(fade, Math.Min(1, (now - fade.Start) / fade.Duration));
+        var to = Gain(fade, Math.Min(1, (now - fade.Start + step) / fade.Duration));
+        fade.Clip.FadeFrom(from, to, step);
     }
+
+    /// <summary>The fade level at <paramref name="progress"/> (0–1). Equal power: the squares of two crossfading levels add up to 1.</summary>
+    private static float Gain(CurvedFade fade, double progress) =>
+        (float)(fade.To < fade.From
+            ? fade.To + ((fade.From - fade.To) * Math.Cos(progress * Math.PI / 2))
+            : fade.From + ((fade.To - fade.From) * Math.Sin(progress * Math.PI / 2)));
 
     private sealed record CurvedFade(IAudioClip Clip, float From, float To, DateTimeOffset Start, TimeSpan Duration);
 }

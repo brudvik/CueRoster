@@ -196,7 +196,7 @@ public sealed partial class ShowPlayer
         }
 
         // The clip keeps playing while it fades; Tick releases it afterwards.
-        Fade(playing.Clip, VolumeFor(playing.Asset), 0f, fade, curve);
+        Fade(playing.Clip, 1f, 0f, fade, curve);
         _fading.Add((playing.Clip, _clock.GetUtcNow() + fade));
     }
 

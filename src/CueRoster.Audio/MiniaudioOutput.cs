@@ -113,7 +113,11 @@ internal sealed class MiniaudioClip(SoundHandle sound) : IAudioClip
 
     /// <inheritdoc />
     public void FadeTo(float volume, TimeSpan duration) =>
-        NativeMethods.Check(NativeMethods.SoundFade(sound, Math.Max(0f, volume), ToMs(duration)), "Fading");
+        NativeMethods.Check(NativeMethods.SoundFade(sound, -1f, Math.Max(0f, volume), ToMs(duration)), "Fading");
+
+    /// <inheritdoc />
+    public void FadeFrom(float from, float volume, TimeSpan duration) =>
+        NativeMethods.Check(NativeMethods.SoundFade(sound, Math.Max(0f, from), Math.Max(0f, volume), ToMs(duration)), "Fading");
 
     /// <summary>Stops and releases the sound.</summary>
     public void Dispose() => sound.Dispose();
