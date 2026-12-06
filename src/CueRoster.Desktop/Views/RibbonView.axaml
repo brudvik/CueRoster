@@ -177,6 +177,8 @@
               <ctl:RibbonButton Icon="{StaticResource Icon.Print}" Label="{loc:Localize Cmd_PrintProgram}" Command="{Binding PrintProgramCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Mic}" Label="{loc:Localize Cmd_SpeakerScript}" Command="{Binding PrintSpeakerScriptCommand}"
                                 ToolTip.Tip="{loc:Localize Tip_SpeakerScript}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Clock}" Label="{loc:Localize Cmd_TimeReport}" Command="{Binding PrintTimeReportCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_TimeReport}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Log}" Label="{loc:Localize Cmd_ExportChangeLog}" Command="{Binding ExportChangeLogCommand}" />
             </StackPanel>
           </ctl:RibbonGroup>

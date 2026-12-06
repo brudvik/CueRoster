@@ -182,6 +182,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   a stereo level meter with peak hold; and a Sound section with master
   volume and a three-band equaliser with presets for common halls, saved on
   this computer.
+- Time report: how long every entry's music actually played, when it
+  started, its maximum time and any overrun, as PDF or CSV (File page and
+  View tab). Every played track is written to the change log as "Music
+  played", so the event file itself is the evidence, also after a crash.
 - Track editor: set start and end points by dragging handles on a large
   waveform (or typing times with tenths), listen from the start or to the
   last five seconds in the headphones, trim silence with one click, or use

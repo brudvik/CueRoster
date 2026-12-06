@@ -1084,4 +1084,31 @@ Trim the silence away? A little of it is kept.</value>
   <data name="Trim_WholeFile" xml:space="preserve">
     <value>Whole file</value>
   </data>
+  <data name="Cmd_TimeReport" xml:space="preserve">
+    <value>Time report</value>
+  </data>
+  <data name="Tip_TimeReport" xml:space="preserve">
+    <value>Saves how long every entry's music actually played in the zone shown, against its maximum time, as PDF or CSV.</value>
+  </data>
+  <data name="Report_TimeReport" xml:space="preserve">
+    <value>Time report</value>
+  </data>
+  <data name="Report_Started" xml:space="preserve">
+    <value>Started</value>
+  </data>
+  <data name="Report_Played" xml:space="preserve">
+    <value>Played</value>
+  </data>
+  <data name="Report_Over" xml:space="preserve">
+    <value>Over</value>
+  </data>
+  <data name="Report_NotPlayed" xml:space="preserve">
+    <value>not played</value>
+  </data>
+  <data name="Report_TimeReportNote" xml:space="preserve">
+    <value>Times as played by CueRoster, from the event's change log; a track played twice counts once (the last time).</value>
+  </data>
+  <data name="Action_TrackPlayed" xml:space="preserve">
+    <value>Music played</value>
+  </data>
 </root>

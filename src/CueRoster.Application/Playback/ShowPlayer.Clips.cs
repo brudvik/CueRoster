@@ -63,7 +63,7 @@ public sealed partial class ShowPlayer
             clip.SetVolume(VolumeFor(asset));
             clip.Play();
             _now = new NowPlaying(clip, PlaybackSource.Favorite, title, null, null, null, id,
-                TimeSpan.Zero, asset.Duration, TimeSpan.Zero, null, asset);
+                TimeSpan.Zero, asset.Duration, TimeSpan.Zero, null, asset, _clock.GetLocalNow());
         }
 
         RaiseStateChanged();
@@ -190,7 +190,7 @@ public sealed partial class ShowPlayer
             .Aggregate(TimeSpan.Zero, (sum, t) => sum + t.EffectiveDuration);
         var detail = entry.Tracks.Count > 1 ? $"{entry.Title} · {track.Title}" : entry.Title;
         _now = new NowPlaying(clip, source, evt.GetTeam(entry.TeamId).Name, detail, entry.Id, track.Id, null,
-            track.Start, track.End ?? track.Asset.Duration, offset, entry.MaxDuration, track.Asset);
+            track.Start, track.End ?? track.Asset.Duration, offset, entry.MaxDuration, track.Asset, _clock.GetLocalNow());
     }
 
     /// <summary>
@@ -216,6 +216,7 @@ public sealed partial class ShowPlayer
         }
 
         _now = null;
+        RecordPlayed(playing);
         if (fade <= TimeSpan.Zero || !playing.Clip.IsPlaying)
         {
             playing.Clip.Dispose();
@@ -257,5 +258,5 @@ public sealed partial class ShowPlayer
     private sealed record NowPlaying(
         IAudioClip Clip, PlaybackSource Source, string Title, string? Detail,
         EntryId? Entry, TrackId? Track, FavoriteId? Favorite,
-        TimeSpan Start, TimeSpan End, TimeSpan EntryOffset, TimeSpan? MaxDuration, AudioAsset Asset);
+        TimeSpan Start, TimeSpan End, TimeSpan EntryOffset, TimeSpan? MaxDuration, AudioAsset Asset, DateTimeOffset StartedAt);
 }
