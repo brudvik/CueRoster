@@ -15,6 +15,12 @@
     <PackageVersion Include="AvaloniaUI.DiagnosticsSupport" Version="2.2.3" />
   </ItemGroup>
 
+  <ItemGroup Label="Reports">
+    <!-- PDF output. Keep in step with the SkiaSharp version Avalonia uses. -->
+    <PackageVersion Include="SkiaSharp" Version="3.119.4" />
+    <PackageVersion Include="SkiaSharp.NativeAssets.Linux" Version="3.119.4" />
+  </ItemGroup>
+
   <ItemGroup Label="Installing and updating">
     <!-- Keep in step with the vpk tool in .config/dotnet-tools.json. -->
     <PackageVersion Include="Velopack" Version="1.2.161" />

@@ -27,15 +27,21 @@
                           Command="{Binding CloseBackstageCommand}" Margin="0,0,0,14" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.New}" Label="{loc:Localize Cmd_New}" Command="{Binding NewCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Open}" Label="{loc:Localize Cmd_Open}" Command="{Binding OpenCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Star}" Label="{loc:Localize Cmd_Demo}" Command="{Binding DemoCommand}"
+                          ToolTip.Tip="{loc:Localize Welcome_DemoHelp}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_Save}" Command="{Binding SaveCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_SaveAs}" Command="{Binding SaveAsCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_SaveZonePackage}" Command="{Binding SaveZonePackageCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Import}" Label="{loc:Localize Cmd_MergeZonePackage}" Command="{Binding MergeZonePackageCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Print}" Label="{loc:Localize Cmd_PrintProgram}" Command="{Binding PrintProgramCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Gavel}" Label="{loc:Localize Cmd_PrintJuryProgram}" Command="{Binding PrintJuryProgramCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Mic}" Label="{loc:Localize Cmd_SpeakerScript}" Command="{Binding PrintSpeakerScriptCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Stopwatch}" Label="{loc:Localize Cmd_TimeReport}" Command="{Binding PrintTimeReportCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Export}" Label="{loc:Localize Cmd_ExportChangeLog}" Command="{Binding ExportChangeLogCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Screen}" Label="{loc:Localize Cmd_HallScreen}" Command="{Binding OpenHallScreenCommand}" />
         <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Close}" Label="{loc:Localize Cmd_Close}" Command="{Binding CloseCommand}" />
+        <ctl:RibbonButton Classes="small" Icon="{StaticResource Icon.Info}" Label="{loc:Localize Cmd_About}" Command="{Binding ShowAboutCommand}"
+                          Margin="0,14,0,0" />
       </StackPanel>
     </Border>
 
@@ -131,6 +137,11 @@
             <Button Content="{loc:Localize Update_CheckNow}" Command="{Binding CheckNowCommand}" />
             <Button Content="{Binding ReadyText}" Command="{Binding RestartCommand}" IsVisible="{Binding IsReady}" Classes="accent" />
             <TextBlock Text="{Binding StatusText}" Classes="muted" VerticalAlignment="Center" TextWrapping="Wrap" IsVisible="{Binding !IsReady}" />
+          </StackPanel>
+          <!-- Names offered as the user types; they can be wiped from a shared computer -->
+          <StackPanel Spacing="4" Margin="200,0,0,0">
+            <Button Content="{loc:Localize Settings_ForgetNames}" Command="{Binding ForgetNamesCommand}" />
+            <TextBlock Classes="muted" Text="{loc:Localize Settings_NamesHint}" TextWrapping="Wrap" />
           </StackPanel>
         </StackPanel>
       </StackPanel>

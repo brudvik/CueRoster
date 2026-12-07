@@ -25,6 +25,15 @@ public sealed class InputFieldEditor(InputField field)
     /// <summary>Gets whether the field is a drop-down with suggestions rather than a plain text box.</summary>
     public bool HasSuggestions => Suggestions.Count > 0;
 
+    /// <summary>Gets the names offered as the user types.</summary>
+    public IReadOnlyList<string> Completions { get; } = field.Completions ?? [];
+
+    /// <summary>Gets whether the field completes names as the user types (and has no drop-down).</summary>
+    public bool HasCompletions => Completions.Count > 0 && !HasSuggestions;
+
+    /// <summary>Gets whether the field is a plain text box.</summary>
+    public bool IsPlain => !HasSuggestions && !HasCompletions;
+
     /// <summary>Gets or sets the text typed.</summary>
     public string Value { get; set; } = field.Value;
 }

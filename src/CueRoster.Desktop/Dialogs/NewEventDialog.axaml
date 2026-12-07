@@ -2,7 +2,9 @@
   Starts a new event in one step: its name, the day (so the schedule is only
   compared with the clock on that day), the hall and how many floors it has.
   The hall and "Floor 1..n" are made at once, so a first-time operator never
-  meets an empty navigation pane. Enter confirms, Escape cancels.
+  meets an empty navigation pane. Or it starts from an earlier event, whose
+  halls and floors (and, if wanted, teams and music) come along. Hall names
+  seen before are offered as the user types. Enter confirms, Escape cancels.
 -->
 <Window xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
@@ -25,12 +27,28 @@
       <TextBlock Classes="muted" Text="{loc:Localize NewEvent_DateHint}" TextWrapping="Wrap" />
     </StackPanel>
 
-    <StackPanel Spacing="4">
-      <TextBlock Classes="ink" Text="{loc:Localize NewEvent_Hall}" />
-      <TextBox x:Name="HallBox" />
+    <!-- Starting from an earlier event replaces the hall and floor fields below -->
+    <StackPanel Spacing="6">
+      <TextBlock Classes="ink" Text="{loc:Localize NewEvent_Template}" />
+      <DockPanel>
+        <Button DockPanel.Dock="Right" x:Name="ClearTemplateButton" Content="{loc:Localize NewEvent_TemplateClear}"
+                Click="OnClearTemplate" IsVisible="False" Margin="8,0,0,0" />
+        <Button DockPanel.Dock="Left" Content="{loc:Localize NewEvent_TemplateChoose}" Click="OnChooseTemplate" Margin="0,0,10,0" />
+        <TextBlock x:Name="TemplateText" Classes="muted" Text="{loc:Localize NewEvent_TemplateNone}" VerticalAlignment="Center"
+                   TextTrimming="CharacterEllipsis" />
+      </DockPanel>
+      <CheckBox x:Name="KeepTeamsBox" IsChecked="True" IsVisible="False">
+        <TextBlock Classes="ink" Text="{loc:Localize NewEvent_KeepTeams}" TextWrapping="Wrap" />
+      </CheckBox>
+      <TextBlock x:Name="TemplateHint" Classes="muted" Text="{loc:Localize NewEvent_TemplateHint}" TextWrapping="Wrap" IsVisible="False" />
     </StackPanel>
 
-    <StackPanel Spacing="4">
+    <StackPanel x:Name="HallPanel" Spacing="4">
+      <TextBlock Classes="ink" Text="{loc:Localize NewEvent_Hall}" />
+      <AutoCompleteBox x:Name="HallBox" FilterMode="Contains" MinimumPrefixLength="1" />
+    </StackPanel>
+
+    <StackPanel x:Name="FloorsPanel" Spacing="4">
       <TextBlock Classes="ink" Text="{loc:Localize NewEvent_Floors}" />
       <NumericUpDown x:Name="FloorsBox" Minimum="1" Maximum="12" Increment="1" Value="1" FormatString="0"
                      HorizontalAlignment="Left" MinWidth="120" />

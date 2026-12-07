@@ -1,4 +1,5 @@
 using CueRoster.Domain.Auditing;
+using CueRoster.Domain.Branding;
 using CueRoster.Domain.Music;
 using CueRoster.Domain.Scheduling;
 using CueRoster.Domain.Snapshots;
@@ -37,6 +38,11 @@ public sealed partial class CompetitionEvent
         evt.RestoreTeams(Stored(snapshot.Teams), ids);
         evt.RestoreRunOrders(Stored(snapshot.RunOrders), ids);
         evt.IsSetupLocked = snapshot.SetupLocked;
+        if (snapshot.Branding is { } branding)
+        {
+            evt.Logo = branding.LogoHash is { } hash ? new EventLogo(hash, branding.LogoFileName ?? "logo", branding.LogoAccent) : null;
+            evt.SetAccentColor(branding.Accent);
+        }
 
         foreach (var favorite in Stored(snapshot.Favorites))
         {

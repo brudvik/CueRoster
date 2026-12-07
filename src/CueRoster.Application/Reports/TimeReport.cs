@@ -35,6 +35,8 @@ public static class PlayedTrackLog
         }
     }
 
+    private const double MaxPlayedMs = 24 * 60 * 60 * 1000;
+
     /// <summary>Reads a played track from a log line.</summary>
     /// <param name="line">The line.</param>
     /// <returns>The track, or <see langword="null"/> for another action or a damaged line.</returns>
@@ -48,7 +50,9 @@ public static class PlayedTrackLog
 
         try
         {
-            return JsonSerializer.Deserialize<Record>(line.Details) is { } r && r.PlayedMs >= 0
+            // A track never plays for a day: a larger number is a damaged (or forged) line, and
+            // would overflow TimeSpan or the sums in the report.
+            return JsonSerializer.Deserialize<Record>(line.Details) is { } r && r.PlayedMs >= 0 && r.PlayedMs <= MaxPlayedMs
                 ? (new EntryId(r.Entry), new TrackId(r.Track), r.StartedAt, TimeSpan.FromMilliseconds(r.PlayedMs))
                 : null;
         }

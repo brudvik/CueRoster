@@ -22,6 +22,7 @@ namespace CueRoster.Domain.Snapshots;
 /// <param name="Favorites">The event favorites.</param>
 /// <param name="ChangeLog">The change log, oldest first.</param>
 /// <param name="SetupLocked">Whether the setup is locked for the show (missing in older files: unlocked).</param>
+/// <param name="Branding">The organiser's logo and colour (missing in older files: none).</param>
 public sealed record EventSnapshot(
     int FormatVersion,
     Guid Id,
@@ -32,11 +33,19 @@ public sealed record EventSnapshot(
     IReadOnlyList<RunOrderSnapshot> RunOrders,
     IReadOnlyList<FavoriteSnapshot> Favorites,
     IReadOnlyList<ChangeLogEntrySnapshot> ChangeLog,
-    bool SetupLocked = false)
+    bool SetupLocked = false,
+    BrandingSnapshot? Branding = null)
 {
     /// <summary>The format version written by this version of CueRoster.</summary>
     public const int CurrentFormatVersion = 1;
 }
+
+/// <summary>The organiser's logo and colour as plain data.</summary>
+/// <param name="LogoHash">The SHA-256 of the logo picture, if there is a logo.</param>
+/// <param name="LogoFileName">The logo's original file name.</param>
+/// <param name="LogoAccent">The colour picked from the logo, if it has one.</param>
+/// <param name="Accent">The colour chosen for the event, if any.</param>
+public sealed record BrandingSnapshot(string? LogoHash, string? LogoFileName, string? LogoAccent, string? Accent);
 
 /// <summary>A hall as plain data.</summary>
 /// <param name="Id">The hall identifier.</param>

@@ -19,9 +19,20 @@ CueRoster includes or uses the following third-party software.
 - Licence: MIT, Copyright (c) 2020 Microsoft Corporation
 - Used for: the icons in the ribbon, lists and dialogs
 
+## Inter
+
+- Source: <https://github.com/rsms/inter> (release 4.1)
+- Location: `src/CueRoster.Infrastructure/Reports/Fonts/`, cut down to Latin
+  letters and punctuation (see the `README.md` there)
+- Licence: SIL Open Font License 1.1, Copyright (c) 2016 The Inter Project
+  Authors; see `src/CueRoster.Infrastructure/Reports/Fonts/OFL.txt`
+- Used for: the text of the printed reports (PDF)
+
 ## NuGet packages
 
-Avalonia (MIT), Microsoft.Extensions.DependencyInjection (MIT), Velopack
+Avalonia (MIT), Microsoft.Extensions.DependencyInjection (MIT), SkiaSharp
+(MIT, drawing the PDF reports and reading logos;
+<https://github.com/mono/SkiaSharp>), Velopack
 (MIT, installing and updating; <https://github.com/velopack/velopack>) and the test
 packages listed in `Directory.Packages.props`, each under its own licence as
 published on nuget.org.

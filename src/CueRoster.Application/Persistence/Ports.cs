@@ -62,7 +62,8 @@ public interface IEventDocumentStore
 /// Content hashes of music the event refers to but this computer does not have.
 /// The document is saved without them; validation shows the affected tracks.
 /// </param>
-public sealed record SaveResult(string Path, IReadOnlyList<string> MissingAudio);
+/// <param name="Size">The size of the saved file in bytes, music included.</param>
+public sealed record SaveResult(string Path, IReadOnlyList<string> MissingAudio, long Size);
 
 /// <summary>Thrown when a file cannot be opened as a CueRoster document.</summary>
 public sealed class EventDocumentException : Exception

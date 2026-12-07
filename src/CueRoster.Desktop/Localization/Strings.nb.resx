@@ -230,7 +230,7 @@
     <value>Forhåndslytt</value>
   </data>
   <data name="Cmd_PrintProgram" xml:space="preserve">
-    <value>Skriv ut program</value>
+    <value>Program for publikum</value>
   </data>
   <data name="Cmd_Redo" xml:space="preserve">
     <value>Gjør om</value>
@@ -599,9 +599,6 @@ Ja åpner det med de ulagrede endringene, på samme linje i programmet. Nei kast
   </data>
   <data name="Report_Entry" xml:space="preserve">
     <value>Øvelse</value>
-  </data>
-  <data name="Report_Footer" xml:space="preserve">
-    <value>Skrevet ut {0} · CueRoster</value>
   </data>
   <data name="Report_MaxTime" xml:space="preserve">
     <value>Maks tid</value>
@@ -1091,10 +1088,10 @@ Vil du fjerne stillheten? Litt av den beholdes.</value>
     <value>Over</value>
   </data>
   <data name="Report_NotPlayed" xml:space="preserve">
-    <value>ikke spilt</value>
+    <value>Ikke spilt</value>
   </data>
   <data name="Report_TimeReportNote" xml:space="preserve">
-    <value>Tider slik CueRoster spilte dem, fra stevnets endringslogg; en låt som er spilt to ganger teller én gang (den siste).</value>
+    <value>Tidene er hentet fra stevnets endringslogg og viser når musikken faktisk startet og stoppet, målt på maskinen som spilte gulvet. En låt som er spilt to ganger teller én gang (den siste).</value>
   </data>
   <data name="Action_TrackPlayed" xml:space="preserve">
     <value>Musikk spilt</value>
@@ -1992,5 +1989,293 @@ Nei: hver låt venter på sitt eget GO.</value>
   </data>
   <data name="Keys_Mode" xml:space="preserve">
     <value>Forberede eller kjør show</value>
+  </data>
+  <data name="Tip_PrintProgram" xml:space="preserve">
+    <value>Lagrer programmet for gulvet som vises som PDF til å dele ut: når hvert lag er på, med stevnets logo.</value>
+  </data>
+  <data name="Cmd_PrintJuryProgram" xml:space="preserve">
+    <value>Program for jury</value>
+  </data>
+  <data name="Tip_PrintJuryProgram" xml:space="preserve">
+    <value>Lagrer programmet for gulvet som vises som PDF til juryen, med makstider og for lang musikk markert.</value>
+  </data>
+  <data name="Cmd_EventLook" xml:space="preserve">
+    <value>Logo og farge</value>
+  </data>
+  <data name="Tip_EventLook" xml:space="preserve">
+    <value>Arrangørens logo og farge på utskrevet program, speakermanus og tidsrapport.</value>
+  </data>
+  <data name="Report_JuryProgram" xml:space="preserve">
+    <value>Juryprogram</value>
+  </data>
+  <data name="Report_MadeWith" xml:space="preserve">
+    <value>Laget med</value>
+  </data>
+  <data name="Report_Printed" xml:space="preserve">
+    <value>Skrevet ut {0}</value>
+  </data>
+  <data name="Report_Page" xml:space="preserve">
+    <value>Side {0} av {1}</value>
+  </data>
+  <data name="Report_Clock" xml:space="preserve">
+    <value>Kl.</value>
+  </data>
+  <data name="Report_TeamAndClub" xml:space="preserve">
+    <value>Lag og klubb</value>
+  </data>
+  <data name="Report_TeamAndEntry" xml:space="preserve">
+    <value>Lag og øvelse</value>
+  </data>
+  <data name="Report_StatEntries" xml:space="preserve">
+    <value>Øvelser</value>
+  </data>
+  <data name="Report_StatStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Report_StatBreak" xml:space="preserve">
+    <value>Pause</value>
+  </data>
+  <data name="Report_StatBreaks" xml:space="preserve">
+    <value>Pauser</value>
+  </data>
+  <data name="Report_StatEnd" xml:space="preserve">
+    <value>Ferdig ca.</value>
+  </data>
+  <data name="Report_LegendOverrun" xml:space="preserve">
+    <value>Musikken er lengre enn makstiden for øvelsen.</value>
+  </data>
+  <data name="Report_Number" xml:space="preserve">
+    <value>Nr. {0}</value>
+  </data>
+  <data name="Report_NextPage" xml:space="preserve">
+    <value>Neste side: {0}</value>
+  </data>
+  <data name="Report_Announced" xml:space="preserve">
+    <value>= annonsert</value>
+  </data>
+  <data name="Report_ScriptSummary" xml:space="preserve">
+    <value>{0} · {1} kl. {2}</value>
+  </data>
+  <data name="Report_AfterBreak" xml:space="preserve">
+    <value>Neste etter pausen: {0}</value>
+  </data>
+  <data name="Report_StatPlayed" xml:space="preserve">
+    <value>Spilt</value>
+  </data>
+  <data name="Report_PlayedOf" xml:space="preserve">
+    <value>{0} av {1}</value>
+  </data>
+  <data name="Report_StatOver" xml:space="preserve">
+    <value>Over makstid</value>
+  </data>
+  <data name="Report_StatFirstStart" xml:space="preserve">
+    <value>Første start</value>
+  </data>
+  <data name="Report_StatLastStop" xml:space="preserve">
+    <value>Siste stopp</value>
+  </data>
+  <data name="Report_SignSound" xml:space="preserve">
+    <value>Lydansvarlig</value>
+  </data>
+  <data name="Report_SignJury" xml:space="preserve">
+    <value>Juryleder / teknisk delegat</value>
+  </data>
+  <data name="Look_Title" xml:space="preserve">
+    <value>Logo og farge</value>
+  </data>
+  <data name="Look_Intro" xml:space="preserve">
+    <value>Programmet, speakermanuset og tidsrapporten skrives ut med arrangørens logo og farge. Uten logo skrives CueRoster-logoen ut.</value>
+  </data>
+  <data name="Look_Logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Look_ChooseLogo" xml:space="preserve">
+    <value>Velg logo …</value>
+  </data>
+  <data name="Look_RemoveLogo" xml:space="preserve">
+    <value>Fjern logo</value>
+  </data>
+  <data name="Look_NoLogo" xml:space="preserve">
+    <value>Ingen logo: CueRoster-logoen skrives ut.</value>
+  </data>
+  <data name="Look_Color" xml:space="preserve">
+    <value>Farge</value>
+  </data>
+  <data name="Look_FromLogo" xml:space="preserve">
+    <value>Fra logoen ({0})</value>
+  </data>
+  <data name="Look_LogoWithoutColor" xml:space="preserve">
+    <value>Fra logoen (den har ingen tydelig farge: CueRoster-blå)</value>
+  </data>
+  <data name="Look_DefaultColor" xml:space="preserve">
+    <value>Automatisk (CueRoster-blå til en logo er lagt til)</value>
+  </data>
+  <data name="Look_OwnColor" xml:space="preserve">
+    <value>Eller velg en farge for dette stevnet:</value>
+  </data>
+  <data name="Look_UseColor" xml:space="preserve">
+    <value>Bruk farge</value>
+  </data>
+  <data name="Look_SampleKicker" xml:space="preserve">
+    <value>PROGRAM · GULV A</value>
+  </data>
+  <data name="Look_SampleTitle" xml:space="preserve">
+    <value>Vårmesterskapet</value>
+  </data>
+  <data name="Look_SampleSubtitle" xml:space="preserve">
+    <value>Lørdag 24. april · Hall 1</value>
+  </data>
+  <data name="File_TypePicture" xml:space="preserve">
+    <value>Bilder</value>
+  </data>
+  <data name="Error_InvalidImage" xml:space="preserve">
+    <value>Bildet kan ikke brukes som logo. Bruk en PNG-, JPEG- eller WebP-fil på høyst 10 MB og 8000 piksler på hver side.</value>
+  </data>
+  <data name="Error_InvalidColor" xml:space="preserve">
+    <value>Skriv fargen som seks heksadesimale sifre, for eksempel #1425D4.</value>
+  </data>
+  <data name="Cmd_About" xml:space="preserve">
+    <value>Om CueRoster</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>Om CueRoster</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Versjon {0}</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Organiser og spill av konkurransemusikk for drill, dans og andre oppvisningsidretter. Skrivebordsapp med åpen kildekode (.NET 10, Avalonia) for Windows, Linux og macOS.</value>
+  </data>
+  <data name="About_MadeBy" xml:space="preserve">
+    <value>Laget av</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>E-post</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Kildekode</value>
+  </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>Lisens</value>
+  </data>
+  <data name="About_LicenceText" xml:space="preserve">
+    <value>MIT: fri til å bruke, endre og dele</value>
+  </data>
+  <data name="About_BuiltWith" xml:space="preserve">
+    <value>Bygget med</value>
+  </data>
+  <data name="About_BuiltWithText" xml:space="preserve">
+    <value>Avalonia, miniaudio, SkiaSharp, Velopack, fonten Inter og Fluent UI System Icons.</value>
+  </data>
+  <data name="About_Notices" xml:space="preserve">
+    <value>Tredjepartslisenser</value>
+  </data>
+  <data name="About_CopyInfo" xml:space="preserve">
+    <value>Kopier systeminfo</value>
+  </data>
+  <data name="About_CopyInfoTip" xml:space="preserve">
+    <value>Kopierer versjon, operativsystem og .NET-versjon, til å lime inn i en feilmelding.</value>
+  </data>
+  <data name="About_Copied" xml:space="preserve">
+    <value>Kopiert</value>
+  </data>
+  <data name="Status_SavedSize" xml:space="preserve">
+    <value>Alle endringer er lagret ({0})</value>
+  </data>
+  <data name="File_Size" xml:space="preserve">
+    <value>Filen er på {0}, med musikken.</value>
+  </data>
+  <data name="NewEvent_Template" xml:space="preserve">
+    <value>Start fra et tidligere stevne (valgfritt)</value>
+  </data>
+  <data name="NewEvent_TemplateChoose" xml:space="preserve">
+    <value>Velg stevne …</value>
+  </data>
+  <data name="NewEvent_TemplateClear" xml:space="preserve">
+    <value>Start tomt</value>
+  </data>
+  <data name="NewEvent_TemplateNone" xml:space="preserve">
+    <value>Ingen: start med et tomt stevne</value>
+  </data>
+  <data name="NewEvent_KeepTeams" xml:space="preserve">
+    <value>Behold lagene, øvelsene og musikken</value>
+  </data>
+  <data name="NewEvent_TemplateHint" xml:space="preserve">
+    <value>Hallene, gulvene, favorittene, logoen og fargen blir med. Endringsloggen og låsingen av oppsettet starter tomme, og den tidligere filen endres ikke.</value>
+  </data>
+  <data name="Settings_ForgetNames" xml:space="preserve">
+    <value>Glem huskede navn</value>
+  </data>
+  <data name="Settings_NamesHint" xml:space="preserve">
+    <value>Navn på lag, klubber, haller og klasser fra stevner som er åpnet eller lagret på denne maskinen, foreslås mens du skriver. De blir på denne maskinen.</value>
+  </data>
+  <data name="Settings_NamesForgotten" xml:space="preserve">
+    <value>De huskede navnene er glemt.</value>
+  </data>
+  <data name="Cmd_MergeZonePackage" xml:space="preserve">
+    <value>Hent tilbake sonepakke</value>
+  </data>
+  <data name="Tip_MergeZonePackage" xml:space="preserve">
+    <value>Henter endringsloggen fra en returnert sonepakke inn i dette stevnet, så tidsrapporten og loggen dekker alle gulv. Programmet endres ikke.</value>
+  </data>
+  <data name="ZonePackage_Merged" xml:space="preserve">
+    <value>{0} nye linjer fra {1} er lagt til i endringsloggen. Tidsrapporten tar dem nå med. Endringer i programmet som ble gjort i pakken står i loggen, men kopieres ikke.</value>
+  </data>
+  <data name="ZonePackage_NothingNew" xml:space="preserve">
+    <value>Ingenting nytt: endringsloggen har allerede alt fra {0}.</value>
+  </data>
+  <data name="Error_OtherEvent" xml:space="preserve">
+    <value>Denne filen hører til et annet stevne, så endringene kan ikke hentes inn i dette.</value>
+  </data>
+  <data name="Cmd_Demo" xml:space="preserve">
+    <value>Prøv demostevnet</value>
+  </data>
+  <data name="Welcome_DemoHelp" xml:space="preserve">
+    <value>Et oppdiktet mesterskap med musikk laget på stedet: prøv GO, pauser og rapporter før du legger inn egne lag.</value>
+  </data>
+  <data name="Demo_EventName" xml:space="preserve">
+    <value>Vårmesterskapet 2027 (demo)</value>
+  </data>
+  <data name="Demo_Hall" xml:space="preserve">
+    <value>Elvebyen Arena</value>
+  </data>
+  <data name="Demo_Senior" xml:space="preserve">
+    <value>Seniorlag</value>
+  </data>
+  <data name="Demo_Junior" xml:space="preserve">
+    <value>Juniorlag</value>
+  </data>
+  <data name="Demo_Solo" xml:space="preserve">
+    <value>Solo</value>
+  </data>
+  <data name="Demo_Mini" xml:space="preserve">
+    <value>Mini</value>
+  </data>
+  <data name="Demo_Break" xml:space="preserve">
+    <value>Lunsjpause</value>
+  </data>
+  <data name="Demo_Text1" xml:space="preserve">
+    <value>Tredobbelte mestere, tilbake med et helt nytt show.</value>
+  </data>
+  <data name="Demo_Text2" xml:space="preserve">
+    <value>Fjorårets sølvvinnere har trent to ganger i uka hele vinteren.</value>
+  </data>
+  <data name="Demo_Text3" xml:space="preserve">
+    <value>Deres første mesterskap siden klubben startet opp igjen i fjor.</value>
+  </data>
+  <data name="Action_SetEventLogo" xml:space="preserve">
+    <value>Logoen ble endret</value>
+  </data>
+  <data name="Action_SetEventAccent" xml:space="preserve">
+    <value>Rapportfargen ble endret</value>
+  </data>
+  <data name="Action_MergeZonePackage" xml:space="preserve">
+    <value>Sonepakke hentet tilbake</value>
+  </data>
+  <data name="Action_CreateEventFrom" xml:space="preserve">
+    <value>Stevnet ble laget fra et tidligere stevne</value>
+  </data>
+  <data name="Look_LogoMissing" xml:space="preserve">
+    <value>{0} finnes ikke på denne maskinen, så CueRosters logo skrives ut. Velg den på nytt eller fjern den.</value>
   </data>
 </root>

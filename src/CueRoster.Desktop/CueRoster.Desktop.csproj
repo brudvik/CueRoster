@@ -15,6 +15,9 @@
   <ItemGroup>
     <!-- The window icon comes from the shared brand assets, not a copy. -->
     <AvaloniaResource Include="..\..\assets\ico\cueroster-mark-light.ico" Link="Assets\cueroster.ico" />
+    <!-- The wordmark for light backgrounds (the print preview) and the mark (the About dialog). -->
+    <AvaloniaResource Include="..\..\assets\png\cueroster-logo-light-600.png" Link="Assets\cueroster-logo-light.png" />
+    <AvaloniaResource Include="..\..\assets\png\cueroster-mark-light-128.png" Link="Assets\cueroster-mark.png" />
   </ItemGroup>
 
   <ItemGroup>

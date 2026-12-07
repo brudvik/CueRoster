@@ -230,7 +230,7 @@
     <value>Preview</value>
   </data>
   <data name="Cmd_PrintProgram" xml:space="preserve">
-    <value>Print program</value>
+    <value>Program for audience</value>
   </data>
   <data name="Cmd_Redo" xml:space="preserve">
     <value>Redo</value>
@@ -599,9 +599,6 @@ Yes opens it with the unsaved changes, standing on the same program line. No thr
   </data>
   <data name="Report_Entry" xml:space="preserve">
     <value>Entry</value>
-  </data>
-  <data name="Report_Footer" xml:space="preserve">
-    <value>Printed {0} · CueRoster</value>
   </data>
   <data name="Report_MaxTime" xml:space="preserve">
     <value>Max time</value>
@@ -1091,10 +1088,10 @@ Trim the silence away? A little of it is kept.</value>
     <value>Over</value>
   </data>
   <data name="Report_NotPlayed" xml:space="preserve">
-    <value>not played</value>
+    <value>Not played</value>
   </data>
   <data name="Report_TimeReportNote" xml:space="preserve">
-    <value>Times as played by CueRoster, from the event's change log; a track played twice counts once (the last time).</value>
+    <value>Times are taken from the event's change log and show when the music actually started and stopped, measured on the computer that played the zone. A track played twice counts once (the last time).</value>
   </data>
   <data name="Action_TrackPlayed" xml:space="preserve">
     <value>Music played</value>
@@ -1992,5 +1989,293 @@ No: each track waits for its own GO.</value>
   </data>
   <data name="Keys_Mode" xml:space="preserve">
     <value>Prepare or run the show</value>
+  </data>
+  <data name="Tip_PrintProgram" xml:space="preserve">
+    <value>Saves the program of the zone shown as a PDF to hand out: when each team is on, with the event's logo.</value>
+  </data>
+  <data name="Cmd_PrintJuryProgram" xml:space="preserve">
+    <value>Program for judges</value>
+  </data>
+  <data name="Tip_PrintJuryProgram" xml:space="preserve">
+    <value>Saves the program of the zone shown as a PDF for the judges, with maximum times and music that is too long marked.</value>
+  </data>
+  <data name="Cmd_EventLook" xml:space="preserve">
+    <value>Logo and colour</value>
+  </data>
+  <data name="Tip_EventLook" xml:space="preserve">
+    <value>The organiser's logo and colour on the printed program, speaker's script and time report.</value>
+  </data>
+  <data name="Report_JuryProgram" xml:space="preserve">
+    <value>Jury program</value>
+  </data>
+  <data name="Report_MadeWith" xml:space="preserve">
+    <value>Made with</value>
+  </data>
+  <data name="Report_Printed" xml:space="preserve">
+    <value>Printed {0}</value>
+  </data>
+  <data name="Report_Page" xml:space="preserve">
+    <value>Page {0} of {1}</value>
+  </data>
+  <data name="Report_Clock" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Report_TeamAndClub" xml:space="preserve">
+    <value>Team and club</value>
+  </data>
+  <data name="Report_TeamAndEntry" xml:space="preserve">
+    <value>Team and entry</value>
+  </data>
+  <data name="Report_StatEntries" xml:space="preserve">
+    <value>Entries</value>
+  </data>
+  <data name="Report_StatStart" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="Report_StatBreak" xml:space="preserve">
+    <value>Break</value>
+  </data>
+  <data name="Report_StatBreaks" xml:space="preserve">
+    <value>Breaks</value>
+  </data>
+  <data name="Report_StatEnd" xml:space="preserve">
+    <value>Ends about</value>
+  </data>
+  <data name="Report_LegendOverrun" xml:space="preserve">
+    <value>The music is longer than the entry's maximum time.</value>
+  </data>
+  <data name="Report_Number" xml:space="preserve">
+    <value>No. {0}</value>
+  </data>
+  <data name="Report_NextPage" xml:space="preserve">
+    <value>Next page: {0}</value>
+  </data>
+  <data name="Report_Announced" xml:space="preserve">
+    <value>= announced</value>
+  </data>
+  <data name="Report_ScriptSummary" xml:space="preserve">
+    <value>{0} · {1} at {2}</value>
+  </data>
+  <data name="Report_AfterBreak" xml:space="preserve">
+    <value>Next after the break: {0}</value>
+  </data>
+  <data name="Report_StatPlayed" xml:space="preserve">
+    <value>Played</value>
+  </data>
+  <data name="Report_PlayedOf" xml:space="preserve">
+    <value>{0} of {1}</value>
+  </data>
+  <data name="Report_StatOver" xml:space="preserve">
+    <value>Over max time</value>
+  </data>
+  <data name="Report_StatFirstStart" xml:space="preserve">
+    <value>First start</value>
+  </data>
+  <data name="Report_StatLastStop" xml:space="preserve">
+    <value>Last stop</value>
+  </data>
+  <data name="Report_SignSound" xml:space="preserve">
+    <value>Sound operator</value>
+  </data>
+  <data name="Report_SignJury" xml:space="preserve">
+    <value>Head judge / technical delegate</value>
+  </data>
+  <data name="Look_Title" xml:space="preserve">
+    <value>Logo and colour</value>
+  </data>
+  <data name="Look_Intro" xml:space="preserve">
+    <value>The program, the speaker's script and the time report are printed with the organiser's logo and colour. Without a logo, CueRoster's is printed.</value>
+  </data>
+  <data name="Look_Logo" xml:space="preserve">
+    <value>Logo</value>
+  </data>
+  <data name="Look_ChooseLogo" xml:space="preserve">
+    <value>Choose logo…</value>
+  </data>
+  <data name="Look_RemoveLogo" xml:space="preserve">
+    <value>Remove logo</value>
+  </data>
+  <data name="Look_NoLogo" xml:space="preserve">
+    <value>No logo: CueRoster's logo is printed.</value>
+  </data>
+  <data name="Look_Color" xml:space="preserve">
+    <value>Colour</value>
+  </data>
+  <data name="Look_FromLogo" xml:space="preserve">
+    <value>From the logo ({0})</value>
+  </data>
+  <data name="Look_LogoWithoutColor" xml:space="preserve">
+    <value>From the logo (it has no clear colour: CueRoster blue)</value>
+  </data>
+  <data name="Look_DefaultColor" xml:space="preserve">
+    <value>Automatic (CueRoster blue until a logo is added)</value>
+  </data>
+  <data name="Look_OwnColor" xml:space="preserve">
+    <value>Or choose a colour for this event:</value>
+  </data>
+  <data name="Look_UseColor" xml:space="preserve">
+    <value>Use colour</value>
+  </data>
+  <data name="Look_SampleKicker" xml:space="preserve">
+    <value>PROGRAM · FLOOR A</value>
+  </data>
+  <data name="Look_SampleTitle" xml:space="preserve">
+    <value>Spring Championship</value>
+  </data>
+  <data name="Look_SampleSubtitle" xml:space="preserve">
+    <value>Saturday 24 April · Hall 1</value>
+  </data>
+  <data name="File_TypePicture" xml:space="preserve">
+    <value>Pictures</value>
+  </data>
+  <data name="Error_InvalidImage" xml:space="preserve">
+    <value>The picture cannot be used as a logo. Use a PNG, JPEG or WebP file of at most 10 MB and 8000 pixels on a side.</value>
+  </data>
+  <data name="Error_InvalidColor" xml:space="preserve">
+    <value>Write the colour as six hexadecimal digits, such as #1425D4.</value>
+  </data>
+  <data name="Cmd_About" xml:space="preserve">
+    <value>About CueRoster</value>
+  </data>
+  <data name="About_Title" xml:space="preserve">
+    <value>About CueRoster</value>
+  </data>
+  <data name="About_Version" xml:space="preserve">
+    <value>Version {0}</value>
+  </data>
+  <data name="About_Description" xml:space="preserve">
+    <value>Organise and play competition music for drill, dance and other performance sports. Open source desktop app (.NET 10, Avalonia) for Windows, Linux and macOS.</value>
+  </data>
+  <data name="About_MadeBy" xml:space="preserve">
+    <value>Made by</value>
+  </data>
+  <data name="About_Contact" xml:space="preserve">
+    <value>E-mail</value>
+  </data>
+  <data name="About_Source" xml:space="preserve">
+    <value>Source code</value>
+  </data>
+  <data name="About_Licence" xml:space="preserve">
+    <value>Licence</value>
+  </data>
+  <data name="About_LicenceText" xml:space="preserve">
+    <value>MIT: free to use, change and share</value>
+  </data>
+  <data name="About_BuiltWith" xml:space="preserve">
+    <value>Built with</value>
+  </data>
+  <data name="About_BuiltWithText" xml:space="preserve">
+    <value>Avalonia, miniaudio, SkiaSharp, Velopack, the Inter font and Fluent UI System Icons.</value>
+  </data>
+  <data name="About_Notices" xml:space="preserve">
+    <value>Third-party licences</value>
+  </data>
+  <data name="About_CopyInfo" xml:space="preserve">
+    <value>Copy system info</value>
+  </data>
+  <data name="About_CopyInfoTip" xml:space="preserve">
+    <value>Copies the version, operating system and .NET version, to paste into a bug report.</value>
+  </data>
+  <data name="About_Copied" xml:space="preserve">
+    <value>Copied</value>
+  </data>
+  <data name="Status_SavedSize" xml:space="preserve">
+    <value>All changes saved ({0})</value>
+  </data>
+  <data name="File_Size" xml:space="preserve">
+    <value>The file is {0}, music included.</value>
+  </data>
+  <data name="NewEvent_Template" xml:space="preserve">
+    <value>Start from an earlier event (optional)</value>
+  </data>
+  <data name="NewEvent_TemplateChoose" xml:space="preserve">
+    <value>Choose event…</value>
+  </data>
+  <data name="NewEvent_TemplateClear" xml:space="preserve">
+    <value>Start empty</value>
+  </data>
+  <data name="NewEvent_TemplateNone" xml:space="preserve">
+    <value>None: start with an empty event</value>
+  </data>
+  <data name="NewEvent_KeepTeams" xml:space="preserve">
+    <value>Keep the teams, entries and music</value>
+  </data>
+  <data name="NewEvent_TemplateHint" xml:space="preserve">
+    <value>The halls, floors, favorites, logo and colour come along. The change log and the setup lock start empty, and the earlier file is not changed.</value>
+  </data>
+  <data name="Settings_ForgetNames" xml:space="preserve">
+    <value>Forget remembered names</value>
+  </data>
+  <data name="Settings_NamesHint" xml:space="preserve">
+    <value>Team, club, hall and class names from events opened or saved on this computer are offered as you type. They stay on this computer.</value>
+  </data>
+  <data name="Settings_NamesForgotten" xml:space="preserve">
+    <value>The remembered names are forgotten.</value>
+  </data>
+  <data name="Cmd_MergeZonePackage" xml:space="preserve">
+    <value>Bring back zone package</value>
+  </data>
+  <data name="Tip_MergeZonePackage" xml:space="preserve">
+    <value>Brings a returned zone package's change log into this event, so the time report and the log cover every floor. The program is not changed.</value>
+  </data>
+  <data name="ZonePackage_Merged" xml:space="preserve">
+    <value>{0} new lines from {1} were added to the change log. The time report now includes them. Changes to the program made in the package are in the log, but not copied.</value>
+  </data>
+  <data name="ZonePackage_NothingNew" xml:space="preserve">
+    <value>Nothing new: the change log already has everything from {0}.</value>
+  </data>
+  <data name="Error_OtherEvent" xml:space="preserve">
+    <value>This file belongs to another event, so its changes cannot be brought into this one.</value>
+  </data>
+  <data name="Cmd_Demo" xml:space="preserve">
+    <value>Try the demo event</value>
+  </data>
+  <data name="Welcome_DemoHelp" xml:space="preserve">
+    <value>A made-up championship with music made on the spot: try GO, breaks and reports before entering your own teams.</value>
+  </data>
+  <data name="Demo_EventName" xml:space="preserve">
+    <value>Spring Championship 2027 (demo)</value>
+  </data>
+  <data name="Demo_Hall" xml:space="preserve">
+    <value>Riverside Arena</value>
+  </data>
+  <data name="Demo_Senior" xml:space="preserve">
+    <value>Senior team</value>
+  </data>
+  <data name="Demo_Junior" xml:space="preserve">
+    <value>Junior team</value>
+  </data>
+  <data name="Demo_Solo" xml:space="preserve">
+    <value>Solo</value>
+  </data>
+  <data name="Demo_Mini" xml:space="preserve">
+    <value>Mini</value>
+  </data>
+  <data name="Demo_Break" xml:space="preserve">
+    <value>Lunch break</value>
+  </data>
+  <data name="Demo_Text1" xml:space="preserve">
+    <value>Three-time champions, back with a brand new show.</value>
+  </data>
+  <data name="Demo_Text2" xml:space="preserve">
+    <value>Last year's runners-up have trained twice a week all winter.</value>
+  </data>
+  <data name="Demo_Text3" xml:space="preserve">
+    <value>Their first championship since the club started again last year.</value>
+  </data>
+  <data name="Action_SetEventLogo" xml:space="preserve">
+    <value>Logo changed</value>
+  </data>
+  <data name="Action_SetEventAccent" xml:space="preserve">
+    <value>Report colour changed</value>
+  </data>
+  <data name="Action_MergeZonePackage" xml:space="preserve">
+    <value>Zone package brought back</value>
+  </data>
+  <data name="Action_CreateEventFrom" xml:space="preserve">
+    <value>Event started from an earlier one</value>
+  </data>
+  <data name="Look_LogoMissing" xml:space="preserve">
+    <value>{0} is not on this computer, so CueRoster's logo is printed. Choose it again or remove it.</value>
   </data>
 </root>

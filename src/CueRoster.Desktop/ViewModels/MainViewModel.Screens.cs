@@ -25,6 +25,9 @@ public sealed partial class MainViewModel
     /// <summary>Gets the command that shows every keyboard shortcut (F1).</summary>
     public RelayCommand ShowShortcutsCommand { get; private set; } = null!;
 
+    /// <summary>Gets the command that shows the About dialog.</summary>
+    public RelayCommand ShowAboutCommand { get; private set; } = null!;
+
     /// <summary>The keyboard shortcuts, translated, as shown by F1.</summary>
     private IReadOnlyList<ShortcutLine> Shortcuts() =>
     [
@@ -50,6 +53,7 @@ public sealed partial class MainViewModel
     private void InitializeScreens(ILiveStatusChannel liveStatus)
     {
         ShowShortcutsCommand = new RelayCommand(() => _context.Ui.ShowShortcutsAsync(Shortcuts()));
+        ShowAboutCommand = new RelayCommand(() => _context.Ui.ShowAboutAsync());
         _liveStatus = liveStatus;
         Updates = new UpdatesViewModel(_context);
         Standby = new StandbyViewModel(_context, liveStatus, Playback.AfterTakeOverAsync);

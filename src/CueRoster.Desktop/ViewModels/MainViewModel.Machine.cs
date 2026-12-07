@@ -11,6 +11,57 @@ namespace CueRoster.Desktop.ViewModels;
 // Getting this computer ready when an event opens: operator and zone.
 public sealed partial class MainViewModel
 {
+    // While a new event is built command by command, the event is already
+    // open but its floors are still being added: asking which floor this
+    // computer runs then would interrupt, or ask about half the floors.
+    private bool _building;
+    private bool _preparePending;
+
+    /// <summary>
+    /// Builds a new event with <paramref name="build"/>, then lets this
+    /// computer play the floor it returns and gets the machine ready, with no
+    /// question in between.
+    /// </summary>
+    /// <param name="build">Makes the event; returns the floor this computer plays, if any.</param>
+    private async Task BuildEventAsync(Func<Task<ZoneId?>> build)
+    {
+        ZoneId? zone;
+        _building = true;
+        try
+        {
+            zone = await build().ConfigureAwait(true);
+        }
+        catch
+        {
+            // A half-built event is left open (the user sees the error): get
+            // the machine ready for what there is, as for any opened event.
+            _building = false;
+            if (_preparePending)
+            {
+                _preparePending = false;
+                await PrepareMachineAsync().ConfigureAwait(true);
+            }
+
+            throw;
+        }
+        finally
+        {
+            _building = false;
+        }
+
+        // Remembered for this event, so getting ready finds it and does not ask.
+        if (zone is not null)
+        {
+            await _context.Send(new SelectPlaybackZone(zone)).ConfigureAwait(true);
+        }
+
+        if (_preparePending)
+        {
+            _preparePending = false;
+            await PrepareMachineAsync().ConfigureAwait(true);
+        }
+    }
+
     /// <summary>
     /// After an event opens: take the operator's name from this computer's
     /// settings and choose the zone it runs. A zone remembered for this event
@@ -19,6 +70,12 @@ public sealed partial class MainViewModel
     /// </summary>
     private async Task PrepareMachineAsync()
     {
+        if (_building)
+        {
+            _preparePending = true;
+            return;
+        }
+
         var settings = await _context.Query(new GetMachineSettings()).ConfigureAwait(true);
         var overview = await _context.Query(new GetEventOverview()).ConfigureAwait(true);
         var zones = overview.Halls

@@ -1,5 +1,6 @@
 using CueRoster.Application.Music;
 using CueRoster.Application.Playback;
+using CueRoster.Application.Settings;
 using CueRoster.Application.Teams;
 using CueRoster.Desktop.Localization;
 using CueRoster.Desktop.ViewModels.Infrastructure;
@@ -191,19 +192,33 @@ public sealed partial class TeamsViewModel
     private async Task PlayTrackAsync() =>
         await Context.Send(new PlayTrack(_selectedEntry!.View.Entry.Entry, _selectedTrack!.View.Track)).ConfigureAwait(true);
 
-    private Task<IReadOnlyList<string>?> PromptTeamAsync(string titleKey, string name, string club) =>
-        Context.Ui.PromptAsync(
+    private async Task<IReadOnlyList<string>?> PromptTeamAsync(string titleKey, string name, string club)
+    {
+        // Teams already in the event are not offered: the same team twice is a mistake, not a shortcut.
+        var remembered = await Context.Query(new GetRememberedNames()).ConfigureAwait(true);
+        return await Context.Ui.PromptAsync(
             Localizer.Get(titleKey),
-            new InputField(Localizer.Get("Field_Name"), name),
-            new InputField(Localizer.Get("Field_Club"), club));
+            new InputField(Localizer.Get("Field_Name"), name)
+            {
+                Completions = NameSuggestions.Combine([], remembered.Teams, _teams.Select(t => t.Name)),
+            },
+            new InputField(Localizer.Get("Field_Club"), club)
+            {
+                Completions = NameSuggestions.Combine(_teams.Select(t => t.Club), remembered.Clubs),
+            }).ConfigureAwait(true);
+    }
 
     private async Task<(string Title, string? Category, TimeSpan? Max)?> PromptEntryAsync(
         string titleKey, string title, string category, TimeSpan? max)
     {
+        var remembered = await Context.Query(new GetRememberedNames()).ConfigureAwait(true);
         var values = await Context.Ui.PromptAsync(
             Localizer.Get(titleKey),
             new InputField(Localizer.Get("Field_Title"), title),
-            new InputField(Localizer.Get("Field_Category"), category) { Suggestions = UsedCategories() },
+            new InputField(Localizer.Get("Field_Category"), category)
+            {
+                Suggestions = NameSuggestions.Combine(UsedCategories(), remembered.Categories),
+            },
             new InputField(Localizer.Get("Field_MaxTime"), TimeText.Format(max), "m:ss")).ConfigureAwait(true);
         if (values is null)
         {

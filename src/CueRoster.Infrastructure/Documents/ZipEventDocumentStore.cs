@@ -29,7 +29,7 @@ public sealed class ZipEventDocumentStore(IMediaStore media, TimeProvider time) 
         // Read the event before the first await, on the caller's thread, so a
         // change made while the music is copied cannot tear the snapshot.
         var snapshot = evt.ToSnapshot();
-        var hashes = evt.GetReferencedAudio().Order(StringComparer.Ordinal).ToList();
+        var hashes = evt.GetReferencedMedia().Order(StringComparer.Ordinal).ToList();
 
         var fullPath = Path.GetFullPath(path);
         var folder = Path.GetDirectoryName(fullPath)!;
@@ -57,15 +57,18 @@ public sealed class ZipEventDocumentStore(IMediaStore media, TimeProvider time) 
                         await zip.CreateEntryFromFileAsync(source, name, CompressionLevel.NoCompression, cancellationToken)
                             .ConfigureAwait(false);
                     }
-                    else
+                    else if (hash != evt.Logo?.ContentHash)
                     {
+                        // A missing logo is not missing music: reports print CueRoster's instead,
+                        // and the logo dialog says so.
                         missing.Add(hash);
                     }
                 }
             }
 
+            var size = new FileInfo(temp).Length;
             File.Move(temp, fullPath, overwrite: true);
-            return new SaveResult(fullPath, missing);
+            return new SaveResult(fullPath, missing, size);
         }
         finally
         {
@@ -99,7 +102,7 @@ public sealed class ZipEventDocumentStore(IMediaStore media, TimeProvider time) 
                 var snapshot = await ReadJsonAsync<EventSnapshot>(zip, DocumentFormat.EventEntry, cancellationToken)
                     .ConfigureAwait(false);
                 var evt = CompetitionEvent.FromSnapshot(snapshot);
-                await ExtractMediaAsync(zip, evt.GetReferencedAudio(), cancellationToken).ConfigureAwait(false);
+                await ExtractMediaAsync(zip, evt.GetReferencedMedia(), cancellationToken).ConfigureAwait(false);
                 return evt;
             }
         }

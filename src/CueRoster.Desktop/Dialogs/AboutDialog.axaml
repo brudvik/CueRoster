@@ -1,0 +1,56 @@
+<!--
+  About CueRoster: the mark and name, the version (with the commit it was
+  built from), the short description, who made it and how to reach them,
+  the source code, the licence and what it is built with. "Copy system info"
+  puts a summary for bug reports on the clipboard.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization"
+        xmlns:vm="using:CueRoster.Desktop.ViewModels"
+        x:Class="CueRoster.Desktop.Dialogs.AboutDialog"
+        x:DataType="vm:AboutViewModel"
+        Title="{loc:Localize About_Title}"
+        Width="520" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource CueRoster.PageBrush}">
+  <DockPanel>
+    <Border DockPanel.Dock="Top" Height="6" Background="{DynamicResource CueRoster.AccentBrush}" />
+    <StackPanel Margin="28,24,28,24" Spacing="18">
+      <StackPanel Orientation="Horizontal" Spacing="16">
+        <Image Source="avares://CueRoster/Assets/cueroster-mark.png" Width="64" Height="64" />
+        <StackPanel VerticalAlignment="Center" Spacing="2">
+          <TextBlock Text="{loc:Localize App_Title}" FontSize="28" FontWeight="Bold" Foreground="{DynamicResource CueRoster.InkBrush}" />
+          <SelectableTextBlock Classes="muted" Text="{Binding VersionText}" />
+        </StackPanel>
+      </StackPanel>
+
+      <TextBlock Classes="ink" Text="{loc:Localize About_Description}" TextWrapping="Wrap" LineHeight="21" />
+
+      <Grid ColumnDefinitions="120,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" RowSpacing="8">
+        <TextBlock Classes="section" Text="{loc:Localize About_MadeBy}" VerticalAlignment="Center" />
+        <TextBlock Grid.Column="1" Classes="ink" Text="{Binding AuthorName}" VerticalAlignment="Center" />
+        <TextBlock Grid.Row="1" Classes="section" Text="{loc:Localize About_Contact}" VerticalAlignment="Center" />
+        <HyperlinkButton Grid.Row="1" Grid.Column="1" Padding="0" Content="{Binding EmailAddress}" NavigateUri="{Binding EmailLink}" />
+        <TextBlock Grid.Row="2" Classes="section" Text="{loc:Localize About_Source}" VerticalAlignment="Center" />
+        <HyperlinkButton Grid.Row="2" Grid.Column="1" Padding="0" Content="{Binding RepositoryText}" NavigateUri="{Binding RepositoryLink}" />
+        <TextBlock Grid.Row="3" Classes="section" Text="{loc:Localize About_Licence}" VerticalAlignment="Center" />
+        <HyperlinkButton Grid.Row="3" Grid.Column="1" Padding="0" Content="{loc:Localize About_LicenceText}" NavigateUri="{Binding LicenceLink}" />
+        <TextBlock Grid.Row="4" Classes="section" Text="{loc:Localize About_BuiltWith}" VerticalAlignment="Top" Margin="0,2,0,0" />
+        <StackPanel Grid.Row="4" Grid.Column="1" Spacing="2">
+          <TextBlock Classes="ink" Text="{loc:Localize About_BuiltWithText}" TextWrapping="Wrap" />
+          <HyperlinkButton Padding="0" Content="{loc:Localize About_Notices}" NavigateUri="{Binding NoticesLink}" />
+        </StackPanel>
+      </Grid>
+
+      <DockPanel Margin="0,6,0,0">
+        <Button DockPanel.Dock="Right" Content="{loc:Localize Dialog_Close}" IsCancel="True" IsDefault="True" Click="OnClose"
+                MinWidth="88" Classes="accent" />
+        <StackPanel Orientation="Horizontal" Spacing="10">
+          <Button Content="{loc:Localize About_CopyInfo}" Click="OnCopyInfo" ToolTip.Tip="{loc:Localize About_CopyInfoTip}" />
+          <TextBlock x:Name="Copied" Classes="muted" Text="{loc:Localize About_Copied}" VerticalAlignment="Center" IsVisible="False" />
+        </StackPanel>
+      </DockPanel>
+    </StackPanel>
+  </DockPanel>
+</Window>

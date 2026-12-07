@@ -9,13 +9,13 @@ in Norwegian and in light mode.
 
 | Area | What it covers |
 |---|---|
-| [Getting started and the workspace](getting-started.md) | Welcome page, a new event and its first steps, choosing a zone, the ribbon and panels, settings, language and theme, keyboard shortcuts, updates |
-| [Setting up an event](setting-up.md) | Halls and zones, teams and entries, importing a list, music and trimming, equal loudness, the program, breaks and planned times, speaker's text, the check before the show |
+| [Getting started and the workspace](getting-started.md) | Welcome page, the demo event, a new event (or one from last year's) and its first steps, choosing a zone, the ribbon and panels, settings, remembered names, About, language and theme, keyboard shortcuts, updates |
+| [Setting up an event](setting-up.md) | Halls and zones, teams and entries, importing a list, music and trimming, equal loudness, the program, breaks and planned times, speaker's text, logo and colour, the check before the show |
 | [Sequences](sequences.md) | Several tracks as one performance: waits, pauses, crossfades, holds, fades, cue points, beats, templates and rehearsal |
 | [Running the show](running-the-show.md) | Run the show mode; GO, back, skip, pause, fade and stop; jumping in the music; the schedule; favorites; sound and equaliser; locking the setup; sound check; warm-up; presenter clickers; a lost sound output; a standby computer |
 | [The hall screen](hall-screen.md) | A projector or TV showing who is on the floor, who is next and who should get ready, on this or another computer |
 | [Show outputs](show-outputs.md) | OSC, MIDI and timecode for lighting desks, QLab, Companion and video, and the log of signals sent |
-| [Sharing and records](sharing-and-records.md) | Saving, zone packages, the change log, undo and redo, recovery after a crash, and printed reports |
+| [Sharing and records](sharing-and-records.md) | Saving, zone packages and bringing them back, the change log, undo and redo, recovery after a crash, and printed reports |
 
 ## The words CueRoster uses
 

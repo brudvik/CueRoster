@@ -33,8 +33,10 @@ club, then add entries with:
 Something just made is selected at once, so the next button (such as **New
 entry** after **Register team**) works straight away. The category offers
 the categories already used, so the same one is spelt the same way every
-time; a new one can still be typed. Double-click a team, an entry or a track
-to edit it.
+time; a new one can still be typed. Team and club names are offered as you
+type: the open event's clubs first, then names remembered from earlier
+events on this computer (a team already in the event is not offered again).
+Double-click a team, an entry or a track to edit it.
 
 ### Importing a list
 
@@ -124,6 +126,19 @@ For each entry you can write a short **speaker's text**: what the speaker
 should say before the team goes on, such as "Three-time national champions,
 back with a brand new show". It is printed in the
 [speaker's script](sharing-and-records.md#reports).
+
+## Logo and colour
+
+![Logo and colour](../images/event-look.png)
+
+**Logo and colour** on the Event tab gives the printed reports the
+organiser's look. **Choose logo** takes a PNG, JPEG or WebP picture (at most
+10 MB); it is kept in the event file, so every computer prints it. The
+colour of the band, the numbers and the headings is picked from the logo
+automatically, or chosen for this event from the palette or as a code such
+as `#C01020`; a light colour is darkened just enough for text to stay
+readable. Without a logo, CueRoster's logo and blue are printed. The small
+sheet on the left shows the result at once.
 
 ## The check before the show
 

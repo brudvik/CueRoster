@@ -23,6 +23,9 @@ internal sealed class FixedClock(DateTimeOffset start) : TimeProvider
 /// <summary>The application layer wired up as in the real app, with a fixed clock.</summary>
 internal sealed class TestHost
 {
+    /// <summary>The names remembered on this "computer".</summary>
+    public MemoryNameStore Names { get; } = new();
+
     /// <summary>Draws a fixed waveform and counts how often a file is decoded.</summary>
     public FakeWaveforms Waveforms { get; } = new();
 
@@ -42,6 +45,7 @@ internal sealed class TestHost
             .AddSingleton<IWaveformReader>(Waveforms)
             .AddSingleton<CueRoster.Application.Settings.IMachineSettingsStore>(Settings)
             .AddSingleton<IRecoveryStore>(Recovery)
+            .AddSingleton<CueRoster.Application.Settings.INameMemoryStore>(Names)
             .AddSingleton<CueRoster.Application.Updates.IAppUpdater>(Updater)
             .AddCueRosterApplication()
             .BuildServiceProvider();

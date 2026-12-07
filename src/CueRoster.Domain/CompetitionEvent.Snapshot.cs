@@ -53,7 +53,10 @@ public sealed partial class CompetitionEvent
             ChangeLog.Entries.Select(entry => new ChangeLogEntrySnapshot(
                     entry.Timestamp, entry.Operator, entry.Machine, entry.Zone?.Value, entry.Action, entry.Details))
                 .ToList(),
-            IsSetupLocked);
+            IsSetupLocked,
+            Logo is null && AccentColor is null
+                ? null
+                : new BrandingSnapshot(Logo?.ContentHash, Logo?.FileName, Logo?.Accent, AccentColor));
 
     /// <summary>Gets the content hashes of every music file the event refers to.</summary>
     /// <returns>Each hash once, for tracks and favorites.</returns>
@@ -61,6 +64,19 @@ public sealed partial class CompetitionEvent
         Entries.SelectMany(entry => entry.Tracks).Select(track => track.Asset.ContentHash)
             .Concat(_favorites.Select(favorite => favorite.Asset.ContentHash))
             .ToHashSet(StringComparer.Ordinal);
+
+    /// <summary>Gets the content hashes of every file the document must carry: music and the logo.</summary>
+    /// <returns>Each hash once.</returns>
+    public IReadOnlySet<string> GetReferencedMedia()
+    {
+        var hashes = new HashSet<string>(GetReferencedAudio(), StringComparer.Ordinal);
+        if (Logo is not null)
+        {
+            hashes.Add(Logo.ContentHash);
+        }
+
+        return hashes;
+    }
 
     private static AudioAssetSnapshot ToSnapshot(AudioAsset asset) =>
         new(asset.ContentHash, asset.FileName, asset.Duration, asset.Loudness?.Integrated, asset.Loudness?.Peak,

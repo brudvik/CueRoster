@@ -1,0 +1,120 @@
+<!--
+  Logo and colour of the event's printed reports. On the left a small sheet
+  of paper shows the result (the coloured band, the logo, a line in the
+  colour); on the right the logo is chosen or removed and the colour is taken
+  from the logo or picked. Changes apply at once; Close only closes.
+-->
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:loc="using:CueRoster.Desktop.Localization"
+        xmlns:vm="using:CueRoster.Desktop.ViewModels"
+        x:Class="CueRoster.Desktop.Dialogs.EventLookDialog"
+        x:DataType="vm:EventLookViewModel"
+        Title="{loc:Localize Look_Title}"
+        Width="660" SizeToContent="Height" CanResize="False"
+        WindowStartupLocation="CenterOwner" ShowInTaskbar="False"
+        Background="{DynamicResource CueRoster.PageBrush}">
+  <StackPanel Margin="24" Spacing="16">
+    <StackPanel Spacing="4">
+      <TextBlock Classes="heading" Text="{loc:Localize Look_Title}" />
+      <TextBlock Classes="muted" Text="{loc:Localize Look_Intro}" TextWrapping="Wrap" />
+    </StackPanel>
+
+    <Grid ColumnDefinitions="260,24,*">
+      <!-- The preview: always white, like the paper it is printed on. -->
+      <StackPanel Spacing="8">
+        <Border Background="{DynamicResource CueRoster.PaperBrush}" BorderBrush="{DynamicResource CueRoster.LineBrush}"
+                BorderThickness="1" CornerRadius="6" ClipToBounds="True" Height="150">
+          <DockPanel>
+            <Border DockPanel.Dock="Top" Height="6" Background="{Binding AccentBrush}" />
+            <Grid Margin="16,14,16,0" ColumnDefinitions="*,Auto" RowDefinitions="Auto,Auto,Auto,Auto">
+              <TextBlock Text="{loc:Localize Look_SampleKicker}" FontSize="9" FontWeight="SemiBold" Foreground="{Binding AccentBrush}" />
+              <TextBlock Grid.Row="1" Text="{loc:Localize Look_SampleTitle}" FontSize="15" FontWeight="ExtraBold"
+                         Foreground="{DynamicResource CueRoster.PaperInkBrush}" Margin="0,2,8,0" TextTrimming="CharacterEllipsis" />
+              <TextBlock Grid.Row="2" Text="{loc:Localize Look_SampleSubtitle}" FontSize="9"
+                         Foreground="{DynamicResource CueRoster.PaperMutedBrush}" Margin="0,2,0,0" />
+              <!-- A hint of the table: numbers in the colour, lines of text in grey -->
+              <StackPanel Grid.Row="3" Grid.ColumnSpan="2" Margin="0,14,0,0" Spacing="9">
+                <StackPanel.Styles>
+                  <Style Selector="TextBlock.number">
+                    <Setter Property="FontSize" Value="9" />
+                    <Setter Property="FontWeight" Value="Bold" />
+                    <Setter Property="Width" Value="16" />
+                  </Style>
+                  <Style Selector="Border.line">
+                    <Setter Property="Height" Value="5" />
+                    <Setter Property="CornerRadius" Value="2.5" />
+                    <Setter Property="Background" Value="{DynamicResource CueRoster.PaperMutedBrush}" />
+                    <Setter Property="Opacity" Value="0.35" />
+                    <Setter Property="HorizontalAlignment" Value="Left" />
+                    <Setter Property="VerticalAlignment" Value="Center" />
+                  </Style>
+                </StackPanel.Styles>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Classes="number" Text="1" Foreground="{Binding AccentBrush}" />
+                  <Border Classes="line" Width="150" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Classes="number" Text="2" Foreground="{Binding AccentBrush}" />
+                  <Border Classes="line" Width="118" />
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                  <TextBlock Classes="number" Text="3" Foreground="{Binding AccentBrush}" />
+                  <Border Classes="line" Width="136" />
+                </StackPanel>
+              </StackPanel>
+              <Panel Grid.Column="1" Grid.RowSpan="3" Width="80" Height="40" VerticalAlignment="Top">
+                <Image Source="{Binding Logo}" IsVisible="{Binding HasLogo}" Stretch="Uniform" />
+                <Image Source="avares://CueRoster/Assets/cueroster-logo-light.png" IsVisible="{Binding ShowsCueRosterLogo}"
+                       Stretch="Uniform" Height="18" />
+              </Panel>
+            </Grid>
+          </DockPanel>
+        </Border>
+        <TextBlock Classes="muted" Text="{Binding LogoText}" TextWrapping="Wrap" FontSize="12" />
+      </StackPanel>
+
+      <StackPanel Grid.Column="2" Spacing="10">
+        <TextBlock Classes="section" Text="{loc:Localize Look_Logo}" />
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <Button Content="{loc:Localize Look_ChooseLogo}" Command="{Binding ChooseLogoCommand}" />
+          <Button Content="{loc:Localize Look_RemoveLogo}" Command="{Binding RemoveLogoCommand}" />
+        </StackPanel>
+
+        <TextBlock Classes="section" Text="{loc:Localize Look_Color}" Margin="0,8,0,0" />
+        <RadioButton GroupName="Color" IsChecked="{Binding UsesLogoColor, Mode=OneWay}" Command="{Binding UseLogoColorCommand}">
+          <Grid ColumnDefinitions="Auto,*" ColumnSpacing="8">
+            <Border Width="16" Height="16" CornerRadius="8" Background="{Binding LogoAccentBrush}" VerticalAlignment="Top" Margin="0,2,0,0" />
+            <TextBlock Grid.Column="1" Text="{Binding LogoColorText}" TextWrapping="Wrap" />
+          </Grid>
+        </RadioButton>
+        <TextBlock Classes="muted" Text="{loc:Localize Look_OwnColor}" FontSize="12" />
+        <ItemsControl ItemsSource="{Binding Swatches}">
+          <ItemsControl.ItemsPanel>
+            <ItemsPanelTemplate>
+              <WrapPanel />
+            </ItemsPanelTemplate>
+          </ItemsControl.ItemsPanel>
+          <ItemsControl.ItemTemplate>
+            <DataTemplate x:DataType="vm:ColorSwatch">
+              <Button Command="{Binding Pick}" Width="30" Height="30" Margin="0,0,6,6" Padding="0" CornerRadius="15"
+                      Background="{Binding Brush}" ToolTip.Tip="{Binding Hex}" AutomationProperties.Name="{Binding Hex}" />
+            </DataTemplate>
+          </ItemsControl.ItemTemplate>
+        </ItemsControl>
+        <StackPanel Orientation="Horizontal" Spacing="8">
+          <!-- Enter applies the typed colour here, instead of closing the dialog. -->
+          <TextBox Text="{Binding HexText}" Width="110" PlaceholderText="#1425D4" MaxLength="7">
+            <TextBox.KeyBindings>
+              <KeyBinding Gesture="Enter" Command="{Binding ApplyHexCommand}" />
+            </TextBox.KeyBindings>
+          </TextBox>
+          <Button Content="{loc:Localize Look_UseColor}" Command="{Binding ApplyHexCommand}" />
+        </StackPanel>
+      </StackPanel>
+    </Grid>
+
+    <Button Content="{loc:Localize Dialog_Close}" IsCancel="True" Click="OnClose" MinWidth="88"
+            HorizontalAlignment="Right" Classes="accent" />
+  </StackPanel>
+</Window>

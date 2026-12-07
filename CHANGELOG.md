@@ -7,10 +7,68 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-07
+
+### Added
+
+- **Printed reports with the organiser's look.** The program, the speaker's
+  script and the time report are new PDFs: the event's logo (or CueRoster's)
+  and colour at the top, a summary in tiles, the event, day and hall, and
+  "Page 1 of 3" at the bottom; a long table repeats its header on every
+  page and no row is split between pages. They are drawn with SkiaSharp and
+  the Inter font, so Norwegian and other accented names print correctly.
+- **Logo and colour** on the Event tab: choose a PNG, JPEG or WebP logo,
+  kept in the event file so every computer prints it. The colour is picked
+  from the logo, or chosen for the event; a light colour is darkened just
+  enough to stay readable.
+- **Program for audience** and **Program for judges**: the judges' version
+  adds the maximum time and marks music that is too long. The speaker's
+  script has large type, a box to tick when a team is announced, who comes
+  after each break and what follows on the next page. The time report sums
+  up the show and has lines for the sound operator's and the head judge's
+  signatures.
+- **About CueRoster** (View tab and File page): version and build, author
+  and e-mail, source code, licence and what CueRoster is built with, and
+  **Copy system info** for bug reports.
+- **Try the demo event**: a made-up championship with two floors, a break
+  and an overrun, with music generated on the spot, to try everything before
+  entering your own teams.
+- **Start from an earlier event** in the new-event dialog: the halls,
+  floors, favorites, logo and colour come along, and the teams, entries and
+  music if wanted; the change log and the setup lock start empty.
+- **Bring back zone package**: a returned zone package's change log is added
+  to the organiser's event (only new lines, in time order), so the time
+  report covers every floor. The package's program is not copied.
+- Team, club, hall and class names are offered as you type: the open event's
+  first, then names remembered from earlier events on this computer.
+  **Forget remembered names** in the settings wipes them.
+- The status bar and the File page show the size of the saved file, and so
+  does the message after saving a zone package.
+
+### Changed
+
+- The reports' PDF writer is replaced: the hand-written PDF with the
+  built-in Helvetica font is gone, together with its Windows-1252 limits.
+
 ### Fixed
 
 - The release notes on GitHub hold the version's changelog section again
   instead of only the title.
+- Creating an event with several floors no longer asks which floor this
+  computer plays while the floors are still being made.
+- A damaged line in the change log can no longer stop the time report from
+  being printed.
+
+### Security
+
+- A logo that comes inside a document is checked from its header before it
+  is shown or printed, so a picture made to unpack into billions of pixels
+  is left out instead of using all memory. Logos may not be thin strips.
+- Bringing back a zone package takes only lines logged on that package's
+  floor, with limits on how many and how long, so a damaged or forged
+  package cannot swell the organiser's event beyond what can be opened.
+- Remembering names can no longer turn a successful save or open into an
+  error when the names file is locked.
 
 ## [0.2.0] - 2026-12-07
 
@@ -558,6 +616,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Saving no longer marks the event as saved when it was changed while the
   music was being copied, and the snapshot is taken before copying starts.
 
-[Unreleased]: https://github.com/brudvik/CueRoster/compare/v0.2.0...HEAD
+[Unreleased]: https://github.com/brudvik/CueRoster/compare/v0.3.0...HEAD
+[0.3.0]: https://github.com/brudvik/CueRoster/compare/v0.2.0...v0.3.0
 [0.2.0]: https://github.com/brudvik/CueRoster/compare/v0.1.0...v0.2.0
 [0.1.0]: https://github.com/brudvik/CueRoster/releases/tag/v0.1.0

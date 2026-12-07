@@ -121,6 +121,13 @@
         <TextBlock Text="{loc:Localize Welcome_WithoutEvent}" Classes="section" />
         <!-- A uniform row skips hidden tiles, so hiding the outputs (an advanced feature) leaves no gap -->
         <UniformGrid Rows="1" Margin="-6,0">
+          <Button Classes="tile small" Margin="6,0" Command="{Binding DemoCommand}">
+            <StackPanel Spacing="8">
+              <Border Classes="tileIcon"><Path Data="{StaticResource Icon.Star}" /></Border>
+              <TextBlock Classes="title" Text="{loc:Localize Cmd_Demo}" />
+              <TextBlock Classes="help" Text="{loc:Localize Welcome_DemoHelp}" />
+            </StackPanel>
+          </Button>
           <Button Classes="tile small" Margin="6,0" Command="{Binding OpenHallScreenCommand}">
             <StackPanel Spacing="8">
               <Border Classes="tileIcon"><Path Data="{StaticResource Icon.Screen}" /></Border>

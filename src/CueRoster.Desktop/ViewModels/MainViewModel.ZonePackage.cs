@@ -5,11 +5,31 @@ using CueRoster.Desktop.ViewModels.Infrastructure;
 
 namespace CueRoster.Desktop.ViewModels;
 
-// Saving a zone package: one zone's program and music, for the computer that runs it.
+// Saving a zone package: one zone's program and music, for the computer that
+// runs it; and bringing its change log back afterwards.
 public sealed partial class MainViewModel
 {
     /// <summary>Gets the command that saves a zone package.</summary>
     public RelayCommand SaveZonePackageCommand { get; private set; } = null!;
+
+    /// <summary>Gets the command that brings a returned zone package's change log into the open event.</summary>
+    public RelayCommand MergeZonePackageCommand { get; private set; } = null!;
+
+    private async Task MergeZonePackageAsync()
+    {
+        if (await _context.Ui.PickEventToOpenAsync().ConfigureAwait(true) is not { } path)
+        {
+            return;
+        }
+
+        var result = await _context.Send(new MergeZonePackage(path)).ConfigureAwait(true);
+        IsBackstageOpen = false;
+        var zone = result.Zone ?? Path.GetFileNameWithoutExtension(path);
+        var message = result.Added == 0
+            ? Localizer.Format("ZonePackage_NothingNew", zone)
+            : Localizer.Format("ZonePackage_Merged", result.Added, zone);
+        await _context.Ui.ShowMessageAsync(Localizer.Get("Cmd_MergeZonePackage"), message).ConfigureAwait(true);
+    }
 
     /// <summary>
     /// Asks which zone (the one shown is suggested first) and where, then
@@ -48,7 +68,8 @@ public sealed partial class MainViewModel
 
         var result = await _context.Send(new SaveZonePackage(zone, path)).ConfigureAwait(true);
         IsBackstageOpen = false;
-        var message = Localizer.Format("ZonePackage_Saved", zoneName);
+        var message = Localizer.Format("ZonePackage_Saved", zoneName) + Environment.NewLine
+            + Localizer.Format("File_Size", SizeText.Format(result.Size));
         if (result.MissingAudio.Count > 0)
         {
             message += Environment.NewLine + Localizer.Format("File_MissingAudio", result.MissingAudio.Count);

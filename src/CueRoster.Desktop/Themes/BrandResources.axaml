@@ -24,6 +24,10 @@
       <!-- The grey "desk" behind the run-order page, and the page itself. -->
       <SolidColorBrush x:Key="CueRoster.CanvasBrush" Color="#E7E8EF" />
       <SolidColorBrush x:Key="CueRoster.PageBrush" Color="#FFFFFF" />
+      <!-- Paper in print previews: white in both themes, because the sheet it shows is white. -->
+      <SolidColorBrush x:Key="CueRoster.PaperBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CueRoster.PaperInkBrush" Color="#1D1F33" />
+      <SolidColorBrush x:Key="CueRoster.PaperMutedBrush" Color="#5B5F77" />
       <SolidColorBrush x:Key="CueRoster.InkBrush" Color="#1D1F33" />
       <SolidColorBrush x:Key="CueRoster.MutedBrush" Color="#6B6F87" />
       <SolidColorBrush x:Key="CueRoster.LineBrush" Color="#DCDEE8" />
@@ -67,6 +71,10 @@
       <SolidColorBrush x:Key="CueRoster.PaneBrush" Color="#25284D" />
       <SolidColorBrush x:Key="CueRoster.CanvasBrush" Color="#14162D" />
       <SolidColorBrush x:Key="CueRoster.PageBrush" Color="#25284D" />
+      <!-- Paper in print previews: white in both themes, because the sheet it shows is white. -->
+      <SolidColorBrush x:Key="CueRoster.PaperBrush" Color="#FFFFFF" />
+      <SolidColorBrush x:Key="CueRoster.PaperInkBrush" Color="#1D1F33" />
+      <SolidColorBrush x:Key="CueRoster.PaperMutedBrush" Color="#5B5F77" />
       <SolidColorBrush x:Key="CueRoster.InkBrush" Color="#E6E8FF" />
       <SolidColorBrush x:Key="CueRoster.MutedBrush" Color="#A0A4C6" />
       <SolidColorBrush x:Key="CueRoster.LineBrush" Color="#34386A" />

@@ -1,3 +1,4 @@
+using CueRoster.Application.Branding;
 using CueRoster.Application.Persistence;
 using CueRoster.Infrastructure.Documents;
 using CueRoster.Infrastructure.Import;
@@ -42,6 +43,7 @@ public static class DependencyInjection
         services.AddSingleton<IEventDocumentStore, ZipEventDocumentStore>();
         services.AddSingleton<IEntrySheetReader, EntrySheetReader>();
         services.AddSingleton<IReportWriter, ReportWriter>();
+        services.AddSingleton<ILogoReader, LogoReader>();
         services.AddSingleton<IRecoveryStore>(_ =>
             new JsonRecoveryStore(recoveryRoot ?? JsonRecoveryStore.DefaultRoot));
         services.AddSingleton<ILiveStatusChannel, UdpLiveStatusChannel>();
@@ -49,6 +51,8 @@ public static class DependencyInjection
         services.TryAddSingleton<Application.Updates.IAppUpdater, Updates.VelopackUpdater>();
         services.AddSingleton<IMachineSettingsStore>(_ =>
             new JsonMachineSettingsStore(settingsPath ?? JsonMachineSettingsStore.DefaultPath));
+        services.AddSingleton<INameMemoryStore>(_ =>
+            new JsonNameMemoryStore(JsonNameMemoryStore.NextTo(settingsPath ?? JsonMachineSettingsStore.DefaultPath)));
         return services;
     }
 }

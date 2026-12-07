@@ -1,5 +1,6 @@
 using System.Collections.ObjectModel;
 using CueRoster.Application.Queries;
+using CueRoster.Application.Settings;
 using CueRoster.Application.Venues;
 using CueRoster.Desktop.Localization;
 using CueRoster.Desktop.ViewModels.Infrastructure;
@@ -119,8 +120,10 @@ public sealed class NavigationViewModel : PageViewModel
 
     private async Task AddHallAsync()
     {
-        var values = await Context.Ui.PromptAsync(Localizer.Get("Cmd_AddHall"), new InputField(Localizer.Get("Field_Name")))
-            .ConfigureAwait(true);
+        var remembered = await Context.Query(new GetRememberedNames()).ConfigureAwait(true);
+        var halls = NameSuggestions.Combine([], remembered.Halls, Nodes.Where(n => n.Zone is null).Select(n => n.Name));
+        var values = await Context.Ui.PromptAsync(
+            Localizer.Get("Cmd_AddHall"), new InputField(Localizer.Get("Field_Name")) { Completions = halls }).ConfigureAwait(true);
         if (values is not null)
         {
             // Selected at once, so "New zone" works for the hall just made.

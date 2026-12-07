@@ -22,6 +22,13 @@ public sealed record InputField(string Label, string Value = "", string? Hint = 
 {
     /// <summary>Gets values to suggest as the user types, such as the classes already used; free text is still allowed.</summary>
     public IReadOnlyList<string>? Suggestions { get; init; }
+
+    /// <summary>
+    /// Gets names offered as the user types, filtered to those containing the
+    /// text, such as clubs seen before. Unlike <see cref="Suggestions"/> there
+    /// is no drop-down to open, so a long list stays out of the way.
+    /// </summary>
+    public IReadOnlyList<string>? Completions { get; init; }
 }
 
 /// <summary>What a new event starts with, from the new-event dialog.</summary>
@@ -29,7 +36,9 @@ public sealed record InputField(string Label, string Value = "", string? Hint = 
 /// <param name="Date">The day of the event, if known.</param>
 /// <param name="Hall">The name of the hall.</param>
 /// <param name="Floors">How many floors (zones) the hall has, each with its own program.</param>
-public sealed record NewEventChoice(string Name, DateOnly? Date, string Hall, int Floors);
+/// <param name="Template">An earlier event to start from, or <see langword="null"/> to start empty.</param>
+/// <param name="KeepTeams">Whether the earlier event's teams, entries and music come along.</param>
+public sealed record NewEventChoice(string Name, DateOnly? Date, string Hall, int Floors, string? Template = null, bool KeepTeams = true);
 
 /// <summary>
 /// Dialogs and file pickers. View models ask through this interface, so they
@@ -45,7 +54,8 @@ public interface IUserInteraction
 
     /// <summary>Asks for a new event's name, date, hall and number of floors.</summary>
     /// <returns>The choices, or <see langword="null"/> when cancelled.</returns>
-    Task<NewEventChoice?> AskNewEventAsync();
+    /// <param name="halls">Hall names to offer as the user types.</param>
+    Task<NewEventChoice?> AskNewEventAsync(IReadOnlyList<string> halls);
 
     /// <summary>Shows a message with an OK button.</summary>
     /// <param name="title">The dialog title.</param>
@@ -120,6 +130,19 @@ public interface IUserInteraction
     /// <param name="lines">The shortcuts and headings.</param>
     /// <returns>A task that completes when the window is closed.</returns>
     Task ShowShortcutsAsync(IReadOnlyList<ShortcutLine> lines);
+
+    /// <summary>Shows the About dialog.</summary>
+    /// <returns>A task that completes when the window is closed.</returns>
+    Task ShowAboutAsync();
+
+    /// <summary>Shows the dialog for the event's logo and colour.</summary>
+    /// <param name="look">The dialog's content.</param>
+    /// <returns>A task that completes when the window is closed.</returns>
+    Task ShowEventLookAsync(EventLookViewModel look);
+
+    /// <summary>Asks for a picture to use as the event's logo.</summary>
+    /// <returns>The path, or <see langword="null"/> when cancelled.</returns>
+    Task<string?> PickLogoAsync();
 
     /// <summary>Asks for one or more music files.</summary>
     /// <returns>The paths; empty when cancelled.</returns>

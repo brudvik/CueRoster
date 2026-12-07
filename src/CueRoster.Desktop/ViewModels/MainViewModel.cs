@@ -110,7 +110,9 @@ public sealed partial class MainViewModel : ViewModelBase, IDisposable
     /// <summary>Gets the status bar text.</summary>
     public string StatusText => !_document.IsOpen
         ? Localizer.Get("Status_Ready")
-        : _document.HasUnsavedChanges ? Localizer.Get("Status_Unsaved") : Localizer.Get("Status_Saved");
+        : _document.HasUnsavedChanges ? Localizer.Get("Status_Unsaved")
+        : _savedSize is { } size && size.Path == _document.FilePath ? Localizer.Format("Status_SavedSize", size.Text)
+        : Localizer.Get("Status_Saved");
 
     /// <summary>Gets or sets the page in the middle of the window.</summary>
     public Page CurrentPage

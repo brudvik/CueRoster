@@ -9,13 +9,26 @@
 When no event is open, CueRoster offers to make a **new event** or **open**
 one: your own, or one the organiser sent you.
 
+**Try the demo event** opens a made-up championship with two floors, eight
+teams, a lunch break and an entry whose music is too long. Its music is made
+on the spot (simple chords), so you can press GO, try the reports and look
+around before entering a single team of your own. Nothing is saved unless
+you save it.
+
 **New event** asks for the event's name, its **date**, the **hall** and how
-many **floors** it has.
+many **floors** it has. Hall names you have used before are offered as you
+type.
 
 ![The new event dialog](../images/new-event.png)
 
 The hall and "Floor 1", "Floor 2" and so on are made
-at once, and this computer plays the first floor. The date matters on the
+at once, and this computer plays the first floor.
+
+**Start from an earlier event** takes last year's file (or any other) as the
+starting point: its halls, floors, favorites, logo and colour come along,
+and with **Keep the teams, entries and music** also its teams and programs.
+The change log and the setup lock start empty, and the earlier file is not
+changed. The date matters on the
 day: only then does CueRoster compare the program with the clock (a
 rehearsal the evening before does not say the show is hours late). The date
 can be set or changed later with **Name and date** on the Event tab.
@@ -76,8 +89,11 @@ check, hall screen and the setup lock. With advanced features turned on,
 
 ![Home tab](../images/ribbon-home.png)
 
-**Event**: change the event's name and date, set the operator's name, save a zone package,
-and add, rename or remove halls and zones.
+**Event**: change the event's name and date, choose the
+[logo and colour](setting-up.md#logo-and-colour) of the printed reports, set
+the operator's name, save a zone package and
+[bring one back](sharing-and-records.md#bringing-a-zone-package-back), and
+add, rename or remove halls and zones.
 
 ![Event tab](../images/ribbon-event.png)
 
@@ -93,8 +109,8 @@ print or export.
 
 ![Program tab](../images/ribbon-program.png)
 
-**View**: switch between the pages, open the keyboard shortcuts and the hall
-screen, and choose light, dark or the system's look.
+**View**: switch between the pages, open the keyboard shortcuts, **About
+CueRoster** and the hall screen, and choose light, dark or the system's look.
 
 ![View tab](../images/ribbon-view.png)
 
@@ -102,9 +118,9 @@ screen, and choose light, dark or the system's look.
 
 ![The File page with settings](../images/backstage.png)
 
-**File** opens a full page with the usual file commands (new, open, save,
-save as, save zone package, print and export, close), the event's details
-and the operator's name. The **settings for this computer** are kept on the
+**File** opens a full page with the usual file commands (new, open, the demo
+event, save, save as, zone packages, print and export, close), the event's
+details (with the file's size) and the operator's name. The **settings for this computer** are kept on the
 computer, not in the event:
 
 - **Language**: English or Norwegian (Bokmål). You can also start with
@@ -133,6 +149,21 @@ computer, not in the event:
   what is shown: outputs that are set up keep sending, and cue points keep
   firing. A computer that already had show outputs set up before this switch
   came keeps them in view.
+- **Forget remembered names**: CueRoster remembers the team, club, hall and
+  class names of events opened or saved on this computer and offers them as
+  you type (the open event's own names first). They stay on the computer;
+  this button wipes them, for example before lending the computer out.
+
+## About CueRoster
+
+![About CueRoster](../images/about.png)
+
+**About CueRoster** (on the View tab and the File page) shows the version
+and the build it came from, who made CueRoster and how to reach them, the
+source code, the licence (MIT) and what it is built with. **Copy system
+info** puts the version, operating system and .NET version on the
+clipboard, to paste into a bug report; it holds no names, paths or event
+data.
 
 ## Keyboard shortcuts
 

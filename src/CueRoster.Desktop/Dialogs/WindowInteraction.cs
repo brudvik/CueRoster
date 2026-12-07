@@ -32,7 +32,8 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
         new InputDialog(title, fields).ShowDialog<IReadOnlyList<string>?>(Owner);
 
     /// <inheritdoc />
-    public Task<NewEventChoice?> AskNewEventAsync() => new NewEventDialog().ShowDialog<NewEventChoice?>(Owner);
+    public Task<NewEventChoice?> AskNewEventAsync(IReadOnlyList<string> halls) =>
+        new NewEventDialog(halls).ShowDialog<NewEventChoice?>(Owner);
 
     /// <inheritdoc />
     public Task ShowSoundCheckAsync(SoundCheckViewModel check) => new SoundCheckDialog(check).ShowDialog(Owner);
@@ -125,6 +126,30 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
     }
 
     /// <inheritdoc />
+    public Task ShowAboutAsync() => new AboutDialog().ShowDialog(Owner);
+
+    /// <inheritdoc />
+    public Task ShowEventLookAsync(EventLookViewModel look) => new EventLookDialog(look).ShowDialog(Owner);
+
+    /// <inheritdoc />
+    public async Task<string?> PickLogoAsync()
+    {
+        var files = await Owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
+        {
+            Title = Localizer.Get("Look_ChooseLogo"),
+            AllowMultiple = false,
+            FileTypeFilter =
+            [
+                new FilePickerFileType(Localizer.Get("File_TypePicture"))
+                {
+                    Patterns = ["*.png", "*.jpg", "*.jpeg", "*.webp", "*.PNG", "*.JPG", "*.JPEG", "*.WEBP"],
+                },
+            ],
+        }).ConfigureAwait(true);
+        return files.Count > 0 ? files[0].TryGetLocalPath() : null;
+    }
+
+    /// <inheritdoc />
     public async Task<string?> PickSheetAsync()
     {
         var files = await Owner.StorageProvider.OpenFilePickerAsync(new FilePickerOpenOptions
@@ -147,6 +172,8 @@ public sealed class WindowInteraction(Window owner) : IUserInteraction
         return folders.Count > 0 ? folders[0].TryGetLocalPath() : null;
     }
 
-    private static FilePickerFileType EventFileType() =>
+    /// <summary>The file type of CueRoster documents, for file pickers.</summary>
+    /// <returns>The type.</returns>
+    internal static FilePickerFileType EventFileType() =>
         new(Localizer.Get("File_TypeEvent")) { Patterns = ["*.cueroster"] };
 }

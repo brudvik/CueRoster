@@ -17,5 +17,15 @@
     <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" />
     <!-- Installs and updates CueRoster from the GitHub releases (VelopackUpdater). -->
     <PackageReference Include="Velopack" />
+    <!-- Lays out the printed reports as PDF (Reports/Pdf), and reads logos. -->
+    <PackageReference Include="SkiaSharp" />
+    <PackageReference Include="SkiaSharp.NativeAssets.Linux" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- The report font (Inter, SIL Open Font License; see Reports/Fonts/OFL.txt) and CueRoster's logo, built in. -->
+    <EmbeddedResource Include="Reports\Fonts\*.ttf" LogicalName="CueRoster.Fonts.%(Filename)%(Extension)" />
+    <EmbeddedResource Include="..\..\assets\png\cueroster-logo-light-1200.png" Link="Reports\Brand\cueroster-logo.png" LogicalName="CueRoster.Brand.logo.png" />
+    <EmbeddedResource Include="..\..\assets\png\cueroster-mark-light-128.png" Link="Reports\Brand\cueroster-mark.png" LogicalName="CueRoster.Brand.mark.png" />
   </ItemGroup>
 </Project>

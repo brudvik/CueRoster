@@ -51,6 +51,15 @@ public enum DomainErrorCode
 
     /// <summary>No warm-up output is chosen, or it is the show's own output.</summary>
     WarmUpOutputNeeded,
+
+    /// <summary>The picture cannot be used as a logo (not a PNG, JPEG or WebP, too large or damaged).</summary>
+    InvalidImage,
+
+    /// <summary>The text is not a colour like #1425D4.</summary>
+    InvalidColor,
+
+    /// <summary>The document belongs to another event, so its changes cannot be brought into this one.</summary>
+    OtherEvent,
 }
 
 /// <summary>

@@ -126,7 +126,7 @@ An event is saved as one `.cueroster` file, a ZIP archive like `.docx`:
 ```
 manifest.json          format name and version, saving application, time
 event.json             the event as an EventSnapshot (readable JSON)
-media/<hash>.<ext>     each music file once, named by its SHA-256
+media/<hash>.<ext>     each music file (and the organiser's logo) once, named by its SHA-256
 ```
 
 - **JSON, not an embedded database.** An event is small, JSON needs no native
@@ -145,7 +145,17 @@ media/<hash>.<ext>     each music file once, named by its SHA-256
   When a document is opened, its music is extracted into the store and each
   file's hash is checked against its name, so damage is detected.
 - **Missing music does not block saving.** `SaveResult.MissingAudio` lists it,
-  and validation shows the affected tracks.
+  and validation shows the affected tracks. `SaveResult.Size` is the file's
+  size, shown in the status bar.
+- **The logo travels like music.** `EventLogo` (Domain/Branding) holds the
+  logo's hash, file name and the colour picked from it; the event's own colour
+  overrides it. Both are an optional `BrandingSnapshot`, so older files open
+  without one. `ImportLogo` checks the picture with `ILogoReader`
+  (`LogoReader`, SkiaSharp: PNG, JPEG or WebP, at most 8000 pixels a side,
+  40 megapixels and 20:1, against decompression bombs) before it is stored.
+  A logo that came inside a document never went through that, so
+  `GetEventBranding` checks its header again (`ILogoReader.IsUsable`) and
+  leaves out one that fails, before it is previewed or printed.
 
 Opening and saving are commands (`OpenEvent`, `SaveEvent`) but not
 `IEventChange`, so they do not appear in the change log.
@@ -157,6 +167,22 @@ zone: its hall with only that zone, its run order, the teams and entries in it,
 every favorite and the whole change log. The package keeps the event's
 identity. `SaveZonePackage` writes it with the normal document store, so it
 carries only the music that zone needs; the open event is not changed.
+
+`MergeZonePackage` brings a returned package's change log back: the package
+must have the open event's identity, only lines logged on the package's own
+floor are taken (at most 50,000, with a size limit, so the organiser's
+document stays small enough to open), and `ChangeLog.Merge` adds those it
+does not have yet (records compare by value) and keeps the log in time order.
+Only the log comes back, never the package's program, so a floor cannot
+overwrite the organiser's plan. It is not undoable: undo never touches the log.
+
+### New events from earlier ones
+
+`CreateEventFrom` opens an earlier document and starts a new event from its
+snapshot with a new identity, name and date, an empty change log and no
+setup lock; the teams and run orders come along only when asked. The file
+name, not the path, is logged (`JsonIgnore` on the path), because a path can
+show the user's name.
 
 ### Recovery points
 
@@ -180,12 +206,29 @@ the real one.
 
 ### Reports
 
-A `Report` (`Application/Reports`) is a translated table: title, subtitle,
-columns, rows and footer. The desktop builds it, because only it knows the
-language; `ReportWriter` (`Infrastructure/Reports`) lays it out as PDF
-(`PdfReportWriter`, our own minimal PDF with the built-in Helvetica font in
-Windows-1252) or CSV (UTF-8 with BOM, semicolons, formula-like cells
-prefixed with an apostrophe against CSV injection).
+A `Report` (`Application/Reports/ReportModel.cs`) is translated content with
+no layout: a heading (kicker, title, subtitle), stat tiles, a body (a
+`ReportTable` of columns and rows, or a `ReportScript` of speaker items), a
+legend, a notice, signature lines and a footer. The desktop builds it
+(`Desktop/Reports`), because only it knows the language; `ExportReport` adds
+the event's logo and colour (`ReportBranding`).
+
+`ReportWriter` (`Infrastructure/Reports`) writes CSV (UTF-8 with BOM,
+semicolons, formula-like cells prefixed with an apostrophe against CSV
+injection) or PDF. The PDF is drawn with SkiaSharp's PDF backend
+(`Reports/Pdf`), with the Inter font built in (cut down to Latin, see
+`Reports/Fonts/README.md`) and a system font as fallback for other scripts:
+
+- Content becomes `PdfBlock`s that know their height. `PdfPaginator` places
+  them on pages before anything is drawn, repeats the table header on every
+  page and never splits a block, so the footer can say "Page 2 of 3".
+- `PdfChrome` draws the coloured band, the heading with the logo (or
+  CueRoster's), the compact heading of later pages and the footer.
+- `PdfAccent` darkens a light colour until text in it has 4.5:1 contrast on
+  white, so any logo colour stays readable.
+
+The demo event's music is made by `DemoMusic` (`Application/Music`): chords
+as 16-bit WAV, generated on the spot, so the demo carries no one's copyright.
 
 ## Audio
 

@@ -26,8 +26,27 @@ public sealed partial class MainViewModel
         }
     }
 
-    /// <summary>Gets where the event is saved, or that it has not been saved yet.</summary>
-    public string FileText => _document.FilePath ?? Localizer.Get("File_NotSaved");
+    // The last save's file and size, for the status bar; another file (opened or saved as) hides it.
+    private (string Path, string Text)? _savedSize;
+
+    /// <summary>Gets where the event is saved and how large the file is, or that it has not been saved yet.</summary>
+    public string FileText => _document.FilePath is not { } path ? Localizer.Get("File_NotSaved")
+        : FileSize(path) is { } size ? $"{path} ({size})"
+        : path;
+
+    // The file's size, read from the disk once per file: this text is refreshed
+    // after every command, and a file on a slow network share must not stall the UI.
+    private (string? Path, string? Text) _fileSize;
+
+    private string? FileSize(string path)
+    {
+        if (_fileSize.Path != path)
+        {
+            _fileSize = (path, SizeText.OfFile(path));
+        }
+
+        return _fileSize.Text;
+    }
 
     /// <summary>Gets the event's name, or empty when none is open.</summary>
     public string EventName => _document.Name ?? string.Empty;
@@ -59,6 +78,9 @@ public sealed partial class MainViewModel
     /// <summary>Gets the command that renames the event.</summary>
     public RelayCommand RenameEventCommand { get; private set; } = null!;
 
+    /// <summary>Gets the command that shows the dialog for the event's logo and colour.</summary>
+    public RelayCommand EventLookCommand { get; private set; } = null!;
+
     /// <summary>Gets the command that sets who is at the controls.</summary>
     public RelayCommand SetOperatorCommand { get; private set; } = null!;
 
@@ -78,6 +100,7 @@ public sealed partial class MainViewModel
         OpenBackstageCommand = new RelayCommand(() => SetBackstage(true));
         CloseBackstageCommand = new RelayCommand(() => SetBackstage(false));
         NewCommand = DocumentCommand(NewAsync);
+        DemoCommand = DocumentCommand(OpenDemoAsync);
         OpenCommand = DocumentCommand(OpenAsync);
         SaveCommand = DocumentCommand(() => SaveAsync(_document.FilePath), () => HasEvent);
         SaveAsCommand = DocumentCommand(() => SaveAsync(null), () => HasEvent);
@@ -85,8 +108,11 @@ public sealed partial class MainViewModel
         RenameEventCommand = DocumentCommand(RenameEventAsync, () => HasEvent);
         SetOperatorCommand = DocumentCommand(SetOperatorAsync, () => HasEvent);
         SaveZonePackageCommand = DocumentCommand(SaveZonePackageAsync, () => HasEvent);
+        MergeZonePackageCommand = DocumentCommand(MergeZonePackageAsync, () => HasEvent);
         CreateShowCommands();
         PrintProgramCommand = DocumentCommand(PrintProgramAsync, () => HasEvent);
+        PrintJuryProgramCommand = DocumentCommand(PrintJuryProgramAsync, () => HasEvent);
+        EventLookCommand = DocumentCommand(ShowEventLookAsync, () => HasEvent);
         ExportChangeLogCommand = DocumentCommand(ExportChangeLogAsync, () => HasEvent);
         PrintSpeakerScriptCommand = DocumentCommand(PrintSpeakerScriptAsync, () => HasEvent);
         PrintTimeReportCommand = DocumentCommand(PrintTimeReportAsync, () => HasEvent);
@@ -99,7 +125,7 @@ public sealed partial class MainViewModel
     {
         foreach (var command in new[] { SaveCommand, SaveAsCommand, CloseCommand, RenameEventCommand, SetOperatorCommand, SaveZonePackageCommand,
                      ToggleLockCommand, UndoCommand, RedoCommand, PrintProgramCommand, ExportChangeLogCommand, PrintSpeakerScriptCommand,
-                     PrintTimeReportCommand, SoundCheckCommand, OpenSequenceCommand })
+                     PrintTimeReportCommand, SoundCheckCommand, OpenSequenceCommand, PrintJuryProgramCommand, EventLookCommand, MergeZonePackageCommand })
         {
             command.RaiseCanExecuteChanged();
         }
@@ -118,7 +144,8 @@ public sealed partial class MainViewModel
             return;
         }
 
-        if (await _context.Ui.AskNewEventAsync().ConfigureAwait(true) is { } choice)
+        var remembered = await _context.Query(new GetRememberedNames()).ConfigureAwait(true);
+        if (await _context.Ui.AskNewEventAsync(remembered.Halls).ConfigureAwait(true) is { } choice)
         {
             await CreateEventAsync(choice).ConfigureAwait(true);
         }
@@ -133,6 +160,7 @@ public sealed partial class MainViewModel
         }
 
         await _context.Send(new OpenEvent(path)).ConfigureAwait(true);
+        await _context.Send(new RememberEventNames()).ConfigureAwait(true);
         IsBackstageOpen = false;
     }
 
@@ -146,6 +174,10 @@ public sealed partial class MainViewModel
         }
 
         var result = await _context.Send(new SaveEvent(path)).ConfigureAwait(true);
+        _savedSize = (result.Path, SizeText.Format(result.Size));
+        _fileSize = _savedSize.Value;
+        await _context.Send(new RememberEventNames()).ConfigureAwait(true);
+        OnPropertyChanged(nameof(StatusText));
         IsBackstageOpen = false;
         if (result.MissingAudio.Count > 0)
         {
@@ -202,6 +234,13 @@ public sealed partial class MainViewModel
         {
             await _context.Send(new SetEventDate(date)).ConfigureAwait(true);
         }
+    }
+
+    private async Task ShowEventLookAsync()
+    {
+        using var look = new EventLookViewModel(_context);
+        await look.RefreshAsync().ConfigureAwait(true);
+        await _context.Ui.ShowEventLookAsync(look).ConfigureAwait(true);
     }
 
     private async Task SetOperatorAsync()

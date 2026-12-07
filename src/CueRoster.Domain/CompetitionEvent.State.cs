@@ -24,7 +24,7 @@ public sealed partial class CompetitionEvent
 
     /// <summary>
     /// Puts back the content of an earlier snapshot of this event, in place:
-    /// name, date, halls, zones, teams, entries, run orders and favorites.
+    /// name, date, logo and colour, halls, zones, teams, entries, run orders and favorites.
     /// </summary>
     /// <remarks>
     /// The change log and the setup lock are deliberately kept: undo must
@@ -58,6 +58,8 @@ public sealed partial class CompetitionEvent
 
         Name = restored.Name;
         Date = restored.Date;
+        Logo = restored.Logo;
+        AccentColor = restored.AccentColor;
         Replace(_halls, restored._halls);
         Replace(_teams, restored._teams);
         Replace(_favorites, restored._favorites);

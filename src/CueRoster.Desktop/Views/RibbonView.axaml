@@ -117,8 +117,12 @@
           <ctl:RibbonGroup Header="{loc:Localize Group_Event}">
             <StackPanel Orientation="Horizontal">
               <ctl:RibbonButton Icon="{StaticResource Icon.Edit}" Label="{loc:Localize Cmd_RenameEvent}" Command="{Binding RenameEventCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Image}" Label="{loc:Localize Cmd_EventLook}" Command="{Binding EventLookCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_EventLook}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Operator}" Label="{loc:Localize Cmd_Operator}" Command="{Binding SetOperatorCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Save}" Label="{loc:Localize Cmd_SaveZonePackage}" Command="{Binding SaveZonePackageCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Import}" Label="{loc:Localize Cmd_MergeZonePackage}" Command="{Binding MergeZonePackageCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_MergeZonePackage}" />
             </StackPanel>
           </ctl:RibbonGroup>
           <ctl:RibbonGroup Header="{loc:Localize Group_Venues}">
@@ -206,7 +210,10 @@
           </ctl:RibbonGroup>
           <ctl:RibbonGroup Header="{loc:Localize Group_Reports}">
             <StackPanel Orientation="Horizontal">
-              <ctl:RibbonButton Icon="{StaticResource Icon.Print}" Label="{loc:Localize Cmd_PrintProgram}" Command="{Binding PrintProgramCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Print}" Label="{loc:Localize Cmd_PrintProgram}" Command="{Binding PrintProgramCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_PrintProgram}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Gavel}" Label="{loc:Localize Cmd_PrintJuryProgram}" Command="{Binding PrintJuryProgramCommand}"
+                                ToolTip.Tip="{loc:Localize Tip_PrintJuryProgram}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Mic}" Label="{loc:Localize Cmd_SpeakerScript}" Command="{Binding PrintSpeakerScriptCommand}"
                                 ToolTip.Tip="{loc:Localize Tip_SpeakerScript}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Stopwatch}" Label="{loc:Localize Cmd_TimeReport}" Command="{Binding PrintTimeReportCommand}"
@@ -226,6 +233,7 @@
               <ctl:RibbonButton Icon="{StaticResource Icon.Log}" Label="{loc:Localize Page_ChangeLog}" Command="{Binding ShowChangeLogCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Check}" Label="{loc:Localize Cmd_Check}" Command="{Binding ShowCheckCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Keyboard}" Label="{loc:Localize Keys_Title}" Command="{Binding ShowShortcutsCommand}" />
+              <ctl:RibbonButton Icon="{StaticResource Icon.Info}" Label="{loc:Localize Cmd_About}" Command="{Binding ShowAboutCommand}" />
               <ctl:RibbonButton Icon="{StaticResource Icon.Screen}" Label="{loc:Localize Cmd_HallScreen}" Command="{Binding OpenHallScreenCommand}" />
             </StackPanel>
           </ctl:RibbonGroup>

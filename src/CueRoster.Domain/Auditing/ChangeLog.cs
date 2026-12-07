@@ -46,4 +46,32 @@ public sealed class ChangeLog
         ArgumentNullException.ThrowIfNull(entry);
         _entries.Add(entry);
     }
+
+    /// <summary>
+    /// Brings in the entries of another copy of this log, such as a zone
+    /// package's: those not already here are added, and the whole log is put
+    /// in time order. No entry already in the log is changed or removed;
+    /// only its place can move, to keep the order.
+    /// </summary>
+    /// <param name="entries">The other copy's entries.</param>
+    /// <returns>How many entries were added.</returns>
+    public int Merge(IEnumerable<ChangeLogEntry> entries)
+    {
+        ArgumentNullException.ThrowIfNull(entries);
+
+        // A package carries the log as it was when it was made, so most of its
+        // entries are already here; records compare by value, which finds them.
+        var known = new HashSet<ChangeLogEntry>(_entries);
+        var added = entries.Where(known.Add).ToList();
+        if (added.Count == 0)
+        {
+            return 0;
+        }
+
+        // OrderBy is stable, so entries with the same time keep the order they had.
+        var merged = _entries.Concat(added).OrderBy(e => e.Timestamp).ToList();
+        _entries.Clear();
+        _entries.AddRange(merged);
+        return added.Count;
+    }
 }

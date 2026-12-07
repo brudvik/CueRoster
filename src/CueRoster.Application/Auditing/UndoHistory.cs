@@ -131,7 +131,9 @@ public sealed class UndoBehavior<TCommand, TResult>(IEventSession session, UndoH
 
         // Not undoable: creating an event starts a new history; the operator
         // and the lock are about who may do what, not the event's content.
-        var undoable = command is IEventChange and not (CreateEvent or SetOperator or LockSetup or UnlockSetup);
+        // Bringing back a zone package's log only adds to the log, which undo never touches.
+        var undoable = command is IEventChange
+            and not (CreateEvent or SetOperator or LockSetup or UnlockSetup or Persistence.MergeZonePackage);
         var evt = session.Current;
         var before = undoable ? evt?.ToSnapshot() : null;
 
