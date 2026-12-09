@@ -14,7 +14,7 @@
   <img src="https://img.shields.io/badge/languages-English%20%7C%20Norsk-informational" alt="English and Norwegian">
 </p>
 
-<p align="center"><a href="https://www.brudvik.org/prosjekter/cueroster">Project page on brudvik.org</a> · <a href="https://www.brudvik.org/artikler/musikken-pa-drillstevnet-cueroster">Article (in Norwegian): why I made CueRoster</a></p>
+<p align="center"><a href="https://www.brudvik.org/prosjekter/cueroster?utm_source=github.com">Project page on brudvik.org</a> · <a href="https://www.brudvik.org/artikler/musikken-pa-drillstevnet-cueroster?utm_source=github.com">Article (in Norwegian): why I made CueRoster</a></p>
 
 # CueRoster
 
